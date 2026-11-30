@@ -1336,6 +1336,22 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA';
         let audioCtx = null;
         let audioUnlocked = false;
+        // FIX9 (30/11): MỘT thẻ <audio> duy nhất cho cả chuỗi tự đọc, tạo
+        // sẵn trong lần bấm đầu tiên (cử chỉ người dùng). Bản ghi màn hình
+        // của chị (14:01) chứng minh: giọng trang 1 (phát ngay trong lúc
+        // bấm) có tiếng, giọng trang 2 (tạo thẻ <audio> mới rồi phát trong
+        // hẹn giờ, 25 giây sau lần bấm) im hẳn — Chrome trên Samsung không
+        // cho thẻ âm thanh mới phát tiếng ngoài cử chỉ. Thẻ duy nhất đã
+        // "mở khóa" từ lần bấm đầu sẽ phát được ở mọi trang: chỉ đổi src
+        // rồi load()+play().
+        let narrationAudio = null;
+        function getNarrationAudio() {
+            if (!narrationAudio) {
+                narrationAudio = new Audio();
+                narrationAudio.preload = 'auto';
+            }
+            return narrationAudio;
+        }
         // FIX8 (30/11): trước đây đánh dấu đã-mở-khóa ngay cả khi mở thất bại
         // (và chỉ chạy 1 lần duy nhất) nên không bao giờ thử lại. Nay chỉ
         // đánh dấu khi AudioContext đã chạy thật; chưa chạy thì mỗi trang
@@ -1396,8 +1412,10 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                         setTimeout(finish, 1200);
                         return;
                     }
-                    const audio = new Audio();
-                    audio.preload = 'auto';
+                    // FIX9: dùng 1 thẻ <audio> duy nhất (đã mở khóa từ lần
+                    // bấm đầu) thay vì tạo thẻ mới mỗi trang.
+                    const audio = getNarrationAudio();
+                    try { audio.pause(); } catch (e) {}
                     audio.src = url;
                     // FIX5 (30/11): nap metadata ngay nhu cuon 25.11 de trinh duyet biet
                     // thoi luong clip, su kien ket thuc moi kich hoat dung.
@@ -1483,6 +1501,7 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         // TỰ ĐỌC CẢ BÀI (AUTO READ ALL PRESENTATION)
         function toggleAutoReadAll() {
             unlockAudio();
+            getNarrationAudio(); // FIX9: tạo thẻ <audio> duy nhất ngay trong cử chỉ bấm
             if (isAutoReading) {
                 stopAllSpeech();
                 showToast("Đã dừng chế độ Tự Đọc Cả Bài");
@@ -1499,15 +1518,17 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                 speakSlide(currentSlideIdx, function() {
                     if (!isAutoReading) return;
                     if (currentSlideIdx < SLIDES.length - 1) {
-                        showToast("Chuyển sang trang " + (currentSlideIdx + 2) + " sau 1.5 giây...");
-                        autoReadTimer = setTimeout(() => {
-                            renderSlide(currentSlideIdx + 1);
-                            // FIX8 (30/11): chờ 350ms cho trang mới vẽ xong (giải mã
-                            // ảnh, dừng video trang cũ) rồi mới tạo giọng mới — như
-                            // cuốn 25.11 vẫn làm; bấm phát ngay trong cùng tác vụ
-                            // với lúc vẽ trang dễ kẹt trên điện thoại.
-                            setTimeout(readNextStep, 350);
-                        }, 1500);
+                        // FIX9 (30/11): sang trang + phát giọng trang sau NGAY
+                        // trong cùng tác vụ với sự kiện giọng trang trước vừa
+                        // dứt — y như cuốn 25.11 vẫn làm và chạy được trên
+                        // điện thoại chị. Khoảng chờ 1,5 giây + 350ms cũ làm
+                        // lần phát sau rời khỏi "phiên phát" của trình duyệt
+                        // nên Samsung chặn tiếng (bản ghi 14:01 của chị:
+                        // trang 1 có tiếng, trang 2 im hẳn từ giây 23 tới hết).
+                        const nextIdx = currentSlideIdx + 1;
+                        renderSlide(nextIdx);
+                        showToast("Đang đọc trang " + (nextIdx + 1) + " / 30...");
+                        readNextStep();
                     } else {
                         isAutoReading = false;
                         btnAutoReadAll.textContent = "▶ Tự Đọc Cả Bài";
@@ -1557,14 +1578,17 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
             const v = document.getElementById('slideVideo');
             if (v && !v.paused) { try { v.pause(); } catch (e) {} }
         }
+        // FIX9 (30/11): gọi lại vẫn phát tiếp (không bỏ qua khi đã hiện) —
+        // video có thể bị tạm dừng khi lật trang, cần phát lại khi quay lại.
         function showSlideVideo(idx) {
             const img = document.getElementById('slideImg');
             const v = document.getElementById('slideVideo');
             if (!img || !v) return;
-            if (videoSrcPage !== idx || v.classList.contains('show')) return;
+            if (videoSrcPage !== idx) return;
+            const firstShow = !v.classList.contains('show');
             img.classList.add('video-hidden');
             v.classList.add('show');
-            try { v.currentTime = 0; } catch (e) {} // mở trang thì chạy lại từ đầu, khớp lời đọc
+            if (firstShow) { try { v.currentTime = 0; } catch (e) {} } // mở trang thì chạy lại từ đầu, khớp lời đọc
             const p = v.play();
             if (p && p.catch) p.catch(() => {});
         }
@@ -1604,13 +1628,17 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                             v.removeEventListener('loadeddata', onVidReady);
                             showSlideVideo(idx);
                         });
-                        // FIX2: tối đa 8s — quá 8s vẫn chưa có khung hình thì thử một
-                        // lần nữa (nếu readyState >= 2 thì hiện video, không thì giữ
-                        // poster; loadeddata tới sau vẫn đổi sang video).
-                        videoReadyTimer = setTimeout(function() {
-                            videoReadyTimer = null;
-                            if (videoSrcPage === idx && v.readyState >= 2) showSlideVideo(idx);
-                        }, 8000);
+                        // FIX9 (30/11): thử lại mỗi 2 giây, tối đa 30 giây (thay vì
+                        // chỉ thử 1 lần ở 8 giây) — giải mã video 48 giây trên điện
+                        // thoại có thể chậm hơn 8 giây; loadeddata tới sau vẫn đổi
+                        // sang video.
+                        let vidTries = 0;
+                        const retryShowVideo = function() {
+                            if (videoSrcPage !== idx) return;
+                            if (v.readyState >= 2) { showSlideVideo(idx); return; }
+                            if (++vidTries < 15) { videoReadyTimer = setTimeout(retryShowVideo, 2000); }
+                        };
+                        videoReadyTimer = setTimeout(retryShowVideo, 2000);
                     }
                     if (v.src && videoSrcPage === idx && v.readyState >= 2) {
                         showSlideVideo(idx);
