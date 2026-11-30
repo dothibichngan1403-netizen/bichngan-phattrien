@@ -1230,14 +1230,28 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         }
         // Tải ảnh rời (.b64) của slide rồi gán vào ảnh (ảnh dùng data URI, không bị chặn như audio).
         let imgToken = 0;
+        // FIX5 (30/11): anh chi tai 1 lan — mang chap chon la mat hinh im lang.
+        // Thu lai toi 3 lan (cach nhau 1,2 giay) khi tai loi hoac giai ma loi.
         function setSlideImage(index) {
             const path = (SLIDES[index] && SLIDES[index].image_b64) || '';
             const myToken = ++imgToken;
             if (!path) { slideImg.removeAttribute('src'); return; }
-            fetchB64Text(path).then((b64) => {
-                if (myToken !== imgToken) return;
-                slideImg.src = 'data:image/webp;base64,' + b64;
-            }).catch(() => {});
+            slideImg.onerror = null;
+            let attempt = 0;
+            const tryLoad = function() {
+                fetchB64Text(path).then((b64) => {
+                    if (myToken !== imgToken) return;
+                    slideImg.onerror = function() {
+                        slideImg.onerror = null;
+                        if (attempt < 3) { attempt++; setTimeout(tryLoad, 1200); }
+                    };
+                    slideImg.src = 'data:image/webp;base64,' + b64;
+                }).catch(() => {
+                    if (myToken !== imgToken) return;
+                    if (attempt < 3) { attempt++; setTimeout(tryLoad, 1200); }
+                });
+            };
+            tryLoad();
         }
         // Tải trước media slide kề để lật slide mượt (chỉ tải text .b64, chưa giải mã).
         function prefetchSlideMedia(index) {
@@ -1324,9 +1338,11 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                     // (không tải được giọng, lỗi phát, bấm phát bị chặn) đều gọi callback để
                     // chuỗi tự đọc sang trang sau, thay vì ngưng lặng như trước.
                     let cbDone = false;
+                    let endFallbackTimer = null;
                     const finish = function() {
                         if (cbDone) return;
                         cbDone = true;
+                        if (endFallbackTimer) { clearTimeout(endFallbackTimer); endFallbackTimer = null; }
                         if (onCompleteCallback) onCompleteCallback();
                     };
                     const url = await ensureAudioBlobUrl(index + 1);
@@ -1338,11 +1354,15 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                     const audio = new Audio();
                     audio.preload = 'auto';
                     audio.src = url;
+                    // FIX5 (30/11): nap metadata ngay nhu cuon 25.11 de trinh duyet biet
+                    // thoi luong clip, su kien ket thuc moi kich hoat dung.
+                    try { audio.load(); } catch (e) {}
                     try { audio.playbackRate = parseFloat(speechSpeed.value) || 0.95; } catch (e) {}
                     currentAudio = audio;
                     let played = false;
                     audio.onplaying = function() {
                         played = true;
+                        scheduleEndFallback();
                         if (audioWatchdog) { clearTimeout(audioWatchdog); audioWatchdog = null; }
                         isSpeaking = true;
                         btnPlaySpeech.textContent = '⏸ Tạm Dừng';
@@ -1365,6 +1385,24 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                         showToast('Không phát được giọng đọc, thử bấm lại.');
                         finish();
                     };
+                    // FIX5 (30/11): du phong khi su kien ket thuc khong kich hoat tren
+                    // dien thoai (giong da phat xong ma onended khong toi thi chuoi tu doc
+                    // ket mai o trang 1). Hen gio theo dung thoi luong clip (+2,5 giay);
+                    // het gio ma chua ket thuc thi tu sang trang sau. Chua biet thoi luong
+                    // thi hen 90 giay.
+                    const scheduleEndFallback = function() {
+                        if (endFallbackTimer) { clearTimeout(endFallbackTimer); endFallbackTimer = null; }
+                        const d = audio.duration;
+                        const ms = (isFinite(d) && d > 0) ? (d * 1000 / (audio.playbackRate || 1) + 2500) : 90000;
+                        endFallbackTimer = setTimeout(function() {
+                            if (myToken === narrationToken && currentAudio === audio && played) {
+                                try { audio.pause(); } catch (e) {}
+                                currentAudio = null;
+                                finish();
+                            }
+                        }, ms);
+                    };
+                    audio.onloadedmetadata = function() { scheduleEndFallback(); };
                     audio.play().catch(function() {
                         // iOS/Safari: lần bấm đầu có thể bị chặn — thử lại vài lần.
                         [300, 1000, 2500].forEach(function(ms) {
