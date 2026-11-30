@@ -1291,8 +1291,32 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                 }
 
         updateVoiceDisplay();
+        // FIX4 (30/11): MỞ KHÓA ÂM THANH — cuốn 25.11 làm được, cuốn này thiếu nên
+        // điện thoại chị chặn tiếng từ trang 2 trở đi (lần bấm đầu đã hết hiệu lực
+        // cử chỉ khi giọng trang 2 phát). Mở khóa ngay từ CỬ CHỈ ĐẦU TIÊN chạm vào
+        // trang (pointerdown/touchstart/keydown): bật AudioContext + phát 0,1 giây
+        // sóng im lặng — sau đó mọi lần phát giọng đều được phép, không cần bấm lại.
+        const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA';
+        let audioCtx = null;
+        let audioUnlocked = false;
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            audioUnlocked = true;
+            try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+            } catch (e) {}
+            try {
+                const a = new Audio(SILENT_WAV_DATA_URI);
+                a.play().catch(function() {});
+            } catch (e) {}
+        }
+        document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+        document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
         // PHÁT GIỌNG ĐỌC CHO 1 SLIDE
                 async function speakSlide(index, onCompleteCallback) {
+                    unlockAudio();
                     narrationToken++;
                     const myToken = narrationToken;
                     stopEmbeddedAudio();
@@ -1370,6 +1394,7 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
 
         // TỰ ĐỌC CẢ BÀI (AUTO READ ALL PRESENTATION)
         function toggleAutoReadAll() {
+            unlockAudio();
             if (isAutoReading) {
                 stopAllSpeech();
                 showToast("Đã dừng chế độ Tự Đọc Cả Bài");
