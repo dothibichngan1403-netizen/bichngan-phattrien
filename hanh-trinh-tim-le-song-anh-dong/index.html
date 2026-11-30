@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E" />
+    <!-- FIX3 (30/11): tai truoc anh bia trang 1 de dien thoai mang cham van thay hinh ngay -->
+    <link rel="preload" href="media/images/s01.webp.b64" as="fetch" crossorigin />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E" />
     <title>Đi Tìm Lẽ Sống – Giữa Nghịch Cảnh, Tình Yêu & Kỷ Nguyên AI (Ảnh động) | Bài giảng Thầy Tuấn</title>
     <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo cho trình chiếu Zoom -->
@@ -204,6 +206,8 @@
             object-fit: contain;
             border-radius: 12px;
             display: block;
+            /* FIX3 (30/11): nền mềm thay cho khung đen khi ảnh chưa tải xong. */
+            background: linear-gradient(135deg, #22385e 0%, #2c5a7a 55%, #3f7d6b 100%);
         }
 
         /* ===== BẢN ẢNH ĐỘNG — video 10 trang (FIX1+FIX2, sao chép từ master NotebookLM v3) ===== */
@@ -1292,9 +1296,19 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                     narrationToken++;
                     const myToken = narrationToken;
                     stopEmbeddedAudio();
+                    // FIX3 (30/11): tự đọc không bao giờ chết giữa chừng — mọi đường thoát
+                    // (không tải được giọng, lỗi phát, bấm phát bị chặn) đều gọi callback để
+                    // chuỗi tự đọc sang trang sau, thay vì ngưng lặng như trước.
+                    let cbDone = false;
+                    const finish = function() {
+                        if (cbDone) return;
+                        cbDone = true;
+                        if (onCompleteCallback) onCompleteCallback();
+                    };
                     const url = await ensureAudioBlobUrl(index + 1);
                     if (!url) {
                         showToast('Chưa tải được giọng đọc trang này, thử bấm lại.');
+                        setTimeout(finish, 1200);
                         return;
                     }
                     const audio = new Audio();
@@ -1316,7 +1330,7 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                         btnPlaySpeech.textContent = '🔊 Đọc Trang';
                         btnPlaySpeech.classList.remove('active');
                         currentAudio = null;
-                        if (onCompleteCallback) onCompleteCallback();
+                        finish();
                     };
                     audio.onerror = function() {
                         if (myToken !== narrationToken) return;
@@ -1325,12 +1339,15 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                         btnPlaySpeech.classList.remove('active');
                         currentAudio = null;
                         showToast('Không phát được giọng đọc, thử bấm lại.');
+                        finish();
                     };
                     audio.play().catch(function() {
-                        // iOS/Safari: lần bấm đầu có thể bị chặn — thử lại sau 300ms.
-                        setTimeout(function() {
-                            if (myToken === narrationToken && currentAudio === audio) audio.play().catch(function() {});
-                        }, 300);
+                        // iOS/Safari: lần bấm đầu có thể bị chặn — thử lại vài lần.
+                        [300, 1000, 2500].forEach(function(ms) {
+                            setTimeout(function() {
+                                if (myToken === narrationToken && currentAudio === audio && !played) audio.play().catch(function() {});
+                            }, ms);
+                        });
                     });
                     // Watchdog 5 giây: chưa phát được thì thử phát lại 1 lần.
                     audioWatchdog = setTimeout(function() {
@@ -1339,6 +1356,16 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                             audio.play().catch(function() {});
                         }
                     }, 5000);
+                    // FIX3: quá 10s vẫn chưa phát được (mạng yếu / trình duyệt chặn phát)
+                    // thì bỏ qua trang này, sang trang sau thay vì kẹt lại.
+                    setTimeout(function() {
+                        if (myToken === narrationToken && !played && currentAudio === audio) {
+                            try { audio.pause(); } catch (e) {}
+                            currentAudio = null;
+                            showToast('Trang này chưa phát được giọng, sang trang sau...');
+                            finish();
+                        }
+                    }, 10000);
                 }
 
         // TỰ ĐỌC CẢ BÀI (AUTO READ ALL PRESENTATION)
@@ -1437,6 +1464,20 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                     v.muted = true;
                     if (videoSrcPage !== idx) {
                         videoSrcPage = idx;
+                        // FIX3 (30/11): chờ poster hiện rồi mới tải video — trên điện thoại
+                        // mạng chậm, video 4,8 MB tranh băng thông làm poster (179 KB) tới chậm,
+                        // khung hình đen nhiều giây. Tối đa 5s, poster lỗi cũng không chặn video.
+                        if (!(img.complete && img.naturalWidth > 0)) {
+                            await new Promise(function(resolve) {
+                                if (img.complete && img.naturalWidth > 0) { resolve(); return; }
+                                let done = false;
+                                const finish = function() { if (!done) { done = true; resolve(); } };
+                                img.addEventListener('load', finish, { once: true });
+                                img.addEventListener('error', finish, { once: true });
+                                setTimeout(finish, 5000);
+                            });
+                            if (videoSrcPage !== idx) return;
+                        }
                         const url = await ensureVideoBlobUrl(idx);
                         if (videoSrcPage !== idx || !url) return; // đã sang trang khác / tải lỗi -> giữ poster
                         v.src = url;
