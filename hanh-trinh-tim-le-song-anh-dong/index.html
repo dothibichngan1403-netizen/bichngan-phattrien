@@ -1336,12 +1336,16 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         const SILENT_WAV_DATA_URI = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAA';
         let audioCtx = null;
         let audioUnlocked = false;
+        // FIX8 (30/11): trước đây đánh dấu đã-mở-khóa ngay cả khi mở thất bại
+        // (và chỉ chạy 1 lần duy nhất) nên không bao giờ thử lại. Nay chỉ
+        // đánh dấu khi AudioContext đã chạy thật; chưa chạy thì mỗi trang
+        // gọi lại đều thử mở lại.
         function unlockAudio() {
-            if (audioUnlocked) return;
-            audioUnlocked = true;
+            if (audioUnlocked && audioCtx && audioCtx.state === 'running') return;
             try {
                 audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+                if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+                if (audioCtx.state === 'running') audioUnlocked = true;
             } catch (e) {}
             try {
                 const a = new Audio(SILENT_WAV_DATA_URI);
@@ -1362,12 +1366,30 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                     // chuỗi tự đọc sang trang sau, thay vì ngưng lặng như trước.
                     let cbDone = false;
                     let endFallbackTimer = null;
+                    let hardDeadlineTimer = null; // FIX8: han chot cung, xem duoi
                     const finish = function() {
                         if (cbDone) return;
                         cbDone = true;
                         if (endFallbackTimer) { clearTimeout(endFallbackTimer); endFallbackTimer = null; }
+                        if (hardDeadlineTimer) { clearTimeout(hardDeadlineTimer); hardDeadlineTimer = null; }
                         if (onCompleteCallback) onCompleteCallback();
                     };
+                    // FIX8 (30/11): HẠN CHÓT CỨNG — chuỗi tự đọc không bao giờ kẹt
+                    // ở một trang dù giọng xảy ra bất cứ chuyện gì (bấm phát bị
+                    // chặn, không có sự kiện playing/metadata/ended, hẹn giờ dự
+                    // phòng không chạy). Lỗi kẹt ở trang 2 trên Samsung của chị
+                    // không tái hiện được trên máy tính mô phỏng (mọi test đều
+                    // đạt, kể cả khung điện thoại 390px + bấm cảm ứng + mạng chậm),
+                    // nên hẹn giờ này đặt ngay khi bắt đầu trang, chỉ kiểm tra
+                    // token, tới giờ thì sang trang sau — không phụ thuộc vào
+                    // bất cứ sự kiện âm thanh nào. Giọng phát bình thường thì
+                    // onended/hẹn giờ dự phòng chạy trước và hủy hẹn giờ này.
+                    const deadlineRate = (function() { try { return parseFloat(speechSpeed.value) || 0.95; } catch (e) { return 0.95; } })();
+                    const deadlineKnown = (typeof AUDIO_DUR !== 'undefined' && AUDIO_DUR[String(index + 1)]) || 0;
+                    const deadlineMs = ((deadlineKnown > 0 ? deadlineKnown : 30.5) * 1000 / deadlineRate) + 5000;
+                    hardDeadlineTimer = setTimeout(function() {
+                        if (myToken === narrationToken) finish();
+                    }, deadlineMs);
                     const url = await ensureAudioBlobUrl(index + 1);
                     if (!url) {
                         showToast('Chưa tải được giọng đọc trang này, thử bấm lại.');
@@ -1480,7 +1502,11 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                         showToast("Chuyển sang trang " + (currentSlideIdx + 2) + " sau 1.5 giây...");
                         autoReadTimer = setTimeout(() => {
                             renderSlide(currentSlideIdx + 1);
-                            readNextStep();
+                            // FIX8 (30/11): chờ 350ms cho trang mới vẽ xong (giải mã
+                            // ảnh, dừng video trang cũ) rồi mới tạo giọng mới — như
+                            // cuốn 25.11 vẫn làm; bấm phát ngay trong cùng tác vụ
+                            // với lúc vẽ trang dễ kẹt trên điện thoại.
+                            setTimeout(readNextStep, 350);
                         }, 1500);
                     } else {
                         isAutoReading = false;
