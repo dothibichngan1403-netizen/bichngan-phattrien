@@ -851,8 +851,11 @@
             .voice-status-bar { font-size: 12px; padding: 6px 10px; text-align: left; }
             .slide-body { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 12px; padding: 10px 12px 18px; }
             .media-column { height: auto; min-height: 0; width: 100%; }
-            .slide-image-wrapper { height: auto; max-height: 40vh; }
-            .slide-image { height: auto; max-height: 40vh; }
+            /* FIX7 (30/11): khung anh dien thoai PHAI co chieu cao co dinh (ti le
+               16/9) — truoc day height:auto nen trang video co ve 0 (anh bi an,
+               video absolute khong chiem cho) thanh ra khong thay hinh gi. */
+            .slide-image-wrapper { height: auto; min-height: 180px; aspect-ratio: 16 / 9; max-height: 40vh; }
+            .slide-image { height: 100%; max-height: 40vh; }
             .content-column { height: auto; min-height: 0; overflow: visible; padding: 0 4px; }
             .slide-title { font-size: clamp(22px, 6vw, 28px); }
             .slide-subtitle { font-size: clamp(15px, 4.2vw, 18px); }
@@ -1166,6 +1169,12 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         // khong thi hen gio cu an mat thong bao moi ("Da dung...") va nguoi doc
         // van thay dong cu ("Chuyen sang trang 10...") sau khi da bam Dung.
         let toastHideTimer = null;
+        // FIX7 (30/11): ẩn hẳn thông báo (dùng khi sang trang mới hoặc bấm Dừng)
+        // để dòng cũ ("Chuyển sang trang N...") không vương lại sang trang sau.
+        function hideToast() {
+            if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+            toastNotify.classList.remove('show');
+        }
         function showToast(msg) {
             toastNotify.textContent = msg;
             toastNotify.classList.add('show');
@@ -1175,6 +1184,14 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                 toastHideTimer = null;
             }, 2200);
         }
+
+        // FIX7 (30/11): thời lượng thật từng clip giọng (đo bằng ffprobe) — Chrome
+        // trên điện thoại Samsung/iPhone thường báo duration = Vô cực với file
+        // mp3 qua Blob URL nên hẹn giờ dự phòng cũ chờ tới 90 giây/trang, chị
+        // nghe xong 1 trang phải chờ 90 giây im lặng mới sang trang (tưởng ngưng).
+        // Dùng thời lượng thật thì chuỗi sang trang đúng lúc dù trình duyệt
+        // không báo được thời lượng và dù sự kiện kết thúc không kích hoạt.
+        const AUDIO_DUR = {"1":24.03,"2":13.99,"3":17.24,"4":20.93,"5":17.43,"6":20.71,"7":22.29,"8":27.38,"9":28.42,"10":14.4,"11":22.44,"12":19.48,"13":24.38,"14":21.28,"15":17.76,"16":19.43,"17":24.52,"18":18.33,"19":18.84,"20":21.76,"21":20.16,"22":19.41,"23":26.96,"24":24.03,"25":23.42,"26":22.43,"27":26.64,"28":30.46,"29":20.88,"30":24.19};
 
         // Khởi tạo giọng đọc tiếng Việt Web Speech API
 
@@ -1396,10 +1413,15 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                     // ket mai o trang 1). Hen gio theo dung thoi luong clip (+2,5 giay);
                     // het gio ma chua ket thuc thi tu sang trang sau. Chua biet thoi luong
                     // thi hen 90 giay.
+                    // FIX7 (30/11): hẹn giờ dự phòng dùng thời lượng thật trong
+                    // AUDIO_DUR thay vì audio.duration (điện thoại thường báo Vô
+                    // cực) — chuỗi sang trang đúng lúc dù onended không kích hoạt.
+                    // Chưa biết thời lượng thì hẹn 45 giây (clip dài nhất 30,5 giây).
                     const scheduleEndFallback = function() {
                         if (endFallbackTimer) { clearTimeout(endFallbackTimer); endFallbackTimer = null; }
-                        const d = audio.duration;
-                        const ms = (isFinite(d) && d > 0) ? (d * 1000 / (audio.playbackRate || 1) + 2500) : 90000;
+                        const known = (typeof AUDIO_DUR !== 'undefined' && AUDIO_DUR[String(index + 1)]) || 0;
+                        const d = (known > 0) ? known : audio.duration;
+                        const ms = (isFinite(d) && d > 0) ? (d * 1000 / (audio.playbackRate || 1) + 2500) : 45000;
                         endFallbackTimer = setTimeout(function() {
                             if (myToken === narrationToken && currentAudio === audio && played) {
                                 try { audio.pause(); } catch (e) {}
@@ -1473,6 +1495,7 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         }
 
                 function stopAllSpeech() {
+                    hideToast();
                     stopEmbeddedAudio();
                     if (autoReadTimer) clearTimeout(autoReadTimer);
                     isSpeaking = false;
@@ -1577,6 +1600,7 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
         function renderSlide(index) {
             if (index < 0 || index >= SLIDES.length) return;
             currentSlideIdx = index;
+            hideToast(); // FIX7: dong "Chuyen sang trang..." chi hien trong 1,5 giay cho doi, khong vuong sang trang moi
             if (!isAutoReading) stopAllSpeech();
 
             const slide = SLIDES[index];
@@ -1900,7 +1924,7 @@ const AUDIO_DATA = {"1":"media/audio/s01_female.mp3.b64","2":"media/audio/s02_ma
                 speakSlide(currentSlideIdx);
             }
         });
-        document.getElementById('btnStopSpeech').addEventListener('click', stopAllSpeech);
+        document.getElementById('btnStopSpeech').addEventListener('click', function() { stopAllSpeech(); showToast("Đã dừng đọc."); }); // FIX7: nut Dung cung bao da dung, khong de thong bao cu
         btnAutoReadAll.addEventListener('click', toggleAutoReadAll);
 
         speechSpeed.addEventListener('input', function() {
