@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phép Màu Phục Hồi Và Trí Tuệ Nhân Tạo — Sách 4D hình động (Bài học ngày 05.12.2026 của Thầy Tuấn)</title>
+<meta name="description" content="Sách 4D tương tác 30 trang: Phép Màu Phục Hồi Và Trí Tuệ Nhân Tạo — bài giảng ngày 05.12.2026 của Thầy Tuấn, Jenifer_DoNa tổng hợp. Giọng đọc nữ Aria, nam Helio, nhạc nước chảy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d1b2e; --bg2:#12263f; --card:#16293f; --ink:#f4ecd9; --muted:#c9bfa5;
+  --gold:#f2c14e; --rose:#f28bb4; --teal:#5fd3c6; --violet:#b79ced; --line:rgba(242,193,78,.35);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2) 55%,#1a2f47);color:var(--ink);
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Arial,sans-serif;min-height:100vh}
+a{color:var(--teal)}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 16px 28px}
+header.top{text-align:center;padding:8px 4px 4px}
+h1.book-title{font-family:Georgia,"Playfair Display",serif;font-size:clamp(24px,4vw,44px);margin:4px 0 2px;
+  background:linear-gradient(90deg,var(--gold),var(--rose),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lesson-line{color:var(--muted);font-size:clamp(13px,1.6vw,16px)}
+.lesson-line b{color:var(--gold)}
+.voice-status{margin:10px auto 0;max-width:980px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  border-radius:12px;padding:8px 14px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.voice-status b{color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px;margin-top:16px;align-items:start}
+.stage-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;min-height:180px;border-radius:12px;overflow:hidden;background:#0a1626;cursor:zoom-in}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .45s ease}
+.stage video{z-index:2}
+.stage img.show,.stage video.show{opacity:1}
+.stage .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+.page-badge{position:absolute;top:10px;right:12px;background:rgba(10,22,38,.78);border:1px solid var(--line);
+  color:var(--gold);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;z-index:3}
+.side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.side .kicker{color:var(--rose);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px}
+h2.page-title{font-family:Georgia,serif;font-size:clamp(21px,2.6vw,30px);margin:6px 0 10px;color:var(--gold);line-height:1.3}
+.subtitle-text{font-size:clamp(15.5px,1.8vw,18px);line-height:1.75;color:var(--ink)}
+.subtitle-text b{color:var(--teal)}
+.voice-now{margin-top:12px;color:var(--muted);font-size:14px}
+.voice-now b{color:var(--rose)}
+.controls{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);
+  color:var(--ink);padding:10px 18px;font-size:15px;font-weight:600;transition:transform .12s ease,background .2s}
+button:hover{background:rgba(255,255,255,.14)} button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(90deg,#b7791f,var(--gold));color:#241a02;border:none}
+button.playing{background:linear-gradient(90deg,#8e3a5f,var(--rose));color:#fff;border:none}
+button[aria-pressed="true"]{background:rgba(95,211,198,.25);border-color:var(--teal);color:#eafffb}
+.sliders{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:14px;color:var(--muted);font-size:14px}
+.sliders label{display:flex;align-items:center;gap:8px}
+input[type=range]{width:150px;height:44px;accent-color:var(--gold)}
+.progress{height:8px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:14px;overflow:hidden}
+.progress>div{height:100%;width:3.33%;background:linear-gradient(90deg,var(--gold),var(--rose),var(--teal));transition:width .4s ease}
+.dock{margin-top:14px;background:rgba(10,22,38,.85);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;text-align:center}
+.dock .dock-title{color:var(--gold);font-weight:700;font-size:16px;margin-bottom:4px}
+.dock .dock-text{font-size:clamp(15px,2vw,18.5px);line-height:1.7}
+.map{display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.map.open{display:block}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.map-item{border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.04);
+  cursor:pointer;text-align:left;padding:0;color:var(--ink)}
+.map-item img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#0a1626}
+.map-item span{display:block;padding:6px 8px;font-size:12.5px;line-height:1.4}
+.map-item.current{outline:2px solid var(--gold)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(10,22,38,.94);
+  border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 22px;font-size:15px;opacity:0;
+  pointer-events:none;transition:opacity .3s,transform .3s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.lightbox{position:fixed;inset:0;background:rgba(4,10,20,.96);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:98vw;max-height:96vh;object-fit:contain}
+footer.credit{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .wrap{padding:10px 10px 22px}
+  button{padding:10px 14px;font-size:14.5px}
+  input[type=range]{width:120px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="lesson-line">📖 Sách 4D tương tác · <b>Bài giảng ngày 05.12.2026 của Thầy Tuấn</b> — tổng hợp: <b>Jenifer_DoNa</b></div>
+    <h1 class="book-title">Phép Màu Phục Hồi &amp; Trí Tuệ Nhân Tạo</h1>
+    <div class="lesson-line">Thân – Tâm – Trí vững chãi làm gốc rễ · AI làm đòn bẩy kiến tạo cuộc sống bình an</div>
+    <div class="voice-status" id="voiceStatus">🎙️ Giọng đọc: nữ <b>Aria</b> (trang lẻ) · nam <b>Helio</b> (trang chẵn), trầm ấm, rõ chữ — giọng tổng hợp tiếng Việt thu sẵn, <b>chưa phải giọng miền Nam chuẩn FPT.AI</b>. Nhạc nền tiếng nước chảy róc rách, chỉnh âm lượng ở thanh điều khiển.</div>
+  </header>
+
+  <div class="layout">
+    <section class="stage-card">
+      <div class="stage" id="stage" title="Bấm để phóng to ảnh">
+        <div class="loading" id="stageLoading">Đang tải tranh trang 1…</div>
+        <img id="pageImg" alt="Tranh minh họa trang sách">
+        <video id="pageVideo" muted loop playsinline preload="auto"></video>
+        <div class="page-badge" id="pageBadge">Trang 1 / 30</div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="kicker" id="pageKicker">Trang 1 / 30</div>
+      <h2 class="page-title" id="pageTitle"></h2>
+      <div class="subtitle-text" id="pageSubtitle"></div>
+      <div class="voice-now">Giọng trang này: <b id="voiceNow">Nữ Aria</b></div>
+    </aside>
+  </div>
+
+  <section class="controls">
+    <div class="btn-row">
+      <button id="btnPrev">⬅ Trang trước</button>
+      <button id="btnRead" class="primary">🔊 Đọc trang này</button>
+      <button id="btnAuto" class="primary">▶ Đọc liên tục cả bài</button>
+      <button id="btnStop">⏹ Dừng</button>
+      <button id="btnNext">Trang tiếp ➡</button>
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <span style="color:var(--muted);font-size:14px">Giọng đọc:</span>
+      <button id="voiceAlt" aria-pressed="true">Luân phiên Aria · Helio</button>
+      <button id="voiceFemale" aria-pressed="false">Nữ Aria</button>
+      <button id="voiceMale" aria-pressed="false">Nam Helio</button>
+      <button id="btnMap">🗂 Mục lục 30 trang</button>
+    </div>
+    <div class="sliders">
+      <label>Tốc độ đọc <input type="range" id="speedRange" min="0.8" max="1.2" step="0.05" value="1"> <b id="speedVal">1.00×</b></label>
+      <label><button id="btnWater" aria-pressed="true" style="padding:6px 14px">💧 Nước chảy: Bật</button>
+        <input type="range" id="waterRange" min="0" max="100" step="1" value="40"> <b id="waterVal">40%</b></label>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </section>
+
+  <section class="dock">
+    <div class="dock-title" id="dockTitle"></div>
+    <div class="dock-text" id="dockText"></div>
+  </section>
+
+  <section class="map" id="mapBox"><div class="map-grid" id="mapGrid"></div></section>
+
+  <footer class="credit">
+    Bài giảng ngày 05.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa.<br>
+    Nhạc nền nước chảy: “Het kabbelen van water”, Nederlands Instituut voor Beeld en Geluid, CC-BY-SA 3.0, via Wikimedia Commons.<br>
+    Bản hình động v1 — Sách 4D từ sổ NotebookLM (30 trang, 10 trang hình động) · Giọng Aria/Helio · Nhạc nước chảy · Không tiếng nền
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Ảnh phóng to"></div>
+
+<script>
+"use strict";
+const PAGES = [{"n": 1, "title": "Phép Màu Của Sự Phục Hồi & Trí Tuệ Nhân Tạo", "subtitle": "Hành trình kết hợp giữa Thân - Tâm - Trí vững chãi làm gốc rễ và AI làm đòn bẩy kiến tạo cuộc sống bình an."}, {"n": 2, "title": "Bức Tranh Toàn Cảnh", "subtitle": "Phục hồi sức khỏe · Sống tử tế · Ứng dụng AI · Thân - Tâm - Trí · Xây dựng website & Mối quan hệ."}, {"n": 3, "title": "Không Bùn, Không Sen", "subtitle": "Nếu không có những ngày đau khổ, ta chẳng thấu hiểu giá trị của sự bình an. Hãy biến nỗi đau thể xác thành ngọn hải đăng soi đường cho chính mình và người khác."}, {"n": 4, "title": "Năng Lượng Chữa Lành Từ Cộng Đồng", "subtitle": "Cũng như những chiếc quả lắc tự đồng bộ nhịp điệu khi treo chung một thanh gỗ, sự phục hồi kỳ diệu vượt xa kỳ vọng y khoa đến từ sự cộng hưởng năng lượng yêu thương và sự đồng hành tận tụy của những người tri kỷ."}, {"n": 5, "title": "Thân Khỏe - Tâm An - Trí Sáng", "subtitle": "Trước khi điều khiển công nghệ, con người cần làm chủ chính mình. Gốc rễ càng bám sâu vào lòng đất, cây càng vươn cao đón nắng mặt trời một cách vững chãi."}, {"n": 6, "title": "Khu Vườn Tâm Trí Không Giới Hạn", "subtitle": "Nghiên cứu tài xế taxi London chứng minh: Vùng Hải Mã (Hippocampus) luôn tái cấu trúc và mở rộng khi ta học hỏi. Tuổi tác chưa bao giờ là rào cản - não bộ là khu vườn liên tục đơm hoa kết trái."}, {"n": 7, "title": "Trở Về Trạng Thái “Zero”", "subtitle": "Như phi hành gia Edgar Mitchell ngắm Trái Đất bé nhỏ từ không gian, mọi ranh giới đều tan biến. Hãy làm rỗng chiếc cốc định kiến, thanh tẩy bộ nhớ để cảm hứng thuần khiết tự nhiên tuôn chảy."}, {"n": 8, "title": "100% Trách Nhiệm Cuộc Đời", "subtitle": "Nhận 100% trách nhiệm không phải để dằn vặt, mà để nắm trọn quyền năng chuyển hóa cuộc sống ngay trong tay mình."}, {"n": 9, "title": "Chữa Lành Đứa Trẻ Bên Trong", "subtitle": "“Tôi xin lỗi.” · “Hãy tha thứ cho tôi.” · “Cảm ơn bạn.” · “Tôi yêu bạn.” Nhà khoa học Jill Bolte Taylor đã trò chuyện với từng tế bào để phục hồi thần kỳ. Hãy gỡ bỏ căng thẳng tầng sâu bằng bốn câu vỗ về."}, {"n": 10, "title": "Tuyệt Tác Từ Những Vết Nứt", "subtitle": "Gột sạch nhãn dán giới hạn: “Tôi đã có tuổi”, “Kém công nghệ”. Nghịch cảnh không phá vỡ bạn, nó tạo ra những đường vân độc bản. Vết rách chính là nơi ánh sáng chiếu qua để tạo thành kiệt tác."}, {"n": 11, "title": "Sức Mạnh Sinh Học Của Sự Tử Tế", "subtitle": "Tử tế không phải là sự yếu đuối. Đó là đỉnh cao của trí tuệ và là liều thuốc bảo vệ trái tim mạnh mẽ nhất, chuyển hóa sức khỏe sinh học của cả người trao lẫn người nhận."}, {"n": 12, "title": "Tấm Khiên Từ Tình Người", "subtitle": "Thị trấn Roseto — cư dân không mắc bệnh tim mạch nhờ văn hóa “tối lửa tắt đèn có nhau”. Nghiên cứu Michigan — người thường xuyên giúp đỡ người khác có nguy cơ tử vong thấp hơn 60%."}, {"n": 13, "title": "Món Quà Của Sự Hiện Diện", "subtitle": "Sự tử tế đẹp nhất không đo bằng tiền, mà bằng sự hiện diện trọn vẹn, ánh mắt lắng nghe, và một cái nắm tay ủ ấm."}, {"n": 14, "title": "Lãi Kép Của Sự Tử Tế", "subtitle": "Năm 1948 tại Berlin, phi công Gail Halvorsen chia 2 thanh kẹo, khơi nguồn cho 23 tấn kẹo được thả xuống sau đó. Cho đi một chiếc kẹo nhỏ hôm nay, nhận lại cả nhịp cầu tình bạn ngày mai."}, {"n": 15, "title": "AI - Đòn Bẩy Nhân Bản Yêu Thương", "subtitle": "Khi Thân - Tâm - Trí đã vững, Trí Tuệ Nhân Tạo (AI) không còn là cỗ máy vô hồn, mà trở thành chiếc kính lúp nhân bản tình yêu thương và sự tử tế của bạn lên hàng vạn lần."}, {"n": 16, "title": "Bản Chất Thật Của Công Nghệ", "subtitle": "Sức mạnh của AI không nằm ở cấu hình hay thuật toán. Đó là sức mạnh tự động hóa, giải phóng con người khỏi công việc thủ công nặng nhọc để tâm trí được thong dong."}, {"n": 17, "title": "Đội Ngũ Trợ Lý Chạy Ngầm", "subtitle": "Thay vì hỏi-đáp rời rạc, hãy thiết lập các tác nhân tự hành (AI Agents). Chỉ chờ ta gật đầu duyệt, hệ thống sẽ tự động chạy êm ái qua các chuỗi tác vụ liên hoàn."}, {"n": 18, "title": "Nghi Thức 15 Phút Buổi Sáng", "subtitle": "Tinh túy tri thức thế giới nằm trong các bản tin AI tổng hợp chuyên sâu. Chỉ với 15 phút mỗi sáng đọc báo cáo tự động, bạn đứng trên vai người khổng lồ một cách điềm tĩnh."}, {"n": 19, "title": "Thấu Hiểu Để Giao Việc", "subtitle": "Như thiền sư Thích Nhất Hạnh nói: “Không thấu hiểu, không thể yêu thương”. Đừng vội ra lệnh cộc lốc. Trò chuyện sâu với AI để thấu hiểu bối cảnh trước khi đóng gói thành siêu câu lệnh."}, {"n": 20, "title": "Không Chạy Đua, Hãy Dẫn Lối", "subtitle": "Ở tuổi trung niên, hãy vứt bỏ tâm lý sợ hãi (FOMO). Hãy nắm lấy AI một cách điềm tĩnh: dùng ít nhưng hiệu quả sâu, chọn đúng ‘món quà công cụ’ phù hợp với nhịp điệu của chính mình."}, {"n": 21, "title": "Đám Mây Sáng Tạo Chạy Ngầm", "subtitle": "Dữ liệu hoạt động xuyên không gian trên Đám Mây. Bạn có thể rời văn phòng, và mọi dự án AI vẫn đang tiếp tục hoàn thiện một cách kỳ diệu."}, {"n": 22, "title": "Website: Món Quà Tri Ân Vô Giá", "subtitle": "Dùng AI làm website không phải để phô diễn kỹ thuật, mà để thiết kế những món quà độc bản tặng tri kỷ, đối tác. Đó là đỉnh cao của truyền thông bằng sự chân thành."}, {"n": 23, "title": "Tự Động Hóa Sự Quan Tâm", "subtitle": "AI tự động phân tích hình ảnh & tính cách. Dựng website mang đậm dấu ấn cá nhân làm quà tặng."}, {"n": 24, "title": "Đóng Gói Kỹ Năng Thành Đóng Góp", "subtitle": "Mọi quy trình sáng tạo tuyệt vời đều có thể đóng gói thành 'Skill'. Bạn chỉ cần đưa Link, AI tự chạy theo quy chuẩn. Trao đi kỹ năng là nhân bản giá trị sống vô hạn."}, {"n": 25, "title": "Nghệ Thuật Của Cảm Xúc", "subtitle": "Tích hợp bài hát yêu thích cùng lời tri ân sâu sắc vào trang web. Hãy chinh phục thế giới bằng trái tim, không bằng máy móc."}, {"n": 26, "title": "Chơi Bản Nhạc Từ Những Dây Đàn Còn Lại", "subtitle": "Hãy tiếp tục mỉm cười và sáng tạo với những gì bạn đang có. Sự hoàn hảo nhạt nhòa, sự độc bản mới là kiệt tác."}, {"n": 27, "title": "Bước Chuyển Mình Vĩ Đại", "subtitle": "Thủ công, Mệt nhọc, Rời rạc → Thong dong, AI trợ lực, Kết nối. Kết hợp trí tuệ cổ xưa (Thân - Tâm - Trí vững chãi) ở gốc rễ và năng lực hiện đại (AI) ở cành lá. Sống tĩnh lặng bên trong, lan tỏa mạnh mẽ ra bên ngoài."}, {"n": 28, "title": "Chỉ Còn Tình Thương Ở Lại", "subtitle": "Công nghệ rồi sẽ thay thế, tiền bạc có lên xuống, di sản đọng lại vĩnh cửu trong vũ trụ này chỉ là Tình Thương."}, {"n": 29, "title": "Khởi Hành Cuộc Sống Bình An", "subtitle": "Góc Trách Nhiệm (Rễ): Thanh tẩy Ho'oponopono & nhận 100% trách nhiệm. · Góc Tử Tế (Thân): Nuôi dưỡng lòng tốt không mưu cầu. · Góc AI (Cành): Đóng gói kỹ năng tự động hóa (Skills). · Góc Kết Nối (Quả): Trao tặng website tri ân ấm áp."}, {"n": 30, "title": "Gieo Hạt Giống Tử Tế, Sống Đời Trọn Vẹn", "subtitle": "Biến mọi nghịch cảnh thành đóa sen ngát hương. Bạn luôn có trọn quyền năng để tạo ra phép màu của chính mình."}];
+const MEDIA = {"img1": "media/images/s01.jpg.b64", "a1_female": "media/audio/s01_female.mp3.b64", "a1_male": "media/audio/s01_male.mp3.b64", "img2": "media/images/s02.jpg.b64", "a2_female": "media/audio/s02_female.mp3.b64", "a2_male": "media/audio/s02_male.mp3.b64", "img3": "media/images/s03.jpg.b64", "a3_female": "media/audio/s03_female.mp3.b64", "a3_male": "media/audio/s03_male.mp3.b64", "img4": "media/images/s04.jpg.b64", "a4_female": "media/audio/s04_female.mp3.b64", "a4_male": "media/audio/s04_male.mp3.b64", "img5": "media/images/s05.jpg.b64", "a5_female": "media/audio/s05_female.mp3.b64", "a5_male": "media/audio/s05_male.mp3.b64", "img6": "media/images/s06.jpg.b64", "a6_female": "media/audio/s06_female.mp3.b64", "a6_male": "media/audio/s06_male.mp3.b64", "img7": "media/images/s07.jpg.b64", "a7_female": "media/audio/s07_female.mp3.b64", "a7_male": "media/audio/s07_male.mp3.b64", "img8": "media/images/s08.jpg.b64", "a8_female": "media/audio/s08_female.mp3.b64", "a8_male": "media/audio/s08_male.mp3.b64", "img9": "media/images/s09.jpg.b64", "a9_female": "media/audio/s09_female.mp3.b64", "a9_male": "media/audio/s09_male.mp3.b64", "img10": "media/images/s10.jpg.b64", "a10_female": "media/audio/s10_female.mp3.b64", "a10_male": "media/audio/s10_male.mp3.b64", "img11": "media/images/s11.jpg.b64", "a11_female": "media/audio/s11_female.mp3.b64", "a11_male": "media/audio/s11_male.mp3.b64", "img12": "media/images/s12.jpg.b64", "a12_female": "media/audio/s12_female.mp3.b64", "a12_male": "media/audio/s12_male.mp3.b64", "img13": "media/images/s13.jpg.b64", "a13_female": "media/audio/s13_female.mp3.b64", "a13_male": "media/audio/s13_male.mp3.b64", "img14": "media/images/s14.jpg.b64", "a14_female": "media/audio/s14_female.mp3.b64", "a14_male": "media/audio/s14_male.mp3.b64", "img15": "media/images/s15.jpg.b64", "a15_female": "media/audio/s15_female.mp3.b64", "a15_male": "media/audio/s15_male.mp3.b64", "img16": "media/images/s16.jpg.b64", "a16_female": "media/audio/s16_female.mp3.b64", "a16_male": "media/audio/s16_male.mp3.b64", "img17": "media/images/s17.jpg.b64", "a17_female": "media/audio/s17_female.mp3.b64", "a17_male": "media/audio/s17_male.mp3.b64", "img18": "media/images/s18.jpg.b64", "a18_female": "media/audio/s18_female.mp3.b64", "a18_male": "media/audio/s18_male.mp3.b64", "img19": "media/images/s19.jpg.b64", "a19_female": "media/audio/s19_female.mp3.b64", "a19_male": "media/audio/s19_male.mp3.b64", "img20": "media/images/s20.jpg.b64", "a20_female": "media/audio/s20_female.mp3.b64", "a20_male": "media/audio/s20_male.mp3.b64", "img21": "media/images/s21.jpg.b64", "a21_female": "media/audio/s21_female.mp3.b64", "a21_male": "media/audio/s21_male.mp3.b64", "img22": "media/images/s22.jpg.b64", "a22_female": "media/audio/s22_female.mp3.b64", "a22_male": "media/audio/s22_male.mp3.b64", "img23": "media/images/s23.jpg.b64", "a23_female": "media/audio/s23_female.mp3.b64", "a23_male": "media/audio/s23_male.mp3.b64", "img24": "media/images/s24.jpg.b64", "a24_female": "media/audio/s24_female.mp3.b64", "a24_male": "media/audio/s24_male.mp3.b64", "img25": "media/images/s25.jpg.b64", "a25_female": "media/audio/s25_female.mp3.b64", "a25_male": "media/audio/s25_male.mp3.b64", "img26": "media/images/s26.jpg.b64", "a26_female": "media/audio/s26_female.mp3.b64", "a26_male": "media/audio/s26_male.mp3.b64", "img27": "media/images/s27.jpg.b64", "a27_female": "media/audio/s27_female.mp3.b64", "a27_male": "media/audio/s27_male.mp3.b64", "img28": "media/images/s28.jpg.b64", "a28_female": "media/audio/s28_female.mp3.b64", "a28_male": "media/audio/s28_male.mp3.b64", "img29": "media/images/s29.jpg.b64", "a29_female": "media/audio/s29_female.mp3.b64", "a29_male": "media/audio/s29_male.mp3.b64", "img30": "media/images/s30.jpg.b64", "a30_female": "media/audio/s30_female.mp3.b64", "a30_male": "media/audio/s30_male.mp3.b64", "water": "media/water/water-loop-60s.mp3.b64", "vid1": ["media/video/p01-loop-48s.mp4.b64.1", "media/video/p01-loop-48s.mp4.b64.2"], "vid4": ["media/video/p04-loop-48s.mp4.b64.1", "media/video/p04-loop-48s.mp4.b64.2"], "vid6": ["media/video/p06-loop-48s.mp4.b64.1", "media/video/p06-loop-48s.mp4.b64.2"], "vid9": ["media/video/p09-loop-48s.mp4.b64.1", "media/video/p09-loop-48s.mp4.b64.2"], "vid15": ["media/video/p15-loop-48s.mp4.b64.1", "media/video/p15-loop-48s.mp4.b64.2"], "vid17": ["media/video/p17-loop-48s.mp4.b64.1", "media/video/p17-loop-48s.mp4.b64.2"], "vid18": ["media/video/p18-loop-48s.mp4.b64.1", "media/video/p18-loop-48s.mp4.b64.2"], "vid21": ["media/video/p21-loop-48s.mp4.b64.1", "media/video/p21-loop-48s.mp4.b64.2"], "vid24": ["media/video/p24-loop-48s.mp4.b64.1", "media/video/p24-loop-48s.mp4.b64.2"], "vid28": ["media/video/p28-loop-48s.mp4.b64.1", "media/video/p28-loop-48s.mp4.b64.2"]};
+const AUDIO_DUR = {"1_female": 11.97, "1_male": 11.34, "2_female": 12.21, "2_male": 12.04, "3_female": 11.38, "3_male": 11.17, "4_female": 16.35, "4_male": 16.39, "5_female": 12.47, "5_male": 13.02, "6_female": 17.05, "6_male": 17.73, "7_female": 14.41, "7_male": 15.34, "8_female": 9.74, "8_male": 9.74, "9_female": 19.37, "9_male": 21.85, "10_female": 14.49, "10_male": 14.54, "11_female": 13.91, "11_male": 13.53, "12_female": 16.45, "12_male": 16.33, "13_female": 9.91, "13_male": 10.33, "14_female": 16.22, "14_male": 16.26, "15_female": 14.33, "15_male": 14.24, "16_female": 12.31, "16_male": 12.85, "17_female": 12.1, "17_male": 11.8, "18_female": 13.44, "18_male": 12.68, "19_female": 14.78, "19_male": 14.53, "20_female": 16.13, "20_male": 15.5, "21_female": 10.66, "21_male": 11.34, "22_female": 14.4, "22_male": 14.82, "23_female": 13.95, "23_male": 12.64, "24_female": 13.61, "24_male": 13.4, "25_female": 9.53, "25_male": 9.44, "26_female": 10.83, "26_male": 11.04, "27_female": 20.47, "27_male": 19.72, "28_female": 9.86, "28_male": 8.98, "29_female": 26.57, "29_male": 26.91, "30_female": 11.04, "30_male": 10.28};
+const MODE = "web"; // "embedded" | "web"
+const VIDEO_PAGES = new Set([1,4,6,9,15,17,18,21,24,28]);
+const TOTAL = PAGES.length;
+
+const $ = id => document.getElementById(id);
+const state = {
+  page: 1, narrating: false, auto: false, token: 0,
+  voiceMode: localStorage.getItem('pmph_voice_mode') || 'alternate',
+  speed: parseFloat(localStorage.getItem('pmph_speed') || '1'),
+  waterOn: localStorage.getItem('pmph_water_on') !== '0',
+  waterVol: parseInt(localStorage.getItem('pmph_water_vol') || '40', 10),
+};
+if (!['alternate','female','male'].includes(state.voiceMode)) state.voiceMode = 'alternate';
+if (!(state.speed >= 0.8 && state.speed <= 1.2)) state.speed = 1;
+if (!(state.waterVol >= 0 && state.waterVol <= 100)) state.waterVol = 40;
+
+/* ---------- media -> Blob URL (không bao giờ phát data URI trực tiếp) ---------- */
+const blobCache = new Map();   // key -> blob URL (đã sẵn sàng, dùng đồng bộ được)
+const blobPending = new Map(); // key -> Promise<blob URL>
+function mimeOf(key){
+  if (key.startsWith('img')) return 'image/jpeg';
+  if (key.startsWith('vid')) return 'video/mp4';
+  return 'audio/mpeg';
+}
+function b64ToBlob(b64, mime){
+  const bin = atob(b64); const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], {type: mime});
+}
+function loadBlobURL(key){
+  if (blobCache.has(key)) return Promise.resolve(blobCache.get(key));
+  if (blobPending.has(key)) return blobPending.get(key);
+  const p = (async () => {
+    let url;
+    if (MODE === 'embedded') {
+      const dataUri = MEDIA[key];
+      const b64 = dataUri.slice(dataUri.indexOf(',') + 1);
+      url = URL.createObjectURL(b64ToBlob(b64, mimeOf(key)));
+    } else {
+      const paths = Array.isArray(MEDIA[key]) ? MEDIA[key] : [MEDIA[key]];
+      let b64 = '';
+      for (const pth of paths) {
+        const res = await fetch(pth);
+        if (!res.ok) throw new Error('fetch ' + key + ' ' + res.status);
+        b64 += (await res.text()).trim();
+      }
+      url = URL.createObjectURL(b64ToBlob(b64, mimeOf(key)));
+    }
+    blobCache.set(key, url);
+    blobPending.delete(key);
+    return url;
+  })();
+  blobPending.set(key, p);
+  p.catch(() => blobPending.delete(key));
+  return p;
+}
+const imgKey = n => 'img' + n;
+const audioKey = (n, v) => 'a' + n + '_' + v;
+function voiceFor(n){
+  if (state.voiceMode === 'female') return 'female';
+  if (state.voiceMode === 'male') return 'male';
+  return n % 2 === 1 ? 'female' : 'male';
+}
+function prefetch(n){
+  if (n < 1 || n > TOTAL) return;
+  // ưu tiên tranh + giọng trang hiện tại; trang kế chỉ nạp sau khi trang này đã sẵn sàng
+  Promise.allSettled([loadBlobURL(imgKey(n)), loadBlobURL(audioKey(n, voiceFor(n)))])
+    .then(() => { if (n + 1 <= TOTAL) {
+      loadBlobURL(imgKey(n + 1)).catch(()=>{});
+      loadBlobURL(audioKey(n + 1, voiceFor(n + 1))).catch(()=>{});
+    }});
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function showToast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function hideToast(){ clearTimeout(toastTimer); $('toast').classList.remove('show'); }
+
+/* ---------- hiển thị trang ---------- */
+let imgRetry = 0;
+function setPageImage(n){
+  const img = $('pageImg');
+  imgRetry = 0;
+  const apply = url => {
+    img.onerror = () => {
+      if (state.page !== n) return;
+      if (imgRetry < 3) { imgRetry++; setTimeout(() => { if (state.page === n) img.src = url; }, 600 * imgRetry); }
+    };
+    img.onload = () => { if (state.page === n) { img.classList.add('show'); $('stageLoading').style.display = 'none'; } };
+    img.src = url;
+    if (img.complete && img.naturalWidth > 0) { img.classList.add('show'); $('stageLoading').style.display = 'none'; }
+  };
+  if (blobCache.has(imgKey(n))) apply(blobCache.get(imgKey(n)));
+  else {
+    img.classList.remove('show');
+    $('stageLoading').style.display = 'flex';
+    $('stageLoading').textContent = 'Đang tải tranh trang ' + n + '…';
+    loadBlobURL(imgKey(n)).then(url => { if (state.page === n) apply(url); })
+      .catch(() => { if (state.page === n) $('stageLoading').textContent = 'Chưa tải được tranh trang ' + n + ', bạn thử chuyển trang rồi quay lại nhé.'; });
+  }
+}
+let videoRetryTimer = null;
+function stopPageVideo(){
+  const v = $('pageVideo');
+  if (videoRetryTimer) { clearInterval(videoRetryTimer); videoRetryTimer = null; }
+  v.pause(); v.classList.remove('show');
+}
+function showPageVideo(n){
+  const v = $('pageVideo');
+  if (!VIDEO_PAGES.has(n)) { stopPageVideo(); return; }
+  const key = 'vid' + n;
+  const start = url => {
+    if (state.page !== n) return;
+    if (blobCache.has(imgKey(n))) v.poster = blobCache.get(imgKey(n));
+    if (v.dataset.page !== String(n)) { v.dataset.page = String(n); v.src = url; v.load(); }
+    v.classList.add('show'); // hiện ngay, poster giữ hình tĩnh tới khi có khung hình
+    $('stageLoading').style.display = 'none';
+    const tryPlay = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(()=>{}); };
+    tryPlay();
+    if (videoRetryTimer) clearInterval(videoRetryTimer);
+    let tries = 0;
+    videoRetryTimer = setInterval(() => {
+      tries++;
+      if (state.page !== n || tries > 15) { clearInterval(videoRetryTimer); videoRetryTimer = null; return; }
+      if (v.paused || v.readyState < 2) tryPlay();
+    }, 2000);
+  };
+  if (blobCache.has(key)) start(blobCache.get(key));
+  else loadBlobURL(key).then(start).catch(()=>{});
+}
+function highlightSubtitle(text){
+  return text.replace(/(Thân - Tâm - Trí|AI|Tình Thương|tử tế|phục hồi|bình an)/g, '<b>$1</b>');
+}
+function renderPage(n){
+  state.page = n;
+  const p = PAGES[n - 1];
+  $('pageBadge').textContent = 'Trang ' + n + ' / ' + TOTAL;
+  $('pageKicker').textContent = 'Trang ' + n + ' / ' + TOTAL;
+  $('pageTitle').textContent = p.title;
+  $('pageSubtitle').innerHTML = highlightSubtitle(p.subtitle);
+  $('dockTitle').textContent = p.title;
+  $('dockText').textContent = p.subtitle;
+  $('voiceNow').textContent = voiceFor(n) === 'female' ? 'Nữ Aria' : 'Nam Helio';
+  $('progressBar').style.width = (n / TOTAL * 100) + '%';
+  document.title = 'Trang ' + n + '/' + TOTAL + ' — ' + p.title;
+  setPageImage(n);
+  showPageVideo(n);
+  prefetch(n);
+  document.querySelectorAll('.map-item').forEach((el, i) =>
+    el.classList.toggle('current', i === n - 1));
+}
+
+/* ---------- nhạc nước chảy (chỉ nút tắt mới dừng, không dừng khi chuyển trang) ---------- */
+let waterAudio = null;
+function ensureWater(){
+  if (!waterAudio) {
+    waterAudio = new Audio();
+    waterAudio.loop = true;
+    waterAudio.preload = 'auto';
+  }
+  waterAudio.volume = state.waterVol / 100 * 0.85;
+  return waterAudio;
+}
+function startWater(){
+  if (!state.waterOn) return;
+  const w = ensureWater();
+  const play = url => {
+    if (!w.src) { w.src = url; w.load(); }
+    const pr = w.play(); if (pr && pr.catch) pr.catch(()=>{});
+  };
+  if (blobCache.has('water')) play(blobCache.get('water'));
+  else loadBlobURL('water').then(play).catch(()=>{});
+}
+function stopWater(){ if (waterAudio) waterAudio.pause(); }
+function syncWaterUI(){
+  $('btnWater').textContent = state.waterOn ? '💧 Nước chảy: Bật' : '💧 Nước chảy: Tắt';
+  $('btnWater').setAttribute('aria-pressed', state.waterOn ? 'true' : 'false');
+  $('waterRange').value = state.waterVol;
+  $('waterVal').textContent = state.waterVol + '%';
+  if (waterAudio) waterAudio.volume = state.waterVol / 100 * 0.85;
+}
+
+/* ---------- chuỗi đọc FIX9: MỘT thẻ audio duy nhất, phát đồng bộ trong onended ---------- */
+let narrationAudio = null;
+let deadlineTimer = null;
+function getNarrationAudio(){
+  if (!narrationAudio) {
+    narrationAudio = new Audio();
+    narrationAudio.preload = 'auto';
+  }
+  return narrationAudio;
+}
+function clearDeadline(){ if (deadlineTimer) { clearTimeout(deadlineTimer); deadlineTimer = null; } }
+function syncPlayUI(){
+  $('btnAuto').textContent = state.auto ? '⏸ Đang đọc liên tục… bấm để dừng' : '▶ Đọc liên tục cả bài';
+  $('btnAuto').classList.toggle('playing', state.auto);
+}
+function finishNarration(token){
+  if (token !== state.token) return;
+  clearDeadline();
+  const wasAuto = state.auto;
+  const next = state.page + 1;
+  if (wasAuto && next <= TOTAL) {
+    renderPage(next);
+    showToast('Đang đọc trang ' + next + ' / ' + TOTAL + '…');
+    speakPage(next, true); // đồng bộ ngay trong handler onended/hạn chót
+  } else {
+    state.narrating = false; state.auto = false; syncPlayUI();
+    if (wasAuto) showToast('Đã đọc xong cả bài. Chúc bạn một ngày an lành.');
+  }
+}
+function startClip(n, url, token){
+  const audio = getNarrationAudio();
+  const v = voiceFor(n);
+  audio.pause();
+  audio.src = url;
+  audio.load();
+  audio.playbackRate = state.speed;
+  audio.onended = () => finishNarration(token);
+  audio.onerror = () => { /* hạn chót cứng bên dưới sẽ tự sang trang */ };
+  const dur = AUDIO_DUR[n + '_' + v] || 30;
+  clearDeadline();
+  deadlineTimer = setTimeout(() => finishNarration(token), dur / state.speed * 1000 + 5000);
+  const pr = audio.play();
+  if (pr && pr.catch) pr.catch(() => { /* hạn chót cứng vẫn chạy */ });
+  prefetch(n + 1);
+}
+function speakPage(n, auto){
+  state.auto = !!auto;
+  state.narrating = true;
+  syncPlayUI();
+  const token = ++state.token;
+  const key = audioKey(n, voiceFor(n));
+  startWater();
+  setTimeout(() => { if (state.narrating && state.waterOn) startWater(); }, 1500);
+  if (blobCache.has(key)) {
+    startClip(n, blobCache.get(key), token); // đồng bộ, giữ nguyên phiên media
+  } else {
+    loadBlobURL(key).then(url => { if (token === state.token) startClip(n, url, token); })
+      .catch(() => {
+        if (token !== state.token) return;
+        showToast('Chưa tải được giọng trang ' + n + ', đang tự chuyển tiếp…');
+        const dur = AUDIO_DUR[n + '_' + voiceFor(n)] || 15;
+        clearDeadline();
+        deadlineTimer = setTimeout(() => finishNarration(token), Math.min(dur, 15) * 1000);
+      });
+  }
+}
+function stopNarration(silent){
+  state.token++;
+  state.narrating = false; state.auto = false;
+  clearDeadline();
+  if (narrationAudio) { narrationAudio.pause(); }
+  syncPlayUI();
+  if (!silent) showToast('Đã dừng đọc.');
+}
+
+/* ---------- điều khiển ---------- */
+function gotoPage(n, keepReading){
+  n = Math.max(1, Math.min(TOTAL, n));
+  const wasAuto = state.auto;
+  if (!keepReading) stopNarration(true);
+  renderPage(n);
+  if (keepReading && wasAuto) speakPage(n, true);
+}
+$('btnPrev').onclick = () => gotoPage(state.page - 1, state.auto);
+$('btnNext').onclick = () => gotoPage(state.page + 1, state.auto);
+$('btnRead').onclick = () => { getNarrationAudio(); speakPage(state.page, false); };
+$('btnAuto').onclick = () => {
+  getNarrationAudio(); // tạo thẻ audio ngay trong lần bấm đầu tiên
+  if (state.auto) { stopNarration(); return; }
+  showToast('Đang đọc liên tục từ trang ' + state.page + '…');
+  speakPage(state.page, true);
+};
+$('btnStop').onclick = () => stopNarration();
+function setVoiceMode(mode){
+  state.voiceMode = mode;
+  localStorage.setItem('pmph_voice_mode', mode);
+  $('voiceAlt').setAttribute('aria-pressed', mode === 'alternate');
+  $('voiceFemale').setAttribute('aria-pressed', mode === 'female');
+  $('voiceMale').setAttribute('aria-pressed', mode === 'male');
+  $('voiceNow').textContent = voiceFor(state.page) === 'female' ? 'Nữ Aria' : 'Nam Helio';
+  prefetch(state.page); prefetch(state.page + 1);
+  if (state.narrating) speakPage(state.page, state.auto);
+}
+$('voiceAlt').onclick = () => setVoiceMode('alternate');
+$('voiceFemale').onclick = () => setVoiceMode('female');
+$('voiceMale').onclick = () => setVoiceMode('male');
+$('speedRange').value = state.speed;
+$('speedVal').textContent = state.speed.toFixed(2) + '×';
+$('speedRange').oninput = e => {
+  state.speed = parseFloat(e.target.value);
+  localStorage.setItem('pmph_speed', String(state.speed));
+  $('speedVal').textContent = state.speed.toFixed(2) + '×';
+  if (narrationAudio && state.narrating) narrationAudio.playbackRate = state.speed;
+};
+$('btnWater').onclick = () => {
+  state.waterOn = !state.waterOn;
+  localStorage.setItem('pmph_water_on', state.waterOn ? '1' : '0');
+  syncWaterUI();
+  if (state.waterOn) startWater(); else stopWater();
+};
+$('waterRange').oninput = e => {
+  state.waterVol = parseInt(e.target.value, 10);
+  localStorage.setItem('pmph_water_vol', String(state.waterVol));
+  syncWaterUI();
+};
+$('btnMap').onclick = () => {
+  const box = $('mapBox');
+  box.classList.toggle('open');
+  if (box.classList.contains('open')) buildMap();
+};
+let mapBuilt = false;
+function buildMap(){
+  if (mapBuilt) return; mapBuilt = true;
+  const grid = $('mapGrid');
+  PAGES.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'map-item' + (p.n === state.page ? ' current' : '');
+    b.innerHTML = '<img alt="Trang ' + p.n + '"><span><b>' + p.n + '.</b> ' + p.title + '</span>';
+    b.onclick = () => { gotoPage(p.n, state.auto); window.scrollTo({top: 0, behavior: 'smooth'}); };
+    grid.appendChild(b);
+    loadBlobURL(imgKey(p.n)).then(url => { b.querySelector('img').src = url; }).catch(()=>{});
+  });
+}
+$('stage').onclick = () => {
+  const img = $('pageImg');
+  if (!img.src) return;
+  $('lightboxImg').src = img.src;
+  $('lightbox').classList.add('open');
+};
+$('lightbox').onclick = () => $('lightbox').classList.remove('open');
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') gotoPage(state.page + 1, state.auto);
+  else if (e.key === 'ArrowLeft') gotoPage(state.page - 1, state.auto);
+  else if (e.key === 'Escape') $('lightbox').classList.remove('open');
+});
+
+/* ---------- khởi động ---------- */
+window.__book = {state, AUDIO_DUR, blobCache, speakPage, renderPage, stopNarration,
+  finishNarration, audio: () => narrationAudio, water: () => waterAudio, voiceFor};
+setVoiceMode(state.voiceMode);
+syncWaterUI();
+renderPage(1);
+prefetch(1);
+</script>
+</body>
+</html>
