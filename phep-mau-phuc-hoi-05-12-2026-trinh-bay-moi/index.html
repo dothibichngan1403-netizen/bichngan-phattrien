@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Phép Màu Phục Hồi Và Trí Tuệ Nhân Tạo — Bài giảng Thầy Tuấn 05.12.2026</title>
 <meta name="description" content="Sách 4D tương tác: bài giảng ngày 05.12.2026 của Thầy Tuấn, tổng hợp Jenifer_DoNa. Bản trình bày mới.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪷</text></svg>">
@@ -158,6 +158,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 body.panel-closed .panel{display:none}
 body.panel-closed .reopen{display:block}
 .fab{display:none}.scrim{display:none}
+.settings-top{display:none}
+.collapse-x{display:none}
 
 /* modal / lightbox / toast / pháo */
 .modal{position:fixed;inset:0;background:#000a;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
@@ -183,28 +185,64 @@ textarea{width:100%;min-height:180px;background:var(--input);border:1px solid va
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #fireworks{position:fixed;inset:0;pointer-events:none;z-index:70}
 
-@media (max-width:900px){
-  .wrap{padding:10px}
+@media (max-width:1100px){
+  body.panel-open{overflow:hidden;overscroll-behavior:none}
+  .wrap{padding:10px;z-index:auto} /* ngăn kéo phải nổi trên nền mờ, không bị nền mờ chặn chạm */
   .page{padding:14px 14px 16px}
-  h1{font-size:calc(var(--fs)*1.95)}
+  h1{font-size:calc(var(--fs)*2.05)}
+  .title-tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}
+  .mini-btn{min-height:44px;padding:9px 14px;font-size:13px}
+  .settings-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    background:var(--gold);color:#201a00;border:2px solid #201a00;border-radius:999px;padding:10px 18px;
+    font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px #0008}
+  .audio-bar .listen,.audio-bar .stop{min-height:44px;padding:10px 16px}
+  .speeds button{min-height:44px;padding:8px 13px}
+  .panel{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;max-height:none;
+    width:min(320px,88vw) !important;z-index:70;border-radius:18px 0 0 18px;
+    transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+    padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px))
+      calc(20px + env(safe-area-inset-bottom,0px)) 14px}
+  body.panel-closed .panel{display:block}
+  body.panel-open .panel{transform:none;visibility:visible;transition:transform .3s ease}
+  .panel-head{position:sticky;top:calc(-14px - env(safe-area-inset-top,0px));z-index:2;
+    background:linear-gradient(180deg,var(--page1),var(--page2));padding:10px 0 8px;margin-bottom:2px}
+  .panel-head b{font-size:20px}
+  .collapse{width:48px;height:48px;min-width:48px;border-radius:12px;font-size:20px;font-weight:800}
+  .collapse-arrow{display:none}.collapse-x{display:inline}
+  .group{margin-top:16px}
+  .group h4{font-size:11px;margin-bottom:9px}
+  .btns{gap:8px}
+  .panel .pbtn{min-height:44px;padding:10px 14px;font-size:13.5px}
+  .panel select{min-height:48px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+  .seg button{min-height:44px;padding:10px 6px;font-size:13px}
+  .row-label{min-height:44px;font-size:13.5px;margin:8px 0 4px}
+  .switch{width:54px;height:32px}
+  .switch span::before{width:24px;height:24px;top:4px;left:4px}
+  .switch input:checked + span::before{transform:translateX(22px)}
+  .panel input[type=range]{height:44px;margin:0}
+  .font-ctl .pct{font-size:15px}
+  .panel-grip{display:none}
+  .reopen{display:none !important}
+  .fab{display:flex;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:66;align-items:center;justify-content:center;gap:7px;
+    min-width:148px;min-height:56px;background:var(--gold);color:#201a00;border:2px solid #201a00;
+    border-radius:999px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;
+    box-shadow:0 10px 28px #000c;touch-action:manipulation}
+  body.panel-open .fab{opacity:0;visibility:hidden;pointer-events:none}
+  .scrim{display:block;position:fixed;inset:0;background:#000a;z-index:65;opacity:0;visibility:hidden;
+    pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;touch-action:manipulation}
+  body.panel-open .scrim{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
+}
+@media (max-width:760px){
   .title-row{flex-direction:column}
-  .title-tools{flex-direction:row;flex-wrap:wrap}
+  .title-tools{justify-content:flex-start}
   .cols{flex-direction:column}
   .col-img,.col-text{flex:none;width:100%;min-width:0;order:initial}
   .splitter{display:none}
   .cards{grid-template-columns:1fr}
   .fcard,.fcard-inner{min-height:168px}
   .caption,.block{flex:none;display:block}
-  .panel{position:fixed;top:0;right:0;height:100dvh;max-height:none;width:min(280px,86vw);z-index:60;
-    border-radius:0;transform:translateX(105%);transition:transform .3s}
-  body.panel-open .panel{transform:none}
-  .panel-grip{display:none}
-  .reopen{display:none !important}
-  .fab{display:flex;position:fixed;right:14px;bottom:18px;z-index:65;align-items:center;gap:6px;
-    background:var(--gold);color:#201a00;border:none;border-radius:999px;padding:12px 18px;
-    font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #000a}
-  .scrim{display:none;position:fixed;inset:0;background:#000a;z-index:55}
-  body.panel-open .scrim{display:block}
 }
 </style>
 </head>
@@ -221,6 +259,7 @@ textarea{width:100%;min-height:180px;background:var(--input);border:1px solid va
         <button class="mini-btn" id="btnCopyTop">⧉ Copy Chữ</button>
         <button class="mini-btn" id="btnJournalTop">📓 Nhật Ký</button>
         <button class="mini-btn" id="btnTocTop">☰ 30 Trang</button>
+        <button class="settings-top" id="btnSettingsTop" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
       </div>
     </div>
 
@@ -270,7 +309,7 @@ textarea{width:100%;min-height:180px;background:var(--input);border:1px solid va
   <aside class="panel" id="panel">
     <div class="panel-grip" id="panelGrip" title="Kéo để chỉnh rộng hộp tuỳ chỉnh"></div>
     <div class="panel-head"><b>⚙ TUỲ CHỈNH</b>
-      <button class="collapse" id="collapseBtn" title="Thu gọn hộp tuỳ chỉnh">›</button></div>
+      <button class="collapse" id="collapseBtn" title="Đóng hộp tuỳ chỉnh" aria-label="Đóng hộp tuỳ chỉnh"><span class="collapse-arrow">›</span><span class="collapse-x">✕</span></button></div>
 
     <div class="group"><h4>📖 Trang bài giảng</h4>
       <select id="pageSelect" aria-label="Chọn trang"></select>
@@ -343,7 +382,7 @@ textarea{width:100%;min-height:180px;background:var(--input);border:1px solid va
 </div>
 
 <div class="scrim" id="scrim"></div>
-<button class="fab" id="fab">⚙ Tuỳ chỉnh</button>
+<button class="fab" id="fab" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="tocModal" role="dialog" aria-label="Mục lục 30 trang">
@@ -836,7 +875,7 @@ function buildToc(){
     b.innerHTML='<img alt="Tranh trang '+p.n+'"><span><b>'+p.n+'.</b> '+esc(p.title)+'</span>';
     b.onclick=()=>{
       $('tocModal').classList.remove('open');
-      document.body.classList.remove('panel-open');
+      closePanel();
       gotoPage(p.n,{keepReading:state.auto});
     };
     grid.appendChild(b);
@@ -921,14 +960,34 @@ document.querySelectorAll('.modal').forEach(m=>{
   m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
 });
 
-/* hộp tuỳ chỉnh: thu gọn / ngăn kéo điện thoại */
+/* hộp tuỳ chỉnh: thu gọn / ngăn kéo điện thoại (kể cả xoay ngang, chế độ máy tính) */
+const phonePanelQuery=window.matchMedia('(max-width:1100px)');
+function setPanelOpen(open){
+  if(open&&phonePanelQuery.matches){
+    document.body.classList.remove('panel-closed');
+    document.body.classList.add('panel-open');
+    document.documentElement.style.overflow='hidden';
+    document.body.style.overflow='hidden';
+  }else{
+    document.body.classList.remove('panel-open');
+    document.documentElement.style.overflow='';
+    document.body.style.overflow='';
+  }
+}
+function closePanel(){ setPanelOpen(false); }
 $('collapseBtn').onclick=()=>{
-  if(innerWidth<=900) document.body.classList.remove('panel-open');
+  if(phonePanelQuery.matches) closePanel();
   else document.body.classList.add('panel-closed');
 };
 $('reopenBtn').onclick=()=>document.body.classList.remove('panel-closed');
-$('fab').onclick=()=>document.body.classList.toggle('panel-open');
-$('scrim').onclick=()=>document.body.classList.remove('panel-open');
+$('fab').onclick=()=>setPanelOpen(!document.body.classList.contains('panel-open'));
+$('btnSettingsTop').onclick=()=>setPanelOpen(true);
+$('scrim').onclick=closePanel;
+if(phonePanelQuery.addEventListener) phonePanelQuery.addEventListener('change',e=>{
+  if(!e.matches) closePanel();
+  else document.body.classList.remove('panel-closed');
+});
+if(phonePanelQuery.matches) document.body.classList.remove('panel-closed');
 
 /* kéo cột hình / cột bài giảng */
 const cols=$('cols'), splitter=$('splitter');
@@ -959,7 +1018,7 @@ splitter.addEventListener('pointerdown',e=>{
 /* kéo mép hộp tuỳ chỉnh */
 const panel=$('panel'), grip=$('panelGrip');
 const savedPanelW=LS.get('panelw','');
-if(savedPanelW&&innerWidth>900) panel.style.width=savedPanelW;
+if(savedPanelW&&innerWidth>1100) panel.style.width=savedPanelW;
 grip.addEventListener('pointerdown',e=>{
   e.preventDefault();
   document.body.classList.add('dragging');
@@ -982,7 +1041,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     $('lightbox').classList.remove('open');
     document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));
-    document.body.classList.remove('panel-open');
+    closePanel();
     return;
   }
   if(e.target.matches('textarea,input,select')) return;
@@ -997,7 +1056,7 @@ $('voiceNote').innerHTML=
   'chưa phải giọng miền Nam chuẩn FPT.AI. Bạn có thể chọn đọc cố định Nam hoặc Nữ trong hộp tuỳ chỉnh.<br>'+
   '💧 <b>Nhạc nền nước chảy:</b> “Het kabbelen van water”, Nederlands Instituut voor Beeld en Geluid, '+
   'CC-BY-SA 3.0, via Wikimedia Commons. Nhạc chỉ dừng khi bạn tắt trong hộp tuỳ chỉnh.<br>'+
-  '📖 Bài giảng ngày 05.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa · Bản trình bày mới v3 — giọng chuẩn bài 14.11.2026.';
+  '📖 Bài giảng ngày 05.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa · Bản trình bày mới v4 — cột tuỳ chỉnh dùng tốt trên điện thoại.';
 applyFont(); applyTheme(); applyCardStyle(); syncSwap(); syncSpeedUI(); syncWaterUI();
 setVoiceMode(state.voiceMode,false);
 renderPage(1);
