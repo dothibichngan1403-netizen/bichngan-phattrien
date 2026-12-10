@@ -101,10 +101,10 @@ h2.title em{font-style:italic;color:var(--gold-deep)}
 .btn-gold{background:linear-gradient(160deg,#DCC08A,var(--gold));color:#2E2118;box-shadow:0 12px 28px rgba(201,163,91,.35)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(201,163,91,.45)}
 .btn-glass{
-  background:rgba(248,241,227,.1);color:var(--cream);border-color:rgba(248,241,227,.5);
-  backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);
+  background:rgba(3,42,34,.78);color:var(--cream);border-color:rgba(201,163,91,.75);
+
 }
-.btn-glass:hover{background:rgba(248,241,227,.22);transform:translateY(-2px)}
+.btn-glass:hover{background:var(--emerald);transform:translateY(-2px)}
 .btn-emerald{background:var(--emerald);color:var(--cream)}
 .btn-emerald:hover{background:var(--emerald-deep);transform:translateY(-2px)}
 
@@ -124,16 +124,16 @@ h2.title em{font-style:italic;color:var(--gold-deep)}
 /* ---------- Header ---------- */
 header{position:fixed;inset:0 0 auto 0;z-index:100;padding:1.1rem 0;transition:background .35s ease,box-shadow .35s ease,padding .35s ease}
 header.scrolled{
-  background:rgba(4,56,46,.88);backdrop-filter:blur(16px) saturate(1.25);
-  -webkit-backdrop-filter:blur(16px) saturate(1.25);
+  background:rgba(4,56,46,.97);
+
   border-bottom:1px solid rgba(201,163,91,.4);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:.65rem 0;
 }
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .logo{display:flex;align-items:center;gap:.75rem;color:var(--cream)}
 .logo-mark{
   width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
-  border:1px solid var(--gold);background:rgba(4,56,46,.45);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--gold);background:rgba(4,56,46,.8);
+
 }
 .logo-mark svg{width:28px;height:28px}
 .logo-text{line-height:1.12}
@@ -239,8 +239,8 @@ header.scrolled{
 }
 .story-main figcaption{
   position:absolute;left:1.1rem;bottom:1.1rem;color:var(--cream);font-size:.85rem;
-  background:rgba(4,56,46,.42);padding:.55rem 1.05rem;border-radius:999px;
-  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
+  background:rgba(4,56,46,.9);padding:.55rem 1.05rem;border-radius:999px;
+
   border:1px solid rgba(248,241,227,.38);
 }
 .story-small{
@@ -270,22 +270,17 @@ header.scrolled{
 /* ---------- Hai món ăn: thẻ kính mờ trên nền ngọc ---------- */
 .dish-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1.6rem}
 .dish-card{
-  position:relative;border-radius:var(--radius);overflow:hidden;min-height:540px;
-  display:flex;align-items:flex-end;box-shadow:0 30px 70px rgba(0,0,0,.42);
-  border:1px solid rgba(201,163,91,.45);
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.42);
+  border:1px solid rgba(201,163,91,.45);background:var(--emerald-deep);
 }
 .dish-card.small{margin-top:3.4rem}
-.dish-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.3,1)}
+.dish-card img{width:100%;aspect-ratio:4/3.15;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.3,1)}
 .dish-card:hover img{transform:scale(1.07)}
-.dish-card::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 24%,rgba(3,42,34,.3) 50%,rgba(3,42,34,.76) 80%,rgba(3,42,34,.94) 100%);
-}
 .dish-info{
-  position:relative;z-index:2;flex:1;margin:1.2rem;padding:1.65rem 1.8rem;border-radius:16px;
-  background:linear-gradient(160deg,rgba(248,241,227,.16),rgba(4,56,46,.46));
-  backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
-  border:1px solid rgba(248,241,227,.34);
+  flex:1;padding:1.7rem 1.9rem 1.9rem;
+  background:linear-gradient(180deg,#053F34,var(--emerald-deep));
+  border-top:1px solid rgba(201,163,91,.55);
 }
 .dish-info .tag{font-size:.72rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light)}
 .dish-info h3{
@@ -355,7 +350,7 @@ header.scrolled{
 .gallery figcaption{
   position:absolute;inset:auto 0 0 0;padding:2.4rem 1.1rem .9rem;color:#FFF6E2;font-size:.9rem;font-weight:600;
   background:linear-gradient(180deg,rgba(3,42,34,0),rgba(3,42,34,.5) 45%,rgba(3,42,34,.88) 100%);
-  backdrop-filter:blur(9px) saturate(1.2);-webkit-backdrop-filter:blur(9px) saturate(1.2);
+
   border-top:1px solid rgba(248,241,227,.28);
   opacity:0;transition:opacity .35s ease;
 }
@@ -393,7 +388,7 @@ header.scrolled{
 .contact-row .ic{
   width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(201,163,91,.65);
   display:grid;place-items:center;color:var(--gold-light);
-  background:rgba(248,241,227,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(248,241,227,.08);
 }
 .contact-row .ic svg{width:21px;height:21px}
 .contact-row b{display:block;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-bottom:.15rem}
@@ -422,8 +417,8 @@ footer h4{color:var(--cream);font-size:.82rem;letter-spacing:.28em;text-transfor
 /* ---------- Thanh hành động nhanh (điện thoại) ---------- */
 .quickbar{
   position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;
-  background:rgba(3,42,34,.94);backdrop-filter:blur(14px) saturate(1.2);
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  background:rgba(3,42,34,.98);
+
   border-top:1px solid rgba(201,163,91,.5);
   padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));
 }
@@ -438,7 +433,7 @@ footer h4{color:var(--cream);font-size:.82rem;letter-spacing:.28em;text-transfor
 
 /* ---------- Lightbox & Toast ---------- */
 .lightbox{
-  position:fixed;inset:0;z-index:200;background:rgba(3,32,26,.95);backdrop-filter:blur(8px);
+  position:fixed;inset:0;z-index:200;background:rgba(3,32,26,.95);
   display:none;align-items:center;justify-content:center;padding:4.5rem 1rem 5.5rem;
 }
 .lightbox.open{display:flex}
@@ -467,7 +462,6 @@ footer h4{color:var(--cream);font-size:.82rem;letter-spacing:.28em;text-transfor
 @media (max-width:1020px){
   .value-grid{grid-template-columns:repeat(2,1fr)}
   .gallery{columns:2}
-  .dish-card{min-height:460px}
   .hero-vertical{display:none}
 }
 @media (max-width:860px){
