@@ -1,0 +1,30 @@
+{
+  "background_color": "#FDFBF7",
+  "description": "Lộ trình 16 ngày ôn thi Học kỳ 1 môn Tiếng Anh lớp 10 - Phạm Đỗ Uyên Phương (10A7)",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "vi",
+  "name": "Chinh Phục Tiếng Anh 10 HK1 - Uyên Phương",
+  "short_name": "Anh 10 - UP",
+  "start_url": "./index.html",
+  "theme_color": "#0D9488"
+}
