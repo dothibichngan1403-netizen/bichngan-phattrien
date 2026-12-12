@@ -676,22 +676,40 @@
       display: flex;
       gap: 8px;
       margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .btn-audio {
       background: var(--accent-light);
       color: #92400E;
       border: 1px solid #FCD34D;
-      padding: 8px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-audio:hover {
       background: #FDE68A;
+    }
+
+    .btn-listen {
+      background: #CCFBF1;
+      color: #0F766E;
+      border: 1px solid #5EEAD4;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-listen:hover {
+      background: #99F6E4;
     }
 
     .fc-meaning {
@@ -753,6 +771,7 @@
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)" />
           <button class="btn-ghost" onclick="resetProgress()">🔄 Đặt lại</button>
           <button class="btn-ghost" id="btnInstallApp" onclick="installApp()">📲 Cài app</button>
+          <button class="btn-ghost" id="btnVoiceSpeed" onclick="toggleVoiceSpeed()">🐢 Đọc chậm</button>
         </div>
       </div>
 
@@ -833,6 +852,7 @@
                 <div class="audio-group" onclick="event.stopPropagation()">
                   <button class="btn-audio" onclick="speakWord('en-US')">🔊 Nghe Anh-Mỹ</button>
                   <button class="btn-audio" onclick="speakWord('en-GB')">🇬🇧 Nghe Anh-Anh</button>
+                  <button class="btn-audio" onclick="speakCard('en-US')">🎧 Nghe từ + câu ví dụ</button>
                 </div>
                 <p style="margin-top:16px; font-size:0.8rem; color:var(--text-muted);">👆 Chạm vào thẻ để lật xem nghĩa & ví dụ</p>
               </div>
@@ -840,6 +860,10 @@
                 <span class="fc-unit-tag" id="fcUnitTagBack">Unit 1</span>
                 <div class="fc-meaning" id="fcMeaning">trụ cột gia đình</div>
                 <div class="fc-example" id="fcExample">"My father works hard as the main breadwinner in our family."</div>
+                <div class="audio-group" onclick="event.stopPropagation()">
+                  <button class="btn-audio" onclick="speakExample('en-US')">🔊 Ví dụ Anh-Mỹ</button>
+                  <button class="btn-audio" onclick="speakExample('en-GB')">🇬🇧 Ví dụ Anh-Anh</button>
+                </div>
                 <p style="margin-top:14px; font-size:0.8rem; color:var(--text-muted);">👆 Chạm lại để quay về mặt trước</p>
               </div>
             </div>
@@ -1062,10 +1086,11 @@
               <div class="q-meta">
                 <span>Câu ${index + 1} • ${q.unit}</span>
                 <span>Trắc nghiệm</span>
+                <button class="btn-listen" onclick="speakQuestion('${q.id}')">🔊 Nghe câu</button>
               </div>
               <div class="q-text">${q.q}</div>
               <div class="options-list">${optsHtml}</div>
-              <div class="${expCls}" id="exp_${q.id}"><strong>${expPrefix}</strong>${q.explain}</div>
+              <div class="${expCls}" id="exp_${q.id}"><strong>${expPrefix}</strong>${q.explain}<br><button class="btn-listen" style="margin-top:8px;" onclick="speakAnswer('${q.id}')">🔊 Nghe đáp án đúng</button></div>
             </div>
           `;
         } else {
@@ -1077,6 +1102,7 @@
               <div class="q-meta">
                 <span>Câu ${index + 1} • ${q.unit}</span>
                 <span>Tự luận Viết lại câu</span>
+                <button class="btn-listen" onclick="speakQuestion('${q.id}')">🔊 Nghe câu</button>
               </div>
               <div class="q-text">${q.q}</div>
               <div class="rewrite-box">
@@ -1085,7 +1111,7 @@
                   <button class="btn-primary" onclick="handleRewriteAnswer('${q.id}', '${mode}')">🔍 Kiểm tra đáp án</button>
                 </div>
               </div>
-              <div class="${expCls}" id="exp_${q.id}"><strong>${expPrefix}</strong>${q.explain}</div>
+              <div class="${expCls}" id="exp_${q.id}"><strong>${expPrefix}</strong>${q.explain}<br><button class="btn-listen" style="margin-top:8px;" onclick="speakAnswer('${q.id}')">🔊 Nghe đáp án đúng</button></div>
             </div>
           `;
         }
@@ -1191,6 +1217,7 @@
                 <div class="audio-group" onclick="event.stopPropagation()">
                   <button class="btn-audio" onclick="speakWord('en-US')">🔊 Nghe Anh-Mỹ</button>
                   <button class="btn-audio" onclick="speakWord('en-GB')">🇬🇧 Nghe Anh-Anh</button>
+                  <button class="btn-audio" onclick="speakCard('en-US')">🎧 Nghe từ + câu ví dụ</button>
                 </div>
                 <p style="margin-top:16px; font-size:0.8rem; color:var(--text-muted);">👆 Chạm vào thẻ để lật xem nghĩa & ví dụ</p>
               </div>
@@ -1198,6 +1225,10 @@
                 <span class="fc-unit-tag" id="fcUnitTagBack">Unit 1</span>
                 <div class="fc-meaning" id="fcMeaning"></div>
                 <div class="fc-example" id="fcExample"></div>
+                <div class="audio-group" onclick="event.stopPropagation()">
+                  <button class="btn-audio" onclick="speakExample('en-US')">🔊 Ví dụ Anh-Mỹ</button>
+                  <button class="btn-audio" onclick="speakExample('en-GB')">🇬🇧 Ví dụ Anh-Anh</button>
+                </div>
                 <p style="margin-top:14px; font-size:0.8rem; color:var(--text-muted);">👆 Chạm lại để quay về mặt trước</p>
               </div>
             </div>
@@ -1260,19 +1291,126 @@
       nextFlashcard();
     }
 
+    // ===== Giọng đọc: giọng máy + dự phòng Google TTS (nghe được trên mọi điện thoại) =====
+    let voiceSlow = false;
+    try { voiceSlow = localStorage.getItem('uyen_phuong_eng10_voice_slow') === '1'; } catch (e) {}
+    let fallbackAudio = null;
+    let fallbackToken = 0;
+
+    function voiceRate() { return voiceSlow ? 0.65 : 0.9; }
+
+    function updateVoiceSpeedBtn() {
+      const b = document.getElementById('btnVoiceSpeed');
+      if (b) b.textContent = voiceSlow ? '🐢 Đang đọc chậm' : '🐢 Đọc chậm';
+    }
+
+    function toggleVoiceSpeed() {
+      voiceSlow = !voiceSlow;
+      try { localStorage.setItem('uyen_phuong_eng10_voice_slow', voiceSlow ? '1' : '0'); } catch (e) {}
+      updateVoiceSpeedBtn();
+    }
+
+    function stopSpeaking() {
+      fallbackToken++;
+      if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function pickVoice(lang) {
+      const vs = window.speechSynthesis.getVoices();
+      const want = lang.toLowerCase();
+      return vs.find(v => v.lang && v.lang.toLowerCase() === want)
+          || vs.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+          || null;
+    }
+
+    function speakText(text, lang) {
+      const clean = (text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      lang = lang || 'en-US';
+      stopSpeaking();
+      if ('speechSynthesis' in window) {
+        const voice = pickVoice(lang);
+        if (voice) {
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = lang;
+          utter.voice = voice;
+          utter.rate = voiceRate();
+          utter.onerror = function () { speakViaGoogle(clean, lang); };
+          window.speechSynthesis.speak(utter);
+          return;
+        }
+      }
+      speakViaGoogle(clean, lang);
+    }
+
+    function chunkText(text, max) {
+      const parts = [];
+      let rest = text;
+      while (rest.length > max) {
+        let cut = rest.lastIndexOf(' ', max);
+        if (cut < 40) cut = max;
+        parts.push(rest.slice(0, cut));
+        rest = rest.slice(cut).trim();
+      }
+      if (rest) parts.push(rest);
+      return parts;
+    }
+
+    function speakViaGoogle(text, lang) {
+      const chunks = chunkText(text, 180);
+      const token = ++fallbackToken;
+      let i = 0;
+      const playNext = function () {
+        if (token !== fallbackToken || i >= chunks.length) return;
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='
+          + encodeURIComponent(lang) + '&q=' + encodeURIComponent(chunks[i]);
+        fallbackAudio = new Audio(url);
+        fallbackAudio.playbackRate = voiceSlow ? 0.75 : 1;
+        fallbackAudio.onended = function () { i++; playNext(); };
+        fallbackAudio.onerror = function () { i++; playNext(); };
+        const p = fallbackAudio.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      playNext();
+    }
+
     function speakWord(lang) {
       if (filteredCards.length === 0) return;
-      const card = filteredCards[currentCardIdx];
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(card.word);
-        utter.lang = lang;
-        utter.rate = 0.9;
-        window.speechSynthesis.speak(utter);
-      } else {
-        alert('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói tự động.');
-      }
+      speakText(filteredCards[currentCardIdx].word, lang);
     }
+
+    function speakExample(lang) {
+      if (filteredCards.length === 0) return;
+      speakText(filteredCards[currentCardIdx].example, lang);
+    }
+
+    function speakCard(lang) {
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[currentCardIdx];
+      speakText(card.word + '. ' + card.example, lang);
+    }
+
+    function speakQuestion(qId) {
+      const q = findQuestionById(qId);
+      if (!q) return;
+      let t = q.q.replace(/<[^>]*>/g, '');
+      if (t.indexOf('Viết lại') === 0 && t.indexOf(':') > -1) t = t.slice(t.indexOf(':') + 1);
+      t = t.replace(/_{2,}/g, ' blank ').replace(/\s*\/\s*/g, ', ');
+      speakText(t, 'en-US');
+    }
+
+    function speakAnswer(qId) {
+      const q = findQuestionById(qId);
+      if (!q) return;
+      let t = '';
+      if (q.type === 'rewrite') t = q.model;
+      else if (q.options && typeof q.answer === 'number') t = q.q.replace(/_{2,}/, q.options[q.answer]);
+      speakText(t.replace(/<[^>]*>/g, ''), 'en-US');
+    }
+
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+    updateVoiceSpeedBtn();
 
     // Mixed Test Arena
     let currentMixedQuestions = [];

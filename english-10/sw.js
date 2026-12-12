@@ -1,6 +1,6 @@
 /* Service worker — Chinh Phuc Tieng Anh 10 HK1 (Uyen Phuong).
    Cache-first cho toan bo app de mo nhanh va dung offline sau lan mo dau tien. */
-const CACHE = "english-10-v1";
+const CACHE = "english-10-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon-180.png"];
