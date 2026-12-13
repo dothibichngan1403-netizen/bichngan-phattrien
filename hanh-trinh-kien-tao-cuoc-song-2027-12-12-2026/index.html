@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HÀNH TRÌNH KIẾN TẠO CUỘC SỐNG 2027 — Bài giảng Thầy Tuấn 12.12.2026</title>
+<meta name="description" content="Sách 4D tương tác: bài giảng ngày 12.12.2026 của Thầy Tuấn, tổng hợp Jenifer_DoNa. Bản v1 hình động 10 trang + dock phụ đề.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050a1e;--page1:#0b1436;--page2:#081026;--card:#0d173c;--card2:#101c4a;
+  --line:#2a3a7a;--btn:#16225a;--input:#0a1230;--gold:#f5c542;--gold2:#ffd970;
+  --text:#f2f4ff;--muted:#aab6e8;--green:#1fbf75;--cyan:#22b8e6;--pink:#e6499b;--orange:#f08c1e;
+  --quote-bg:#0a2e2a;--quote-line:#17614f;--quote-text:#ffe9a8;--hl:#ffd970;--fs:16px;
+}
+body.light{
+  --bg:#f4efe4;--page1:#fffdf7;--page2:#faf3e3;--card:#ffffff;--card2:#fdf6e7;
+  --line:#d8c9a3;--btn:#f3e8cf;--input:#ffffff;--gold:#b8860b;--gold2:#9a6d05;
+  --text:#2b2417;--muted:#6f6350;--quote-bg:#eef7f1;--quote-line:#9fc9ae;--quote-text:#274d36;--hl:#b3540a;
+}
+body{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+body:not(.light)::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffaa 50%,transparent 51%),
+  radial-gradient(1px 1px at 78% 12%,#ffffff88 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 34% 68%,#ffffff77 50%,transparent 51%),
+  radial-gradient(1px 1px at 62% 44%,#ffffff99 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 90% 74%,#ffffff66 50%,transparent 51%),
+  radial-gradient(1px 1px at 5% 86%,#ffffff88 50%,transparent 51%)}
+body.dragging{user-select:none;cursor:col-resize}
+.wrap{display:flex;gap:14px;max-width:1440px;margin:0 auto;padding:14px;align-items:flex-start;position:relative;z-index:1}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== trang bài giảng ===== */
+.page{flex:1;min-width:0;background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);
+  border-radius:18px;padding:18px 20px 20px;box-shadow:0 10px 40px #0006;position:relative;overflow:hidden}
+.progress{position:absolute;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange));width:3.3%;transition:width .4s}
+.chip{display:inline-block;background:transparent;border:1px solid #8a6d1a;color:var(--gold2);
+  font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.milestone{display:block;margin-top:9px;border-left:2px solid var(--gold);color:var(--muted);
+  font-size:12px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;padding:2px 0 2px 12px;width:fit-content;max-width:100%}
+.title-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-top:12px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:calc(var(--fs)*2.45);line-height:1.12;font-weight:700;letter-spacing:.2px}
+.title-tools{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.mini-btn{background:var(--btn);border:1px solid var(--line);color:var(--gold2);border-radius:999px;
+  padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mini-btn:hover{border-color:var(--gold)}
+.cols{display:flex;gap:0;margin-top:14px;align-items:stretch}
+.col-img{flex:0 0 var(--imgw,42%);min-width:220px;order:1;display:flex;flex-direction:column}
+.col-text{flex:1;min-width:260px;order:3}
+.splitter{flex:0 0 16px;align-self:stretch;cursor:col-resize;position:relative;touch-action:none;order:2;min-height:300px}
+.cols.swapped .col-img{order:3}.cols.swapped .col-text{order:1}
+.splitter::before{content:"";position:absolute;top:0;bottom:0;left:7px;width:2px;background:var(--line);border-radius:2px}
+.splitter::after{content:"⠿";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--btn);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:6px 2px;font-size:13px;line-height:1}
+.splitter:hover::before,.splitter.dragging::before{background:var(--gold)}
+.media-box{border:1.5px solid #8a6d1a;border-radius:14px;overflow:hidden;background:#000}
+.stage{position:relative;aspect-ratio:16/9;background:#05070f;cursor:zoom-in}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .45s ease}
+.stage video{z-index:2}
+.stage img.show,.stage video.show{opacity:1}
+.stage img{-webkit-user-drag:none;user-select:none}
+.stage-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cdd7ff;
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;z-index:1;text-align:center;padding:12px}
+.media-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--input);font-size:12px;color:var(--muted)}
+.media-bar .play{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#201a00;border:none;font-size:12px;cursor:pointer;flex-shrink:0;font-weight:700}
+.speeds{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.speeds .lbl{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.speeds button{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.speeds button.on{background:var(--gold);color:#201a00;font-weight:700;border-color:var(--gold)}
+.caption{margin-top:10px;border:1.5px solid #8a6d1a;border-radius:14px;padding:12px 14px;
+  font-size:calc(var(--fs)*.95);line-height:1.55;background:var(--card);flex:1;display:flex;align-items:center}
+.caption b,.block b.hl,.quote b.hl{color:var(--hl)}
+.blocks{display:flex;flex-direction:column;gap:10px}
+.quote{background:var(--quote-bg);border:1px solid var(--quote-line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:calc(var(--fs)*1.32);line-height:1.45;font-style:italic;font-weight:600;color:var(--quote-text)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:var(--fs);line-height:1.6;flex:1;display:flex;align-items:center}
+.block .lead{font-weight:700;letter-spacing:.2px}
+.audio-bar{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--input);
+  border:1px solid var(--line);border-radius:16px;padding:9px 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.audio-bar .listen{background:var(--green);color:#04240f;border:none;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:13px}
+.audio-bar .stop{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 13px;font-weight:600;cursor:pointer;font-size:13px}
+.audio-bar .subtitle{flex:1 1 260px;line-height:1.5;color:var(--text);font-size:calc(var(--fs)*.92)}
+.audio-bar .subtitle b{color:var(--hl)}
+.audio-bar .meta{font-size:12px;white-space:nowrap}
+.cards-head{margin-top:18px;color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px}
+.cards-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8a6d1a,transparent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;align-items:stretch}
+.fcard{perspective:900px;min-height:198px;height:100%;cursor:pointer;background:none;border:none;padding:0;text-align:left;color:inherit}
+.fcard-inner{position:relative;width:100%;height:100%;min-height:198px;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.fcard.flipped .fcard-inner{transform:rotateY(180deg)}
+body.card-slide .fcard-inner{transition:transform .55s ease,opacity .55s ease;transform-style:flat}
+body.card-slide .fcard.flipped .fcard-inner{transform:translateX(-14px)}
+body.card-slide .face.back{transform:translateX(28px);opacity:0;pointer-events:none}
+body.card-slide .fcard.flipped .face.back{transform:none;opacity:1}
+body.card-slide .fcard.flipped .face.front{opacity:0}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  padding:14px 16px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));
+  display:flex;flex-direction:column;transition:opacity .45s ease,transform .55s ease}
+.face.back{transform:rotateY(180deg);border-color:#8a6d1a}
+.face h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold2);
+  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+.face .tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.face p{font-size:calc(var(--fs)*.92);line-height:1.52}
+.face .hint{margin-top:auto;padding-top:10px;font-size:12px;color:var(--muted)}
+.voice-note{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ===== hộp tuỳ chỉnh dọc phải ===== */
+.panel{width:202px;flex-shrink:0;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;
+  background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);border-radius:18px;
+  padding:10px;box-shadow:0 10px 40px #0006;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.panel-grip{position:absolute;left:-7px;top:0;bottom:0;width:14px;cursor:col-resize;touch-action:none;z-index:5}
+.panel-grip::after{content:"⠿";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--btn);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 1px;font-size:12px;line-height:1}
+.panel-grip:hover::after{border-color:var(--gold);color:var(--gold2)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.panel-head b{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:700;color:var(--gold2);letter-spacing:1.5px;white-space:nowrap}
+.collapse{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1}
+.group{margin-top:12px}
+.group h4{font-size:10px;letter-spacing:2px;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.group h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.pbtn{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:999px;
+  padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.pbtn:hover{border-color:var(--gold)}
+.pbtn.on{background:var(--gold);color:#201a00;border-color:var(--gold)}
+.pbtn.green.on{background:var(--green);border-color:var(--green);color:#04240f}
+.pbtn.cyan.on{background:var(--cyan);border-color:var(--cyan);color:#03222e}
+.pbtn.wide{flex:1;text-align:center}
+.pbtn.full{flex:1 1 100%;text-align:left}
+.pbtn:disabled{opacity:.45;cursor:default}
+select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:10px;
+  padding:6px 8px;font-size:12px;font-family:inherit;margin-bottom:6px}
+.seg{display:flex;background:var(--input);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{flex:1;background:none;border:none;color:var(--muted);padding:6px 0;font-size:11.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--orange);color:#fff}
+.font-ctl{display:flex;align-items:center;gap:6px}
+.font-ctl button{flex:1}
+.font-ctl .pct{min-width:52px;text-align:center;font-weight:700;color:var(--gold2);font-size:13px}
+.row-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:7px 0 5px;line-height:1.35}
+.switch{position:relative;width:42px;height:23px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:#26336e;border-radius:999px;cursor:pointer;transition:.2s}
+body.light .switch span{background:#cbbd97}
+.switch span::before{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked + span{background:var(--green)}
+.switch input:checked + span::before{transform:translateX(19px)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.reopen{display:none;position:sticky;top:14px;flex-shrink:0}
+.reopen button{writing-mode:vertical-rl;background:linear-gradient(180deg,var(--btn),var(--input));
+  border:1.5px solid var(--gold);color:var(--gold2);border-radius:12px;padding:16px 8px;
+  font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px}
+body.panel-closed .panel{display:none}
+body.panel-closed .reopen{display:block}
+.fab{display:none}.scrim{display:none}
+.settings-top{display:none}
+.collapse-x{display:none}
+
+/* modal / lightbox / toast / pháo */
+.modal{position:fixed;inset:0;background:#000a;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);border-radius:18px;
+  max-width:860px;width:100%;max-height:88dvh;overflow-y:auto;padding:18px;color:var(--text)}
+.modal-box h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold2);letter-spacing:1px;margin-bottom:12px}
+.modal-close{float:right;background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.toc-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--text)}
+.toc-item:hover,.toc-item.current{border-color:var(--gold)}
+.toc-item img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px;display:block}
+.toc-item span{display:block;margin-top:7px;font-size:12px;line-height:1.4}
+textarea{width:100%;min-height:180px;background:var(--input);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:12px;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}
+.journal-status{font-size:12px;color:var(--muted);margin-top:8px}
+.lightbox{position:fixed;inset:0;background:#000d;z-index:90;display:none;align-items:center;justify-content:center;overflow:auto}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:94dvh;object-fit:contain;cursor:zoom-in;transition:transform .3s}
+.lightbox img.zoomed{transform:scale(2);cursor:zoom-out}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#101c4a;color:#fff;
+  border:1px solid var(--gold);border-radius:999px;padding:9px 20px;font-size:13.5px;z-index:100;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+@media (max-width:1100px){
+  body.panel-open{overflow:hidden;overscroll-behavior:none}
+  .wrap{padding:10px;z-index:auto} /* ngăn kéo phải nổi trên nền mờ, không bị nền mờ chặn chạm */
+  .page{padding:14px 14px 16px}
+  h1{font-size:calc(var(--fs)*2.05)}
+  .title-tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}
+  .mini-btn{min-height:44px;padding:9px 14px;font-size:13px}
+  .settings-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    background:var(--gold);color:#201a00;border:2px solid #201a00;border-radius:999px;padding:10px 18px;
+    font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px #0008}
+  .audio-bar .listen,.audio-bar .stop{min-height:44px;padding:10px 16px}
+  .speeds button{min-height:44px;padding:8px 13px}
+  .panel{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;max-height:none;
+    width:min(320px,88vw) !important;z-index:70;border-radius:18px 0 0 18px;
+    transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+    padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px))
+      calc(20px + env(safe-area-inset-bottom,0px)) 14px}
+  body.panel-closed .panel{display:block}
+  body.panel-open .panel{transform:none;visibility:visible;transition:transform .3s ease}
+  .panel-head{position:sticky;top:calc(-14px - env(safe-area-inset-top,0px));z-index:2;
+    background:linear-gradient(180deg,var(--page1),var(--page2));padding:10px 0 8px;margin-bottom:2px}
+  .panel-head b{font-size:20px}
+  .collapse{width:48px;height:48px;min-width:48px;border-radius:12px;font-size:20px;font-weight:800}
+  .collapse-arrow{display:none}.collapse-x{display:inline}
+  .group{margin-top:16px}
+  .group h4{font-size:11px;margin-bottom:9px}
+  .btns{gap:8px}
+  .panel .pbtn{min-height:44px;padding:10px 14px;font-size:13.5px}
+  .panel select{min-height:48px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+  .seg button{min-height:44px;padding:10px 6px;font-size:13px}
+  .row-label{min-height:44px;font-size:13.5px;margin:8px 0 4px}
+  .switch{width:54px;height:32px}
+  .switch span::before{width:24px;height:24px;top:4px;left:4px}
+  .switch input:checked + span::before{transform:translateX(22px)}
+  .panel input[type=range]{height:44px;margin:0}
+  .font-ctl .pct{font-size:15px}
+  .panel-grip{display:none}
+  .reopen{display:none !important}
+  .fab{display:flex;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:66;align-items:center;justify-content:center;gap:7px;
+    min-width:148px;min-height:56px;background:var(--gold);color:#201a00;border:2px solid #201a00;
+    border-radius:999px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;
+    box-shadow:0 10px 28px #000c;touch-action:manipulation}
+  body.panel-open .fab{opacity:0;visibility:hidden;pointer-events:none}
+  .scrim{display:block;position:fixed;inset:0;background:#000a;z-index:65;opacity:0;visibility:hidden;
+    pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;touch-action:manipulation}
+  body.panel-open .scrim{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
+}
+@media (max-width:760px){
+  .title-row{flex-direction:column}
+  .title-tools{justify-content:flex-start}
+  .cols{flex-direction:column}
+  .col-img,.col-text{flex:none;width:100%;min-width:0;order:initial}
+  .splitter{display:none}
+  .cards{grid-template-columns:1fr}
+  .fcard,.fcard-inner{min-height:168px}
+  .caption,.block{flex:none;display:block}
+}
+
+/* ===== dock phụ đề (v5) ===== */
+body{padding-bottom:150px}
+.sub-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(1060px,calc(100vw - 24px));z-index:64;background:rgba(4,8,26,.94);border:2px solid var(--gold);
+  border-radius:16px;padding:10px 18px 12px;box-shadow:0 14px 40px #000c;text-align:center}
+body.light .sub-dock{background:rgba(255,252,242,.96)}
+.sub-dock .sub-head{display:flex;justify-content:center;gap:8px;align-items:center;font-size:10.5px;white-space:nowrap;padding:0 36px;font-weight:800;
+  letter-spacing:2.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.sub-dock .sub-text{font-size:clamp(19px,2.6vw,25px);line-height:1.42;font-weight:600;color:var(--text);min-height:1.42em}
+.sub-dock .sub-text b{color:var(--hl)}
+.sub-dock .sub-close{position:absolute;top:6px;right:8px;background:transparent;border:1px solid var(--line);
+  color:var(--muted);border-radius:8px;width:34px;height:34px;font-size:15px;cursor:pointer}
+body.sub-off .sub-dock{display:none}
+body.sub-off{padding-bottom:0}
+.audio-bar .cc{background:var(--gold);color:#201a00;border:none;border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer;font-size:13px}
+.audio-bar .cc.off{background:transparent;border:1px solid var(--line);color:var(--muted)}
+@media (max-width:1100px){
+  body{padding-bottom:190px}
+  .sub-dock{bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:9px 14px 11px}
+  .sub-dock .sub-text{font-size:20px}
+  .audio-bar .cc{min-height:44px;padding:10px 16px}
+}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="wrap">
+  <main class="page" id="pageMain">
+    <div class="progress" id="progressBar"></div>
+    <span class="chip" id="pageChip"></span>
+    <span class="milestone" id="pageMilestone"></span>
+    <div class="title-row">
+      <h1 id="pageTitle"></h1>
+      <div class="title-tools">
+        <button class="mini-btn" id="btnCopyTop">⧉ Copy Chữ</button>
+        <button class="mini-btn" id="btnJournalTop">📓 Nhật Ký</button>
+        <button class="mini-btn" id="btnTocTop">☰ 30 Trang</button>
+        <button class="settings-top" id="btnSettingsTop" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
+      </div>
+    </div>
+
+    <div class="cols" id="cols">
+      <div class="col-img">
+        <div class="media-box">
+          <div class="stage" id="stage" title="Chạm để phóng to hình">
+            <div class="stage-loading" id="stageLoading">Đang tải tranh…</div>
+            <img id="pageImg" alt="">
+            <video id="pageVideo" muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="media-bar">
+            <button class="play" id="btnMediaPlay" title="Phát / dừng hình động">▶</button>
+            <span id="mediaTime">Ảnh tĩnh</span>
+            <span style="margin-left:auto" id="mediaKind"></span>
+          </div>
+        </div>
+        <div class="speeds" id="speeds">
+          <span class="lbl">Tốc độ</span>
+          <button data-speed="0.75">0.75x</button><button data-speed="0.95">0.95x</button><button data-speed="1">1.0x</button>
+          <button data-speed="1.25">1.25x</button><button data-speed="1.5">1.5x</button>
+        </div>
+        <div class="caption" id="pageCaption"></div>
+      </div>
+
+      <div class="splitter" id="splitter" title="Kéo qua kéo lại để chỉnh rộng cột hình / cột bài giảng"></div>
+
+      <div class="col-text blocks">
+        <div class="quote" id="pageQuote"></div>
+        <div id="pageBlocks" style="display:contents"></div>
+      </div>
+    </div>
+
+    <div class="audio-bar">
+      <button class="listen" id="btnListen">▶ Nghe Thuyết Minh</button>
+      <button class="stop" id="btnStop">■ Dừng</button>
+      <button class="cc" id="btnCC" title="Bật / tắt phụ đề">CC Phụ đề</button>
+      <div class="subtitle" id="pageSubtitle"></div>
+      <span class="meta"><span id="voiceNow"></span> · <span id="audioTime">00:00</span></span>
+    </div>
+
+    <div class="cards-head">✨ 3 Thẻ Chuyển Hoá — chạm để lật</div>
+    <div class="cards" id="pageCards"></div>
+
+    <div class="voice-note" id="voiceNote"></div>
+  </main>
+
+  <aside class="panel" id="panel">
+    <div class="panel-grip" id="panelGrip" title="Kéo để chỉnh rộng hộp tuỳ chỉnh"></div>
+    <div class="panel-head"><b>⚙ TUỲ CHỈNH</b>
+      <button class="collapse" id="collapseBtn" title="Đóng hộp tuỳ chỉnh" aria-label="Đóng hộp tuỳ chỉnh"><span class="collapse-arrow">›</span><span class="collapse-x">✕</span></button></div>
+
+    <div class="group"><h4>📖 Trang bài giảng</h4>
+      <select id="pageSelect" aria-label="Chọn trang"></select>
+      <div class="btns">
+        <button class="pbtn wide" id="btnPrev">‹ Trước</button>
+        <button class="pbtn wide" id="btnNext">Sau ›</button>
+        <button class="pbtn on" id="btnToc" style="flex:1 1 100%;text-align:center">☰ 30 Trang — Mục lục</button>
+      </div>
+    </div>
+
+    <div class="group"><h4>🎙 Giọng đọc</h4>
+      <div class="btns" style="flex-direction:column">
+        <button class="pbtn green full" id="btnRead">▶ Thuyết Minh trang này</button>
+        <button class="pbtn green full" id="btnAuto">▶ Đọc Hết 30 Trang</button>
+        <button class="pbtn full" id="btnStopPanel">■ Dừng đọc</button>
+      </div>
+      <div class="row-label"><span>Giọng đọc</span></div>
+      <div class="seg" id="voiceSeg">
+        <button data-voice="alternate">Xen kẽ</button><button data-voice="male">Nam</button><button data-voice="female">Nữ</button>
+      </div>
+      <div class="row-label"><span>Tự đọc khi chuyển trang</span>
+        <label class="switch"><input type="checkbox" id="autoRead"><span></span></label></div>
+      <div class="row-label"><span>Phụ đề chạy theo giọng đọc</span>
+        <label class="switch"><input type="checkbox" id="subToggle"><span></span></label></div>
+      <div class="row-label"><span>Tiếng kèm theo (nhạc nước; video không tiếng)</span>
+        <label class="switch"><input type="checkbox" id="waterToggle"><span></span></label></div>
+      <div class="row-label"><span>Âm lượng nước chảy</span><b id="waterVal">40%</b></div>
+      <input type="range" id="waterRange" min="0" max="100" step="1" value="40" aria-label="Âm lượng nhạc nước">
+    </div>
+
+    <div class="group"><h4>🔤 Chữ &amp; hiển thị</h4>
+      <div class="font-ctl">
+        <button class="pbtn" id="fontDown">A−</button>
+        <span class="pct" id="fontPct">100%</span>
+        <button class="pbtn" id="fontUp">A+</button>
+      </div>
+      <div class="btns" style="margin-top:7px">
+        <button class="pbtn wide" id="btnSwap">⇄ Đảo cột hình / chữ</button>
+      </div>
+      <div class="row-label"><span>Giao diện</span></div>
+      <select id="themeSelect">
+        <option value="dark">🌌 Điện Ảnh Đêm Sao</option>
+        <option value="light">☀ Sáng Kem Nghệ Thuật</option>
+      </select>
+    </div>
+
+    <div class="group"><h4>🃏 Thẻ &amp; hiệu ứng</h4>
+      <div class="row-label"><span>Kiểu lật thẻ</span></div>
+      <select id="cardStyle">
+        <option value="flip">Thẻ: Lật 3D</option>
+        <option value="slide">Thẻ: Trượt ngang</option>
+      </select>
+      <div class="row-label"><span>Pháo hoa</span></div>
+      <select id="fireMode">
+        <option value="auto">Pháo: Tự động theo trang</option>
+        <option value="off">Pháo: Tắt</option>
+      </select>
+      <div class="btns"><button class="pbtn wide" id="btnFire">🎆 Bắn Pháo</button></div>
+    </div>
+
+    <div class="group"><h4>🛠 Công cụ</h4>
+      <div class="btns">
+        <button class="pbtn" id="btnZoom">🔍 Kính Lúp</button>
+        <button class="pbtn" id="btnJournal">📓 Nhật Ký</button>
+        <button class="pbtn" id="btnCopy">⧉ Copy Chữ</button>
+        <button class="pbtn" id="btnToc2">☰ Mục Lục</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="reopen"><button id="reopenBtn">⚙ TUỲ CHỈNH</button></div>
+</div>
+
+<div class="sub-dock" id="subDock" role="status" aria-live="polite">
+  <div class="sub-head"><span>💬 Phụ đề</span><span id="subMeta"></span></div>
+  <div class="sub-text" id="subText"></div>
+  <button class="sub-close" id="subClose" aria-label="Tắt phụ đề">✕</button>
+</div>
+<div class="scrim" id="scrim"></div>
+<button class="fab" id="fab" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="tocModal" role="dialog" aria-label="Mục lục 30 trang">
+  <div class="modal-box">
+    <button class="modal-close" data-close="tocModal">✕</button>
+    <h2>Mục Lục — 30 Trang</h2>
+    <div class="toc-grid" id="tocGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="journalModal" role="dialog" aria-label="Nhật ký">
+  <div class="modal-box" style="max-width:640px">
+    <button class="modal-close" data-close="journalModal">✕</button>
+    <h2 id="journalTitle">Nhật Ký</h2>
+    <textarea id="journalText" placeholder="Viết điều bạn tâm đắc ở trang này… Ghi chú được lưu ngay trên máy của bạn."></textarea>
+    <div class="journal-status" id="journalStatus"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Hình phóng to"></div>
+
+<script>
+"use strict";
+const PAGES = [{"n": 1, "title": "Hành Trình Kiến Tạo Cuộc Sống 2027", "subtitle": "Vượt nghịch cảnh, Quản trị năng lượng & Cất cánh cùng Đôi cánh AI.", "sentences": ["Hành trình kiến tạo cuộc sống 2027.", "Đây là lời mời bước vào một năm mới với ba việc rõ ràng: vượt nghịch cảnh, quản trị năng lượng và cất cánh cùng đôi cánh AI.", "Đóa hoa sen phát sáng, cấu tạo từ những đường lưới hình học lung linh, đặt trên bàn gỗ giữa khu rừng huyền bí.", "Sen nở giữa rừng sâu gợi một điều gần gũi: bình an bắt đầu từ bên trong, trước khi công nghệ nâng bước chân đi xa.", "Năm 2027 đang ở phía trước.", "Hôm nay, bạn gieo hạt đầu tiên bằng một tâm thế nhẹ nhàng và vững vàng."], "section": "Mở đầu", "milestone": "cất cánh cùng đôi cánh AI", "quote": "Vượt nghịch cảnh, Quản trị năng lượng & Cất cánh cùng Đôi cánh AI.", "caption": "Đóa hoa sen phát sáng cấu tạo từ các đường lưới hình học lung linh, đặt trên bàn gỗ giữa khu rừng huyền bí. Hình mở đầu đặt năm 2027 vào một đóa sen đang nở giữa rừng sâu.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Hành trình năm 2027 gói trong ba việc: **vượt nghịch cảnh**, **quản trị năng lượng** và **cất cánh cùng đôi cánh AI**. Ba việc đi cùng nhau suốt cuốn sách này."}, {"lead": "Điểm cốt lõi:", "text": "Đóa sen phát sáng giữa khu rừng huyền bí nhắc thứ tự đúng: **bình an từ bên trong** trước, công nghệ nâng bước sau. Gốc yên thì cánh mới vững."}, {"lead": "Điều cần nhớ:", "text": "Năm mới bắt đầu bằng hạt gieo hôm nay: một tâm thế **nhẹ nhàng và vững vàng**, thay cho lo lắng dồn dập của những ngày cuối năm."}], "cards": [{"back": "Gieo hạt bình an trước, rồi chọn việc và công nghệ phục vụ đúng hướng mình đi.", "front": "Vừa sang năm mới đã lao vào kế hoạch và công cụ, trong khi lòng vẫn mệt và rối.", "title": "Bắt đầu từ bên trong"}, {"back": "Giữ ba việc cốt lõi: vượt nghịch cảnh, quản trị năng lượng, cất cánh cùng đôi cánh AI.", "front": "Ôm một danh sách dài mục tiêu, việc nào cũng dở dang, cuối năm nhìn lại thấy trống.", "title": "Ba việc rõ ràng"}, {"back": "Nở như đóa sen giữa rừng sâu: bình an bắt đầu ngay trong hoàn cảnh mình đang có.", "front": "Chờ hoàn cảnh thật yên ổn mới bắt đầu sống nhẹ nhàng.", "title": "Sen nở giữa rừng"}]}, {"n": 2, "title": "Bản Đồ Hành Trình", "subtitle": "Năm chặng từ trải nghiệm cá nhân đến ứng dụng AI và chiến lược tương lai.", "sentences": ["Bản đồ hành trình gồm năm chặng nối nhau bằng đường nét đứt lượn sóng, qua năm biểu tượng khối đa diện phát sáng trên nền rừng cây.", "Chặng một là trải nghiệm cá nhân và chuyển hoá, gieo trồng bình an.", "Chặng hai là triết lý cho đi và nhận lại, nghịch lý của sự thịnh vượng.", "Chặng ba là sức khoẻ và quản trị năng lượng, lắng nghe cội nguồn.", "Chặng bốn là ứng dụng AI trong công việc, tập đoàn trợ lý tỷ đô.", "Chặng năm là kiến tạo cuộc sống và tương lai, chiến lược ba năm sinh tồn.", "Cầm bản đồ, bạn biết mình đang ở đâu và bước tiếp theo hướng về đâu."], "section": "Chặng 1 — Gieo Trồng Bình An", "milestone": "bản đồ năm chặng", "quote": "1. Trải nghiệm cá nhân & Chuyển hoá (Gieo trồng bình an) — 5. Kiến tạo cuộc sống & Tương lai (Chiến lược 3 năm sinh tồn).", "caption": "Đường nét đứt lượn sóng kết nối 5 biểu tượng khối đa diện phát sáng trên nền rừng cây. Hình vẽ trọn hành trình thành một con đường có điểm bắt đầu và điểm đến.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Bản đồ có **5 chặng**: trải nghiệm cá nhân và chuyển hoá, triết lý cho đi và nhận lại, sức khoẻ và quản trị năng lượng, ứng dụng AI trong công việc, kiến tạo cuộc sống và tương lai."}, {"lead": "Điểm cốt lõi:", "text": "Mỗi chặng mang một tên gọi riêng: **gieo trồng bình an**, **nghịch lý của sự thịnh vượng**, **lắng nghe cội nguồn**, **tập đoàn trợ lý tỷ đô**, **chiến lược 3 năm sinh tồn**."}, {"lead": "Điều cần nhớ:", "text": "Đi theo thứ tự của bản đồ: **bình an và năng lượng là nền**, AI và chiến lược tương lai đứng trên nền ấy. Biết mình đang ở chặng nào, bước tiếp theo sẽ rõ."}], "cards": [{"back": "Nhìn lại bản đồ 5 chặng, xác định mình đang ở đâu rồi mới chọn bước tiếp theo.", "front": "Học điều mới theo cảm hứng, hôm nay một hướng, mai một hướng, đi mãi vẫn thấy lạc.", "title": "Cầm bản đồ trước khi đi"}, {"back": "Gieo trồng bình an và lắng nghe cội nguồn trước, rồi mới cất cánh cùng công nghệ.", "front": "Nhảy thẳng vào ứng dụng AI khi sức khoẻ và năng lượng đang cạn.", "title": "Đi đúng thứ tự"}, {"back": "Gắn mỗi bài học với tên chặng của nó, như đánh dấu từng điểm trên bản đồ.", "front": "Đọc xong là quên, không biết bài học vừa rồi thuộc phần nào của hành trình.", "title": "Nhớ tên từng chặng"}]}, {"n": 3, "title": "Quyền Năng Gán Nghĩa — Quy Tắc 10/90", "subtitle": "Quy tắc 10/90 Bất Biến — tháng 12 không làm ta mệt, cách ta gán nghĩa mới làm ta mệt.", "sentences": ["Quyền năng gán nghĩa, quy tắc mười trên chín mươi bất biến.", "Hình cầu năng lượng phát sáng chia thành phần nhỏ mười phần trăm và phần lớn chín mươi phần trăm.", "Mười phần trăm là sự kiện khách quan: áp lực cuối năm, đét-lai, khó khăn đến thật và chạm vào đời sống mỗi ngày của bạn.", "Chín mươi phần trăm còn lại là bình an hay mệt mỏi, phụ thuộc hoàn toàn vào cách ta gán nghĩa cho sự kiện đó.", "Câu nói của trang này rất thẳng: tháng mười hai không làm ta mệt, cách ta gán nghĩa mới làm ta mệt.", "Đổi cách gán nghĩa, lòng nhẹ đi trước khi hoàn cảnh kịp đổi."], "section": "Chặng 1 — Gieo Trồng Bình An", "milestone": "quy tắc 10/90 bất biến", "quote": "Tháng 12 không làm ta mệt, cách ta gán nghĩa mới làm ta mệt.", "caption": "Hình cầu năng lượng phát sáng chia thành phần nhỏ 10% và phần lớn 90%. Hình cho thấy sự kiện chỉ chiếm phần nhỏ, cách ta gán nghĩa chiếm phần lớn còn lại.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Quy tắc 10/90 Bất Biến**: 10% là **sự kiện khách quan** như áp lực cuối năm, deadline, khó khăn. Sự kiện đến thật, ta khó tránh khỏi."}, {"lead": "Điểm cốt lõi:", "text": "90% còn lại là **bình an hay mệt mỏi**, phụ thuộc hoàn toàn vào **cách ta gán nghĩa** cho sự kiện đó. Quyền năng nằm trong tay người gán nghĩa."}, {"lead": "Điều cần nhớ:", "text": "Khi thấy mệt, hãy tách hai phần: **sự kiện chiếm 10%**, phần mệt còn lại do cách mình đang hiểu sự kiện. **Đổi cách gán nghĩa**, lòng nhẹ đi trước."}], "cards": [{"back": "Tách rõ: sự kiện là 10%, cảm giác mệt phần lớn đến từ cách mình gán nghĩa.", "front": "Gặp một việc khó là coi cả tháng 12 đều nặng nề, mệt mỏi lan ra mọi việc khác.", "title": "Tách 10 và 90"}, {"back": "Kể lại sự kiện bằng một góc nhìn nhẹ hơn, tìm điều mình học được trong đó.", "front": "Tự kể đi kể lại câu chuyện mình là người chịu thiệt, càng kể càng mệt.", "title": "Đổi câu chuyện trong đầu"}, {"back": "Nhớ quyền năng gán nghĩa thuộc về mình: việc vẫn phải làm, lòng vẫn có thể yên.", "front": "Để deadline và áp lực quyết định luôn tâm trạng của cả ngày.", "title": "Giữ quyền gán nghĩa"}]}, {"n": 4, "title": "Đối Diện Áp Lực Cuối Năm", "subtitle": "Củ khoai, quả trứng và hạt cà phê — ba thái độ trước cùng một sức nóng.", "sentences": ["Đối diện áp lực cuối năm, ba ly nước đặt cạnh nhau tượng trưng cho ba thái độ.", "Củ khoai, kẻ yếu, gặp áp lực thì mềm nhũn, buông xuôi, nản chí, như củ khoai tây bị luộc mềm và tan rã.", "Quả trứng, kẻ bảo thủ, gặp áp lực thì chai cứng, nóng nảy, làm tổn thương người xung quanh.", "Hạt cà phê, người thức thời, không than trách hoàn cảnh.", "Hạt cà phê dùng sức nóng để chiết xuất tinh hoa, lan tỏa bình an và chuyển hóa môi trường, như ly cà phê lan tỏa ánh sáng vàng rực rỡ.", "Cùng một sức nóng, bạn chọn tan rã, chai cứng, hay tỏa hương."], "section": "Chặng 1 — Gieo Trồng Bình An", "milestone": "hạt cà phê tỏa hương", "quote": "Hạt Cà Phê (Người thức thời): Không than trách hoàn cảnh. Dùng sức nóng để chiết xuất tinh hoa, lan tỏa bình an và chuyển hóa môi trường.", "caption": "Ba ly nước đặt cạnh nhau: củ khoai tây luộc mềm tan rã, quả trứng luộc chín nứt vỏ, ly cà phê lan tỏa ánh sáng vàng rực rỡ. Cùng một sức nóng, ba kết quả khác hẳn nhau.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Củ Khoai (Kẻ yếu)**: gặp áp lực thì **mềm nhũn, buông xuôi, nản chí**. **Quả Trứng (Kẻ bảo thủ)**: gặp áp lực thì **chai cứng, nóng nảy**, làm tổn thương người xung quanh."}, {"lead": "Điểm cốt lõi:", "text": "**Hạt Cà Phê (Người thức thời)** không than trách hoàn cảnh. Hạt cà phê **dùng sức nóng để chiết xuất tinh hoa**, lan tỏa bình an và chuyển hóa môi trường."}, {"lead": "Điều cần nhớ:", "text": "Sức nóng cuối năm là như nhau cho mọi người. Điều khác nhau nằm ở thái độ: tan rã, chai cứng, hay **tỏa hương** và làm ấm cả căn phòng."}], "cards": [{"back": "Dừng lại, chia việc thành bước nhỏ nhất làm được ngay, giữ mình đứng vững.", "front": "Áp lực vừa tới đã buông xuôi, nản chí, để công việc trôi theo nước nóng.", "title": "Nhận diện củ khoai"}, {"back": "Hạ giọng, thở chậm một nhịp trước khi nói, giữ lòng mềm mà vẫn chắc.", "front": "Càng áp lực càng nóng nảy, lời nói làm tổn thương người xung quanh.", "title": "Nhận diện quả trứng"}, {"back": "Dùng sức nóng để chiết xuất tinh hoa: làm tốt việc trước mắt, lan tỏa bình an quanh mình.", "front": "Than trách hoàn cảnh mỗi khi việc dồn dập, chờ sức nóng tự qua đi.", "title": "Chọn hạt cà phê"}]}, {"n": 5, "title": "Triết Lý Không Bùn Không Sen", "subtitle": "Không đi qua bùn sâu, sao nở đóa sen trắng.", "sentences": ["Triết lý không bùn không sen.", "Không đi qua bùn sâu, sao nở đóa sen trắng.", "Không bước qua giông bão, sao thấm ánh nắng vàng.", "Sơ đồ cắt ngang ao nước cho thấy đóa hoa sen phát sáng tươi tốt vươn lên từ lớp bùn đất sâu bên dưới, rễ bám vào bùn mà hoa vẫn trắng trong.", "Hãy biết ơn nghịch cảnh, vì đó chính là dưỡng chất để tâm hồn nở hoa tinh khiết.", "Thay vì xua đuổi, hãy nhận diện sự mệt mỏi bằng ánh mắt dịu dàng để chúng tự tan biến.", "Bùn ở dưới chân, sen nở trên mặt nước, và bạn đi qua cả hai bằng lòng biết ơn."], "section": "Chặng 1 — Gieo Trồng Bình An", "milestone": "không bùn không sen", "quote": "Không đi qua bùn sâu, sao nở đóa sen trắng. Không bước qua giông bão, sao thấm ánh nắng vàng.", "caption": "Sơ đồ cắt ngang ao nước với đóa hoa sen phát sáng tươi tốt vươn lên từ lớp bùn đất sâu bên dưới. Hình cho thấy hoa trắng nở nhờ rễ bám sâu vào bùn.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Triết lý **Không Bùn Không Sen** nói thẳng: không đi qua **bùn sâu** thì sao nở **đóa sen trắng**, không bước qua giông bão thì sao thấm ánh nắng vàng."}, {"lead": "Điểm cốt lõi:", "text": "Nghịch cảnh là **dưỡng chất** để tâm hồn nở hoa tinh khiết. Lớp bùn dưới đáy ao nuôi đóa sen trên mặt nước, hai phần thuộc về nhau."}, {"lead": "Điều cần nhớ:", "text": "Thay vì xua đuổi, hãy **nhận diện sự mệt mỏi bằng ánh mắt dịu dàng** để chúng tự tan biến, và biết ơn nghịch cảnh đã nuôi mình lớn lên."}], "cards": [{"back": "Nhìn nghịch cảnh như dưỡng chất nuôi sen, rút bài học rồi bước tiếp nhẹ nhàng.", "front": "Chỉ muốn xóa sạch những ngày khó khăn khỏi ký ức, coi chúng là phần đời bỏ đi.", "title": "Biết ơn lớp bùn"}, {"back": "Nhận diện sự mệt mỏi bằng ánh mắt dịu dàng, cho mình nghỉ một nhịp để nó tự tan.", "front": "Càng mệt càng tự trách, ép mình phải khỏe ngay, mệt chồng thêm mệt.", "title": "Nhìn mệt mỏi dịu dàng"}, {"back": "Nở ngay giữa bùn sâu: giữ lòng trong trẻo trong chính hoàn cảnh đang có.", "front": "Chờ hết giông bão mới cho phép mình vui và sống đẹp.", "title": "Sen nở từ bùn sâu"}]}, {"n": 6, "title": "Nút Bịt Tai Tỉnh Thức", "subtitle": "Con đường bảo vệ tâm thức giữa giông bão cuộc đời — chi phí bằng 0, bình an đến ngay.", "sentences": ["Nút bịt tai tỉnh thức, con đường bảo vệ tâm thức giữa giông bão cuộc đời.", "Chồi cây xanh lớn lên trong màng cầu bảo vệ phát sáng, ngoài kia giông bão vẫn thổi.", "Con đường cũ tốn kém là trải thảm khắp mặt đất để đòi sửa chữa thế giới và người xung quanh, thảm càng dài, lòng càng mệt.", "Con đường tỉnh thức là đeo nút bịt tai để quay về sửa nhịp thở và góc nhìn của chính mình.", "Chi phí bằng không, nhưng bình an đến ngay lập tức giữa bão giông.", "Tâm thức bình yên, vùng ranh giới bảo vệ và neo năng lượng giữ bạn đứng vững, nhẹ nhàng mà chắc chắn."], "section": "Chặng 1 — Gieo Trồng Bình An", "milestone": "chi phí bằng 0, bình an đến ngay", "quote": "Đeo nút bịt tai để quay về sửa nhịp thở và góc nhìn của chính mình. Chi phí bằng 0, nhưng bình an đến ngay lập tức giữa bão giông.", "caption": "Chồi cây xanh lớn lên trong màng cầu bảo vệ phát sáng giữa giông bão bên ngoài, với tâm thức bình yên, vùng ranh giới bảo vệ và neo năng lượng. Hình vẽ một khoảng yên được giữ vững giữa bão.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Con đường cũ tốn kém**: trải thảm khắp mặt đất để đòi **sửa chữa thế giới và người xung quanh**. Thảm càng dài, sức càng cạn, lòng càng mệt."}, {"lead": "Điểm cốt lõi:", "text": "**Con đường tỉnh thức**: đeo **nút bịt tai** để quay về sửa **nhịp thở và góc nhìn của chính mình**. Việc sửa bắt đầu từ bên trong, nơi mình làm chủ được."}, {"lead": "Điều cần nhớ:", "text": "**Chi phí bằng 0**, nhưng **bình an đến ngay lập tức giữa bão giông**. Tâm thức bình yên, vùng ranh giới bảo vệ và neo năng lượng giữ chồi cây xanh lớn lên."}], "cards": [{"back": "Quay về sửa nhịp thở và góc nhìn của chính mình, phần mình làm chủ được.", "front": "Muốn mọi người xung quanh thay đổi theo ý mình, càng đòi sửa càng mệt.", "title": "Ngừng trải thảm"}, {"back": "Chọn lọc điều mình nghe, giữ vùng ranh giới bảo vệ cho tâm thức bình yên.", "front": "Nghe hết mọi lời bàn tán và tin tức dồn dập, lòng rối theo từng cơn gió.", "title": "Đeo nút bịt tai"}, {"back": "Neo năng lượng bằng hơi thở chậm và một việc quan trọng nhất, đứng vững giữa giông bão.", "front": "Bão vừa tới đã cuốn theo, mất phương hướng giữa những việc ồn ào.", "title": "Neo năng lượng"}]}, {"n": 7, "title": "Tư Duy Phát Triển", "subtitle": "Cánh cửa mở từ bóng tối oán trách sang ánh sáng — bài học lịch sử từ Helen Keller.", "sentences": ["Tư duy phát triển.", "Cánh cửa gỗ mở ra, một bên u tối, một bên ngập tràn ánh sáng.", "Tư duy cố định, phích-xít mai-xét, tự giới hạn bản thân, e ngại thử thách, rồi chìm trong bóng tối của sự oán trách.", "Càng oán trách, cánh cửa càng khép lại.", "Tư duy phát triển, gờ-râu mai-xét, đón nhận thử thách như cơ hội rèn luyện, và não bộ nâng cấp ở mọi độ tuổi.", "Bài học lịch sử là He-len Ke-lơ: dù chìm trong bóng tối và im lặng, bà vẫn bước ra ánh sáng.", "Ánh sáng khởi nguồn từ nội lực bên trong, không chờ đợi người khác mang đến."], "section": "Chặng 1 — Gieo Trồng Bình An", "milestone": "ánh sáng từ nội lực", "quote": "Ánh sáng khởi nguồn từ nội lực bên trong, không chờ đợi người khác mang đến.", "caption": "Cánh cửa gỗ mở ra chia khung hình thành hai nửa: bên trái u tối, bên phải ngập tràn ánh sáng phát sáng. Hình đặt hai tư duy đối diện nhau qua một cánh cửa.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Tư duy Cố định (Fixed Mindset)** tự giới hạn bản thân, e ngại thử thách, chìm trong **bóng tối của sự oán trách**."}, {"lead": "Điểm cốt lõi:", "text": "**Tư duy Phát triển (Growth Mindset)** đón nhận thử thách như **cơ hội rèn luyện**. **Não bộ nâng cấp ở mọi độ tuổi**, tuổi tác chưa bao giờ là rào cản cuối cùng."}, {"lead": "Điều cần nhớ:", "text": "Bài học lịch sử **Helen Keller**: dù chìm trong bóng tối và im lặng, vẫn bước ra ánh sáng. **Ánh sáng khởi nguồn từ nội lực bên trong**, không chờ đợi người khác mang đến."}], "cards": [{"back": "Đón nhận thử thách như cơ hội rèn luyện, tin rằng não bộ nâng cấp ở mọi độ tuổi.", "front": "Tự giới hạn bản thân, e ngại thử thách, chìm trong bóng tối của sự oán trách.", "title": "Gỡ giới hạn bản thân"}, {"back": "Khơi ánh sáng từ nội lực bên trong như Helen Keller, bước ra khỏi bóng tối bằng chính mình.", "front": "Chờ đợi người khác mang ánh sáng đến, chờ hoàn cảnh đổi thay rồi mới bắt đầu.", "title": "Thắp sáng từ bên trong"}, {"back": "Đẩy cánh cửa sang phía ánh sáng, xem mỗi thử thách là một lần rèn luyện thêm.", "front": "Đứng mãi bên phía u tối của cánh cửa, coi khó khăn là dấu chấm hết.", "title": "Mở cánh cửa tư duy"}]}, {"n": 8, "title": "Nghịch Lý Người Cho Đi", "subtitle": "Người cho đi ở cả hai thái cực: đỉnh cao thịnh vượng bền vững và đáy đuối sức.", "sentences": ["Nghịch lý người cho đi.", "Theo nghiên cứu, người cho đi nằm ở cả hai thái cực của sự thành công.", "Cùng là người tốt, cùng muốn giúp đời, vậy mà một người lên đỉnh cao rực rỡ, một người lại rơi xuống đáy xã hội trong đuối sức.", "Người ở đỉnh cao cho đi có trí tuệ, biết thiết lập ranh giới để cho mãi càng đầy, và thịnh vượng của họ bền vững.", "Người ở đáy cho đi mù quáng, ôm đồm, gánh cả thế gian trên vai mà quên giữ lửa cho chính mình.", "Khác nhau nằm ở ranh giới."], "section": "Chặng 2 — Cho Đi Và Nhận Lại", "milestone": "cho mãi càng đầy", "quote": "Người cho đi có trí tuệ, biết thiết lập ranh giới để cho mãi càng đầy.", "caption": "Biểu đồ đường cong chuẩn dạng sóng với đỉnh cao sáng chói và hai chân sóng ở vùng đáy. Hình cho thấy người cho đi nằm ở cả hai thái cực của sự thành công.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Theo nghiên cứu, **Người Cho Đi nằm ở cả hai thái cực của sự thành công**: đỉnh cao rực rỡ và đáy xã hội. Cùng một tấm lòng, hai kết cục rất khác nhau."}, {"lead": "Điểm cốt lõi:", "text": "Ở **đỉnh cao rực rỡ**, người cho đi có trí tuệ, biết **thiết lập ranh giới để cho mãi càng đầy**. Đó là **thịnh vượng bền vững**."}, {"lead": "Điều cần nhớ:", "text": "Ở đáy là người tốt nhưng **cho đi mù quáng, ôm đồm, gánh cả thế gian trên vai** mà quên **giữ lửa cho chính mình**, nên đuối sức."}], "cards": [{"back": "Thiết lập ranh giới rõ ràng để cho đi có trí tuệ và cho mãi càng đầy.", "front": "Ôm đồm mọi việc, gánh cả thế gian trên vai mà quên giữ lửa cho chính mình.", "title": "Giữ lửa cho mình"}, {"back": "Cân nhắc sức mình trước mỗi lần giúp, giữ phần lửa cần thiết để đi đường dài.", "front": "Cho đi mù quáng theo cảm xúc, ai nhờ cũng nhận, sức mình cạn dần lúc nào không hay.", "title": "Cho đi có trí tuệ"}, {"back": "Cho đi bền vững theo năm tháng, đỉnh cao rực rỡ đến từ ranh giới vững vàng.", "front": "Tưởng rằng cứ cho thật nhiều, thật nhanh là sẽ tới đỉnh cao thành công.", "title": "Thịnh vượng bền vững"}]}, {"n": 9, "title": "Cho Đi Cảm Tính vs Cho Đi Có Trí Tuệ", "subtitle": "Một ngọn nến tan chảy kiệt quệ, một ngọn nến trong lồng kính bảo vệ vẫn sáng bền.", "sentences": ["Cho đi cảm tính và cho đi có trí tuệ.", "Hai ngọn nến đứng cạnh nhau: một ngọn bị nung chảy, một ngọn đứng vững trong lồng kính bảo vệ phát sáng.", "Cho đi cảm tính không có kế hoạch, ai nhờ gì cũng làm, cả nể thiếu ranh giới, nên kiệt quệ năng lượng và tạo sự ỷ lại cho người nhận.", "Cho đi có trí tuệ thì hào phóng nhưng có kỷ luật, trao giá trị đúng nơi, đúng người, đúng thời điểm.", "Nhờ vậy việc giúp đỡ bền vững, cốt lõi của bản thân được bảo vệ.", "Trao chẳng tùy nơi thì gây đau khổ cho cả mình và người nhận."], "section": "Chặng 2 — Cho Đi Và Nhận Lại", "milestone": "đúng nơi, đúng người, đúng lúc", "quote": "Trao chẳng tùy nơi thì gây đau khổ cho cả mình và người nhận.", "caption": "Hai ngọn nến: một ngọn bị nung chảy hoại tử, một ngọn đứng vững trong lồng kính bảo vệ phát sáng. Hình đối chiếu hai cách cho đi và hai kết cục.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Cho Đi Cảm Tính** không có kế hoạch, **ai nhờ gì cũng làm, cả nể thiếu ranh giới**. Hậu quả là **kiệt quệ năng lượng** và tạo **sự ỷ lại** cho người nhận."}, {"lead": "Điểm cốt lõi:", "text": "**Cho Đi Có Trí Tuệ** hào phóng nhưng có kỷ luật, trao giá trị **đúng nơi, đúng người, đúng thời điểm**. Nhờ vậy việc giúp đỡ **bền vững**, cốt lõi bản thân được bảo vệ."}, {"lead": "Điều cần nhớ:", "text": "**Trao chẳng tùy nơi thì gây đau khổ cho cả mình và người nhận.** Trước khi trao, hãy dừng một nhịp để chọn đúng nơi, đúng người, đúng lúc."}], "cards": [{"back": "Hào phóng nhưng có kỷ luật, trao giá trị đúng nơi, đúng người, đúng thời điểm.", "front": "Ai nhờ gì cũng làm vì cả nể, không kế hoạch, không ranh giới.", "title": "Hào phóng có kỷ luật"}, {"back": "Đặt ngọn nến trong lồng kính bảo vệ, giúp đỡ bền vững mà vẫn giữ được cốt lõi.", "front": "Cháy hết mình cho mọi lời nhờ vả, để ngọn nến tan chảy kiệt quệ.", "title": "Bảo vệ ngọn nến mình"}, {"back": "Trao đúng lúc để người nhận thêm sức tự bước, cả hai cùng nhẹ lòng.", "front": "Giúp mọi lúc mọi nơi, khiến người nhận quen ỷ lại và yếu đi.", "title": "Tránh tạo ỷ lại"}]}, {"n": 10, "title": "Tính Tự Lập Có Định Hướng", "subtitle": "Chiếc la bàn phát sáng — tài sản lớn nhất trao cho người thương là tính tự lập.", "sentences": ["Tính tự lập có định hướng.", "Chiếc la bàn cổ phát sáng đặt trên cuộn bản đồ giữa khu rừng, nhắc chúng ta điều cốt lõi: tài sản lớn nhất trao cho người thương là rèn luyện tính tự lập có định hướng, thay vì làm thay họ mọi việc mỗi ngày.", "Yêu thương đúng cách là dám để họ trải qua thử thách, nước mắt hòa lẫn nước mưa, để tự đúc kết bài học của riêng mình.", "Sự ỷ lại cướp đi quyền trưởng thành của người được giúp.", "Hãy hướng dẫn cách đi, kiên nhẫn đi bên cạnh, và để họ tự bước những bước của mình."], "section": "Chặng 2 — Cho Đi Và Nhận Lại", "milestone": "hướng dẫn cách đi", "quote": "Sự ỷ lại cướp đi quyền trưởng thành. Hãy hướng dẫn cách đi, không đi thay.", "caption": "Chiếc la bàn cổ phát sáng đặt trên cuộn bản đồ giữa khu rừng. Hình gợi định hướng rõ ràng cho người tự bước đi trên hành trình của mình.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Tài sản lớn nhất trao cho người thương là rèn luyện **Tính tự lập có định hướng**, thay vì làm thay họ mọi việc."}, {"lead": "Điểm cốt lõi:", "text": "Yêu thương đúng cách là **dám để họ trải qua thử thách**, nước mắt hòa lẫn nước mưa, để **tự đúc kết bài học** của riêng mình."}, {"lead": "Điều cần nhớ:", "text": "**Sự ỷ lại cướp đi quyền trưởng thành.** Hãy **hướng dẫn cách đi, không đi thay**, như chiếc la bàn chỉ hướng cho người tự bước."}], "cards": [{"back": "Rèn luyện tính tự lập có định hướng cho họ, đó mới là tài sản lớn nhất.", "front": "Làm thay người thương mọi việc vì thương, vì sợ họ vất vả.", "title": "Trao tính tự lập"}, {"back": "Dám để họ trải qua thử thách, nước mắt hòa lẫn nước mưa, để tự đúc kết bài học.", "front": "Che chắn mọi khó khăn, không để người thương nếm chút nước mắt nào.", "title": "Dám để họ thử thách"}, {"back": "Hướng dẫn cách đi như chiếc la bàn chỉ hướng, để họ tự bước và trưởng thành.", "front": "Đi thay từng bước, quyết thay từng việc, khiến người nhận mãi ỷ lại.", "title": "Hướng dẫn cách đi"}]}, {"n": 11, "title": "3 Nguyên Tắc Thiết Lập Ranh Giới", "subtitle": "Gom sự giúp đỡ, ưu tiên thế mạnh, từ chối dịu dàng — ba trụ tinh thể bảo vệ thời gian.", "sentences": ["Ba nguyên tắc thiết lập ranh giới.", "Ba trụ tinh thể năng lượng phát sáng, cao dần từ trái sang phải.", "Nguyên tắc một, gom sự giúp đỡ: gom các lời nhờ vả vào một khung giờ cố định để không phá vỡ nhịp điệu làm việc cá nhân của bạn.", "Nguyên tắc hai, ưu tiên thế mạnh: chỉ nhận giúp đỡ những việc nằm trong vùng thế mạnh tốt nhất của mình để tạo giá trị tối đa.", "Nguyên tắc ba, từ chối dịu dàng: dám nói ra điều chưa phù hợp, dùng AI soạn lời từ chối ấm áp, giữ trọn tình thân mà vẫn bảo vệ quỹ thời gian."], "section": "Chặng 2 — Cho Đi Và Nhận Lại", "milestone": "ba nguyên tắc ranh giới", "quote": "Dám nói ra điều chưa phù hợp. Dùng AI để soạn những lời từ chối ấm áp, giữ trọn tình thân mà vẫn bảo vệ quỹ thời gian.", "caption": "Ba trụ tinh thể năng lượng phát sáng tăng dần về chiều cao từ trái sang phải. Hình gợi ba nguyên tắc ranh giới nâng đỡ lẫn nhau, trụ sau vững hơn trụ trước.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**1. Gom sự giúp đỡ:** gom các lời nhờ vả vào **một khung giờ cố định** để không phá vỡ **nhịp điệu làm việc cá nhân**."}, {"lead": "Điểm cốt lõi:", "text": "**2. Ưu tiên thế mạnh:** chỉ nhận giúp đỡ những việc nằm trong **vùng thế mạnh tốt nhất** của mình để tạo **giá trị tối đa**."}, {"lead": "Điều cần nhớ:", "text": "**3. Từ chối dịu dàng:** dám nói ra điều chưa phù hợp. Dùng **AI** soạn lời từ chối ấm áp, **giữ trọn tình thân** mà vẫn **bảo vệ quỹ thời gian**."}], "cards": [{"back": "Gom các lời nhờ vả vào một khung giờ cố định, giữ nhịp điệu làm việc của mình.", "front": "Nhận lời nhờ vả rải rác cả ngày, nhịp làm việc cá nhân bị phá vỡ liên tục.", "title": "Gom sự giúp đỡ"}, {"back": "Chỉ nhận việc trong vùng thế mạnh tốt nhất của mình để tạo giá trị tối đa.", "front": "Nhận giúp cả những việc ngoài khả năng, tốn sức mà giá trị tạo ra thấp.", "title": "Ưu tiên thế mạnh"}, {"back": "Dám nói điều chưa phù hợp, nhờ AI soạn lời từ chối ấm áp, giữ tình thân và quỹ thời gian.", "front": "Cả nể không dám từ chối, ôm việc quá sức rồi kiệt quệ, mất cả tình thân.", "title": "Từ chối dịu dàng"}]}, {"n": 12, "title": "Quy Luật Gieo Trồng & Thịnh Vượng", "subtitle": "Cho đi hào phóng, đón nhận cừ khôi — bàn tay gieo hạt tạo dòng chảy vô cực.", "sentences": ["Quy luật gieo trồng và thịnh vượng.", "Cho đi hào phóng, đón nhận cừ khôi.", "Bàn tay gieo hạt giống phát sáng, ánh sáng chảy thành vòng lặp vô cực nuôi dưỡng cây ra quả rực rỡ.", "Nhân quả công bằng và hấp dẫn cùng tần số, gieo hạt giống đúng mảnh đất tạo nên dòng chảy sung túc tự nhiên.", "Khi nhìn thấy nụ cười thật sự của người được giúp đỡ, não bộ tiết ra nguồn năng lượng vô tận, hóa giải mọi kiệt sức trong ta.", "Cho đi đúng cách, nhận lại cũng trọn vẹn.", "Đó là vòng chảy của thịnh vượng bền lâu cho cả người trao và người nhận."], "section": "Chặng 2 — Cho Đi Và Nhận Lại", "milestone": "cho đi hào phóng, đón nhận cừ khôi", "quote": "Cho đi hào phóng, Đón nhận cừ khôi.", "caption": "Bàn tay gieo hạt giống phát sáng lơ lửng, ánh sáng chảy thành vòng lặp vô cực nuôi dưỡng cây ra quả rực rỡ. Hình gợi dòng chảy cho và nhận không ngừng.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Cho đi hào phóng, Đón nhận cừ khôi.** Hai đầu của một vòng chảy: trao đi trọn vẹn, đón nhận cũng trọn vẹn."}, {"lead": "Điểm cốt lõi:", "text": "**Nhân quả công bằng và hấp dẫn cùng tần số.** Gieo hạt giống **đúng mảnh đất** tạo nên **dòng chảy sung túc tự nhiên**."}, {"lead": "Điều cần nhớ:", "text": "Khi nhìn thấy **nụ cười thật sự** của người được giúp đỡ, não bộ tiết ra **nguồn năng lượng vô tận**, hóa giải mọi kiệt sức."}], "cards": [{"back": "Gieo hạt giống đúng mảnh đất, đúng tần số, để dòng chảy sung túc tự nhiên hình thành.", "front": "Gieo hạt giống khắp nơi theo cảm tính, hạt rơi vào đất cằn rồi héo úa.", "title": "Gieo đúng mảnh đất"}, {"back": "Cho đi hào phóng và đón nhận cừ khôi, giữ vòng lặp vô cực chảy mãi.", "front": "Chỉ biết cho đi, ngại đón nhận, tự cắt đứt vòng chảy thịnh vượng.", "title": "Đón nhận cừ khôi"}, {"back": "Nhìn nụ cười thật sự của người được giúp đỡ, để năng lượng vô tận hóa giải kiệt sức.", "front": "Giúp người trong mệt mỏi, chỉ thấy kiệt sức mà quên niềm vui của người nhận.", "title": "Nụ cười nạp năng lượng"}]}, {"n": 13, "title": "Lắng Nghe Cội Nguồn Cơ Thể", "subtitle": "Một sai lầm nhỏ trong tư thế có thể lấy đi sự linh hoạt — hãy lắng nghe tín hiệu mệt mỏi của cơ thể.", "sentences": ["Lắng nghe cội nguồn cơ thể.", "Sức khỏe thường hao đi lặng lẽ, bắt đầu từ những điều rất nhỏ: ngồi lệch một bên quá lâu, cúi đầu xem điện thoại, bê vật nặng khi đang vội.", "Một sai lầm nhỏ trong tư thế cũng có thể lấy đi sự linh hoạt mà bạn vẫn xem là điều hiển nhiên.", "Khi cơ thể gửi tín hiệu mệt mỏi, hãy dừng lại lắng nghe, đừng cố chấp vặn bẻ khớp.", "Bạn có thể đứng dậy, vươn người nhẹ nhàng, vận động thư giãn theo chiều dọc của xương, rồi nhón từng bước chân chậm rãi, tỉnh thức.", "Được bước đi bình thường đã là một phép màu."], "section": "Chặng 3 — Sức Khỏe Và Quản Trị Năng Lượng", "milestone": "bước đi bình thường là phép màu", "quote": "Nhón từng bước chân tỉnh thức để hiểu rằng được bước đi bình thường đã là một phép màu.", "caption": "Mô hình cơ thể người trong suốt giữa rừng, hệ xương sống phát sáng rõ nét. Hình đặt cột sống vào trung tâm của việc lắng nghe cơ thể.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Sức khỏe hao đi từ **tư thế sai lặp lại mỗi ngày**: ngồi lệch một bên, cúi đầu xem điện thoại, bê vật nặng khi đang vội. Một sai lầm nhỏ cũng có thể lấy đi **sự linh hoạt** của cơ thể."}, {"lead": "Điểm cốt lõi:", "text": "Khi cơ thể báo mệt, đừng **cố chấp vặn bẻ khớp**. Hãy đứng dậy, vươn người và **vận động thư giãn theo chiều dọc của xương**."}, {"lead": "Điều cần nhớ:", "text": "**Nhón từng bước chân tỉnh thức** vài phút mỗi ngày. Được bước đi bình thường, tự mình đi lại trong nhà, đã là **một phép màu** đáng quý."}], "cards": [{"back": "Đổi tư thế thường xuyên, ngồi thẳng lưng, để màn hình ngang tầm mắt.", "front": "Ngồi lệch một bên, cúi đầu xem điện thoại hàng giờ rồi mới thấy cổ và lưng mỏi.", "title": "Giữ tư thế đúng"}, {"back": "Dừng lại khi có tín hiệu mệt, đứng dậy vươn người theo chiều dọc của xương.", "front": "Cơ thể đã mỏi vẫn cố làm tiếp, rồi vặn bẻ khớp cho kêu để thấy dễ chịu.", "title": "Nghe tín hiệu mệt"}, {"back": "Nhón từng bước chậm rãi vài phút, cảm nhận bàn chân chạm đất.", "front": "Đi lại trong nhà vội vàng, đầu óc nghĩ chuyện khác, chẳng để ý bước chân.", "title": "Bước chân tỉnh thức"}]}, {"n": 14, "title": "Thực Hành Viên Đá Nhiệm Màu", "subtitle": "Ba phút mỗi tối với viên đá nhỏ và ba hạt mầm biết ơn, gửi lời cảm ơn tới 37.000 tỷ tế bào.", "sentences": ["Thực hành viên đá nhiệm màu.", "Bí mật của sự đủ đầy nằm trong lòng biết ơn: người biết ơn sẽ luôn dư dả, người thiếu lòng biết ơn sẽ dần mất đi những gì mình đang có.", "Viên đá nhỏ trong tay giúp bạn nhớ lại điều ấy.", "Mỗi tối, trước khi chìm vào giấc ngủ, bạn dành ba phút nắm viên đá trong tay và rà soát ba hạt mầm biết ơn đẹp nhất trong ngày.", "Một bữa cơm ấm, một lời hỏi thăm, một việc nhỏ làm xong đều đáng nhớ.", "Lời cảm ơn sâu lắng ấy kết tinh tinh thể nước trong ba mươi bảy nghìn tỷ tế bào thành những đóa hoa rực rỡ."], "section": "Chặng 3 — Sức Khỏe Và Quản Trị Năng Lượng", "milestone": "ba phút biết ơn mỗi tối", "quote": "Người có lòng biết ơn sẽ luôn dư dả, người thiếu sẽ dần mất đi những gì đang có.", "caption": "Viên đá phát sáng trên đĩa gỗ, cạnh chiếc đồng hồ cát trên bàn gỗ. Ba phút buổi tối được gói trong một vật nhỏ cầm vừa tay.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Lòng biết ơn là **bí mật của sự đủ đầy**: người biết ơn luôn dư dả, người thiếu lòng biết ơn dần mất đi những gì đang có."}, {"lead": "Điểm cốt lõi:", "text": "Mỗi tối dành **3 phút** trước khi ngủ, nắm **viên đá nhỏ** trong tay và rà soát **3 hạt mầm biết ơn** đẹp nhất trong ngày."}, {"lead": "Điều cần nhớ:", "text": "Lời cảm ơn sâu lắng kết tinh tinh thể nước trong **37.000 tỷ tế bào** thành những **đóa hoa rực rỡ**. Việc nhỏ, làm đều mỗi tối."}], "cards": [{"back": "Để viên đá nhỏ ở đầu giường, nắm trong tay ba phút trước khi ngủ.", "front": "Lên giường là cầm điện thoại xem tiếp, đầu óc còn đầy việc chưa xong.", "title": "Viên đá đầu giường"}, {"back": "Rà soát ba điều đáng biết ơn nhất: bữa cơm ấm, lời hỏi thăm, việc nhỏ làm xong.", "front": "Chỉ nhớ những việc chưa vừa ý trong ngày, quên mất điều tốt đã nhận.", "title": "Ba hạt mầm biết ơn"}, {"back": "Gửi một lời cảm ơn sâu lắng mỗi tối tới người đã giúp mình trong ngày.", "front": "Nhận sự giúp đỡ rồi xem như chuyện đương nhiên, ít khi nói cảm ơn.", "title": "Lời cảm ơn thầm"}]}, {"n": 15, "title": "Lò Sưởi Ái Ngữ Gia Đình", "subtitle": "Ta nhớ 100% công sức của mình, chỉ thấy 20% gánh vác của bạn đời — hãy đối xử với nhau như khách hàng VIP nhất.", "sentences": ["Lò sưởi ái ngữ gia đình.", "Trong nhà, chúng ta dễ nhớ phần việc mình đã làm, rồi thấy phần của người kia ít.", "Tâm lý học gọi hiện tượng này là thiên kiến trách nhiệm: ta nhớ một trăm phần trăm công sức mình bỏ ra, nhưng chỉ thấy hai mươi phần trăm sự gánh vác thầm lặng của bạn đời.", "Tranh phần vất vả thì tình nhà nguội lạnh, ghi nhận công thầm lặng thì bếp lửa ấm êm.", "Bạn hãy ứng xử với bạn đời như khách hàng vê-ai-pi nhất: nói lời cảm ơn khi bữa cơm dọn xong, khi cửa nhà được khóa.", "Một lời cảm ơn dịu dàng đủ sức sưởi ấm cả mùa đông."], "section": "Chặng 3 — Sức Khỏe Và Quản Trị Năng Lượng", "milestone": "ghi nhận công thầm lặng", "quote": "Hãy ứng xử với bạn đời như khách hàng VIP nhất. Một lời cảm ơn dịu dàng đủ sức sưởi ấm cả mùa đông.", "caption": "Lò sưởi đá rực cháy trong căn phòng nhà kính, kèm thanh đo 100% công sức của mình và 20% gánh vác của bạn đời.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Thiên kiến trách nhiệm** khiến ta nhớ **100% công sức mình bỏ ra**, nhưng chỉ thấy **20% sự gánh vác thầm lặng** của bạn đời."}, {"lead": "Điểm cốt lõi:", "text": "**Tranh phần vất vả** thì tình nhà nguội lạnh. **Ghi nhận công thầm lặng** thì bếp lửa gia đình ấm êm."}, {"lead": "Điều cần nhớ:", "text": "Hãy ứng xử với bạn đời như **khách hàng VIP nhất**. Một **lời cảm ơn dịu dàng** đủ sức sưởi ấm cả mùa đông."}], "cards": [{"back": "Nhớ phần gánh vác thầm lặng của bạn đời trước khi mở lời trách móc.", "front": "Chỉ đếm việc mình đã làm, rồi trách bạn đời làm ít hơn mình.", "title": "Đếm công của nhau"}, {"back": "Nói cảm ơn ngay khi thấy việc nhỏ bạn đời đã làm cho nhà.", "front": "Bữa cơm dọn sẵn, cửa nhà khóa kỹ đều xem là chuyện đương nhiên.", "title": "Ghi nhận việc nhỏ"}, {"back": "Dành cho bạn đời sự dịu dàng như dành cho khách hàng VIP nhất.", "front": "Với khách hàng thì niềm nở, về nhà lại nói lời cộc cằn với bạn đời.", "title": "Khách hàng VIP nhất"}]}, {"n": 16, "title": "Bịt Kín Lỗ Hổng Năng Lượng", "subtitle": "Kiệt sức đến từ những lỗ hổng rò rỉ nội lực — dùng AI rà soát lịch cuối năm và vá từng điểm một.", "sentences": ["Bịt kín lỗ hổng năng lượng.", "Kiệt sức nhiều khi đến từ những chỗ rò rỉ kéo dài cả ngày: ôm đồm việc ngoài ranh giới, cuộn màn hình vô thức, ở lâu trong mối quan hệ độc hại, để suy nghĩ lan man chạy mãi không dừng.", "Việc chưa nhiều, sức đã cạn vì mất tập trung.", "Hãy nhờ AI rà soát lịch làm việc cuối năm, chỉ ra những điểm rò rỉ năng lượng.", "Việc nào giao được thì giao, việc nào chưa cần thì để lại, khoảng trống nào cần giữ thì giữ cho giấc ngủ và gia đình.", "Vá từng lỗ hổng, bạn bảo vệ nguồn năng lượng cốt lõi để đi đường dài."], "section": "Chặng 3 — Sức Khỏe Và Quản Trị Năng Lượng", "milestone": "vá điểm rò rỉ năng lượng", "quote": "Tập trung bảo vệ nguồn năng lượng cốt lõi để đi đường dài.", "caption": "Phễu thủy tinh chứa năng lượng bị nứt, rò rỉ, đang được vá bằng các khối tinh thể AI phát sáng.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Kiệt sức đến từ **rò rỉ nội lực**: ôm đồm ngoài ranh giới, **cuộn màn hình vô thức**, mối quan hệ độc hại, suy nghĩ lan man."}, {"lead": "Điểm cốt lõi:", "text": "Dùng **AI rà soát lịch làm việc cuối năm** để nhận diện các **điểm rò rỉ năng lượng** trong một tuần của bạn."}, {"lead": "Điều cần nhớ:", "text": "Việc nào giao được thì giao, việc nào chưa cần thì để lại. **Bảo vệ nguồn năng lượng cốt lõi** để đi đường dài."}], "cards": [{"back": "Giữ ranh giới rõ ràng, giao việc cho người phù hợp hoặc hẹn lại.", "front": "Việc gì cũng nhận, kể cả việc ngoài khả năng và ngoài thời gian của mình.", "title": "Ôm đồm ngoài ranh giới"}, {"back": "Đặt khung giờ xem điện thoại, ngoài khung giờ ấy để máy xa tầm tay.", "front": "Cầm điện thoại là cuộn mãi, hết tin này tới video khác, chẳng nhớ mình xem gì.", "title": "Cuộn màn hình vô thức"}, {"back": "Nhờ AI rà soát lịch, chỉ ra điểm rò rỉ rồi vá từng điểm một.", "front": "Lịch cuối năm chồng chéo, việc nào cũng gấp, sức cạn dần mà không rõ vì sao.", "title": "Rà soát lịch bằng AI"}]}, {"n": 17, "title": "Mở Rộng Chiếc Bánh Thịnh Vượng", "subtitle": "Thay vì giành giật mẩu bánh nhỏ, hãy chung tay nướng chiếc bánh lớn cho cả cộng đồng.", "sentences": ["Mở rộng chiếc bánh thịnh vượng.", "Tư duy tổng bằng không xem miếng bánh là cố định: người này được thêm thì người kia mất bớt.", "Từ đó, ai cũng cạnh tranh, giành giật một mẩu bánh nhỏ, sợ chia sẻ bí quyết rồi mình sẽ mất phần.", "Càng giữ chặt, lòng càng mỏi mệt.", "Tư duy dồi dào chọn cách khác: chung tay nướng một chiếc bánh lớn để cả cộng đồng cùng no ấm.", "Khi chiếc bánh tri thức được mở rộng, phần của mọi người đều lớn hơn, người học được điều mới, người chia sẻ cũng hiểu sâu hơn.", "Kẻ biết chia sẻ mới thực sự giàu có, giàu cả bạn bè lẫn cơ hội."], "section": "Chặng 3 — Sức Khỏe Và Quản Trị Năng Lượng", "milestone": "chiếc bánh tri thức lớn hơn", "quote": "Khi ta mở rộng chiếc bánh tri thức, phần của mọi người đều lớn hơn. Kẻ biết chia sẻ mới thực sự giàu có.", "caption": "Chiếc bánh vỏ đá nứt vỡ, lộ ra quả cầu năng lượng ánh sáng dồi dào bên trong.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Tư duy tổng bằng 0** xem miếng bánh là cố định, nên ai cũng **giành giật mẩu bánh nhỏ** và sợ chia sẻ sẽ mất phần."}, {"lead": "Điểm cốt lõi:", "text": "**Tư duy dồi dào** chọn chung tay **nướng một chiếc bánh lớn** để cả cộng đồng cùng no ấm."}, {"lead": "Điều cần nhớ:", "text": "Khi **chiếc bánh tri thức** được mở rộng, phần của mọi người đều lớn hơn. **Kẻ biết chia sẻ** mới thực sự giàu có."}], "cards": [{"back": "Chia sẻ điều mình biết, để chiếc bánh tri thức của cả nhóm lớn hơn.", "front": "Giữ bí quyết cho riêng mình, sợ người khác biết rồi mình mất phần.", "title": "Giành mẩu bánh nhỏ"}, {"back": "Chung tay với cộng đồng, mỗi người góp một phần để bánh lớn dần.", "front": "Làm một mình mọi việc, coi đồng đội là đối thủ cạnh tranh.", "title": "Nướng bánh cùng nhau"}, {"back": "Đo bằng giá trị mình trao đi và những mối quan hệ tốt đẹp nhận lại.", "front": "Đo sự giàu có bằng phần mình giữ được, càng giữ chặt càng lo mất.", "title": "Giàu vì chia sẻ"}]}, {"n": 18, "title": "Tập Đoàn Trợ Lý Tỷ Đô", "subtitle": "Bạn là CEO của một tập đoàn chuyên gia hàng đầu thế giới với chi phí 0đ, nhờ đôi cánh AI.", "sentences": ["Tập đoàn trợ lý tỷ đô.", "Khi dùng AI, bạn đang ngồi ở vị trí xi-i-ô của một tập đoàn chuyên gia, với chi phí bằng không.", "Năm trợ lý: chuyên gia chiến lược và dữ liệu, trợ lý vận hành và tự động hóa, đội ngũ sáng tạo và nội dung, trợ lý pháp lý và tài chính, chuyên gia công nghệ và AI.", "Tết này, bạn mượn sức đôi cánh công nghệ để gỡ áp lực công việc, thay vì tha đồ đạc về góc nhà chật hẹp.", "Sự giàu có về tư duy nằm ở cách bạn giao việc cho đúng trợ lý, rồi dành thời gian cho gia đình và sức khỏe."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "làm chủ tập đoàn trợ lý AI", "quote": "Bạn đang là CEO làm chủ một tập đoàn chuyên gia hàng đầu thế giới với chi phí bằng 0.", "caption": "Ghế lãnh đạo lơ lửng nối với năm quả cầu trợ lý AI chuyên biệt bên dưới, như một tập đoàn thu nhỏ quanh người điều hành.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Dùng **AI** là ngồi ở vị trí **CEO** của một **tập đoàn chuyên gia hàng đầu thế giới** với chi phí **0đ**."}, {"lead": "Điểm cốt lõi:", "text": "Năm trợ lý sẵn sàng: **chiến lược và dữ liệu**, **vận hành và tự động hóa**, **sáng tạo và nội dung**, **pháp lý và tài chính**, **công nghệ và AI**."}, {"lead": "Điều cần nhớ:", "text": "Tết này, **mượn sức đôi cánh công nghệ** để gỡ áp lực công việc, dành thời gian cho **gia đình và sức khỏe**."}], "cards": [{"back": "Giao việc cho đúng trợ lý AI, mình giữ vai trò quyết định và kiểm tra.", "front": "Tự làm mọi việc nhỏ, từ soạn chữ tới tra cứu, ngày nào cũng quá tải.", "title": "Ngồi ghế CEO"}, {"back": "Chia việc theo năm nhóm trợ lý: chiến lược, vận hành, sáng tạo, pháp lý, công nghệ.", "front": "Hỏi một chỗ mọi thứ, câu trả lời chung chung, khó dùng vào việc thật.", "title": "Chọn đúng trợ lý"}, {"back": "Dùng đôi cánh công nghệ gỡ việc, giữ thời gian cho gia đình và sức khỏe.", "front": "Tết đến là lo tha đồ đạc về góc nhà chật hẹp, sức khỏe và thời gian đều cạn.", "title": "Giàu về tư duy"}]}, {"n": 19, "title": "XAI Tấm Gương Tâm Trí", "subtitle": "Dành 2 phút mỗi tối mở AI như người bạn tâm giao không phán xét, gỡ rối cảm xúc cuối ngày.", "sentences": ["Ích AI — tấm gương tâm trí.", "Mỗi tối, bạn chỉ cần dành hai phút mở AI lên, như ngồi cạnh một người bạn tâm giao không phán xét.", "Kể cho nó nghe tình huống căng thẳng nhất trong tuần, điều khiến bạn còn trăn trở trước giờ ngủ.", "Rồi bạn gõ câu lệnh prôm này: Nếu tôi là hạt cà phê tỏa hương, tôi nên phản hồi thế nào để cả hai bên đều ấm lòng?", "Ây ai sẽ soi chiếu lại câu chuyện, lọc bớt cảm xúc tiêu cực và gợi ra ba góc nhìn bình an.", "Sáng mai thức dậy, đầu óc bạn nhẹ tênh hơn, lòng cũng dịu lại."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "tấm gương soi tâm trí", "quote": "Nếu tôi là hạt cà phê tỏa hương, tôi nên phản hồi thế nào để cả hai bên đều ấm lòng?", "caption": "Tấm gương cổ soi cuộn chỉ rối rắm, bên cạnh là cuộn chỉ đã gỡ thành nếp ngay ngắn. Hình gợi việc nhìn lại cảm xúc của mình qua một tấm gương soi chiếu dịu dàng.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Mẹo thực chiến của trang này rất nhẹ: **dành 2 phút mỗi tối** mở AI lên như một **người bạn tâm giao không phán xét**, kể tình huống căng thẳng nhất trong tuần."}, {"lead": "Điểm cốt lõi:", "text": "Câu lệnh mẫu giữ trọn tinh thần hạt cà phê: **“Nếu tôi là hạt cà phê tỏa hương, tôi nên phản hồi thế nào để cả hai bên đều ấm lòng?”** AI soi chiếu lại câu chuyện và gợi **3 góc nhìn bình an**."}, {"lead": "Điều cần nhớ:", "text": "Trút gánh nặng ra trước giờ ngủ giúp lọc bỏ cảm xúc tiêu cực. Sáng mai thức dậy, **đầu óc nhẹ tênh** và bạn nhìn việc hôm qua bằng con mắt hiền hơn."}], "cards": [{"back": "Dành 2 phút kể cho AI nghe như tâm giao, để cảm xúc được gỡ rối trước giờ ngủ.", "front": "Mang nguyên cục tức của cả tuần lên giường, nằm trằn trọc nghĩ đi nghĩ lại một mình.", "title": "Hai phút mỗi tối"}, {"back": "Hỏi theo tinh thần hạt cà phê tỏa hương: phản hồi thế nào để cả hai bên đều ấm lòng.", "front": "Hỏi AI cách đáp trả cho hả giận, càng hỏi càng thấy mình đúng và người kia sai.", "title": "Hỏi như hạt cà phê"}, {"back": "Nhờ AI gợi 3 góc nhìn bình an, chọn góc nhìn giúp mình ngủ ngon và sáng mai nhẹ đầu.", "front": "Chỉ giữ một góc nhìn duy nhất, góc nhìn lúc đang nóng giận nhất.", "title": "Ba góc nhìn bình an"}]}, {"n": 20, "title": "Bộ 3 Câu Hỏi Chuyển Hóa", "subtitle": "Ba câu lệnh khi bế tắc: nhìn nhận, đúc kết, hành động — nhận la bàn sáng tỏ trong 60 giây.", "sentences": ["Bộ ba câu hỏi chuyển hóa.", "Khi bế tắc, thay vì ngồi nghĩ mãi một mình, bạn đưa ba câu hỏi này vào AI.", "Câu thứ nhất, nhìn nhận: Trong sự việc bất như ý này, có điều gì tốt đẹp đang ẩn giấu mà tôi chưa nhìn thấy?", "Câu thứ hai, đúc kết: Cơn bão này đến để dạy tôi bài học vàng nào, giúp tôi trưởng thành và tử tế hơn ra sao?", "Câu thứ ba, hành động: Đâu là bước đi nhỏ nhất, bình an nhất tôi có thể thực hiện ngay trong mười lăm phút tới?", "Chỉ trong sáu mươi giây, bạn nhận lại một chiếc la bàn sáng tỏ để bước tiếp."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "ba câu hỏi gỡ bế tắc", "quote": "Nhận lại chiếc la bàn sáng tỏ chỉ trong 60 giây.", "caption": "Ba lá bài ma thuật phát sáng xếp hàng ngang: con mắt, ngọn nến và dấu chân trên đá. Ba hình ảnh đi cùng ba bước nhìn nhận, đúc kết và hành động.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Khi bế tắc, đưa bộ ba câu hỏi này vào AI. Câu một là **nhìn nhận**: “Trong sự việc bất như ý này, có điều gì tốt đẹp đang ẩn giấu mà tôi chưa nhìn thấy?”"}, {"lead": "Điểm cốt lõi:", "text": "Câu hai là **đúc kết**: “Cơn bão này đến để dạy tôi bài học vàng nào, giúp tôi trưởng thành và tử tế hơn ra sao?” Cơn bão qua đi, bài học ở lại với bạn."}, {"lead": "Điều cần nhớ:", "text": "Câu ba là **hành động**: “Đâu là bước đi nhỏ nhất, bình an nhất tôi có thể thực hiện ngay trong **15 phút tới**?” Ba câu hỏi xong, bạn nhận lại **chiếc la bàn sáng tỏ trong 60 giây**."}], "cards": [{"back": "Hỏi AI điều tốt đẹp nào đang ẩn giấu trong việc này mà mình chưa nhìn thấy.", "front": "Gặp việc bất như ý là chỉ thấy phần xui rủi, than thân trách phận.", "title": "Nhìn điều ẩn giấu"}, {"back": "Đúc kết bài học vàng của cơn bão, ghi lại cách mình trưởng thành và tử tế hơn.", "front": "Cơn bão qua rồi là quên luôn, lần sau gặp lại vẫn vấp đúng chỗ cũ.", "title": "Rút bài học vàng"}, {"back": "Chọn bước đi nhỏ nhất, bình an nhất làm ngay trong 15 phút tới rồi tính tiếp.", "front": "Chờ khi nào có cả buổi rảnh và đủ động lực mới bắt đầu xử lý việc khó.", "title": "Bước nhỏ 15 phút"}]}, {"n": 21, "title": "Bản Tin AI Chủ Động", "subtitle": "AI tự quét dữ liệu toàn cầu khi bạn ngủ, gửi bản tin 5:00, 16:00 và 20:00 bằng tiếng Việt.", "sentences": ["Bản tin AI chủ động.", "Bạn không cần cuộn màn hình mỏi mệt để đuổi theo tin tức nữa.", "Hãy thiết lập để AI tự quét và tổng hợp dữ liệu toàn cầu ngay trong lúc bạn đang ngủ, rồi gửi bản tin gọn gàng tới bạn.", "Ba mốc giờ đều đặn mỗi ngày: năm giờ sáng, mười sáu giờ và hai mươi giờ.", "Mỗi bản tin tóm tắt xu hướng kinh tế và công nghệ mới nhất bằng tiếng Việt.", "Thế giới chưa kịp dịch sang tiếng Anh, bạn đã nắm trọn thông tin.", "Chủ động như vậy, bạn luôn đi trước một bước mà đầu óc vẫn thảnh thơi."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "bản tin chủ động ba mốc giờ", "quote": "Chủ động kiến tạo lợi thế thông tin để luôn đi trước một bước.", "caption": "Chiếc đồng hồ bỏ túi cổ kính nằm ở trung tâm, nối với các vệ tinh phát sóng xung quanh. Hình gợi một hệ thống tự quét tin toàn cầu theo giờ hẹn sẵn.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Thay vì **cuộn màn hình mỏi mệt**, hãy thiết lập AI **tự quét và tổng hợp dữ liệu toàn cầu** ngay trong lúc bạn đang ngủ."}, {"lead": "Điểm cốt lõi:", "text": "Ba bản tin đều đặn mỗi ngày lúc **5:00, 16:00 và 20:00**, tóm tắt **xu hướng kinh tế và công nghệ mới nhất** thành vài ý gọn gàng, dễ nắm."}, {"lead": "Điều cần nhớ:", "text": "Lợi thế nằm ở tốc độ và ngôn ngữ: thế giới chưa kịp dịch sang tiếng Anh, bạn đã nắm trọn thông tin **bằng tiếng Việt** và đi trước một bước."}], "cards": [{"back": "Để AI quét và tóm tắt sẵn, mình chỉ đọc bản tin gọn vào ba mốc giờ cố định.", "front": "Sáng mở mắt là cuộn tin hàng giờ, đọc nhiều mà nhớ chẳng bao nhiêu, đầu óc thêm mỏi.", "title": "Thôi cuộn màn hình"}, {"back": "Giữ nhịp 5:00, 16:00 và 20:00, thông tin đến đều đặn mà không chiếm cả ngày.", "front": "Cập nhật tin tức tùy hứng, hôm thì ngập trong tin, hôm thì chẳng biết gì mới.", "title": "Ba mốc giờ đều đặn"}, {"back": "Nhận bản tin tiếng Việt từ nguồn toàn cầu sớm, chủ động nắm lợi thế thông tin.", "front": "Chờ tin dịch sang tiếng Việt rồi mới biết, lúc ấy cơ hội đã qua tay người khác.", "title": "Đi trước một bước"}]}, {"n": 22, "title": "Triết Lý Ra Lệnh Tự Làm Đi", "subtitle": "Định hướng kết quả, giao phó hành động — đừng tư duy thay AI, hãy ra lệnh: Tự làm đi!", "sentences": ["Triết lý ra lệnh: Tự làm đi.", "Sai lầm thường gặp là cố tư duy thay AI, chỉ tay năm ngón từng bước kỹ thuật.", "Làm vậy, bạn tự biến mình thành người làm thuê cho AI, càng làm càng quá tải.", "Cách đúng nhẹ nhàng hơn nhiều: định hướng kết quả cuối cùng thật rõ ràng, rồi giao phó bằng một lệnh ngắn gọn, tự làm đi.", "Bạn chỉ tập trung vào mục tiêu, như ra một video chạm cảm xúc hay viết một bài chuẩn.", "Phần rào cản kỹ thuật, cứ để AI tự mò mẫm giải quyết.", "Đừng tự giới hạn mình bởi tư duy cố định."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "định hướng kết quả, giao phó hành động", "quote": "Định hướng kết quả, giao phó hành động: Tự làm đi!", "caption": "Sơ đồ hai con đường: một đường ngoằn ngoèo bế tắc, một đường thẳng bắn trúng đích. Hai cách ra lệnh cho AI cho ra hai kết quả rất khác nhau.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Sai lầm phổ biến là **cố tư duy thay AI**, chỉ tay năm ngón từng bước kỹ thuật. Cách làm ấy biến bạn thành **người làm thuê cho AI** và nhanh chóng quá tải."}, {"lead": "Điểm cốt lõi:", "text": "Tư duy đúng gói trong một câu: **định hướng kết quả, giao phó hành động**. Nêu rõ kết quả cuối cùng rồi ra lệnh gọn: **“Tự làm đi!”**"}, {"lead": "Điều cần nhớ:", "text": "Bạn chỉ tập trung vào mục tiêu, như **ra video chạm cảm xúc** hay **viết bài chuẩn**. Rào cản kỹ thuật để AI tự mò mẫm giải quyết, đừng tự giới hạn mình bởi tư duy cố định."}], "cards": [{"back": "Nói rõ kết quả mong muốn rồi giao phó, để AI tự tìm đường đi tới đích.", "front": "Ngồi chỉ từng thao tác kỹ thuật, AI làm một bước mình kiểm tra một bước, mệt cả hai.", "title": "Đừng làm thuê cho AI"}, {"back": "Định hướng kết quả cuối cùng thật rõ ràng trước khi giao việc cho AI.", "front": "Ra lệnh mơ hồ, làm tới đâu hay tới đó, kết quả ra sao cũng đành chấp nhận.", "title": "Kết quả nói trước"}, {"back": "Chỉ tập trung vào mục tiêu, phần kỹ thuật để AI tự mò mẫm giải quyết.", "front": "Sa đà vào rào cản kỹ thuật, quên mất mình đang làm việc này để làm gì.", "title": "Giữ mắt ở mục tiêu"}]}, {"n": 23, "title": "Nghệ Thuật Từ Chối Bằng AI", "subtitle": "Nhờ AI soạn lời từ chối ấm áp, giữ trọn tình thân mà vẫn bảo vệ quỹ thời gian của bạn.", "sentences": ["Nghệ thuật từ chối bằng AI.", "Dịp cuối năm, lời nhờ vả vượt quá sức mình đến dồn dập.", "Cả nể nhận hết, bạn sẽ kiệt sức, mà việc của mình cũng dang dở.", "Từ chối khéo là cách giữ sức để đi đường dài.", "Hãy nhờ AI soạn giúp bằng câu lệnh prôm này: Viết giúp tôi vài dòng tin nhắn ấm áp, chân tình để từ chối yêu cầu này, vì tôi đang tập trung hoàn thành mục tiêu của mình.", "Câu chữ dịu dàng, giữ trọn uy tín và tình thân.", "Bạn bảo vệ được quỹ thời gian, mà vẫn gieo mầm ái ngữ với người đối diện."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "từ chối ấm áp, giữ quỹ thời gian", "quote": "Bảo vệ quỹ thời gian của bạn trong khi vẫn gieo mầm ái ngữ.", "caption": "Cuộn giấy ghi công thức lệnh nằm cạnh chiếc lá chắn ánh sáng bảo vệ. Lời từ chối khéo vừa là tấm khiên giữ thời gian, vừa giữ trọn tình thân.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Dịp cuối năm đầy ắp **lời nhờ vả vượt quá sức mình**. Cả nể nhận hết sẽ gây kiệt sức, việc của mình cũng dang dở theo."}, {"lead": "Điểm cốt lõi:", "text": "Giải pháp là nhờ AI soạn lời từ chối theo công thức: **“Viết giúp tôi vài dòng tin nhắn ấm áp, chân tình để từ chối [yêu cầu] vì tôi đang tập trung để hoàn thành [mục tiêu].”**"}, {"lead": "Điều cần nhớ:", "text": "Câu chữ dịu dàng giúp **giữ trọn uy tín và tình thân**, đồng thời **bảo vệ quỹ thời gian** của bạn. Từ chối một việc, bạn vẫn gieo được mầm ái ngữ."}], "cards": [{"back": "Nhận diện lời nhờ vượt quá sức, dám từ chối để giữ sức cho mục tiêu của mình.", "front": "Ai nhờ gì cũng gật đầu, cuối năm kiệt sức mà việc nhà mình vẫn chưa xong.", "title": "Cả nể cuối năm"}, {"back": "Dùng công thức lệnh nhờ AI soạn vài dòng ấm áp, chân tình, mình chỉ việc gửi.", "front": "Ngồi gõ rồi xóa mãi một tin nhắn từ chối, sợ nói thẳng thì mất lòng người ta.", "title": "Nhờ AI soạn lời"}, {"back": "Từ chối dịu dàng giữ trọn tình thân và bảo vệ quỹ thời gian, cả hai đều được chăm.", "front": "Nghĩ từ chối là ích kỷ, thà mệt mình còn hơn để người khác buồn.", "title": "Giữ tình, giữ thời gian"}]}, {"n": 24, "title": "Đứng Trên Vai Người Khổng Lồ", "subtitle": "AI là kết tinh trí tuệ nhân loại — mượn sức trợ thủ ấy để rút ngắn hàng chục năm kinh nghiệm.", "sentences": ["Đứng trên vai người khổng lồ.", "Ở tuổi trung niên, không ai còn nhiều thời gian để dò dẫm từ con số không, hay thử rồi sai cho tốn sức.", "Mỗi năm tháng đều quý, nên cách đi phải khôn ngoan hơn.", "Rào cản thật ra không nằm ở kỹ thuật, mà nằm ở tư duy giới hạn của chính mình.", "Ây ai là kết tinh trí tuệ của toàn nhân loại, gom góp kinh nghiệm của bao thế hệ.", "Mượn sức người trợ thủ ấy, bạn đi thẳng vào bản chất, rút ngắn hàng chục năm kinh nghiệm và bớt đi những lần trả giá đắt đỏ."], "section": "Chặng 4 — Đôi Cánh AI", "milestone": "mượn sức trí tuệ nhân loại", "quote": "AI chính là kết tinh trí tuệ của toàn nhân loại. Đứng trên vai AI để rút ngắn hàng chục năm kinh nghiệm và bớt đi sự trả giá đắt đỏ.", "caption": "Bóng người nhỏ bé đứng trên vai bức tượng người khổng lồ bằng đá, hào quang phát sáng quanh tượng. Hình gợi tầm nhìn xa khi biết mượn sức trí tuệ đi trước.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Ở tuổi trung niên, thời gian quý hơn vàng: **không ai có thời gian dò dẫm từ con số 0** hay thử-sai tốn sức mãi được."}, {"lead": "Điểm cốt lõi:", "text": "Rào cản thật sự nằm ở **tư duy giới hạn**. Chọn triết lý sống bền vững và **mượn sức trợ thủ AI** để đi thẳng vào bản chất của việc."}, {"lead": "Điều cần nhớ:", "text": "AI là **kết tinh trí tuệ của toàn nhân loại**. Đứng trên vai người khổng lồ ấy, bạn **rút ngắn hàng chục năm kinh nghiệm** và bớt đi những lần trả giá đắt đỏ."}], "cards": [{"back": "Mượn kinh nghiệm đã kết tinh trong AI, bắt đầu từ vai người khổng lồ.", "front": "Việc gì cũng tự mày mò từ con số 0, thử rồi sai, tốn sức mà chậm tiến.", "title": "Thôi dò dẫm từ đầu"}, {"back": "Nhận ra rào cản nằm ở tư duy giới hạn, gỡ nó xuống rồi học từng bước nhỏ.", "front": "Tự nhủ mình già rồi, công nghệ là chuyện của người trẻ, thôi đừng đụng vào.", "title": "Gỡ rào cản tư duy"}, {"back": "Nhờ trợ thủ AI xử lý phần kỹ thuật, mình đi thẳng vào bản chất và mục tiêu.", "front": "Loay hoay ở phần vỏ kỹ thuật, mãi chưa chạm được việc chính cần làm.", "title": "Đi thẳng vào bản chất"}]}, {"n": 25, "title": "Chuẩn Bị Cho Sự Thành Công", "subtitle": "Thần chú checklist CHÌA – TAY – BÓP – CHỨNG – KÍNH trước khi bước ra khỏi cửa.", "sentences": ["Chuẩn bị cho sự thành công.", "Mọi thành công đều đến từ sự chuẩn bị chu đáo trước khi bước ra khỏi cửa, vì một buổi sáng vội vàng dễ quên thứ quan trọng nhất.", "Thầy gói việc chuẩn bị vào một câu thần chú ngắn: chìa, tay, bóp, chứng, kính, đọc lên là nhớ đủ năm món.", "Chìa là chìa khóa xe, kiểm tra năng lượng như pin hay xăng.", "Tay là điện thoại di động.", "Bóp là ví tiền và tài chính.", "Chứng là căn cước cùng giấy tờ quan trọng.", "Kính là kính mắt, và là lăng kính tâm trí tích cực để nhìn đời.", "Năm món nhỏ, giữ cho một ngày lớn đi êm."], "section": "Chặng 5 — Kiến Tạo Cuộc Sống Và Tương Lai", "milestone": "thần chú checklist năm món", "quote": "Mọi thành công đều đến từ sự chuẩn bị chu đáo trước khi bước ra khỏi cửa.", "caption": "Rương kho báu gỗ mở giữa khu rừng huyền bí, luồng sáng nâng năm vật dụng lên không trung: chìa khóa xe, điện thoại, ví tiền, giấy tờ và kính mắt.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Thành công bắt đầu từ phút chuẩn bị trước khi ra khỏi cửa. Câu thần chú **CHÌA – TAY – BÓP – CHỨNG – KÍNH** giúp bạn rà soát đủ năm món trong vài giây."}, {"lead": "Điểm cốt lõi:", "text": "**CHÌA** là chìa khóa xe và kiểm tra năng lượng pin, xăng; **TAY** là điện thoại; **BÓP** là ví tiền, tài chính; **CHỨNG** là căn cước, giấy tờ quan trọng; **KÍNH** là kính mắt cùng lăng kính tâm trí tích cực để nhìn đời."}, {"lead": "Điều cần nhớ:", "text": "Đọc thầm **năm chữ** mỗi sáng trước khi khóa cửa. **Năm món nhỏ** được kiểm đủ sẽ tránh cho bạn những vòng quay lại tốn thời gian và giữ tâm thế bình tĩnh cả ngày."}], "cards": [{"back": "Đứng lại vài giây, đọc CHÌA – TAY – BÓP – CHỨNG – KÍNH rồi mới bước đi.", "front": "Vội vàng lao ra khỏi nhà, tới nơi mới phát hiện quên giấy tờ hoặc ví tiền.", "title": "Đọc thần chú trước cửa"}, {"back": "Gắn việc kiểm tra năng lượng vào chữ CHÌA, xem nhanh trước mỗi chuyến đi.", "front": "Chỉ cầm chìa khóa, không để ý pin hay xăng cho tới khi xe dừng giữa đường.", "title": "Kiểm năng lượng xe"}, {"back": "Nhớ chữ KÍNH còn là lăng kính tâm trí tích cực, chọn góc nhìn sáng rõ cho ngày mới.", "front": "Mang đủ đồ đạc nhưng mang theo cả tâm trạng nặng nề, nhìn đâu cũng thấy khó khăn.", "title": "Đeo lăng kính tích cực"}]}, {"n": 26, "title": "3 Năm Sinh Tồn Của Kinh Tế", "subtitle": "10 tỷ đô vào AI chỉ cần 2.000 nhân sự — chuyển đổi số là con đường sinh tồn bắt buộc.", "sentences": ["Ba năm sinh tồn của kinh tế.", "Áp lực từ nợ xấu hộ gia đình và làn sóng sa thải nhân sự sau tuổi ba mươi lăm tại các nền kinh tế lớn sẽ tràn sang khu vực.", "Đây là tấm gương soi vĩ mô để chúng ta chuẩn bị sớm, thay vì chờ sóng tới mới lo.", "Dòng vốn dịch chuyển: mười tỷ đô đầu tư vào AI chỉ cần hai nghìn nhân sự, bất động sản cần năm mươi nghìn người.", "Kỷ nguyên sức người giá rẻ đã kết thúc.", "Cạnh tranh và áp lực phá sản tăng cao, nên chuyển đổi số cùng ứng dụng AI là con đường sinh tồn bắt buộc."], "section": "Chặng 5 — Kiến Tạo Cuộc Sống Và Tương Lai", "milestone": "ba năm sinh tồn kinh tế", "quote": "Kỷ nguyên dựa vào sức người giá rẻ đã kết thúc. Chuyển đổi số và ứng dụng AI là con đường sinh tồn bắt buộc.", "caption": "Mũi tên đỏ đâm xuống hòa cùng sóng nước cuộn trào rồi biến thành mũi tên xanh bứt phá đi lên, gợi giai đoạn khó khăn và lối thoát bằng chuyển đổi.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Tấm gương soi vĩ mô cho thấy áp lực **nợ xấu hộ gia đình** và **sa thải nhân sự sau tuổi 35** ở các nền kinh tế lớn sẽ tràn sang khu vực. Chuẩn bị sớm là cách giữ thế chủ động."}, {"lead": "Điểm cốt lõi:", "text": "Dòng vốn dịch chuyển rất rõ: **10 tỷ đô** đầu tư vào AI chỉ cần **2.000 nhân sự**, trong khi bất động sản cần **50.000 người**. Kỷ nguyên dựa vào sức người giá rẻ đã kết thúc."}, {"lead": "Điều cần nhớ:", "text": "Cạnh tranh, hàng hóa giá rẻ và áp lực phá sản sẽ tăng cao. **Chuyển đổi số và ứng dụng AI** trở thành con đường sinh tồn bắt buộc cho cá nhân và doanh nghiệp."}], "cards": [{"back": "Theo dõi nợ xấu, sa thải sau tuổi 35 và dòng vốn để chuẩn bị trước khi sóng tràn tới.", "front": "Chỉ nhìn việc trước mắt, cho rằng biến động kinh tế thế giới không liên quan tới mình.", "title": "Nhìn gương vĩ mô"}, {"back": "Nhớ con số 10 tỷ đô vào AI cần 2.000 nhân sự, còn bất động sản cần 50.000 người, để thấy luật chơi đã đổi.", "front": "Tin rằng cứ đông người, giá rẻ là thắng, như cách làm của nhiều năm trước.", "title": "Đọc dòng vốn mới"}, {"back": "Bắt đầu chuyển đổi số và ứng dụng AI ngay, vì đó là con đường sinh tồn bắt buộc.", "front": "Chờ thị trường dễ thở trở lại rồi mới tính chuyện học công nghệ.", "title": "Chuyển đổi để sinh tồn"}]}, {"n": 27, "title": "Chiến Lược Sinh Tồn Khác Biệt", "subtitle": "Bốn chiến lược vượt qua ngột ngạt kinh tế 2025–2027: khác biệt, đa dạng, giữ dòng tiền, đầu tư con người.", "sentences": ["Chiến lược sinh tồn khác biệt.", "Để vượt qua ngột ngạt kinh tế hai nghìn hai mươi lăm đến hai nghìn hai mươi bảy, Thầy chỉ ra bốn chiến lược.", "Thứ nhất, không đấu giá rẻ, hãy tập trung vào trải nghiệm khách hàng và dịch vụ chăm sóc khác biệt, nơi giá trị được ghi nhận.", "Thứ hai, đa dạng hóa với ít nhất hai nguồn cung và hai thị trường tiêu thụ để tránh gãy chuỗi.", "Thứ ba, giữ dòng tiền và chăm sóc khách cũ, những người đã đồng hành.", "Thứ tư, đầu tư con người: giữ chặt nhân sự cốt lõi đa năng, ứng dụng công nghệ, thay vì mở rộng mặt bằng."], "section": "Chặng 5 — Kiến Tạo Cuộc Sống Và Tương Lai", "milestone": "bốn chiến lược khác biệt", "quote": "Vượt qua ngột ngạt kinh tế 2025–2027 bằng trải nghiệm khác biệt, đa dạng hóa, giữ dòng tiền và đầu tư con người.", "caption": "La bàn mang viên kim cương ở tâm, chia thành bốn ô chiến lược xung quanh, gợi hướng đi rõ ràng giữa giai đoạn kinh tế ngột ngạt.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Giai đoạn **2025–2027** đòi hỏi chiến lược sinh tồn khác biệt. Chiến lược đầu tiên: **không đấu giá rẻ**, tập trung vào trải nghiệm khách hàng và dịch vụ chăm sóc khác biệt."}, {"lead": "Điểm cốt lõi:", "text": "Chiến lược thứ hai là **đa dạng hóa** với ít nhất **2 nguồn cung** và **2 thị trường tiêu thụ** để tránh gãy chuỗi. Thứ ba: **giữ dòng tiền và khách cũ**, chăm sóc sâu sắc người đã đồng hành."}, {"lead": "Điều cần nhớ:", "text": "Thứ tư, **đầu tư con người**: thay vì mở rộng mặt bằng, giữ chặt nhân sự cốt lõi đa năng và ứng dụng công nghệ. Người giỏi ở lại, doanh nghiệp mới đi qua bão."}], "cards": [{"back": "Tập trung vào trải nghiệm và dịch vụ chăm sóc khác biệt để khách ở lại vì giá trị thật.", "front": "Giảm giá liên tục để giành khách, lợi nhuận mỏng dần mà khách vẫn rời đi.", "title": "Không đấu giá rẻ"}, {"back": "Chuẩn bị ít nhất 2 nguồn cung và 2 thị trường tiêu thụ để tránh gãy chuỗi.", "front": "Phụ thuộc vào một nguồn cung và một thị trường, một chỗ gãy là cả chuỗi đứng lại.", "title": "Hai nguồn, hai thị trường"}, {"back": "Giữ dòng tiền, chăm sóc sâu khách cũ và giữ chặt nhân sự cốt lõi đa năng cùng công nghệ.", "front": "Mở rộng mặt bằng thật nhanh, trong khi khách cũ bị bỏ quên và nhân sự cốt lõi lần lượt ra đi.", "title": "Giữ người, giữ khách cũ"}]}, {"n": 28, "title": "Sức Mạnh Của 9 Chuyên Cơ", "subtitle": "Một học viên chia sẻ một câu lệnh thực chiến, cả trăm đồng đội cùng cất cánh.", "sentences": ["Sức mạnh của chín chuyên cơ.", "Không ai có thể một mình vượt qua cơn bão vĩ mô sắp tới, dù giỏi đến đâu.", "Chín chiếc máy bay phát sáng đậu trên những đám mây nhiều màu, nối thành một mạng lưới, nhắc chúng ta rằng sức mạnh thật nằm ở sự kết nối.", "Sức mạnh cộng đồng nằm ở sự hào phóng: một học viên chia sẻ một câu lệnh thực chiến, cả trăm đồng đội cùng cất cánh.", "Hãy mở rộng vòng tay kết nối những mối quan hệ ngủ đông, cùng nướng chiếc bánh tri thức để cả đại gia đình bay cao qua mọi biến động."], "section": "Chặng 5 — Kiến Tạo Cuộc Sống Và Tương Lai", "milestone": "chín chuyên cơ cùng cất cánh", "quote": "Không ai có thể một mình vượt qua cơn bão vĩ mô sắp tới. Một học viên chia sẻ một câu lệnh thực chiến, cả trăm đồng đội cùng cất cánh.", "caption": "Mạng lưới chín chiếc máy bay phát sáng đậu trên những đám mây nhiều màu, từ Chuyên Cơ 01 đến Chuyên Cơ 09, nối nhau thành một đội hình.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "Không ai một mình vượt qua được cơn bão vĩ mô sắp tới. Hình ảnh **9 chuyên cơ** nhắc rằng sức mạnh nằm ở mạng lưới, ở những người cùng bay một hướng."}, {"lead": "Điểm cốt lõi:", "text": "Sức mạnh cộng đồng nằm ở **sự hào phóng**: một học viên chia sẻ **một câu lệnh thực chiến**, cả trăm đồng đội cùng cất cánh. Chia sẻ nhỏ, sức lan tỏa lớn."}, {"lead": "Điều cần nhớ:", "text": "Hãy **kết nối lại những mối quan hệ ngủ đông** và cùng nướng chiếc bánh tri thức, để cả đại gia đình bay cao qua mọi biến động."}], "cards": [{"back": "Chia sẻ một câu lệnh thực chiến, để cả trăm đồng đội cùng cất cánh với mình.", "front": "Giữ riêng kinh nghiệm và câu lệnh hay, sợ chia sẻ ra là mất lợi thế của mình.", "title": "Chia sẻ câu lệnh thật"}, {"back": "Mở rộng vòng tay kết nối những mối quan hệ ngủ đông, mỗi kết nối là thêm một chuyên cơ.", "front": "Chỉ quanh quẩn với vài mối quan hệ quen thuộc, bỏ quên những người bạn lâu ngày chưa liên lạc.", "title": "Đánh thức quan hệ ngủ đông"}, {"back": "Cùng nướng chiếc bánh tri thức, chia sẻ đều đặn để cả đại gia đình bay qua biến động.", "front": "Ai học được gì giữ nấy, cộng đồng rời rạc nên gặp bão là mỗi người một ngả.", "title": "Nướng bánh tri thức chung"}]}, {"n": 29, "title": "Gốc Rễ Bình An Đôi Cánh XAI", "subtitle": "Rễ bình an cắm sâu, cánh công nghệ dang rộng — cộng đồng chung lòng, non cao hóa đường bằng.", "sentences": ["Gốc rễ bình an, đôi cánh ích AI.", "Khi gốc rễ bình an cắm sâu vào lòng đất, không giông bão nào làm ngã gục được tâm trí.", "Cây cổ thụ rễ sâu, tán rộng, lại mang đôi cánh ánh sáng, là hình ảnh của một người vừa vững bên trong, vừa bay được xa.", "Khi đôi cánh công nghệ dang rộng, một người bước đi e núi ngại sông, nhưng cả cộng đồng chung lòng thì non cao cũng hóa đường bằng.", "Hãy kết hợp trái tim nhân hậu, lòng biết ơn sâu sắc cùng sức mạnh của trí tuệ nhân tạo để phụng sự cuộc đời mỗi ngày."], "section": "Chặng 5 — Kiến Tạo Cuộc Sống Và Tương Lai", "milestone": "gốc bình an, cánh XAI", "quote": "Khi gốc rễ bình an cắm sâu vào lòng đất, không giông bão nào làm ngã gục được tâm trí.", "caption": "Cây cổ thụ lớn rễ cắm sâu xuống đất, tán cây tỏa ra đôi cánh thiên thần ánh sáng lung linh, gợi nội lực vững vàng nâng đôi cánh công nghệ.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Gốc rễ bình an** cắm sâu thì giông bão không làm ngã gục tâm trí. Nội lực vững là phần đất giữ cây đứng thẳng trước mọi biến động."}, {"lead": "Điểm cốt lõi:", "text": "Khi **đôi cánh XAI** dang rộng, một người bước đi e núi ngại sông, nhưng cả cộng đồng chung lòng thì **non cao cũng hóa đường bằng**."}, {"lead": "Điều cần nhớ:", "text": "Kết hợp **trái tim nhân hậu, lòng biết ơn sâu sắc** cùng sức mạnh của trí tuệ nhân tạo để phụng sự cuộc đời. Công nghệ bay xa nhờ trái tim dẫn đường."}], "cards": [{"back": "Chăm gốc rễ bình an mỗi ngày, để tâm trí đứng vững giữa giông bão.", "front": "Chạy theo công nghệ thật nhanh trong khi tâm trí rối bời, dễ ngã gục trước mỗi biến động.", "title": "Cắm sâu gốc bình an"}, {"back": "Tựa vào cộng đồng chung lòng, non cao cũng hóa thành đường bằng để cùng đi.", "front": "Một mình gánh mọi việc, thấy núi cao sông sâu ở khắp nơi.", "title": "Chung lòng hóa đường bằng"}, {"back": "Kết hợp lòng nhân hậu và biết ơn với sức mạnh AI để phụng sự cuộc đời.", "front": "Dùng AI chỉ để nhanh hơn, nhiều hơn, quên mất người mình đang phục vụ.", "title": "Trái tim dẫn đôi cánh"}]}, {"n": 30, "title": "Cam Kết Hành Trình 2027", "subtitle": "Thân khỏe, Tâm an, Trí sáng, Thịnh vượng vững bền — đừng chờ bão tan mới học xây nhà.", "sentences": ["Cam kết hành trình hai nghìn hai mươi bảy.", "Đừng chờ bão tan mới bắt đầu học cách xây nhà.", "Sự chuẩn bị hôm nay là chiếc phao cứu sinh, đồng thời là bệ phóng cho tương lai.", "Con đường nhỏ tràn ngập ánh nắng dẫn qua khu rừng xanh, chờ những bước chân bắt đầu ngay từ bây giờ.", "Chúng ta cùng kiến tạo một năm hai nghìn hai mươi bảy với thân khỏe, tâm an, trí sáng và thịnh vượng vững bền.", "Mọi lý thuyết đều là màu xám, chỉ có cây đời mãi mãi xanh tươi.", "Đừng chờ thêm nữa, hãy tự làm đi, bắt đầu bằng một việc nhỏ hôm nay."], "section": "Chặng 5 — Kiến Tạo Cuộc Sống Và Tương Lai", "milestone": "cam kết năm 2027", "quote": "Đừng chờ bão tan mới bắt đầu học cách xây nhà. Mọi lý thuyết đều là màu xám, chỉ có cây đời mãi mãi xanh tươi. Hãy tự làm đi!", "caption": "Con đường nhỏ tràn ngập ánh nắng dẫn qua khu rừng xanh tươi mát, khép lại hành trình bằng một lối đi sáng rõ phía trước.", "blocks": [{"lead": "Thông điệp mở màn:", "text": "**Đừng chờ bão tan** mới bắt đầu học cách xây nhà. Sự chuẩn bị hôm nay là **chiếc phao cứu sinh** và cũng là **bệ phóng** cho tương lai."}, {"lead": "Điểm cốt lõi:", "text": "Cam kết cho năm **2027** gói trong bốn điều: **Thân khỏe, Tâm an, Trí sáng, Thịnh vượng vững bền**. Bốn điều này nâng đỡ lẫn nhau suốt hành trình."}, {"lead": "Điều cần nhớ:", "text": "Mọi lý thuyết đều là màu xám, chỉ có **cây đời mãi mãi xanh tươi**. Khép lại cuốn sách bằng một hành động thật: **hãy tự làm đi**, bắt đầu ngay hôm nay."}], "cards": [{"back": "Chuẩn bị ngay hôm nay, vì chuẩn bị là phao cứu sinh và bệ phóng cho ngày mai.", "front": "Chờ mọi thứ yên ổn, điều kiện đủ đầy rồi mới bắt đầu chuẩn bị cho tương lai.", "title": "Xây nhà trước bão tan"}, {"back": "Giữ đủ bốn điều: Thân khỏe, Tâm an, Trí sáng, Thịnh vượng vững bền.", "front": "Chỉ đặt mục tiêu tiền bạc, bỏ quên sức khỏe, tâm an và trí sáng.", "title": "Bốn cam kết 2027"}, {"back": "Chọn một việc nhỏ làm ngay hôm nay, để cây đời xanh tươi bằng hành động thật.", "front": "Đọc xong, gật đầu tâm đắc rồi để cuốn sách nằm yên trên kệ.", "title": "Tự làm đi"}]}];
+const MEDIA = {"img1": "media/img/p01.jpg.b64", "a1_female": "media/audio/s01_female-v1.mp3.b64", "a1_male": "media/audio/s01_male-v1.mp3.b64", "img2": "media/img/p02.jpg.b64", "a2_female": "media/audio/s02_female-v1.mp3.b64", "a2_male": "media/audio/s02_male-v1.mp3.b64", "img3": "media/img/p03.jpg.b64", "a3_female": "media/audio/s03_female-v1.mp3.b64", "a3_male": "media/audio/s03_male-v1.mp3.b64", "img4": "media/img/p04.jpg.b64", "a4_female": "media/audio/s04_female-v1.mp3.b64", "a4_male": "media/audio/s04_male-v1.mp3.b64", "img5": "media/img/p05.jpg.b64", "a5_female": "media/audio/s05_female-v1.mp3.b64", "a5_male": "media/audio/s05_male-v1.mp3.b64", "img6": "media/img/p06.jpg.b64", "a6_female": "media/audio/s06_female-v1.mp3.b64", "a6_male": "media/audio/s06_male-v1.mp3.b64", "img7": "media/img/p07.jpg.b64", "a7_female": "media/audio/s07_female-v1.mp3.b64", "a7_male": "media/audio/s07_male-v1.mp3.b64", "img8": "media/img/p08.jpg.b64", "a8_female": "media/audio/s08_female-v1.mp3.b64", "a8_male": "media/audio/s08_male-v1.mp3.b64", "img9": "media/img/p09.jpg.b64", "a9_female": "media/audio/s09_female-v1.mp3.b64", "a9_male": "media/audio/s09_male-v1.mp3.b64", "img10": "media/img/p10.jpg.b64", "a10_female": "media/audio/s10_female-v1.mp3.b64", "a10_male": "media/audio/s10_male-v1.mp3.b64", "img11": "media/img/p11.jpg.b64", "a11_female": "media/audio/s11_female-v1.mp3.b64", "a11_male": "media/audio/s11_male-v1.mp3.b64", "img12": "media/img/p12.jpg.b64", "a12_female": "media/audio/s12_female-v1.mp3.b64", "a12_male": "media/audio/s12_male-v1.mp3.b64", "img13": "media/img/p13.jpg.b64", "a13_female": "media/audio/s13_female-v1.mp3.b64", "a13_male": "media/audio/s13_male-v1.mp3.b64", "img14": "media/img/p14.jpg.b64", "a14_female": "media/audio/s14_female-v1.mp3.b64", "a14_male": "media/audio/s14_male-v1.mp3.b64", "img15": "media/img/p15.jpg.b64", "a15_female": "media/audio/s15_female-v1.mp3.b64", "a15_male": "media/audio/s15_male-v1.mp3.b64", "img16": "media/img/p16.jpg.b64", "a16_female": "media/audio/s16_female-v1.mp3.b64", "a16_male": "media/audio/s16_male-v1.mp3.b64", "img17": "media/img/p17.jpg.b64", "a17_female": "media/audio/s17_female-v1.mp3.b64", "a17_male": "media/audio/s17_male-v1.mp3.b64", "img18": "media/img/p18.jpg.b64", "a18_female": "media/audio/s18_female-v1.mp3.b64", "a18_male": "media/audio/s18_male-v1.mp3.b64", "img19": "media/img/p19.jpg.b64", "a19_female": "media/audio/s19_female-v1.mp3.b64", "a19_male": "media/audio/s19_male-v1.mp3.b64", "img20": "media/img/p20.jpg.b64", "a20_female": "media/audio/s20_female-v1.mp3.b64", "a20_male": "media/audio/s20_male-v1.mp3.b64", "img21": "media/img/p21.jpg.b64", "a21_female": "media/audio/s21_female-v1.mp3.b64", "a21_male": "media/audio/s21_male-v1.mp3.b64", "img22": "media/img/p22.jpg.b64", "a22_female": "media/audio/s22_female-v1.mp3.b64", "a22_male": "media/audio/s22_male-v1.mp3.b64", "img23": "media/img/p23.jpg.b64", "a23_female": "media/audio/s23_female-v1.mp3.b64", "a23_male": "media/audio/s23_male-v1.mp3.b64", "img24": "media/img/p24.jpg.b64", "a24_female": "media/audio/s24_female-v1.mp3.b64", "a24_male": "media/audio/s24_male-v1.mp3.b64", "img25": "media/img/p25.jpg.b64", "a25_female": "media/audio/s25_female-v1.mp3.b64", "a25_male": "media/audio/s25_male-v1.mp3.b64", "img26": "media/img/p26.jpg.b64", "a26_female": "media/audio/s26_female-v1.mp3.b64", "a26_male": "media/audio/s26_male-v1.mp3.b64", "img27": "media/img/p27.jpg.b64", "a27_female": "media/audio/s27_female-v1.mp3.b64", "a27_male": "media/audio/s27_male-v1.mp3.b64", "img28": "media/img/p28.jpg.b64", "a28_female": "media/audio/s28_female-v1.mp3.b64", "a28_male": "media/audio/s28_male-v1.mp3.b64", "img29": "media/img/p29.jpg.b64", "a29_female": "media/audio/s29_female-v1.mp3.b64", "a29_male": "media/audio/s29_male-v1.mp3.b64", "img30": "media/img/p30.jpg.b64", "a30_female": "media/audio/s30_female-v1.mp3.b64", "a30_male": "media/audio/s30_male-v1.mp3.b64", "vid1": ["media/video/p01-loop-48s.mp4.b64.1", "media/video/p01-loop-48s.mp4.b64.2", "media/video/p01-loop-48s.mp4.b64.3", "media/video/p01-loop-48s.mp4.b64.4"], "vid3": ["media/video/p03-loop-48s.mp4.b64.1", "media/video/p03-loop-48s.mp4.b64.2", "media/video/p03-loop-48s.mp4.b64.3", "media/video/p03-loop-48s.mp4.b64.4"], "vid7": ["media/video/p07-loop-48s.mp4.b64.1", "media/video/p07-loop-48s.mp4.b64.2", "media/video/p07-loop-48s.mp4.b64.3", "media/video/p07-loop-48s.mp4.b64.4"], "vid12": ["media/video/p12-loop-48s.mp4.b64.1", "media/video/p12-loop-48s.mp4.b64.2", "media/video/p12-loop-48s.mp4.b64.3", "media/video/p12-loop-48s.mp4.b64.4"], "vid15": ["media/video/p15-loop-48s.mp4.b64.1", "media/video/p15-loop-48s.mp4.b64.2", "media/video/p15-loop-48s.mp4.b64.3", "media/video/p15-loop-48s.mp4.b64.4"], "vid17": ["media/video/p17-loop-48s.mp4.b64.1", "media/video/p17-loop-48s.mp4.b64.2", "media/video/p17-loop-48s.mp4.b64.3", "media/video/p17-loop-48s.mp4.b64.4"], "vid21": ["media/video/p21-loop-48s.mp4.b64.1", "media/video/p21-loop-48s.mp4.b64.2", "media/video/p21-loop-48s.mp4.b64.3", "media/video/p21-loop-48s.mp4.b64.4"], "vid24": ["media/video/p24-loop-48s.mp4.b64.1", "media/video/p24-loop-48s.mp4.b64.2", "media/video/p24-loop-48s.mp4.b64.3", "media/video/p24-loop-48s.mp4.b64.4"], "vid28": ["media/video/p28-loop-48s.mp4.b64.1", "media/video/p28-loop-48s.mp4.b64.2", "media/video/p28-loop-48s.mp4.b64.3", "media/video/p28-loop-48s.mp4.b64.4"], "vid30": ["media/video/p30-loop-48s.mp4.b64.1", "media/video/p30-loop-48s.mp4.b64.2", "media/video/p30-loop-48s.mp4.b64.3", "media/video/p30-loop-48s.mp4.b64.4"], "water": "media/water/water-loop.mp3.b64"};
+const AUDIO_DUR = {"1_female": 37.36, "1_male": 37.16, "2_female": 35.2, "2_male": 34.08, "3_female": 39.12, "3_male": 37.56, "4_female": 35.96, "4_male": 37.24, "5_female": 35.64, "5_male": 34.56, "6_female": 34.96, "6_male": 33.16, "7_female": 37.08, "7_male": 38.4, "8_female": 28.96, "8_male": 28.64, "9_female": 35.92, "9_male": 34.88, "10_female": 33.04, "10_male": 33.04, "11_female": 35.48, "11_male": 35.52, "12_female": 32.32, "12_male": 33.24, "13_female": 36.68, "13_male": 36.92, "14_female": 37.68, "14_male": 37.76, "15_female": 38.64, "15_male": 38.68, "16_female": 36.72, "16_male": 36.68, "17_female": 39.28, "17_male": 40.0, "18_female": 36.16, "18_male": 37.24, "19_female": 36.52, "19_male": 35.76, "20_female": 37.92, "20_male": 38.0, "21_female": 35.64, "21_male": 35.76, "22_female": 36.16, "22_male": 36.28, "23_female": 35.56, "23_male": 35.28, "24_female": 31.28, "24_male": 29.6, "25_female": 41.0, "25_male": 41.52, "26_female": 35.8, "26_male": 35.24, "27_female": 35.56, "27_male": 35.72, "28_female": 33.44, "28_male": 34.12, "29_female": 32.32, "29_male": 31.8, "30_female": 33.16, "30_male": 32.48};
+const MODE = "web";
+const VIDEO_PAGES = new Set([1,3,7,12,15,17,21,24,28,30]); // 10 trang hình động chị Ngân gửi 13/12/2026
+const TOTAL = PAGES.length;
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem('htkt2027_'+k); return v===null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('htkt2027_'+k,String(v)); }catch(e){} }
+};
+const state = {
+  page:1, narrating:false, auto:false, token:0,
+  voiceMode: LS.get('voice','alternate'),
+  speed: parseFloat(LS.get('speed_v1','0.95')),
+  waterOn: LS.get('water_on','1') !== '0',
+  waterVol: parseInt(LS.get('water_vol','40'),10),
+  autoRead: LS.get('auto_read','0') === '1',
+  fontPct: parseInt(LS.get('font_pct','100'),10),
+  theme: LS.get('theme','dark'),
+  cardStyle: LS.get('card_style','flip'),
+  fireMode: LS.get('fire_mode','auto'),
+  swapped: LS.get('swapped','0') === '1',
+  subOn: LS.get('sub_on','1') !== '0'
+};
+if(!['alternate','female','male'].includes(state.voiceMode)) state.voiceMode='alternate';
+if(!(state.speed>=0.5&&state.speed<=2)) state.speed=0.95;
+if(!(state.waterVol>=0&&state.waterVol<=100)) state.waterVol=40;
+if(!(state.fontPct>=70&&state.fontPct<=200)) state.fontPct=100;
+
+/* ---------- media -> Blob URL ---------- */
+const blobCache=new Map(), blobPending=new Map();
+function mimeOf(key){
+  if(key.startsWith('img')) return 'image/jpeg';
+  if(key.startsWith('vid')) return 'video/mp4';
+  return 'audio/mpeg';
+}
+function b64ToBlob(b64,mime){
+  const bin=atob(b64), bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+}
+function loadBlobURL(key){
+  if(blobCache.has(key)) return Promise.resolve(blobCache.get(key));
+  if(blobPending.has(key)) return blobPending.get(key);
+  const p=(async()=>{
+    let url;
+    if(MODE==='embedded'){
+      const d=MEDIA[key];
+      url=URL.createObjectURL(b64ToBlob(d.slice(d.indexOf(',')+1),mimeOf(key)));
+    }else{
+      const paths=Array.isArray(MEDIA[key])?MEDIA[key]:[MEDIA[key]];
+      let b64='';
+      for(const pth of paths){
+        const res=await fetch(pth);
+        if(!res.ok) throw new Error('fetch '+key+' '+res.status);
+        b64+=(await res.text()).trim();
+      }
+      url=URL.createObjectURL(b64ToBlob(b64,mimeOf(key)));
+    }
+    blobCache.set(key,url); blobPending.delete(key);
+    return url;
+  })();
+  blobPending.set(key,p);
+  p.catch(()=>blobPending.delete(key));
+  return p;
+}
+const imgKey=n=>'img'+n;
+const audioKey=(n,v)=>'a'+n+'_'+v;
+function voiceFor(n){
+  if(state.voiceMode==='female') return 'female';
+  if(state.voiceMode==='male') return 'male';
+  return n%2===1?'female':'male';
+}
+function prefetch(n){
+  if(n<1||n>TOTAL) return;
+  Promise.allSettled([loadBlobURL(imgKey(n)),loadBlobURL(audioKey(n,voiceFor(n)))])
+    .then(()=>{ if(n+1<=TOTAL){
+      loadBlobURL(imgKey(n+1)).catch(()=>{});
+      loadBlobURL(audioKey(n+1,voiceFor(n+1))).catch(()=>{});
+    }});
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function showToast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ---------- chữ ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>'); }
+function plain(s){ return String(s).replace(/\*\*/g,''); }
+function highlightSubtitle(text){
+  return esc(text).replace(/(Thân - Tâm - Trí|AI|Tình Thương|tử tế|phục hồi|bình an)/g,'<b>$1</b>');
+}
+const pad=n=>String(n).padStart(2,'0');
+function fmtTime(sec){
+  if(!isFinite(sec)||sec<0) sec=0;
+  return pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60));
+}
+
+/* ---------- hình / video ---------- */
+let imgRetry=0;
+function setPageImage(n){
+  const img=$('pageImg'); imgRetry=0;
+  const apply=url=>{
+    img.onerror=()=>{
+      if(state.page!==n) return;
+      if(imgRetry<3){ imgRetry++; setTimeout(()=>{ if(state.page===n) img.src=url; },600*imgRetry); }
+    };
+    img.onload=()=>{ if(state.page===n){ img.classList.add('show'); $('stageLoading').style.display='none'; } };
+    img.src=url;
+    if(img.complete&&img.naturalWidth>0){ img.classList.add('show'); $('stageLoading').style.display='none'; }
+  };
+  if(blobCache.has(imgKey(n))) apply(blobCache.get(imgKey(n)));
+  else{
+    img.classList.remove('show');
+    $('stageLoading').style.display='flex';
+    $('stageLoading').textContent='Đang tải tranh trang '+n+'…';
+    loadBlobURL(imgKey(n)).then(url=>{ if(state.page===n) apply(url); })
+      .catch(()=>{ if(state.page===n) $('stageLoading').textContent='Chưa tải được tranh trang '+n+'. Bạn chuyển trang rồi quay lại nhé.'; });
+  }
+}
+let videoRetryTimer=null;
+function stopPageVideo(){
+  const v=$('pageVideo');
+  if(videoRetryTimer){ clearInterval(videoRetryTimer); videoRetryTimer=null; }
+  v.pause(); v.classList.remove('show');
+}
+function showPageVideo(n){
+  const v=$('pageVideo');
+  $('mediaKind').textContent=VIDEO_PAGES.has(n)?'Hình động · vòng lặp 48 giây':'Tranh tĩnh';
+  $('btnMediaPlay').textContent=VIDEO_PAGES.has(n)?'❚❚':'🔍';
+  $('mediaTime').textContent=VIDEO_PAGES.has(n)?'Đang tải hình động…':'Ảnh tĩnh · chạm để phóng to';
+  if(!VIDEO_PAGES.has(n)){ stopPageVideo(); v.removeAttribute('src'); v.dataset.page=''; return; }
+  const key='vid'+n;
+  const start=url=>{
+    if(state.page!==n) return;
+    if(blobCache.has(imgKey(n))) v.poster=blobCache.get(imgKey(n));
+    if(v.dataset.page!==String(n)){ v.dataset.page=String(n); v.src=url; v.load(); }
+    v.playbackRate=state.speed;
+    v.classList.add('show');
+    $('stageLoading').style.display='none';
+    const tryPlay=()=>{ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); };
+    tryPlay();
+    if(videoRetryTimer) clearInterval(videoRetryTimer);
+    let tries=0;
+    videoRetryTimer=setInterval(()=>{
+      tries++;
+      if(state.page!==n||tries>15){ clearInterval(videoRetryTimer); videoRetryTimer=null; return; }
+      if(v.paused||v.readyState<2) tryPlay();
+    },2000);
+  };
+  if(blobCache.has(key)) start(blobCache.get(key));
+  else loadBlobURL(key).then(start).catch(()=>{ if(state.page===n) $('mediaTime').textContent='Chưa tải được hình động'; });
+}
+$('pageVideo').addEventListener('timeupdate',e=>{
+  const v=e.target;
+  if(VIDEO_PAGES.has(state.page)) $('mediaTime').textContent=fmtTime(v.currentTime)+' / '+fmtTime(v.duration||48);
+});
+$('btnMediaPlay').onclick=()=>{
+  if(!VIDEO_PAGES.has(state.page)){ openLightbox(); return; }
+  const v=$('pageVideo');
+  if(v.paused){ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); $('btnMediaPlay').textContent='❚❚'; }
+  else{ v.pause(); $('btnMediaPlay').textContent='▶'; }
+};
+
+
+/* ---------- dock phụ đề đồng bộ từng câu (v5) ---------- */
+let subIdx=-1;
+function subSentences(n){ const p=PAGES[n-1]; return (p.sentences&&p.sentences.length)?p.sentences:[p.subtitle]; }
+function setSubtitle(n,frac){
+  const sents=subSentences(n);
+  let idx=0;
+  if(frac>0){
+    const weights=sents.map(t=>Math.max(8,t.length));
+    const total=weights.reduce((a,b)=>a+b,0);
+    let acc=0; idx=sents.length-1;
+    for(let i=0;i<sents.length;i++){ acc+=weights[i]/total; if(frac<acc){ idx=i; break; } }
+  }
+  if(idx===subIdx&&setSubtitle._page===n) return;
+  subIdx=idx; setSubtitle._page=n;
+  $('subText').innerHTML=highlightSubtitle(sents[idx]);
+  $('subMeta').textContent='Trang '+n+'/'+TOTAL+' · '+(voiceFor(n)==='female'?'Giọng nữ':'Giọng nam')+' · Câu '+(idx+1)+'/'+sents.length;
+}
+function resetSubtitle(n){ subIdx=-1; setSubtitle._page=0; setSubtitle(n,0); }
+function syncSubUI(){
+  document.body.classList.toggle('sub-off',!state.subOn);
+  $('btnCC').classList.toggle('off',!state.subOn);
+  $('btnCC').textContent=state.subOn?'CC Phụ đề: Bật':'CC Phụ đề: Tắt';
+  $('subToggle').checked=state.subOn;
+}
+function setSubOn(on,announce){
+  state.subOn=on; LS.set('sub_on',on?'1':'0'); syncSubUI();
+  if(on) resetSubtitle(state.page);
+  if(announce) showToast(on?'Đã bật phụ đề chạy theo giọng đọc.':'Đã tắt phụ đề. Bấm nút CC Phụ đề để bật lại.');
+}
+/* ---------- hiển thị trang ---------- */
+function renderPage(n,opts){
+  opts=opts||{};
+  state.page=n;
+  const p=PAGES[n-1];
+  $('progressBar').style.width=(n/TOTAL*100)+'%';
+  $('pageChip').textContent='Hành Trình Kiến Tạo Cuộc Sống 2027 • Trang '+pad(n)+' / '+TOTAL+' • '+p.section;
+  $('pageMilestone').textContent=p.milestone;
+  $('pageTitle').textContent=p.title;
+  $('pageCaption').innerHTML='<div>📍 '+rich(p.caption)+'</div>';
+  $('pageQuote').innerHTML='<div>💬 '+rich(p.quote)+'</div>';
+  $('pageBlocks').innerHTML=p.blocks.map(b=>
+    '<div class="block"><div><span class="lead">'+esc(b.lead)+'</span> '+rich(b.text)+'</div></div>').join('');
+  $('pageSubtitle').innerHTML='<b>Phụ đề:</b> '+highlightSubtitle(p.subtitle);
+  resetSubtitle(n);
+  $('voiceNow').textContent=voiceFor(n)==='female'?'Giọng nữ Aria':'Giọng nam Helio';
+  $('audioTime').textContent='00:00 / '+fmtTime(AUDIO_DUR[n+'_'+voiceFor(n)]||0);
+  $('pageSelect').value=String(n);
+  $('btnPrev').disabled=n<=1;
+  $('btnNext').disabled=n>=TOTAL;
+  $('pageImg').alt='Tranh trang '+n+': '+p.title;
+  document.title='Trang '+n+'/'+TOTAL+' — '+p.title;
+  $('pageCards').innerHTML=p.cards.map((c,i)=>
+    '<button class="fcard" aria-label="Thẻ '+(i+1)+': '+esc(c.title)+'. Chạm để lật."><div class="fcard-inner">'+
+    '<div class="face front"><div class="tag">Thói quen cũ</div><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>'+rich(c.front)+'</p><div class="hint">✦ Chạm để lật xem hướng mới</div></div>'+
+    '<div class="face back"><div class="tag">Hướng chuyển hoá</div><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>'+rich(c.back)+'</p><div class="hint">✦ Chạm để lật lại</div></div>'+
+    '</div></button>').join('');
+  document.querySelectorAll('.fcard').forEach(card=>{
+    card.onclick=()=>card.classList.toggle('flipped');
+  });
+  document.querySelectorAll('.toc-item').forEach((el,i)=>el.classList.toggle('current',i===n-1));
+  setPageImage(n);
+  showPageVideo(n);
+  prefetch(n);
+  if(opts.fire&&state.fireMode==='auto') fireworkBurst(2);
+}
+function gotoPage(n,opts){
+  opts=opts||{};
+  n=Math.max(1,Math.min(TOTAL,n));
+  const wasAuto=state.auto;
+  if(!opts.keepReading) stopNarration(true);
+  renderPage(n,{fire:!opts.noFire});
+  if(opts.keepReading&&wasAuto) speakPage(n,true);
+  else if(state.autoRead&&!opts.silent){ getNarrationAudio(); speakPage(n,false); }
+  if(opts.scroll!==false) window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- nhạc nước chảy ---------- */
+let waterAudio=null;
+function ensureWater(){
+  if(!waterAudio){ waterAudio=new Audio(); waterAudio.loop=true; waterAudio.preload='auto'; }
+  waterAudio.volume=state.waterVol/100*0.85;
+  return waterAudio;
+}
+function startWater(){
+  if(!state.waterOn) return;
+  const w=ensureWater();
+  const play=url=>{
+    if(!w.src){ w.src=url; w.load(); }
+    const pr=w.play(); if(pr&&pr.catch) pr.catch(()=>{});
+  };
+  if(blobCache.has('water')) play(blobCache.get('water'));
+  else loadBlobURL('water').then(play).catch(()=>{});
+}
+function stopWater(){ if(waterAudio) waterAudio.pause(); }
+function syncWaterUI(){
+  $('waterToggle').checked=state.waterOn;
+  $('waterRange').value=state.waterVol;
+  $('waterVal').textContent=state.waterVol+'%';
+  if(waterAudio) waterAudio.volume=state.waterVol/100*0.85;
+}
+
+/* ---------- chuỗi đọc FIX9 ---------- */
+let narrationAudio=null, deadlineTimer=null, progressTimer=null;
+function getNarrationAudio(){
+  if(!narrationAudio){ narrationAudio=new Audio(); narrationAudio.preload='auto'; }
+  return narrationAudio;
+}
+function clearDeadline(){ if(deadlineTimer){ clearTimeout(deadlineTimer); deadlineTimer=null; } }
+function syncPlayUI(){
+  $('btnAuto').textContent=state.auto?'⏸ Đang đọc hết 30 trang… bấm để dừng':'▶ Đọc Hết 30 Trang';
+  $('btnAuto').classList.toggle('on',state.auto);
+  $('btnListen').textContent=state.narrating&&!state.auto?'🎙 Đang đọc trang này…':'▶ Nghe Thuyết Minh';
+}
+function startProgress(n,token){
+  if(progressTimer) clearInterval(progressTimer);
+  const dur=AUDIO_DUR[n+'_'+voiceFor(n)]||0;
+  progressTimer=setInterval(()=>{
+    if(token!==state.token||!state.narrating){ clearInterval(progressTimer); progressTimer=null; return; }
+    const a=narrationAudio;
+    const cur=a&&isFinite(a.currentTime)?a.currentTime:0;
+    $('audioTime').textContent=fmtTime(cur)+' / '+fmtTime(dur);
+    if(dur>0) setSubtitle(n,Math.min(0.999,cur/dur));
+  },400);
+}
+function finishNarration(token){
+  if(token!==state.token) return;
+  setSubtitle(state.page,0.999);
+  clearDeadline();
+  const wasAuto=state.auto, next=state.page+1;
+  if(wasAuto&&next<=TOTAL){
+    renderPage(next);
+    showToast('Đang đọc trang '+next+' / '+TOTAL+'…');
+    speakPage(next,true);
+  }else{
+    state.narrating=false; state.auto=false; syncPlayUI();
+    if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+    if(wasAuto){ showToast('Đã đọc xong cả bài. Chúc bạn một ngày an lành.'); if(state.fireMode==='auto') fireworkBurst(5); }
+  }
+}
+function startClip(n,url,token){
+  const audio=getNarrationAudio(), v=voiceFor(n);
+  audio.pause();
+  audio.src=url;
+  audio.load();
+  const rate=Math.max(0.25,Math.min(4,state.speed));
+  try{ audio.playbackRate=rate; }catch(e){}
+  audio.onended=()=>finishNarration(token);
+  audio.onerror=()=>{};
+  const dur=AUDIO_DUR[n+'_'+v]||30;
+  clearDeadline();
+  deadlineTimer=setTimeout(()=>finishNarration(token),dur/rate*1000+5000);
+  startProgress(n,token);
+  const pr=audio.play();
+  if(pr&&pr.catch) pr.catch(()=>{});
+  prefetch(n+1);
+}
+function speakPage(n,auto){
+  state.auto=!!auto; state.narrating=true; syncPlayUI();
+  const token=++state.token;
+  const key=audioKey(n,voiceFor(n));
+  startWater();
+  setTimeout(()=>{ if(state.narrating&&state.waterOn) startWater(); },1500);
+  if(blobCache.has(key)){
+    startClip(n,blobCache.get(key),token);
+  }else{
+    loadBlobURL(key).then(url=>{ if(token===state.token) startClip(n,url,token); })
+      .catch(()=>{
+        if(token!==state.token) return;
+        showToast('Chưa tải được giọng trang '+n+', đang tự chuyển tiếp…');
+        const dur=AUDIO_DUR[n+'_'+voiceFor(n)]||15;
+        clearDeadline();
+        deadlineTimer=setTimeout(()=>finishNarration(token),Math.min(dur,15)*1000);
+      });
+  }
+}
+function stopNarration(silent){
+  state.token++;
+  state.narrating=false; state.auto=false;
+  clearDeadline();
+  if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+  if(narrationAudio) narrationAudio.pause();
+  syncPlayUI();
+  if(!silent) showToast('Đã dừng đọc. Nhạc nước vẫn chạy, bạn tắt ở hộp tuỳ chỉnh nếu muốn.');
+}
+/* ---------- điều khiển chính ---------- */
+$('btnPrev').onclick=()=>gotoPage(state.page-1,{keepReading:state.auto});
+$('btnNext').onclick=()=>gotoPage(state.page+1,{keepReading:state.auto});
+$('pageSelect').onchange=e=>gotoPage(parseInt(e.target.value,10),{keepReading:state.auto});
+function readCurrent(){ getNarrationAudio(); speakPage(state.page,false); }
+$('btnRead').onclick=readCurrent;
+$('btnListen').onclick=readCurrent;
+$('btnAuto').onclick=()=>{
+  getNarrationAudio();
+  if(state.auto){ stopNarration(); return; }
+  showToast('Đang đọc liên tục từ trang '+state.page+'…');
+  speakPage(state.page,true);
+};
+$('btnStop').onclick=()=>stopNarration();
+$('btnStopPanel').onclick=()=>stopNarration();
+$('btnCC').onclick=()=>setSubOn(!state.subOn,true);
+$('subClose').onclick=()=>setSubOn(false,true);
+$('subToggle').onchange=e=>setSubOn(e.target.checked,true);
+
+function setVoiceMode(mode,announce){
+  state.voiceMode=mode; LS.set('voice',mode);
+  document.querySelectorAll('#voiceSeg button').forEach(b=>b.classList.toggle('on',b.dataset.voice===mode));
+  $('voiceNow').textContent=voiceFor(state.page)==='female'?'Giọng nữ Aria':'Giọng nam Helio';
+  $('audioTime').textContent='00:00 / '+fmtTime(AUDIO_DUR[state.page+'_'+voiceFor(state.page)]||0);
+  prefetch(state.page); prefetch(state.page+1);
+  if(announce) showToast(mode==='alternate'?'Giọng xen kẽ: nữ Aria trang lẻ, nam Helio trang chẵn.':(mode==='female'?'Đọc cố định giọng nữ Aria.':'Đọc cố định giọng nam Helio.'));
+  if(state.narrating) speakPage(state.page,state.auto);
+}
+document.querySelectorAll('#voiceSeg button').forEach(b=>{ b.onclick=()=>setVoiceMode(b.dataset.voice,true); });
+
+$('autoRead').checked=state.autoRead;
+$('autoRead').onchange=e=>{
+  state.autoRead=e.target.checked; LS.set('auto_read',state.autoRead?'1':'0');
+  showToast(state.autoRead?'Đã bật tự đọc khi chuyển trang.':'Đã tắt tự đọc khi chuyển trang.');
+  if(state.autoRead){ getNarrationAudio(); speakPage(state.page,false); }
+};
+$('waterToggle').onchange=e=>{
+  state.waterOn=e.target.checked; LS.set('water_on',state.waterOn?'1':'0'); syncWaterUI();
+  if(state.waterOn){ startWater(); showToast('Đã bật nhạc nước chảy kèm theo.'); }
+  else{ stopWater(); showToast('Đã tắt nhạc nước chảy.'); }
+};
+$('waterRange').oninput=e=>{
+  state.waterVol=parseInt(e.target.value,10); LS.set('water_vol',state.waterVol); syncWaterUI();
+  if(state.waterOn) startWater();
+};
+
+/* tốc độ đọc + hình động */
+function syncSpeedUI(){
+  document.querySelectorAll('#speeds button').forEach(b=>
+    b.classList.toggle('on',Math.abs(parseFloat(b.dataset.speed)-state.speed)<0.01));
+}
+document.querySelectorAll('#speeds button').forEach(b=>{
+  b.onclick=()=>{
+    state.speed=parseFloat(b.dataset.speed); LS.set('speed_v1',state.speed); syncSpeedUI();
+    if(narrationAudio&&state.narrating){
+      narrationAudio.playbackRate=state.speed;
+      const token=state.token, n=state.page, dur=AUDIO_DUR[n+'_'+voiceFor(n)]||30;
+      const remain=Math.max(0,dur-(narrationAudio.currentTime||0));
+      clearDeadline();
+      deadlineTimer=setTimeout(()=>finishNarration(token),remain/state.speed*1000+5000);
+    }
+    const v=$('pageVideo'); if(v) v.playbackRate=state.speed;
+    showToast('Tốc độ '+state.speed.toFixed(2).replace(/0$/,'')+'x');
+  };
+});
+
+/* cỡ chữ */
+function applyFont(){
+  document.documentElement.style.setProperty('--fs',(16*state.fontPct/100)+'px');
+  $('fontPct').textContent=state.fontPct+'%';
+}
+$('fontUp').onclick=()=>{ state.fontPct=Math.min(200,state.fontPct+10); LS.set('font_pct',state.fontPct); applyFont(); };
+$('fontDown').onclick=()=>{ state.fontPct=Math.max(70,state.fontPct-10); LS.set('font_pct',state.fontPct); applyFont(); };
+
+/* đảo cột */
+function syncSwap(){
+  $('cols').classList.toggle('swapped',state.swapped);
+  $('btnSwap').classList.toggle('on',state.swapped);
+}
+$('btnSwap').onclick=()=>{
+  state.swapped=!state.swapped; LS.set('swapped',state.swapped?'1':'0'); syncSwap();
+  showToast(state.swapped?'Đã đưa cột bài giảng sang trái, cột hình sang phải.':'Đã đưa cột hình sang trái, cột bài giảng sang phải.');
+};
+
+/* giao diện + kiểu thẻ + pháo */
+function applyTheme(){
+  document.body.classList.toggle('light',state.theme==='light');
+  $('themeSelect').value=state.theme;
+}
+$('themeSelect').onchange=e=>{
+  state.theme=e.target.value; LS.set('theme',state.theme); applyTheme();
+  showToast(state.theme==='light'?'Giao diện Sáng Kem Nghệ Thuật.':'Giao diện Điện Ảnh Đêm Sao.');
+};
+function applyCardStyle(){
+  document.body.classList.toggle('card-slide',state.cardStyle==='slide');
+  $('cardStyle').value=state.cardStyle;
+}
+$('cardStyle').onchange=e=>{
+  state.cardStyle=e.target.value; LS.set('card_style',state.cardStyle); applyCardStyle();
+  document.querySelectorAll('.fcard').forEach(c=>c.classList.remove('flipped'));
+  showToast(state.cardStyle==='slide'?'Thẻ trượt ngang. Chạm vào một thẻ để thử.':'Thẻ lật 3D. Chạm vào một thẻ để thử.');
+};
+$('fireMode').value=state.fireMode;
+$('fireMode').onchange=e=>{
+  state.fireMode=e.target.value; LS.set('fire_mode',state.fireMode);
+  showToast(state.fireMode==='auto'?'Pháo tự động khi chuyển trang.':'Đã tắt pháo tự động.');
+};
+$('btnFire').onclick=()=>fireworkBurst(5);
+
+/* pháo hoa canvas */
+const fw=$('fireworks'), fctx=fw.getContext('2d');
+let particles=[], fwRunning=false;
+function sizeFireworks(){ fw.width=innerWidth; fw.height=innerHeight; }
+addEventListener('resize',sizeFireworks); sizeFireworks();
+function fireworkBurst(count){
+  const colors=['#ffd970','#f5c542','#22b8e6','#e6499b','#1fbf75','#ffffff'];
+  for(let b=0;b<count;b++){
+    const cx=innerWidth*(0.18+Math.random()*0.64), cy=innerHeight*(0.16+Math.random()*0.4);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<70;i++){
+      const a=Math.random()*Math.PI*2, sp=1.4+Math.random()*4.6;
+      particles.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,color,r:1.4+Math.random()*2});
+    }
+  }
+  if(!fwRunning){ fwRunning=true; requestAnimationFrame(fwTick); }
+}
+function fwTick(){
+  fctx.clearRect(0,0,fw.width,fw.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.045; p.vx*=0.99; p.life-=p.decay;
+    fctx.globalAlpha=Math.max(0,p.life);
+    fctx.fillStyle=p.color;
+    fctx.beginPath(); fctx.arc(p.x,p.y,p.r,0,Math.PI*2); fctx.fill();
+  }
+  fctx.globalAlpha=1;
+  if(particles.length) requestAnimationFrame(fwTick);
+  else{ fwRunning=false; fctx.clearRect(0,0,fw.width,fw.height); }
+}
+
+/* mục lục */
+let tocBuilt=false;
+function buildToc(){
+  if(tocBuilt) return; tocBuilt=true;
+  const grid=$('tocGrid');
+  PAGES.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='toc-item'+(p.n===state.page?' current':'');
+    b.innerHTML='<img alt="Tranh trang '+p.n+'"><span><b>'+p.n+'.</b> '+esc(p.title)+'</span>';
+    b.onclick=()=>{
+      $('tocModal').classList.remove('open');
+      closePanel();
+      gotoPage(p.n,{keepReading:state.auto});
+    };
+    grid.appendChild(b);
+    loadBlobURL(imgKey(p.n)).then(url=>{ b.querySelector('img').src=url; }).catch(()=>{});
+  });
+}
+function openToc(){ buildToc(); $('tocModal').classList.add('open'); }
+$('btnToc').onclick=openToc;
+$('btnToc2').onclick=openToc;
+$('btnTocTop').onclick=openToc;
+
+/* nhật ký */
+function journalKey(){ return 'journal_'+state.page; }
+function openJournal(){
+  const p=PAGES[state.page-1];
+  $('journalTitle').textContent='Nhật Ký — Trang '+state.page+': '+p.title;
+  $('journalText').value=LS.get(journalKey(),'');
+  $('journalStatus').textContent='Ghi chú riêng cho trang '+state.page+', lưu tự động trên máy này.';
+  $('journalModal').classList.add('open');
+  setTimeout(()=>$('journalText').focus(),60);
+}
+$('btnJournal').onclick=openJournal;
+$('btnJournalTop').onclick=openJournal;
+$('journalText').addEventListener('input',e=>{
+  LS.set(journalKey(),e.target.value);
+  $('journalStatus').textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN')+' · trang '+state.page+'.';
+});
+
+/* copy chữ */
+async function copyPageText(){
+  const p=PAGES[state.page-1];
+  const text=[
+    'DIAMOND XAI 2027 — VƯỢT NGHỊCH CẢNH, CHẠM KỶ NGUYÊN',
+    'Bài giảng ngày 12.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa',
+    '',
+    'Trang '+p.n+'/30 — '+p.title,
+    '',
+    '“'+plain(p.quote)+'”',
+    '',
+    ...p.blocks.map(b=>b.lead+' '+plain(b.text)),
+    '',
+    'Phụ đề thuyết minh: '+p.subtitle,
+    '',
+    '3 thẻ chuyển hoá:',
+    ...p.cards.map((c,i)=>(i+1)+'. '+c.title+'\n   Thói quen cũ: '+plain(c.front)+'\n   Hướng mới: '+plain(c.back))
+  ].join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast('Đã sao chép chữ trang '+p.n+'. Bạn dán vào nơi cần dùng nhé.');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false;
+    try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove();
+    showToast(ok?'Đã sao chép chữ trang '+p.n+'.':'Chưa sao chép được trên trình duyệt này.');
+  }
+}
+$('btnCopy').onclick=copyPageText;
+$('btnCopyTop').onclick=copyPageText;
+
+/* kính lúp */
+function openLightbox(){
+  const img=$('pageImg');
+  const show=url=>{
+    $('lightboxImg').src=url;
+    $('lightboxImg').classList.remove('zoomed');
+    $('lightbox').classList.add('open');
+  };
+  if(blobCache.has(imgKey(state.page))) show(blobCache.get(imgKey(state.page)));
+  else loadBlobURL(imgKey(state.page)).then(show).catch(()=>showToast('Tranh đang tải, bạn thử lại sau ít giây nhé.'));
+}
+$('btnZoom').onclick=openLightbox;
+$('stage').onclick=openLightbox;
+$('lightboxImg').onclick=e=>{ e.stopPropagation(); e.target.classList.toggle('zoomed'); };
+$('lightbox').onclick=()=>$('lightbox').classList.remove('open');
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick=()=>$(b.dataset.close).classList.remove('open');
+});
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+/* hộp tuỳ chỉnh: thu gọn / ngăn kéo điện thoại (kể cả xoay ngang, chế độ máy tính) */
+const phonePanelQuery=window.matchMedia('(max-width:1100px)');
+function setPanelOpen(open){
+  if(open&&phonePanelQuery.matches){
+    document.body.classList.remove('panel-closed');
+    document.body.classList.add('panel-open');
+    document.documentElement.style.overflow='hidden';
+    document.body.style.overflow='hidden';
+  }else{
+    document.body.classList.remove('panel-open');
+    document.documentElement.style.overflow='';
+    document.body.style.overflow='';
+  }
+}
+function closePanel(){ setPanelOpen(false); }
+$('collapseBtn').onclick=()=>{
+  if(phonePanelQuery.matches) closePanel();
+  else document.body.classList.add('panel-closed');
+};
+$('reopenBtn').onclick=()=>document.body.classList.remove('panel-closed');
+$('fab').onclick=()=>setPanelOpen(!document.body.classList.contains('panel-open'));
+$('btnSettingsTop').onclick=()=>setPanelOpen(true);
+$('scrim').onclick=closePanel;
+if(phonePanelQuery.addEventListener) phonePanelQuery.addEventListener('change',e=>{
+  if(!e.matches) closePanel();
+  else document.body.classList.remove('panel-closed');
+});
+if(phonePanelQuery.matches) document.body.classList.remove('panel-closed');
+
+/* kéo cột hình / cột bài giảng */
+const cols=$('cols'), splitter=$('splitter');
+const savedImgW=LS.get('imgw','');
+if(savedImgW) cols.style.setProperty('--imgw',savedImgW);
+splitter.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.body.classList.add('dragging');
+  splitter.classList.add('dragging');
+  const rect=cols.getBoundingClientRect();
+  const move=ev=>{
+    let pct=(ev.clientX-rect.left)/rect.width*100;
+    if(state.swapped) pct=100-pct;
+    pct=Math.max(22,Math.min(72,pct));
+    cols.style.setProperty('--imgw',pct+'%');
+    LS.set('imgw',pct+'%');
+  };
+  const up=()=>{
+    document.body.classList.remove('dragging');
+    splitter.classList.remove('dragging');
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+});
+
+/* kéo mép hộp tuỳ chỉnh */
+const panel=$('panel'), grip=$('panelGrip');
+const savedPanelW=LS.get('panelw','');
+if(savedPanelW&&innerWidth>1100) panel.style.width=savedPanelW;
+grip.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.body.classList.add('dragging');
+  const startX=e.clientX, startW=panel.offsetWidth;
+  const move=ev=>{
+    const w=Math.max(168,Math.min(340,startW+(startX-ev.clientX)));
+    panel.style.width=w+'px';
+    LS.set('panelw',w+'px');
+  };
+  const up=()=>{
+    document.body.classList.remove('dragging');
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    $('lightbox').classList.remove('open');
+    document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));
+    closePanel();
+    return;
+  }
+  if(e.target.matches('textarea,input,select')) return;
+  if(e.key==='ArrowRight') gotoPage(state.page+1,{keepReading:state.auto});
+  else if(e.key==='ArrowLeft') gotoPage(state.page-1,{keepReading:state.auto});
+});
+
+/* ---------- khởi động ---------- */
+$('pageSelect').innerHTML=PAGES.map(p=>'<option value="'+p.n+'">Trang '+pad(p.n)+': '+esc(p.title)+'</option>').join('');
+$('voiceNote').innerHTML=
+  '🎙 <b>Giọng đọc:</b> giọng nữ Aria (trang lẻ) và giọng nam Helio (trang chẵn), chuẩn giọng bài Hành Trình Tìm Lẽ Sống 28.11.2026 chị Ngân đã chốt cho tất cả các bài; giọng tổng hợp, chưa phải giọng miền Nam chuẩn FPT.AI. '+
+  'Bạn có thể chọn đọc cố định Nam hoặc Nữ trong hộp tuỳ chỉnh.<br>'+
+  '💧 <b>Nhạc nền nước chảy:</b> “Het kabbelen van water”, Nederlands Instituut voor Beeld en Geluid, '+
+  'CC-BY-SA 3.0, via Wikimedia Commons. Nhạc chỉ dừng khi bạn tắt trong hộp tuỳ chỉnh.<br>'+
+  '📖 Bài giảng ngày 12.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa · Bản v1 hình động 10 trang + dock phụ đề chạy theo giọng đọc.';
+applyFont(); applyTheme(); applyCardStyle(); syncSwap(); syncSpeedUI(); syncWaterUI(); syncSubUI();
+setVoiceMode(state.voiceMode,false);
+renderPage(1);
+prefetch(1);
+window.__book={state,PAGES,AUDIO_DUR,blobCache,speakPage,renderPage,gotoPage,stopNarration,
+  finishNarration,fireworkBurst,voiceFor,audio:()=>narrationAudio,water:()=>waterAudio};
+
+</script>
+</body>
+</html>
