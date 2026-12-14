@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="contemporary-brand">
+  <title>Bài Giảng 12.12.2026 — Thầy Tuấn | Kiến Tạo Cuộc Sống XAI &amp; Diamond 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing palette & tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e8f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Fraunces + Inter, Vietnamese subset) */
+      --font-headline: 'Fraunces', 'Inter', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.01em;
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #b36b00;
+      --warning-soft: #fdf2dc;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+    }
+
+    /* Utility & Navigation Bar */
+    .utility-strip {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .utility-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .progress-bar-track {
+      width: 140px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-chip .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover {
+      background: var(--tertiary-soft);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.84rem;
+    }
+
+    /* Key Figures Grid */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .lecture-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      margin: 0;
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1.02rem;
+      max-width: 68ch;
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+    }
+    .prose-lead {
+      font-size: 1.06rem;
+      color: var(--on-surface);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Two-column asymmetric layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Aside / Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box h3, .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .quote-block {
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Interactive Tabs / Selector Groups inside sections */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Boiling Water Metaphor Panel */
+    .metaphor-output {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .metaphor-output.is-warning { border-left-color: var(--warning); }
+    .metaphor-output.is-error { border-left-color: var(--error); }
+    .metaphor-output.is-positive { border-left-color: var(--positive); }
+
+    /* Checklist (Chìa - Tay - Bóp - Chứng - Kính) */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.is-checked {
+      background: var(--positive-soft);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .check-box-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      color: var(--on-primary);
+    }
+    .check-item.is-checked .check-box-icon {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Slider for Responsibility Bias 100 vs 20 */
+    .slider-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .bias-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bias-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bias-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .bias-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .bias-fill-self {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bias-fill-partner {
+      height: 100%;
+      background: var(--data-2);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Technical Steps & Prompt Sandbox */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .step-card {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      align-items: start;
+    }
+    .step-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+    }
+    .prompt-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .text-area {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .copy-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      height: 360px;
+      min-height: 340px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+
+    /* Collapsible / Accordion Q&A */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .qa-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .qa-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .qa-trigger:hover {
+      background: var(--surface-container);
+    }
+    .qa-body {
+      padding: 0 var(--space-lg) var(--space-md);
+      border-top: var(--card-border);
+      background: var(--surface-container-low);
+    }
+    .qa-body[hidden] { display: none; }
+
+    /* Personal Reflection Box */
+    .reflection-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .reflection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .reflection-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Presentation Mode Overlay */
+    .presenter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--background);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-lg);
+      overflow-y: auto;
+    }
+    .presenter-overlay[hidden] { display: none; }
+    .presenter-shell {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      gap: var(--space-lg);
+    }
+    .presenter-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .presenter-stage {
+      flex: 1 1 auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-lg);
+    }
+    .slide-headline {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .slide-points {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);
+      line-height: 1.55;
+    }
+    .slide-takeaway {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary-container);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .presenter-notes {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .presenter-notes[hidden] { display: none; }
+    .presenter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    @media (max-width: 780px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .step-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+      .presenter-stage {
+        padding: var(--space-lg);
+      }
+      .chart-box {
+        height: 280px;
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Thương hiệu Đương đại — Fraunces + Inter */
+    body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    h1,h2,h3{font-family:var(--font-headline);font-variation-settings:'opsz' 100}
+    [class*="label"],[class*="eyebrow"],[class*="kicker"],[class*="badge"]{text-transform:uppercase;letter-spacing:var(--label-tracking);font-weight:600}
+  </style>
+</head>
+<body>
+
+  <main class="page-grid" id="main-dossier">
+    <!-- HEADER / MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bài giảng chuyên đề · 12.12.2026</span>
+          <span class="dossier-meta">Kiến tạo Cuộc sống XAI · Hướng tới Diamond 2027</span>
+        </div>
+        <span class="dossier-meta">Nha Trang · Thầy Tuấn Tử Tế</span>
+      </div>
+
+      <h1 class="title">Tháng 12 không làm ta mệt — Cách ta gán nghĩa mới làm ta mệt</h1>
+      <p class="standfirst">
+        Hồ sơ học tập tương tác từ buổi học thứ Bảy ngày 12/12/2026: hợp nhất tư duy chuyển hóa nội lực,
+        nghịch lý “Cho khế nhận vàng”, quy trình kỹ thuật AI thực chiến (“Tự làm đi”), dự báo kinh tế 2025–2027
+        và sức mạnh cộng đồng 9 chuyên cơ.
+      </p>
+
+      <div class="utility-strip" aria-label="Bảng điều khiển học tập và trình chiếu">
+        <div class="utility-top">
+          <div class="progress-summary">
+            <span class="dossier-meta" id="progress-label">Tiến độ ôn tập: 0/6 phần</span>
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <span class="dossier-meta" id="notes-count-label">0 ghi chú cá nhân</span>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="openPresenter(0)">
+              <i data-lucide="presentation" aria-hidden="true"></i>
+              Chế độ Trình chiếu Giảng dạy
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportReflectionTxt()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Xuất Bản Đúc Kết (.txt)
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetStudy(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Đặt lại tiến độ
+            </button>
+          </div>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Mục lục nhanh bài giảng">
+          <a class="nav-chip" href="#sec-01"><span class="index-num">01</span> Tư duy Gán nghĩa</a>
+          <a class="nav-chip" href="#sec-02"><span class="index-num">02</span> Cho khế nhận vàng</a>
+          <a class="nav-chip" href="#sec-03"><span class="index-num">03</span> Quy trình Kỹ thuật AI</a>
+          <a class="nav-chip" href="#sec-04"><span class="index-num">04</span> Dự báo Kinh tế 2027</a>
+          <a class="nav-chip" href="#sec-05"><span class="index-num">05</span> Cộng đồng 9 Chuyên cơ</a>
+          <a class="nav-chip" href="#sec-06"><span class="index-num">06</span> Giải đáp Thực chiến</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="Các con số cốt lõi của bài giảng">
+      <div class="figure-grid">
+        <article class="figure-card">
+          <span class="kicker">01 · Quy luật tâm trí bất biến</span>
+          <div class="value">10% / 90%</div>
+          <div class="caption">10% là sự kiện xảy ra; 90% mệt mỏi hay bình an đến từ cách ta gán nghĩa.</div>
+        </article>
+        <article class="figure-card">
+          <span class="kicker">02 · Thí nghiệm Quỹ học bổng</span>
+          <div class="value">+140%</div>
+          <div class="caption">Doanh số tăng vọt chỉ sau 5 phút nhìn thấy người trực tiếp nhận giá trị.</div>
+        </article>
+        <article class="figure-card">
+          <span class="kicker">03 · Kinh tế 2 tốc độ (10 tỷ USD)</span>
+          <div class="value">2.000 vs 65.000</div>
+          <div class="caption">Nhân sự nhà máy AI so với Bất động sản truyền thống (50k xây dựng + 15k môi giới/bank).</div>
+        </article>
+        <article class="figure-card">
+          <span class="kicker">04 · Phân hóa lao động 2025–2027</span>
+          <div class="value">10% / 90%</div>
+          <div class="caption">Chỉ lớp mỏng 10% làm chủ AI sống vững; 90% dân số có nguy cơ ở đáy tiêu dùng.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: TƯ DUY GÁN NGHĨA & NỘI LỰC -->
+    <section class="lecture-section" id="sec-01">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần 01</span>
+          <span class="dossier-meta">Tư duy · Nội lực · Sức khỏe &amp; Thân giáo</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="done-btn-sec1" onclick="toggleSectionComplete('sec1')">
+          Đánh dấu đã nắm vững
+        </button>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Đổi góc nhìn một giây — Cả tháng 12 hóa dịu êm</h2>
+        <p class="section-deck">
+          Đời khó không phải bởi lắm chuyện ngược xuôi, mà bởi lòng người tự tìm xuôi ngược.
+          Khi gặp biến cố cuối năm, sức nóng thử thách có thể làm ta mềm nhũn, chai cứng hoặc tỏa hương.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <!-- Interactive Lab 1 -->
+        <div class="figure-card">
+          <h3 class="card-title">Phòng thực hành 01: Mô phỏng Nồi nước sôi &amp; Phản ứng Gán nghĩa</h3>
+          <p class="prose">
+            Chọn một tình huống áp lực thực tế từ buổi học và thử 3 cách phản ứng khác nhau để quan sát cơ chế chuyển hóa theo công thức <strong>10/90</strong>.
+          </p>
+
+          <div class="control-group" style="margin-top: var(--space-md);">
+            <span class="control-label">Bước 1 · Chọn 10% sự kiện thực tế:</span>
+            <div class="pill-row" id="scenario-pills">
+              <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectScenario('injury', this)">Chấn thương / Sức khỏe bất ngờ</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectScenario('yearend', this)">Deadline &amp; Doanh số cuối năm</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectScenario('debt', this)">Khủng hoảng nợ &amp; Đối tác quay lưng</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectScenario('family', this)">Việc nhà &amp; Áp lực chăm sóc</button>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-top: var(--space-md);">
+            <span class="control-label">Bước 2 · Chọn 90% phản ứng trong nồi nước sôi:</span>
+            <div class="pill-row" id="reaction-pills">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectReaction('potato', this)">Củ khoai (Mềm nhũn, buông xuôi)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectReaction('egg', this)">Quả trứng (Chai cứng, nóng nảy)</button>
+              <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectReaction('coffee', this)">Hạt cà phê (Tỏa hương chuyển hóa)</button>
+            </div>
+          </div>
+
+          <div class="metaphor-output is-positive" id="metaphor-result" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Supporting context & quotes -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="quote-block">
+            <p class="quote-text">“Phép lạ không phải là đi trên mặt nước, mà phép lạ là đi trên mặt đất với trạng thái tỉnh thức.”</p>
+            <div class="quote-source">Thiền sư Thích Nhất Hạnh · Thầy Tuấn chiêm nghiệm khi tập đi lại từng bước</div>
+          </div>
+
+          <aside class="aside-box">
+            <h3>Bài học “Không bùn không sen” &amp; 37.000 tỷ tế bào nước</h3>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <li><strong>Bối cảnh 12/12 của Thầy Tuấn:</strong> Dù công ty GTO đang đón siêu đám cưới tỷ phú Ấn Độ (133 tỷ đồng) tại Vinpearl và tài trợ Nha Trang Night Run, thầy lại gặp chấn thương đĩa đệm &amp; cổ chân khi vần thùng phi nước giúp vợ. Thầy coi đó là “duyên lành vũ trụ ban ơn” để ngồi lại dạy lớp thứ Bảy và định hướng mục tiêu <strong>1 tháng hồi phục</strong>.</li>
+              <li><strong>An toàn cột sống (BS Trịnh Công Vương):</strong> Tuyệt đối không vặn xoắn người khi mỏi hoặc bê vác chéo; vận động theo chiều dọc xương sống; treo xà đơn giãn cơ 20 phút/ngày.</li>
+              <li><strong>Cô Bích Vân &amp; Cô Thu Anh:</strong> Cô Vân tập làm việc một tay, tự phơi đồ, ước mơ dắt xe Honda thay vì nặng nề nhờ vả. Cô Thu Anh vượt qua 2 đĩa xẹp + 3 đĩa phồng để hướng dẫn 3 học sinh đạt giải AI cấp tỉnh.</li>
+              <li><strong>Tinh thể nước (TS Emoto) &amp; Biến rác thành hoa:</strong> Cơ thể >70% là nước; mỗi lời ái ngữ, biết ơn kết tinh hoa tuyết trong hàng chục nghìn tỷ tế bào. Củ khoai nảy mầm xanh, cành Vạn Niên Thanh nhặt trên đường hút bụi máy tính, nhà văn Helen Keller (mù, điếc, câm từ 19 tháng tuổi) và nhà khoa học Karikó kiên trì <strong>30 năm</strong> nhận Nobel 2023 đều chứng minh tư duy phát triển chiến thắng mọi giới hạn tuổi 38–58.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Chiếc nút bịt tai + Thần chú 5 điểm -->
+      <div class="equal-grid">
+        <article class="figure-card">
+          <span class="tag tag-secondary">Hai con đường thay đổi</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Chiếc nút bịt tai tỉnh thức</h3>
+          <p class="prose">
+            <strong>Con đường cũ tốn kém:</strong> Cố trải thảm khắp mặt đất, dùng sức để sửa người xung quanh.
+          </p>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            <strong>Con đường tỉnh thức (chi phí ≈ 0):</strong> Đi đôi dép êm vào chân mình, đeo chiếc nút bịt tai trong tâm trí (như kỷ vật thầy tặng Mai Hường ở Vĩnh Long và luôn mang trong túi) để lọc ồn ào, quay về sửa nhịp thở và góc nhìn của chính mình.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag">Lễ nghi tự lập mỗi sáng</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Thần chú: Chìa – Tay – Bóp – Chứng – Kính</h3>
+          <p class="prose" style="margin-bottom: var(--space-sm);">
+            Bài học dạy con tự dắt xe điện hết pin dưới mưa để xây dựng <em>tính tự lập có định hướng</em>. Tích chọn 5 điểm trước khi rời nhà:
+          </p>
+          <div class="checklist-grid" id="mantra-checklist">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+      </div>
+
+      <!-- Reflection 01 -->
+      <div class="reflection-card">
+        <div class="reflection-head">
+          <label class="field-label" for="note-sec1" style="margin: 0;">Đúc kết cá nhân Phần 01 — Điều gì đang là “lớp bùn” hoặc “nồi nước sôi” của bạn lúc này, và bạn chọn gán nghĩa mới thế nào?</label>
+          <span class="reflection-status" id="status-note-sec1">Chưa có ghi chú</span>
+        </div>
+        <textarea class="text-area" id="note-sec1" placeholder="Ghi lại 1 sự kiện 10% và góc nhìn hạt cà phê 90% của riêng bạn..." oninput="saveNote('sec1', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CHO KHẾ NHẬN VÀNG & GIA ĐÌNH -->
+    <section class="lecture-section" id="sec-02">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần 02</span>
+          <span class="dossier-meta">Adam Grant · Ranh giới Bình an · Gia đình</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="done-btn-sec2" onclick="toggleSectionComplete('sec2')">
+          Đánh dấu đã nắm vững
+        </button>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Nghịch lý “Cho khế nhận vàng”: Vì sao người tốt hay kiệt sức?</h2>
+        <p class="section-deck">
+          Giáo sư Adam Grant phát hiện: nhóm “Người cho” xuất hiện ở cả hai thái cực — vừa ở đáy xã hội (kiệt sức, làm con rối), vừa ở đỉnh cao rực rỡ nhất. Sự khác biệt nằm ở cách cho đi thông minh.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phân loại / Thái cực</th>
+              <th>Đặc điểm hành vi</th>
+              <th>Hệ quả thực tế (theo nguồn bài giảng)</th>
+              <th>Chìa khóa chuyển hóa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nhóm Nhận (Taker)</strong></td>
+              <td>Chỉ ưu tiên nhận về, tính toán lợi ích riêng.</td>
+              <td>Mất dần niềm tin và các mối quan hệ bền vững.</td>
+              <td>Thực hành quy tắc 5 phút cho đi mỗi ngày không đòi hỏi hồi đáp.</td>
+            </tr>
+            <tr>
+              <td><strong>Nhóm Trung dung (Matcher)</strong></td>
+              <td>“Có đi có lại mới toại lòng nhau” (chiếm số đông).</td>
+              <td>An toàn ở mức trung bình, khó tạo đột phá vượt trội.</td>
+              <td>Mở rộng tâm thế “cho đi hào phóng, đón nhận cừ khôi”.</td>
+            </tr>
+            <tr>
+              <td><strong>Người Cho Mù quáng</strong> <span class="tag tag-error">Đáy kiệt sức</span></td>
+              <td>Tốt quá, cả nể, ai nhờ cũng làm; thương sai cách (bao bọc con, tin bạn thiếu hợp đồng).</td>
+              <td>Mệt mỏi, mất năng lượng, bị coi thường như “con rối đáng thương”; chủ doanh nghiệp tốt dễ phá sản hoặc gánh nợ thay người khác.</td>
+              <td>Thiết lập <strong>3 nguyên tắc ranh giới bình an</strong> ngay lập tức.</td>
+            </tr>
+            <tr>
+              <td><strong>Người Cho Thông minh</strong> <span class="tag tag-positive">Đỉnh cao rực rỡ</span></td>
+              <td>Vị tha đi kèm <strong>Kỷ luật – Mục tiêu – Kế hoạch</strong>. Làm tốt việc của mình trước rồi mới chia sẻ cái đã chứng thực.</td>
+              <td>Năng lượng càng cho càng đầy; tạo hiệu ứng cánh bướm thịnh vượng (như anh Hùng giúp lớp tiết kiệm ~490 triệu).</td>
+              <td>Kết nối mục tiêu với khuôn mặt người được giúp để giữ lửa (+140%).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split-layout">
+        <!-- 3 Nguyên tắc ranh giới & Thí nghiệm 5 phút -->
+        <div class="figure-card">
+          <h3 class="card-title">3 Nguyên tắc Ranh giới Bình an &amp; Bí mật hồi sinh 5 phút</h3>
+          <ol style="margin: var(--space-sm) 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Gom việc giúp đỡ vào khung giờ cố định:</strong> Không để yêu cầu bên ngoài xé nát sự tập trung cả ngày.</li>
+            <li><strong>Ưu tiên giúp theo thế mạnh cốt lõi:</strong> Việc mình giỏi nhất sẽ tạo giá trị cao mà tốn ít năng lượng nhất.</li>
+            <li><strong>Dám từ chối dịu dàng việc quá sức:</strong> Giữ uy tín mà không cả nể; có thể nhờ XAI soạn sẵn tin nhắn từ chối ấm áp.</li>
+          </ol>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <h3>Thí nghiệm Đại học (Adam Grant): Nhìn thấy đích giúp đỡ</h3>
+            <p class="prose">
+              Nhân viên gọi điện gây quỹ học bổng chỉ cần <strong>5 phút</strong> trò chuyện trực tiếp với một sinh viên nhận học bổng → doanh số lập tức tăng vọt <strong>140%</strong>. Khi nhìn thấy nụ cười thật của người được giúp (như trẻ em trại hè tự nhặt sỏi vẽ tranh bán ở chợ Đầm Nha Trang để giúp trẻ mồ côi), não bộ tiết ra nguồn năng lượng tự hào vô tận.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Responsibility Bias 100 vs 20 -->
+        <div class="figure-card slider-panel">
+          <span class="tag tag-secondary">Tâm lý học gia đình</span>
+          <h3 class="card-title">Hóa giải “Thiên kiến trách nhiệm” (100% vs 20%)</h3>
+          <p class="prose">
+            Nghiên cứu chỉ ra: ai cũng nhớ <strong>100%</strong> việc mình làm, nhưng mặc định chỉ nhìn thấy khoảng <strong>20%</strong> việc bạn đời âm thầm gánh vác (như việc sáng nào Thầy Tuấn cũng dọn đồ chú chó Cacao phá ban đêm trước khi vợ dậy).
+          </p>
+
+          <div class="control-group">
+            <label class="field-label" for="empathy-slider">Kéo thanh trượt để tăng mức độ chủ động quan sát &amp; ghi nhận bạn đời: <span id="empathy-pct-label">20%</span></label>
+            <input type="range" id="empathy-slider" class="range-input" min="20" max="100" step="10" value="20" oninput="updateResponsibilityBias(this.value)">
+          </div>
+
+          <div class="bias-bars">
+            <div class="bias-bar-row">
+              <div class="bias-bar-head">
+                <span>Công sức của bản thân bạn tự nhớ</span>
+                <span class="num-cell">100%</span>
+              </div>
+              <div class="bias-track"><div class="bias-fill-self" style="width: 100%;"></div></div>
+            </div>
+            <div class="bias-bar-row">
+              <div class="bias-bar-head">
+                <span>Công sức thầm lặng của bạn đời bạn nhìn thấy</span>
+                <span class="num-cell" id="partner-seen-val">20%</span>
+              </div>
+              <div class="bias-track"><div class="bias-fill-partner" id="partner-seen-bar" style="width: 20%;"></div></div>
+            </div>
+          </div>
+
+          <div class="metaphor-output" id="family-advice-box" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <h3>Nghi thức “Viên đá nhiệm màu” (The Magic) trước giờ ngủ</h3>
+        <p class="prose">
+          Trước khi khép mắt mỗi tối, hãy nắm trong tay một viên đá nhỏ và nhớ về những điều tốt đẹp nhất trong ngày để gửi lời cảm ơn sâu lắng. <em>“Người nào có lòng biết ơn thì cuộc sống sẽ dư dả đủ đầy; người nào không có lòng biết ơn thì những gì đã có sẽ từ từ bị tước đi.”</em> Ban ngày kết hợp rà soát lịch làm việc để bịt kín 3 điểm rò rỉ năng lượng và kết nối lại với những người bạn cũ “ngủ đông” nhiều năm (họ thường mang lại góc nhìn đột phá hơn vòng tròn tương tác quen thuộc).
+        </p>
+      </div>
+
+      <div class="reflection-card">
+        <div class="reflection-head">
+          <label class="field-label" for="note-sec2" style="margin: 0;">Đúc kết cá nhân Phần 02 — Một điểm rò rỉ năng lượng bạn cần đặt ranh giới &amp; một lời ghi nhận cụ thể cho người thân tối nay:</label>
+          <span class="reflection-status" id="status-note-sec2">Chưa có ghi chú</span>
+        </div>
+        <textarea class="text-area" id="note-sec2" placeholder="Ví dụ: Tôi sẽ dừng nhận việc X sau 20h, và cảm ơn người bạn đời vì..." oninput="saveNote('sec2', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 03: QUY TRÌNH KỸ THUẬT AI THỰC CHIẾN -->
+    <section class="lecture-section" id="sec-03">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần 03 · Trọng tâm kỹ thuật</span>
+          <span class="dossier-meta">Quy trình từng bước · Câu lệnh mẫu · Tự động hóa</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="done-btn-sec3" onclick="toggleSectionComplete('sec3')">
+          Đánh dấu đã thực hành
+        </button>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Quy trình Kỹ thuật AI Thực chiến: Biết sử dụng là đang Sở hữu</h2>
+        <p class="section-deck">
+          Không cần xây trung tâm dữ liệu tỷ đô — làm chủ Gemini, NotebookLM, Google Vids và Antigravity đồng nghĩa bạn đang sở hữu miễn phí cả tập đoàn chuyên gia phục vụ mỗi ngày.
+        </p>
+      </div>
+
+      <!-- Quy trình A: Tư duy "Tự làm đi" -->
+      <div class="figure-card">
+        <span class="tag">Quy trình Kỹ thuật 01</span>
+        <h3 class="card-title" style="margin-top: var(--space-xs);">Nghệ thuật giao việc “Tự làm đi” — Không đi làm thuê cho AI</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Sai lầm phổ biến của người mới học AI là để AI hướng dẫn ngược lại 10 bước rồi mình tự cặm cụi làm theo, dẫn đến rối não và bỏ cuộc. Hãy áp dụng đúng 4 bước làm chủ như Thầy Tuấn dựng video 4 phút ngày 12/12:
+        </p>
+
+        <ol class="step-list">
+          <li class="step-card">
+            <div class="step-badge">B1</div>
+            <div>
+              <strong>Nêu rõ kết quả đầu cuối mong muốn:</strong> Đưa dữ liệu gốc hoặc bản tin tổng hợp vào AI và yêu cầu sản phẩm hoàn chỉnh (ví dụ: dựng video truyền cảm hứng, vẽ biểu đồ tiếng Việt hoặc đóng gói file `.txt` / Google Docs khi tài liệu dài tới 16.000 từ).
+            </div>
+          </li>
+          <li class="step-card">
+            <div class="step-badge">B2</div>
+            <div>
+              <strong>Chặn ngay khi AI đẩy việc về phía bạn:</strong> Nếu AI trả lời kiểu <em>“Bạn hãy làm bước 1, bước 2, tự tải cảnh về rồi tôi ghép…”</em>, hãy đáp ngắn gọn một câu: <strong>“Tự làm đi”</strong> (tâm thế: tôi không biết kỹ thuật, tôi tuyển bạn về để làm chứ không phải để bạn giao việc cho tôi).
+            </div>
+          </li>
+          <li class="step-card">
+            <div class="step-badge">B3</div>
+            <div>
+              <strong>Để AI tự xử lý sự cố hết tín dụng / lỗi cổng:</strong> Khi AI báo cổng tạo video hết hạn mức (ví dụ Veo 3.1 720p 8 giây hết tín dụng), tiếp tục yêu cầu: <em>“Việc của bạn là tự tìm mọi giải pháp khác trong hệ sinh thái (Google Flow, Gemini, Google Vids, Music…) để làm hoàn thiện thì thôi.”</em>
+            </div>
+          </li>
+          <li class="step-card">
+            <div class="step-badge">B4</div>
+            <div>
+              <strong>Nghiệm thu &amp; Đóng gói đa định dạng:</strong> Từ một nội dung đã chuyển hóa, yêu cầu Antigravity / AI xuất tiếp thành video, bài giảng HTML tương tác, hoặc tích hợp tính năng <strong>đọc thuyết minh tự động cho link YouTube</strong> ngay trên trang web để xóa bỏ rào cản ngôn ngữ.
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Quy trình B: Bộ 3 bước chuyển hóa + Sandbox copy prompt -->
+      <div class="split-layout">
+        <div class="figure-card">
+          <span class="tag tag-positive">Quy trình Kỹ thuật 02</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">3 Bước “Chuyển hóa Áp lực &amp; Đóng gói” (60 giây)</h3>
+          <ol style="margin: var(--space-sm) 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li>
+              <strong>Bước 1 — Bấm Micro nói thật lòng (60 giây):</strong> Mở điện thoại/Gemini, bấm micro và nói thẳng nỗi bất như ý đang đè nặng (việc X, A, B, C), không cần văn hoa.
+            </li>
+            <li>
+              <strong>Bước 2 — Dán câu lệnh “Hội đồng Trí tuệ Tử tế”:</strong> Chọn 1 trong 3 mẫu câu lệnh bên cạnh để AI rọi chiếu góc nhìn bình an, bài học vàng và bước làm nhỏ trong 15 phút.
+            </li>
+            <li>
+              <strong>Bước 3 — Đọc 10 giây &amp; Đóng gói tài sản:</strong> Cảm nhận tảng đá lo âu tan thành sự rõ ràng; sau đó ra lệnh cho Antigravity lưu giữ thành <em>3 hạt mầm biết ơn</em> hoặc biến thành bài giảng/video chia sẻ cho cộng đồng.
+            </li>
+          </ol>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <h3>Mẹo xử lý tài liệu 16.000 từ &amp; Thuyết minh YouTube</h3>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <li><strong>Đọc nhanh bằng hình ảnh:</strong> Gõ lệnh <em>“Tạo cho tôi biểu đồ bằng hình ảnh trực quan sinh động tiếng Việt”</em> (một hình ảnh đáng giá nghìn từ).</li>
+              <li><strong>Gửi tài liệu dài cho lớp:</strong> Yêu cầu AI <em>“Đóng gói lại thành file .txt”</em> hoặc đưa thẳng vào Google Docs để gửi một chạm.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Prompt Studio -->
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <h3 class="card-title">Trạm Thực hành Sao chép Câu lệnh AI Chuẩn</h3>
+
+          <div class="control-group">
+            <span class="control-label">Chọn bộ câu lệnh theo tình huống:</span>
+            <div class="pill-row" id="prompt-selector">
+              <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectPrompt('council', this)">Hội đồng Trí tuệ Tử tế</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectPrompt('sleep30s', this)">Nhẹ tênh 30s trước ngủ</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectPrompt('coffee', this)">Hạt cà phê tỏa hương</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectPrompt('autodo', this)">Lệnh “Tự làm đi”</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="user-context-input">Nhập nhanh tình huống hoặc việc bạn đang áp lực (tùy chọn):</label>
+            <input type="text" id="user-context-input" class="text-input" placeholder="Ví dụ: Deadline báo cáo cuối năm và bị trễ tiến độ..." oninput="renderSelectedPrompt()">
+          </div>
+
+          <div>
+            <span class="control-label">Nội dung câu lệnh hoàn chỉnh (sẵn sàng dán vào Gemini):</span>
+            <div class="prompt-box" id="prompt-preview"></div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="copyCurrentPrompt()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              Sao chép câu lệnh này
+            </button>
+            <span class="copy-feedback" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quy trình C: Trạm Bản tin AI 3 khung giờ -->
+      <div class="figure-card">
+        <span class="tag tag-secondary">Quy trình Kỹ thuật 03 · Đứng trên vai người khổng lồ</span>
+        <h3 class="card-title" style="margin-top: var(--space-xs);">Vận hành “Trạm Bản tin AI Chủ động” 3 lần/ngày</h3>
+        <p class="prose" style="margin-bottom: var(--space-md);">
+          Thay vì tự lướt mạng thụ động, hãy cài đặt AI tự động quét các diễn đàn công nghệ thế giới và đóng gói thành bản tin phục vụ đúng mục tiêu lớp học và công việc (nhấn vào từng khung giờ để xem chi tiết cập nhật ngày 12/12):
+        </p>
+
+        <div class="pill-row" id="news-time-pills" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectNewsSlot('morning', this)">05:00 Sáng · Quét toàn cầu qua đêm</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectNewsSlot('afternoon', this)">16:00 Chiều · Chuẩn bị &amp; Gỡ lỗi</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectNewsSlot('evening', this)">20:56 Tối · Diễn đàn &amp; Đóng gói bài giảng</button>
+        </div>
+
+        <div class="metaphor-output" id="news-slot-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="reflection-card">
+        <div class="reflection-head">
+          <label class="field-label" for="note-sec3" style="margin: 0;">Đúc kết cá nhân Phần 03 — Quy trình hoặc câu lệnh AI nào bạn sẽ áp dụng ngay tối nay vào công việc của mình?</label>
+          <span class="reflection-status" id="status-note-sec3">Chưa có ghi chú</span>
+        </div>
+        <textarea class="text-area" id="note-sec3" placeholder="Ví dụ: Tối nay tôi sẽ bấm micro nói 60s với Hội đồng Trí tuệ Tử tế, và thử lệnh 'Tự làm đi' khi..." oninput="saveNote('sec3', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 04: BỐI CẢNH KINH TẾ 2025-2027 & CHIẾN LƯỢC SINH TỒN -->
+    <section class="lecture-section" id="sec-04">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần 04</span>
+          <span class="dossier-meta">Xu hướng 2025–2027 · Trung Quốc → Việt Nam · Sinh tồn</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="done-btn-sec4" onclick="toggleSectionComplete('sec4')">
+          Đánh dấu đã nắm vững
+        </button>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Hai năm tới là cuộc chiến sinh tồn: Đứng vào nhóm 10% làm chủ AI</h2>
+        <p class="section-deck">
+          Những biến động tại Trung Quốc thường lan sang Việt Nam chỉ sau 1 đến 1,5 năm. Nhìn thẳng vào dữ liệu kinh tế 2 tốc độ để chuẩn bị vị thế trước khi làn sóng cạnh tranh ập tới.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3 class="card-title" style="margin: 0;">Biểu đồ Dữ liệu Xu hướng Kinh tế &amp; Tác động AI (2025–2027)</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0;">Chuyển đổi chế độ xem để đối chiếu quy mô nhân sự và các tỷ lệ cảnh báo vĩ mô</p>
+          </div>
+          <div class="pill-row">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="chart-mode-invest" onclick="switchChartMode('invest', this)">Cú sốc 10 tỷ USD đầu tư</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="chart-mode-macro" onclick="switchChartMode('macro', this)">Tỷ lệ cảnh báo thị trường (%)</button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="macroChart" aria-label="Biểu đồ so sánh kinh tế 2 tốc độ và các chỉ số rủi ro 2025-2027"></canvas>
+        </div>
+
+        <p class="dossier-meta" id="chart-note" style="margin-top: var(--space-sm);">
+          Nguồn tổng hợp từ biểu đồ nghiên cứu xu hướng Trung Quốc – Việt Nam trong bài giảng ngày 12/12/2026: cùng 10 tỷ USD, nhà máy AI chỉ dùng 2.000 nhân sự so với 65.000 nhân sự ở tổ hợp bất động sản truyền thống (50.000 xây dựng + 10.000 môi giới + 5.000 ngân hàng).
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="aside-box">
+          <h3>Áp lực kẹp hai đầu lên Doanh nghiệp Việt Nam</h3>
+          <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Thực trạng doanh nghiệp:</strong> Sau 10 năm chỉ còn mười mấy phần trăm tồn tại; hơn <strong>80%</strong> rơi vào nợ nần túng quẫn (có người đi siêu xe nhưng nợ chồng chất; nhiều tòa nhà 40 tầng ở Nha Trang đứng im 7 năm).</li>
+            <li><strong>Trung Quốc chuyển trận địa:</strong> Nợ xấu hộ gia đình <strong>2,2 nghìn tỷ tệ</strong>, <strong>35%</strong> dân số dừng chi tiêu tiết kiệm (2025), <strong>18%</strong> thanh niên 18–26 tuổi thất nghiệp, sau <strong>35 tuổi</strong> rất khó xin việc (28 năm trống), <strong>280 triệu</strong> lao động linh hoạt và <strong>90%</strong> dân số ở đáy tiêu dùng.</li>
+            <li><strong>Tác động trực tiếp tại Việt Nam:</strong> Doanh nghiệp &amp; lao động Trung Quốc tràn sang cạnh tranh trực tiếp từ du lịch, nhà hàng, F&amp;B bán lỗ giành thị phần (tỷ lệ <strong>87% F&amp;B</strong> phá sản đang lặp lại) đến thu mua nông sản (yến sào, sầu riêng). Trong khi đó >7.000 dự án FDI (37 tỷ USD) chiếm tới 70–75% xuất khẩu.</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">5 Chiến lược Sinh tồn trong 3 năm tới</h3>
+          <ol style="margin: var(--space-sm) 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li><span class="index-num">01</span> <strong>Không đấu giá rẻ:</strong> Tạo khác biệt tuyệt đối bằng chất lượng dịch vụ, trải nghiệm và thị trường ngách.</li>
+            <li><span class="index-num">02</span> <strong>Đa dạng hóa nguồn lực:</strong> Duy trì ít nhất 2 nguồn cung và 2 thị trường đầu ra độc lập.</li>
+            <li><span class="index-num">03</span> <strong>Giữ dòng tiền &amp; Chăm sóc khách cũ:</strong> Chủ động hỏi thăm khách cũ và các mối quan hệ lâu năm.</li>
+            <li><span class="index-num">04</span> <strong>Hiểu để hợp tác:</strong> Tham gia vào chuỗi giá trị bằng lợi thế thấu hiểu văn hóa bản địa Việt Nam.</li>
+            <li><span class="index-num">05</span> <strong>Đầu tư vào con người tinh gọn:</strong> Giữ <strong>3–5 nhân sự cốt lõi đa năng</strong> (biết dùng AI) thay vì mở rộng mặt bằng cồng kềnh.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="reflection-card">
+        <div class="reflection-head">
+          <label class="field-label" for="note-sec4" style="margin: 0;">Đúc kết cá nhân Phần 04 — Ngành nghề/công việc của bạn đang chịu rủi ro gì trong 2 năm tới và đâu là thị trường ngách bạn chọn?</label>
+          <span class="reflection-status" id="status-note-sec4">Chưa có ghi chú</span>
+        </div>
+        <textarea class="text-area" id="note-sec4" placeholder="Ghi lại 1 chiến lược sinh tồn bạn sẽ ưu tiên củng cố trong năm 2027..." oninput="saveNote('sec4', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SỨC MẠNH CỘNG ĐỒNG 9 CHUYÊN CƠ & DIAMOND XAI 2027 -->
+    <section class="lecture-section" id="sec-05">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần 05</span>
+          <span class="dossier-meta">Chiếc bánh Thịnh vượng · 9 Chuyên cơ · Kiên trì 1 năm</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="done-btn-sec5" onclick="toggleSectionComplete('sec5')">
+          Đánh dấu đã nắm vững
+        </button>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Sức mạnh 9 Chuyên cơ: Một người bước đi dễ ngại núi, cả cộng đồng non cao hóa đường bằng</h2>
+        <p class="section-deck">
+          Chuyển từ tư duy tổng bằng không (sợ chia sẻ mất phần) sang tư duy dồi dào: chung tay nướng chiếc bánh tri thức lớn hơn để tất cả cùng cất cánh trong hành trình 2027.
+        </p>
+      </div>
+
+      <div class="equal-grid">
+        <article class="figure-card">
+          <span class="tag tag-positive">Phá bỏ niềm tin giới hạn</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Mỹ Hương &amp; Bác Hạnh (76 tuổi)</h3>
+          <p class="prose">
+            Mỹ Hương hôm trước đi truyền nước, chưa từng chạy một chặng nào, hôm sau mặc quần dài hoàn thành <strong>21 km</strong> lần đầu trong đời. Bác Hạnh 76 tuổi vẫn học miệt mài và chuẩn bị chạy 21 km (Thầy Tuấn nhắc từ khóa cho bác: <em>“lắng nghe cơ thể, thong dong”</em>).
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag tag-secondary">Ứng dụng AI vào nghề nghiệp</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Cô Thu Anh &amp; Anh Duy Anh, Chị Trịnh An</h3>
+          <p class="prose">
+            Cô Thu Anh học sau nhưng đào sâu ứng dụng: dẫn dắt <strong>3 học sinh</strong> làm video AI thi cấp tỉnh đạt giải Ba và Khuyến khích. Anh Duy Anh ngày đêm thực hành chia sẻ lại cho lớp; chị Trịnh An chọn cách cho đi thông minh từ chính kết quả mình làm được.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag">Hiệu ứng cánh bướm &amp; Storytelling</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Anh Hùng &amp; Hằng Năng Lượng</h3>
+          <p class="prose">
+            Thầy Tuấn trân trọng tặng học phí 2027 nhưng anh Hùng vẫn giữ tự trọng đóng góp, truyền cảm hứng giúp thầy giữ mức đầu tư rất nhẹ cho cộng đồng (tiết kiệm ~<strong>490 triệu</strong> cho 68 người). Hằng Năng Lượng đúc kết: thầy dạy bằng <em>Storytelling</em> — hãy soi mọi câu chuyện vào đội nhóm và gia đình mình.
+          </p>
+        </article>
+      </div>
+
+      <div class="aside-box">
+        <h3>Thông tin Hành trình Diamond XAI 2027 &amp; Lưu ý vận hành</h3>
+        <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs);">
+          <li><strong>Cam kết đồng hành 1 năm:</strong> Tránh trò chơi nửa vời 1 tháng (“người thành công không bỏ cuộc, kẻ bỏ cuộc không thành công”). Lựa chọn linh hoạt: 1 năm (8,6 triệu / 8,668 triệu), 6 tháng (5,678 triệu) hoặc trải nghiệm từng tháng (1 triệu/tháng).</li>
+          <li><strong>Minh bạch thuế hộ kinh doanh 2026:</strong> Bỏ thuế khoán áp dụng từ 2001–2025; từ 2026 hộ kinh doanh dưới 3 tỷ kê khai theo doanh thu qua tài khoản Hộ kinh doanh Tuấn Tử Tế (mã số đuôi <strong>012368</strong>).</li>
+          <li><strong>Thông báo lịch học cuối tháng 12:</strong> Buổi học cuối tháng (ngày 26–27/12) sẽ chuyển sang <strong>tối thứ Sáu</strong> để anh chị em miền Bắc hội tụ giải chạy Hải Phòng.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card">
+        <div class="reflection-head">
+          <label class="field-label" for="note-sec5" style="margin: 0;">Đúc kết cá nhân Phần 05 — Một giá trị hoặc câu lệnh bạn có thể chia sẻ lại cho đồng đội trong tuần này:</label>
+          <span class="reflection-status" id="status-note-sec5">Chưa có ghi chú</span>
+        </div>
+        <textarea class="text-area" id="note-sec5" placeholder="Tôi sẽ thực hành quy tắc 5 phút để chia sẻ điều gì cho nhóm hoặc bạn cũ..." oninput="saveNote('sec5', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 06: GIẢI ĐÁP THỰC CHIẾN (Q&A) -->
+    <section class="lecture-section" id="sec-06">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Phần 06</span>
+          <span class="dossier-meta">Hỏi đáp · Xử lý tình huống thực tế từ lớp học</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="done-btn-sec6" onclick="toggleSectionComplete('sec6')">
+          Đánh dấu đã nắm vững
+        </button>
+      </div>
+
+      <div class="section-header-block">
+        <h2 class="section-title">Giải đáp Thực chiến: Tháo gỡ vướng mắc ngay trong đời sống &amp; công nghệ</h2>
+        <p class="section-deck">
+          Tổng hợp 6 câu hỏi và tình huống tiêu biểu được thầy trò thảo luận trực tiếp trong buổi học ngày 12/12/2026.
+        </p>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Lọc tình huống theo chủ đề:</span>
+        <div class="pill-row" id="qa-filter-pills">
+          <button type="button" class="btn btn-secondary btn-sm is-active" onclick="filterQA('all', this)">Tất cả (6)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQA('ai', this)">Kỹ thuật AI</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQA('mindset', this)">Tư duy &amp; Quan hệ</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQA('health', this)">Sức khỏe &amp; Cột sống</button>
+        </div>
+      </div>
+
+      <div class="qa-list" id="qa-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="reflection-card">
+        <div class="reflection-head">
+          <label class="field-label" for="note-sec6" style="margin: 0;">Đúc kết tổng hợp sau toàn bộ bài học 12.12.2026 — 1 hành động nhỏ nhất bạn cam kết làm ngay trong 24 giờ tới:</label>
+          <span class="reflection-status" id="status-note-sec6">Chưa có ghi chú</span>
+        </div>
+        <textarea class="text-area" id="note-sec6" placeholder="Viết cam kết hành động cụ thể của bạn sau buổi ôn tập hôm nay..." oninput="saveNote('sec6', this.value)"></textarea>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div>
+        <strong>Nguồn bài giảng:</strong> Biên tập và hệ thống hóa từ bản ghi buổi học “12 12 2026 – Thầy Tuấn thứ 7” (Kênh YouTube Nhuavang hoadondientu).
+      </div>
+      <div>
+        Dữ liệu ghi chú &amp; tiến độ ôn tập được lưu tự động trong phiên làm việc Gemini Notebook.
+      </div>
+    </footer>
+  </main>
+
+  <!-- PRESENTATION MODE OVERLAY -->
+  <section class="presenter-overlay" id="presenter-overlay" role="dialog" aria-modal="true" aria-labelledby="slide-title" hidden>
+    <div class="presenter-shell">
+      <div class="presenter-topbar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chế độ Trình chiếu</span>
+          <span class="dossier-meta" id="slide-counter">Slide 01 / 12</span>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-speaker-btn" onclick="toggleSpeakerNotes()">
+            Hiện gợi ý lời giảng
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="close-presenter-btn" onclick="closePresenter()">
+            <i data-lucide="x" aria-hidden="true"></i>
+            Thoát trình chiếu (Esc)
+          </button>
+        </div>
+      </div>
+
+      <article class="presenter-stage">
+        <div class="dossier-meta" id="slide-kicker"></div>
+        <h2 class="slide-headline" id="slide-title"></h2>
+        <ul class="slide-points" id="slide-points"></ul>
+        <div class="slide-takeaway" id="slide-takeaway"></div>
+      </article>
+
+      <aside class="presenter-notes" id="presenter-notes" hidden>
+        <strong>Gợi ý dẫn giảng &amp; câu chuyện minh họa từ Thầy Tuấn:</strong>
+        <p id="slide-speaker-text" style="margin: var(--space-xs) 0 0;"></p>
+      </aside>
+
+      <div class="presenter-footer">
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" id="prev-slide-btn" onclick="stepSlide(-1)">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Slide trước
+          </button>
+          <button type="button" class="btn btn-primary" id="next-slide-btn" onclick="stepSlide(1)">
+            Slide tiếp theo
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="control-group" style="flex-direction: row; align-items: center; gap: var(--space-sm);">
+          <label for="slide-jump-select" class="dossier-meta">Chuyển nhanh:</label>
+          <select id="slide-jump-select" class="text-input" style="width: auto; min-height: 44px;" onchange="jumpToSlide(this.value)">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (Strictly grounded in 12.12.2026 transcript)
+       ============================================================ */
+    const SCENARIOS = {
+      injury: {
+        label: `Chấn thương / Sức khỏe bất ngờ`,
+        fact: `Bỗng dưng bị trượt đĩa đệm / đau cổ chân ngay dịp cuối năm bận rộn (như Thầy Tuấn vần thùng phi nước, hay cô Thu Anh trượt 2 đĩa xẹp, 3 đĩa phồng).`,
+        potato: `Than trách số phận đen đủi, nằm im một chỗ tuyệt vọng, cảm thấy mình vô dụng và phó mặc hoàn toàn cho con cái hay thuốc men.`,
+        egg: `Nóng nảy, bực bội với người xung quanh, cố gồng sức chứng minh hoặc bất chấp tư thế khiến vết thương tái phát nặng hơn.`,
+        coffee: `Xem biến cố là “duyên lành vũ trụ” nhắc mình chậm lại, lắng nghe cơ thể, đặt mục tiêu hồi phục khoa học (1 tháng tập luyện, treo xà đơn theo BS Vương) và tận dụng thời gian này cống hiến cho lớp học.`
+      },
+      yearend: {
+        label: `Deadline & Doanh số cuối năm`,
+        fact: `Tháng 12 dồn dập chỉ tiêu, báo cáo, việc công ty, giải chạy, tiệc tất niên và trăm thứ việc gia đình.`,
+        potato: `Mềm nhũn trước áp lực, trì hoãn, để bản thân kiệt sức vào nhóm người làm việc không hiệu quả cuối năm.`,
+        egg: `Căng thẳng tột độ, cáu gắt với đồng nghiệp và người thân, biến không khí chuẩn bị Tết thành áp lực nặng nề.`,
+        coffee: `Áp dụng công thức 10/90 và 3 bước AI 60 giây mỗi tối: tách 90% cảm xúc rối bời thành 3 bước hành động nhẹ tênh sáng mai, biến Tết thành dịp đoàn viên đúng nghĩa.`
+      },
+      debt: {
+        label: `Khủng hoảng nợ & Đối tác quay lưng`,
+        fact: `Biến cố kinh doanh hàng tỷ đồng, áp lực ngân hàng, những người từng thân thiết bỗng im lặng hoặc trốn tránh.`,
+        potato: `Tự trách mình bất tài, gục ngã hoàn toàn và đánh mất niềm tin vào con người.`,
+        egg: `Oán hận tất cả, đóng cửa lòng mình, nhìn cuộc đời qua cặp kính đen tiêu cực.`,
+        coffee: `Thấm thía bài học “bớt bạn thì bớt nạn, giữ lại bạn hữu”; nhận diện mình từng cho đi thiếu hợp đồng/kỷ luật để nâng cấp trí tuệ và từng bước đi lên ngoạn mục.`
+      },
+      family: {
+        label: `Việc nhà & Áp lực chăm sóc`,
+        fact: `Tay yếu hoặc bận rộn việc nhà, chăm sóc con cái/thú cưng mỗi ngày mà cảm giác người thân ít nhìn thấy.`,
+        potato: `Chờ đợi ai đó thương hại hoặc cái gì cũng nhờ vả con cái khiến cả hai mẹ con đều bực bội (trải nghiệm của cô Bích Vân trước đây).`,
+        egg: `Kể công, trách móc bạn đời vô tâm vì thiên kiến trách nhiệm 100% vs 20%.`,
+        coffee: `Tự chủ làm việc trong khả năng (tập phơi đồ một tay, rèn con tự lập), đồng thời dùng “lò sưởi ái ngữ” chủ động ghi nhận công thầm của bạn đời như khách hàng VIP.`
+      }
+    };
+
+    const REACTION_META = {
+      potato: { title: `Phản ứng Củ khoai (Yếu mềm, bỏ cuộc)`, tone: `is-warning` },
+      egg: { title: `Phản ứng Quả trứng (Chai cứng, làm đau người quanh mình)`, tone: `is-error` },
+      coffee: { title: `Phản ứng Hạt cà phê (Chiết xuất hương thơm chuyển hóa)`, tone: `is-positive` }
+    };
+
+    const MANTRA_ITEMS = [
+      { id: `chia`, title: `Chìa`, desc: `Chìa khóa, kiểm tra lốp, xăng hoặc pin xe điện` },
+      { id: `tay`, title: `Tay`, desc: `Điện thoại cầm tay & thiết bị liên lạc` },
+      { id: `bop`, title: `Bóp`, desc: `Ví tiền, thẻ thanh toán cần thiết` },
+      { id: `chung`, title: `Chứng`, desc: `CCCD, giấy tờ xe, tài liệu học tập` },
+      { id: `kinh`, title: `Kính`, desc: `Kính đeo mắt và “kính tâm trí” tích cực` }
+    ];
+
+    const PROMPTS = {
+      council: {
+        title: `Hội đồng Trí tuệ Tử tế (3 câu hỏi vàng)`,
+        build: function(ctx) {
+          const topic = ctx || `[Nói hoặc nhập ngắn tâm sự / áp lực của bạn tại đây]`;
+          return `Tình huống của tôi là: ${topic}\n\nHãy đóng vai Hội đồng Trí tuệ Tử tế, lắng nghe tâm sự của tôi và đừng phán xét. Hãy giúp tôi:\n1. Gợi 3 góc nhìn gán nghĩa tích cực mới cho chuyện này — điều gì tốt đẹp đang ẩn giấu mà tôi chưa nhìn thấy?\n2. Chỉ ra 1 bài học vàng tôi nhận được để trưởng thành và tử tế hơn.\n3. Đề xuất 3 bước hành động nhỏ, nhẹ tênh nhất tôi có thể làm ngay trong 15 phút.`;
+        }
+      },
+      sleep30s: {
+        title: `Làm nhẹ tênh sáng mai (30 giây buổi tối)`,
+        build: function(ctx) {
+          const topic = ctx || `[Việc X, việc A, việc B, việc C]`;
+          return `Tôi đang thấy áp lực với các việc sau: ${topic}.\nHãy giúp tôi gán 3 góc nhìn bình an, sắp xếp lại ưu tiên và làm nhẹ tênh tâm trí cho sáng mai.`;
+        }
+      },
+      coffee: {
+        title: `Chuyển hóa Hạt cà phê tỏa hương`,
+        build: function(ctx) {
+          const topic = ctx || `[Mô tả tình huống căng thẳng nhất tuần của bạn]`;
+          return `Đây là tình huống căng thẳng nhất tuần của tôi: ${topic}.\nNếu tôi là hạt cà phê tỏa hương trong nồi nước sôi, tôi nên phản hồi và hành động như thế nào để cả hai bên đều cảm thấy ấm lòng và tôn trọng nhau?`;
+        }
+      },
+      autodo: {
+        title: `Lệnh “Tự làm đi” & Đóng gói sản phẩm`,
+        build: function(ctx) {
+          const topic = ctx || `[Chủ đề bài giảng / tài liệu / video bạn muốn tạo]`;
+          return `Hãy sử dụng nội dung về: ${topic}.\nTự làm hoàn thiện từ đầu đến cuối giúp tôi (không hướng dẫn ngược lại bắt tôi tự thao tác thủ công). Nếu công cụ hoặc cổng hiện tại hết tín dụng, hãy tự tìm giải pháp thay thế trong hệ sinh thái để hoàn thành.\nSau đó đóng gói giúp tôi thành:\n- Một biểu đồ hình ảnh trực quan sinh động tiếng Việt; hoặc\n- Một file .txt / Google Docs gọn gàng để tôi gửi tặng cộng đồng.`;
+        }
+      }
+    };
+
+    const NEWS_SLOTS = {
+      morning: {
+        title: `05:00 Sáng — Tổng hợp tự động suốt đêm`,
+        summary: `Hệ thống AI tự động thu thập tin từ các diễn đàn quốc tế trước khi được dịch sang tiếng Anh/Việt: cập nhật hệ sinh thái Anthropic, Google Workspace mở rộng thêm 28 ngôn ngữ, độ chính xác nhận diện mới, và đề xuất ngay 1 lịch việc tử tế cùng 1 ứng dụng cụ thể vào lớp Kiến tạo Cuộc sống XAI.`
+      },
+      afternoon: {
+        title: `16:00 Chiều — Chuẩn bị tài liệu & Quét lỗi diễn đàn`,
+        summary: `Cập nhật lúc 10:19 – 16:00: theo dõi nâng cấp Gemini 4 trong NotebookLM (giảm 95% ảo giác), Google mở Gemini cho 7 công cụ bên thứ 3, mô hình tạo ảnh Banana tự tách lớp/nền trong suốt, và kiểm tra các lỗi kỹ thuật trên diễn đàn để tránh vấp váp khi giảng dạy buổi tối.`
+      },
+      evening: {
+        title: `20:56 Tối — Đóng gói trực tiếp thành bài giảng & video`,
+        summary: `Tổng hợp tin mới nhất từ diễn đàn Google Antigravity, cách tạo nhân vật đồng nhất chữ tiếng Việt, sau đó không tự đọc lan man mà ra lệnh đóng gói ngay thành bài đăng ảnh vuông có vần điệu, bài giảng HTML tương tác hoặc phim ngắn 4 phút.`
+      }
+    };
+
+    const QA_ITEMS = [
+      {
+        id: `qa1`,
+        cat: `ai`,
+        catLabel: `Kỹ thuật AI`,
+        q: `Tuổi 38–58 thấy AI quá phức tạp, cứ hỏi là nó liệt kê 10 bước bắt mình tự bấm rất rối não thì làm sao?`,
+        a: `Đừng để AI giao việc ngược lại cho mình (“làm thuê cho AI”). Hãy dùng đúng tư thế “tôi không biết gì” và gõ lệnh ngắn gọn: “Tự làm đi”. Khi nó báo hết tín dụng ở một cổng (ví dụ Veo 3.1), tiếp tục yêu cầu nó tự xoay xở sang Google Flow, Gemini hoặc Google Vids để ra sản phẩm hoàn chỉnh.`
+      },
+      {
+        id: `qa2`,
+        cat: `ai`,
+        catLabel: `Kỹ thuật AI`,
+        q: `Tài liệu nghiên cứu dài tới 16.000 từ (gấp 10 lần bình thường) đọc không xuể và khó gửi cho học viên thì xử lý thế nào?`,
+        a: `Không cần tự ngồi đọc chữ nhỏ chi chít. Hãy ra lệnh cho AI 2 việc: (1) “Tạo cho tôi biểu đồ bằng hình ảnh trực quan sinh động tiếng Việt” vì một hình ảnh đáng giá nghìn từ; (2) “Đóng gói lại thành file .txt” hoặc xuất thẳng ra Google Docs để gửi một lần cho cả lớp.`
+      },
+      {
+        id: `qa3`,
+        cat: `mindset`,
+        catLabel: `Tư duy & Quan hệ`,
+        q: `Lâu lâu nhắn tin hỏi thăm lại bạn cũ, nhưng đa số lại toàn thấy... hỏi vay tiền (tình huống Hoài Thương nêu) thì sao?`,
+        a: `Mục tiêu của việc kết nối lại với những mối quan hệ “ngủ đông” nhiều năm là để hỏi xin ý kiến và góc nhìn mới (họ ở ngoài vòng tròn hiện tại nên có góc nhìn đột phá). Nếu gặp tình huống nhạy cảm như vay mượn vượt khả năng, hãy áp dụng nguyên tắc ranh giới bình an thứ 3 của Adam Grant: dám từ chối dịu dàng (có thể nhờ AI soạn lời từ chối ấm áp) mà vẫn giữ trọn uy tín.`
+      },
+      {
+        id: `qa4`,
+        cat: `health`,
+        catLabel: `Sức khỏe & Cột sống`,
+        q: `Làm sao bảo vệ lưng và hồi phục đĩa đệm nhanh khi lỡ bê vác nặng sai tư thế?`,
+        a: `Tuyệt đối tránh thói quen đứng vặn xoắn người khi mỏi hoặc cúi gập vặn chéo khi bê đồ nặng (như thùng phi hay chậu nước). Mọi vận động nên theo chiều dọc xương sống. Theo kinh nghiệm của Bác sĩ Trịnh Công Vương (từng bị cách đây 20 năm và không tái phát), nên gắn xà đơn tại cửa và treo giãn cơ 20 phút mỗi ngày kết hợp lắng nghe cơ thể.`
+      },
+      {
+        id: `qa5`,
+        cat: `mindset`,
+        catLabel: `Tư duy & Quan hệ`,
+        q: `Nhà có điều kiện nhưng muốn dạy con tự lập, không dựa dẫm thì bắt đầu từ việc gì?`,
+        a: `Phải dám để con trải qua thử thách có định hướng: như để con tự dắt xe điện hết pin dưới mưa về nhà để nhớ bài học chuẩn bị từ tối hôm trước, cho con đi trại hè tự ra suối nhặt sỏi vẽ tranh đi bán lấy tiền làm thiện nguyện, và rèn câu thần chú kiểm tra mỗi sáng “Chìa – Tay – Bóp – Chứng – Kính”.`
+      },
+      {
+        id: `qa6`,
+        cat: `mindset`,
+        catLabel: `Tư duy & Quan hệ`,
+        q: `Cách học nào giúp thấm sâu và thay đổi nhanh nhất qua các buổi học của Thầy Tuấn (đúc kết từ Hằng Năng Lượng)?`,
+        a: `Thầy Tuấn dạy bằng Storytelling (kể chuyện gắn với sự kiện thực tế). Người học thông minh không nghe câu chuyện như chuyện riêng của thầy hay của một người bạn, mà lập tức tự hỏi: “Thông điệp này đang nói với chính mình điều gì, và sáng mai mình áp dụng vào đội nhóm hay gia đình ra sao?”`
+      }
+    ];
+
+    const SLIDES = [
+      {
+        kicker: `Slide 01 / 12 · Mở đầu 12.12.2026`,
+        title: `Tháng 12 không làm ta mệt — Cách ta gán nghĩa mới làm ta mệt`,
+        points: [
+          `Công thức 10/90 bất biến: 10% là sự kiện xảy ra, 90% mệt mỏi hay bình an đến từ cách gán nghĩa.`,
+          `Bối cảnh 12/12 của Thầy Tuấn: Vừa đón siêu đám cưới 133 tỷ & đồng tài trợ Night Run, vừa trải qua chấn thương đĩa đệm do bê thùng phi nước giúp vợ.`,
+          `Gán nghĩa mới: Xem thử thách là “thông điệp vũ trụ” để chậm lại, hồi phục trong 1 tháng và đồng hành cùng lớp tới Diamond XAI 2027.`
+        ],
+        takeaway: `Đổi góc nhìn một giây — Cả tháng 12 hóa dịu êm.`,
+        speaker: `Mở đầu bằng chia sẻ đầy năng lượng của cô giáo Bích Vân (tập phơi đồ 1 tay, ước mơ tự dắt xe Honda) và biến cố chấn thương của chính thầy để học viên thấy thân giáo sống động.`
+      },
+      {
+        kicker: `Slide 02 / 12 · Phần 01: Tư duy Nội lực`,
+        title: `Củ khoai – Quả trứng – Hạt cà phê trong cùng một nồi nước sôi`,
+        points: [
+          `Củ khoai: Gặp áp lực cuối năm thì mềm nhũn, bỏ cuộc.`,
+          `Quả trứng: Gặp áp lực thì chai cứng, nóng nảy làm đau người xung quanh.`,
+          `Hạt cà phê: Không than trách nồi nước sôi, dùng chính sức nóng để chiết xuất hương thơm và chuyển hóa cả không gian.`
+        ],
+        takeaway: `Đừng xin nồi nước nguội đi — Hãy chọn trở thành hạt cà phê tỏa hương.`,
+        speaker: `Liên hệ ngay những thành viên đang giữ vững nội lực như Trịnh An, Mai Hường, Anh Hùng, Anh Duy Anh, Anh Vĩnh Chiến.`
+      },
+      {
+        kicker: `Slide 03 / 12 · Phần 01: Tỉnh thức & Tự lập`,
+        title: `Chiếc nút bịt tai tỉnh thức & Không bùn không sen`,
+        points: [
+          `Con đường cũ tốn kém: cố trải thảm khắp mặt đất để sửa người khác. Con đường mới (chi phí ≈ 0): đi đôi dép êm vào chân mình, đeo nút bịt tai trong tâm trí.`,
+          `Không bùn không sen (Thiền sư Thích Nhất Hạnh & Thầy Minh Niệm): phép lạ là đi trên mặt đất với trạng thái tỉnh thức.`,
+          `Hơn 70% cơ thể là nước (TS Emoto): mỗi lời ái ngữ kết tinh hoa tuyết trong hàng chục nghìn tỷ tế bào.`
+        ],
+        takeaway: `“Chìa – Tay – Bóp – Chứng – Kính”: thần chú rèn tính tự lập có định hướng mỗi sáng.`,
+        speaker: `Kể lại câu chuyện cành Vạn Niên Thanh nhặt trên đường, Helen Keller, nhà khoa học Karikó 30 năm kiên trì (Nobel 2023) và bài học con gái tự dắt xe dưới mưa.`
+      },
+      {
+        kicker: `Slide 04 / 12 · Phần 02: Nghịch lý Cho Nhận`,
+        title: `Adam Grant & Nghịch lý “Cho khế nhận vàng”`,
+        points: [
+          `3 nhóm người: Người nhận (Taker), Người trung dung (Matcher), và Người cho (Giver).`,
+          `Nghịch lý: Người cho nằm ở cả ĐÁY xã hội (kiệt sức, làm con rối, chủ doanh nghiệp tốt phá sản) lẫn ĐỈNH CAO rực rỡ.`,
+          `Khác biệt cốt lõi: Cho đi thông minh phải có Kỷ luật – Mục tiêu – Kế hoạch và 3 ranh giới bình an (Khung giờ cố định · Thế mạnh · Từ chối dịu dàng).`
+        ],
+        takeaway: `Thí nghiệm quỹ học bổng: chỉ 5 phút gặp người nhận giá trị → doanh số tăng vọt 140%.`,
+        speaker: `Nhắc câu chuyện dạy con của Warren Buffett (con làm nông trại) và Elon Musk (con ở ký túc xá chung 3 bạn) — cho sai cách là tước đoạt tính tự lập.`
+      },
+      {
+        kicker: `Slide 05 / 12 · Phần 02: Gia đình & Lòng biết ơn`,
+        title: `Hóa giải Thiên kiến trách nhiệm 100% vs 20% & Viên đá nhiệm màu`,
+        points: [
+          `Tâm lý học gia đình: Ai cũng nhớ 100% việc mình làm, nhưng chỉ thấy ~20% công thầm của bạn đời (câu chuyện dọn đồ cho chú chó Cacao mỗi sáng).`,
+          `Lò sưởi ái ngữ: Ghi nhận cụ thể bữa cơm nóng, sự chăm sóc và ứng xử với bạn đời như Khách hàng VIP / Sếp lớn nhất.`,
+          `Viên đá nhiệm màu (The Magic): Nắm viên đá trước khi ngủ để gửi lời cảm ơn sâu lắng cho những điều tốt đẹp trong ngày.`
+        ],
+        takeaway: `Người có lòng biết ơn sẽ dư dả đủ đầy; người vô ơn thì những gì đã có sẽ bị tước đi.`,
+        speaker: `Chia sẻ chân thành tình cảm với người bạn đời lúc ốm đau, luôn lén làm việc nhẹ để vợ đỡ vất vả.`
+      },
+      {
+        kicker: `Slide 06 / 12 · Phần 03: Kỹ thuật AI`,
+        title: `Nguyên tắc làm chủ AI: Câu lệnh vàng “Tự làm đi”`,
+        points: [
+          `Biết sử dụng là đang sở hữu: Gemini, NotebookLM, Google Vids, Antigravity là tập đoàn trợ lý tỷ đô miễn phí.`,
+          `Chấm dứt làm thuê cho AI: Khi AI đẩy lại 10 bước bắt bạn làm thủ công, hãy đáp: “Tự làm đi”.`,
+          `Tự xử lý lỗi kỹ thuật: Hết tín dụng Veo 3.1 ở cổng này? Ra lệnh để AI tự xoay xở qua Google Flow, Gemini, Music để hoàn thiện trọn bộ video 4 phút.`
+        ],
+        takeaway: `Tư tưởng không thông vác bình tông cũng nặng — Tư tưởng thông thì “mày tự làm đi”.`,
+        speaker: `Chiếu lại minh họa đoạn hội thoại thực tế với AI và thành phẩm video 4 phút ngày 12/12 chạm cảm xúc cả lớp.`
+      },
+      {
+        kicker: `Slide 07 / 12 · Phần 03: Thực hành 60 giây`,
+        title: `Quy trình 3 bước Chuyển hóa Tâm lý & Đóng gói Tài sản`,
+        points: [
+          `Bước 1 (60 giây): Bấm Micro nói thật lòng mọi áp lực X, A, B, C đang đè nặng.`,
+          `Bước 2 (Copy 1 chạm): Dán lệnh “Hội đồng Trí tuệ Tử tế” để nhận 3 góc nhìn gán nghĩa mới, 1 bài học vàng và 3 việc làm ngay trong 15 phút.`,
+          `Bước 3 (Đóng gói): Đọc 10 giây cho nhẹ lòng, rồi bảo Antigravity xuất thành file .txt, Google Docs, biểu đồ tiếng Việt hoặc tích hợp thuyết minh link YouTube.`
+        ],
+        takeaway: `Thao tác 2 phút mỗi tối giúp biến rác áp lực thành hoa tri thức.`,
+        speaker: `Hướng dẫn học viên copy trực tiếp 3 câu lệnh chuẩn ngay trên trang bài giảng này.`
+      },
+      {
+        kicker: `Slide 08 / 12 · Phần 03: Bản tin AI tự động`,
+        title: `Trạm Bản tin AI 3 Khung giờ: Đứng trên vai người khổng lồ`,
+        points: [
+          `05:00 sáng: Quét tin quốc tế qua đêm (Anthropic, Google Workspace +28 ngôn ngữ) trước khi thị trường kịp dịch.`,
+          `16:00 chiều: Cập nhật Gemini 4 giảm 95% ảo giác, 7 công cụ bên thứ 3, mô hình Banana tách nền trong suốt & kiểm tra lỗi diễn đàn.`,
+          `20:56 tối: Đóng gói ngay thành bài giảng HTML, nhân vật đồng nhất chữ tiếng Việt và ảnh vuông có vần điệu.`
+        ],
+        takeaway: `Người tốt đọc tin phải gắn chặt với mục tiêu ứng dụng và phụng sự cộng đồng.`,
+        speaker: `Giải thích cách làm chủ thông tin để không bị ngộp giữa rừng công nghệ mỗi ngày.`
+      },
+      {
+        kicker: `Slide 09 / 12 · Phần 04: Dự báo 2025–2027`,
+        title: `Cú sốc Kinh tế 2 Tốc độ: Trung Quốc đi trước 1–1,5 năm, Việt Nam nối gót`,
+        points: [
+          `Cùng 10 tỷ USD đầu tư: Bất động sản cần 65.000 nhân sự (50k xây dựng + 10k môi giới + 5k bank), nhưng nhà máy AI chỉ cần 2.000 nhân sự.`,
+          `Chỉ số cảnh báo: Nợ xấu hộ gia đình 2,2 nghìn tỷ tệ; 35% dân số dừng chi tiêu; 18% thanh niên thất nghiệp; sau 35 tuổi rất khó tuyển dụng.`,
+          `87% ngành F&B Trung Quốc phá sản đang lặp lại tại Việt Nam; 90% dân số có nguy cơ ở đáy tiêu dùng nếu không vào được Top 10%.`
+        ],
+        takeaway: `Sống sót trong 2 năm tới đã là chiến thắng — chuẩn bị ngay từ hôm nay.`,
+        speaker: `Nhấn mạnh thực tế hơn 80% doanh nghiệp sau 10 năm gặp khó khăn và bài học các tòa nhà 40 tầng đứng im 7 năm ở Nha Trang.`
+      },
+      {
+        kicker: `Slide 10 / 12 · Phần 04: Chiến lược 3 năm`,
+        title: `5 Chiến lược Sinh tồn cho Doanh nghiệp & Cá nhân Việt Nam`,
+        points: [
+          `01 · Không đấu giá rẻ — Khác biệt ở dịch vụ, trải nghiệm và thị trường ngách.`,
+          `02 · Đa dạng hóa nguồn lực — Ít nhất 2 nguồn cung và 2 thị trường.`,
+          `03 · Giữ dòng tiền & Chăm sóc khách cũ (kết nối người quen cũ).`,
+          `04 · Hiểu để hợp tác — Tham gia chuỗi giá trị bằng lợi thế văn hóa Việt Nam.`,
+          `05 · Đầu tư vào con người — Giữ 3–5 nhân sự cốt lõi đa năng thay vì mở mặt bằng.`
+        ],
+        takeaway: `Kiến tạo Cuộc sống là nền tảng để sống sót; Diamond XAI là bệ phóng để bứt phá.`,
+        speaker: `Dù doanh nghiệp FDI (37 tỷ USD) chiếm 70–75% xuất khẩu và hàng rẻ cạnh tranh nội địa, doanh nghiệp tinh gọn biết dùng AI vẫn thắng lớn.`
+      },
+      {
+        kicker: `Slide 11 / 12 · Phần 05: Cộng đồng 9 Chuyên cơ`,
+        title: `Mở rộng Chiếc bánh Thịnh vượng cùng Phi hành đoàn 9 Chuyên cơ`,
+        points: [
+          `Những kỳ tích thật trong lớp: Mỹ Hương vượt 21km sau khi truyền nước; Bác Hạnh 76 tuổi học miệt mài; Cô Thu Anh dẫn 3 học sinh đạt giải AI cấp tỉnh.`,
+          `Hiệu ứng cánh bướm của anh Hùng: sự tử tế giúp giảm hàng trăm triệu học phí (~490 triệu cho 68 người), giữ cộng đồng tinh hoa gắn kết.`,
+          `Kiên trì cam kết tối thiểu 1 năm (8,6tr / 6 tháng 5,678tr / 1tr mỗi tháng) — minh bạch qua tài khoản hộ kinh doanh 012368.`
+        ],
+        takeaway: `“Người thành công không bỏ cuộc, kẻ bỏ cuộc không thành công.”`,
+        speaker: `Vinh danh các cơ trưởng cơ phó tiên phong tối 12/12: Phan Minh Châu, Trịnh Thị An, Mai Thị Hường, thầy Quang Thiều, Phạm Hoàng Bắc, Phan Doanh Doanh, BS Hoa, BS Vương, Hằng Năng Lượng...`
+      },
+      {
+        kicker: `Slide 12 / 12 · Phần 06: Hành động ngay`,
+        title: `Đúc kết & 3 Cam kết Thực hành ngay tối nay`,
+        points: [
+          `1. An toàn & Nội lực: Vận động theo chiều dọc cột sống, nắm Viên đá nhiệm màu và gửi 1 lời ái ngữ ghi nhận người thân.`,
+          `2. Kỹ thuật AI 60s: Bấm micro nói tâm sự, copy lệnh Hội đồng Trí tuệ Tử tế và thử lệnh “Tự làm đi”.`,
+          `3. Kỷ luật 5 phút: Mỗi ngày dành 5 phút giúp đỡ vô điều kiện và kết nối lại 1 người bạn cũ.`
+        ],
+        takeaway: `Gốc bình an sâu — Cánh AI bay xa — Năm 2027 Thân khỏe, Tâm an, Trí sáng, Thịnh vượng vững bền.`,
+        speaker: `Chốt lại thông điệp: Học qua Storytelling là biến câu chuyện của thầy thành hành động sống của chính mình.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+    let appState = {
+      completedSections: [],
+      notes: {
+        sec1: ``,
+        sec2: ``,
+        sec3: ``,
+        sec4: ``,
+        sec5: ``,
+        sec6: ``
+      },
+      checkedMantra: [],
+      selectedScenario: `injury`,
+      selectedReaction: `coffee`,
+      selectedPromptKey: `council`,
+      selectedNewsSlot: `morning`,
+      empathyValue: 20,
+      chartMode: `invest`
+    };
+
+    let macroChartInstance = null;
+    let currentSlideIdx = 0;
+    let currentQAFilter = `all`;
+    let openQAIds = new Set([`qa1`]);
+
+    /* ============================================================
+       INITIALIZATION & PERSISTENCE
+       ============================================================ */
+    async function initApp() {
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections;
+          if (saved.notes && typeof saved.notes === `object`) {
+            appState.notes = Object.assign({}, appState.notes, saved.notes);
+          }
+          if (Array.isArray(saved.checkedMantra)) appState.checkedMantra = saved.checkedMantra;
+          if (saved.selectedScenario && SCENARIOS[saved.selectedScenario]) appState.selectedScenario = saved.selectedScenario;
+          if (saved.selectedReaction && REACTION_META[saved.selectedReaction]) appState.selectedReaction = saved.selectedReaction;
+          if (saved.selectedPromptKey && PROMPTS[saved.selectedPromptKey]) appState.selectedPromptKey = saved.selectedPromptKey;
+          if (saved.selectedNewsSlot && NEWS_SLOTS[saved.selectedNewsSlot]) appState.selectedNewsSlot = saved.selectedNewsSlot;
+          if (typeof saved.empathyValue === `number`) appState.empathyValue = saved.empathyValue;
+          if (saved.chartMode === `invest` || saved.chartMode === `macro`) appState.chartMode = saved.chartMode;
+        }
+      } catch (err) {
+        /* Fallback cleanly to defaults if host state is empty */
+      }
+
+      restoreUI();
+      renderIcons();
+      try {
+        window.notebookAppApi.notifyAppReady();
+      } catch (err) {}
+    }
+
+    async function persistState() {
+      try {
+        await window.notebookAppApi.setAppState(appState);
+      } catch (err) {}
+    }
+
+    function restoreUI() {
+      // Restore notes
+      Object.keys(appState.notes).forEach(function(key) {
+        const area = document.getElementById(`note-${key}`);
+        if (area) area.value = appState.notes[key] || ``;
+        updateNoteStatus(key);
+      });
+
+      // Restore completion buttons & progress
+      updateProgressUI();
+
+      // Restore Section 1 metaphor
+      renderMetaphor();
+      syncPillGroup(`scenario-pills`, appState.selectedScenario);
+      syncPillGroup(`reaction-pills`, appState.selectedReaction);
+
+      // Restore Mantra checklist
+      renderMantraChecklist();
+
+      // Restore Section 2 slider
+      const slider = document.getElementById(`empathy-slider`);
+      if (slider) slider.value = String(appState.empathyValue);
+      updateResponsibilityBias(appState.empathyValue, true);
+
+      // Restore Section 3 prompts & news
+      syncPillGroup(`prompt-selector`, appState.selectedPromptKey);
+      renderSelectedPrompt();
+      syncPillGroup(`news-time-pills`, appState.selectedNewsSlot);
+      renderNewsSlot();
+
+      // Restore Section 4 Chart
+      renderMacroChart(appState.chartMode);
+      const btnInvest = document.getElementById(`chart-mode-invest`);
+      const btnMacro = document.getElementById(`chart-mode-macro`);
+      if (btnInvest && btnMacro) {
+        btnInvest.classList.toggle(`is-active`, appState.chartMode === `invest`);
+        btnMacro.classList.toggle(`is-active`, appState.chartMode === `macro`);
+      }
+
+      // Restore Section 6 QA
+      renderQAList();
+
+      // Populate Presenter slide jump dropdown
+      populateSlideSelect();
+    }
+
+    function renderIcons() {
+      if (typeof lucide !== `undefined` && lucide && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    }
+
+    function syncPillGroup(containerId, activeKey) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const buttons = container.querySelectorAll(`button`);
+      buttons.forEach(function(btn) {
+        const handler = btn.getAttribute(`onclick`) || ``;
+        btn.classList.toggle(`is-active`, handler.indexOf(`'${activeKey}'`) !== -1);
+      });
+    }
+
+    /* ============================================================
+       SECTION 01: METAPHOR & MANTRA CHECKLIST
+       ============================================================ */
+    function selectScenario(key, btnEl) {
+      if (!SCENARIOS[key]) return;
+      appState.selectedScenario = key;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+      renderMetaphor();
+      persistState();
+    }
+
+    function selectReaction(key, btnEl) {
+      if (!REACTION_META[key]) return;
+      appState.selectedReaction = key;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+      renderMetaphor();
+      persistState();
+    }
+
+    function renderMetaphor() {
+      const box = document.getElementById(`metaphor-result`);
+      if (!box) return;
+      const sc = SCENARIOS[appState.selectedScenario] || SCENARIOS.injury;
+      const meta = REACTION_META[appState.selectedReaction] || REACTION_META.coffee;
+
+      box.className = `metaphor-output ${meta.tone}`;
+      box.innerHTML = `
+        <div><strong>10% Sự kiện (${sc.label}):</strong> ${sc.fact}</div>
+        <div><strong>90% ${meta.title}:</strong> ${sc[appState.selectedReaction]}</div>
+      `;
+    }
+
+    function renderMantraChecklist() {
+      const grid = document.getElementById(`mantra-checklist`);
+      if (!grid) return;
+      grid.innerHTML = MANTRA_ITEMS.map(function(item) {
+        const checked = appState.checkedMantra.indexOf(item.id) !== -1;
+        return `
+          <button type="button" class="check-item ${checked ? `is-checked` : ``}" onclick="toggleMantra('${item.id}')" aria-pressed="${checked}">
+            <span class="check-box-icon" aria-hidden="true">${checked ? `✓` : ``}</span>
+            <span>
+              <strong style="display:block; font-size:0.95rem;">${item.title}</strong>
+              <span style="font-size:0.82rem; color:var(--on-surface-variant);">${item.desc}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function toggleMantra(id) {
+      const idx = appState.checkedMantra.indexOf(id);
+      if (idx === -1) {
+        appState.checkedMantra.push(id);
+      } else {
+        appState.checkedMantra.splice(idx, 1);
+      }
+      renderMantraChecklist();
+      persistState();
+    }
+
+    /* ============================================================
+       SECTION 02: RESPONSIBILITY BIAS 100 vs 20
+       ============================================================ */
+    function updateResponsibilityBias(val, skipPersist) {
+      const num = Math.max(20, Math.min(100, Number(val) || 20));
+      appState.empathyValue = num;
+
+      const labelEl = document.getElementById(`empathy-pct-label`);
+      const valEl = document.getElementById(`partner-seen-val`);
+      const barEl = document.getElementById(`partner-seen-bar`);
+      const adviceEl = document.getElementById(`family-advice-box`);
+
+      if (labelEl) labelEl.textContent = `${num}%`;
+      if (valEl) valEl.textContent = `${num}%`;
+      if (barEl) barEl.style.width = `${num}%`;
+
+      if (adviceEl) {
+        if (num <= 30) {
+          adviceEl.className = `metaphor-output is-warning`;
+          adviceEl.innerHTML = `<strong>Trạng thái mặc định (${num}%):</strong> Bạn dễ rơi vào cảm giác mình gánh hết 100% còn bạn đời chỉ làm một phần nhỏ, dễ sinh trách móc vào dịp cuối năm bận rộn.`;
+        } else if (num <= 70) {
+          adviceEl.className = `metaphor-output`;
+          adviceEl.innerHTML = `<strong>Trạng thái đang mở lòng (${num}%):</strong> Bạn bắt đầu nhận ra những việc âm thầm của đối phương (như lo bữa cơm, chăm sóc lúc ốm, dọn dẹp sớm) và giảm dần sự kỳ vọng một chiều.`;
+        } else {
+          adviceEl.className = `metaphor-output is-positive`;
+          adviceEl.innerHTML = `<strong>Lò sưởi ái ngữ (${num}%):</strong> Bạn đối xử với bạn đời như Khách hàng VIP nhất và Người sếp lớn nhất — chủ động nói lời cảm ơn cụ thể mỗi tối để giữ bếp lửa gia đình luôn ấm.`;
+        }
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    /* ============================================================
+       SECTION 03: AI PROMPTS & NEWSROOM
+       ============================================================ */
+    function selectPrompt(key, btnEl) {
+      if (!PROMPTS[key]) return;
+      appState.selectedPromptKey = key;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+      renderSelectedPrompt();
+      const status = document.getElementById(`copy-status`);
+      if (status) status.textContent = ``;
+      persistState();
+    }
+
+    function renderSelectedPrompt() {
+      const preview = document.getElementById(`prompt-preview`);
+      const input = document.getElementById(`user-context-input`);
+      if (!preview) return;
+      const p = PROMPTS[appState.selectedPromptKey] || PROMPTS.council;
+      const userCtx = input ? input.value.trim() : ``;
+      preview.textContent = p.build(userCtx);
+    }
+
+    function copyCurrentPrompt() {
+      const preview = document.getElementById(`prompt-preview`);
+      const status = document.getElementById(`copy-status`);
+      if (!preview) return;
+      const text = preview.textContent || ``;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (status) status.textContent = `Đã sao chép câu lệnh! Hãy mở Gemini và dán (Ctrl+V).`;
+        }).catch(function() {
+          fallbackCopy(text, status);
+        });
+      } else {
+        fallbackCopy(text, status);
+      }
+    }
+
+    function fallbackCopy(text, statusEl) {
+      const temp = document.createElement(`textarea`);
+      temp.value = text;
+      temp.setAttribute(`readonly`, ``);
+      temp.style.position = `fixed`;
+      temp.style.opacity = `0`;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand(`copy`);
+        if (statusEl) statusEl.textContent = `Đã sao chép câu lệnh vào bộ nhớ tạm.`;
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `Trình duyệt hạn chế sao chép tự động — hãy bôi đen khung chữ ở trên để copy.`;
+      }
+      document.body.removeChild(temp);
+    }
+
+    function selectNewsSlot(key, btnEl) {
+      if (!NEWS_SLOTS[key]) return;
+      appState.selectedNewsSlot = key;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+      renderNewsSlot();
+      persistState();
+    }
+
+    function renderNewsSlot() {
+      const el = document.getElementById(`news-slot-detail`);
+      if (!el) return;
+      const slot = NEWS_SLOTS[appState.selectedNewsSlot] || NEWS_SLOTS.morning;
+      el.innerHTML = `
+        <strong>${slot.title}</strong>
+        <span>${slot.summary}</span>
+      `;
+    }
+
+    /* ============================================================
+       SECTION 04: MACRO CHART (Chart.js reading tokens from :root)
+       ============================================================ */
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function switchChartMode(mode, btnEl) {
+      appState.chartMode = mode === `macro` ? `macro` : `invest`;
+      const btnInvest = document.getElementById(`chart-mode-invest`);
+      const btnMacro = document.getElementById(`chart-mode-macro`);
+      if (btnInvest) btnInvest.classList.toggle(`is-active`, appState.chartMode === `invest`);
+      if (btnMacro) btnMacro.classList.toggle(`is-active`, appState.chartMode === `macro`);
+      renderMacroChart(appState.chartMode);
+      persistState();
+    }
+
+    function renderMacroChart(mode) {
+      const canvas = document.getElementById(`macroChart`);
+      const noteEl = document.getElementById(`chart-note`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const data1 = getThemeToken(`--data-1`);
+      const data2 = getThemeToken(`--data-2`);
+      const data3 = getThemeToken(`--data-3`);
+      const data4 = getThemeToken(`--data-4`);
+      const ink = getThemeToken(`--on-surface`);
+      const gridColor = getThemeToken(`--outline-variant`);
+      const bodyFont = getThemeToken(`--font-body`);
+
+      if (macroChartInstance) {
+        macroChartInstance.destroy();
+        macroChartInstance = null;
+      }
+
+      if (mode === `invest`) {
+        if (noteEl) {
+          noteEl.textContent = `Cùng dòng vốn 10 tỷ USD: Dự án Bất động sản tạo việc làm cho 65.000 người (50.000 công nhân + 10.000 môi giới + 5.000 ngân hàng), nhưng Nhà máy AI chỉ cần 2.000 nhân sự — lực nén nhân sự gấp 32,5 lần.`;
+        }
+        macroChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`Công nhân xây dựng (BĐS)`, `Môi giới (BĐS)`, `Ngân hàng (BĐS)`, `Tổng nhân sự BĐS`, `Nhân sự Nhà máy AI`],
+            datasets: [{
+              label: `Số lượng nhân sự trên 10 tỷ USD vốn đầu tư`,
+              data: [50000, 10000, 5000, 65000, 2000],
+              backgroundColor: [data1, data1, data1, data4, data2],
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ` ${Number(ctx.raw).toLocaleString(`vi-VN`)} nhân sự`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: { color: ink, font: { family: bodyFont } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: ink, font: { family: bodyFont } }
+              }
+            }
+          }
+        });
+      } else {
+        if (noteEl) {
+          noteEl.textContent = `Các tỷ lệ cảnh báo từ phân tích Trung Quốc → Việt Nam: 90% dân số ở đáy tiêu dùng vs 10% lớp tinh hoa gắn với AI; 87% chuỗi F&B gặp khó/phá sản; >80% doanh nghiệp nợ nần sau 10 năm; 70–75% xuất khẩu Việt Nam phụ thuộc khối FDI.`;
+        }
+        macroChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [
+              `Dân số ở đáy tiêu dùng`,
+              `Chuỗi F&B phá sản (TQ→VN)`,
+              `DN khó khăn/nợ sau 10 năm`,
+              `Xuất khẩu qua khối FDI (VN)`,
+              `Dừng chi tiêu tiết kiệm`,
+              `Thất nghiệp thanh niên (18–26)`,
+              `Nhóm tinh hoa gắn với AI`
+            ],
+            datasets: [{
+              label: `Tỷ lệ (%)`,
+              data: [90, 87, 82, 72.5, 35, 18, 10],
+              backgroundColor: [data4, data4, data4, data1, data2, data2, data3],
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ` ${ctx.raw}%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: gridColor },
+                ticks: {
+                  color: ink,
+                  callback: function(v) { return `${v}%`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: ink, font: { family: bodyFont } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       SECTION 06: INTERACTIVE Q&A
+       ============================================================ */
+    function filterQA(category, btnEl) {
+      currentQAFilter = category;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(`button`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btnEl.classList.add(`is-active`);
+      }
+      renderQAList();
+    }
+
+    function toggleQAItem(id) {
+      if (openQAIds.has(id)) {
+        openQAIds.delete(id);
+      } else {
+        openQAIds.add(id);
+      }
+      renderQAList();
+    }
+
+    function renderQAList() {
+      const list = document.getElementById(`qa-list`);
+      if (!list) return;
+      const filtered = QA_ITEMS.filter(function(item) {
+        return currentQAFilter === `all` || item.cat === currentQAFilter;
+      });
+
+      list.innerHTML = filtered.map(function(item) {
+        const isOpen = openQAIds.has(item.id);
+        return `
+          <article class="qa-item">
+            <button type="button" class="qa-trigger" onclick="toggleQAItem('${item.id}')" aria-expanded="${isOpen}">
+              <span>
+                <span class="tag tag-secondary" style="margin-right: var(--space-sm);">${item.catLabel}</span>
+                ${item.q}
+              </span>
+              <span class="dossier-meta" aria-hidden="true">${isOpen ? `Thu gọn −` : `Xem đáp án +`}</span>
+            </button>
+            <div class="qa-body" ${isOpen ? `` : `hidden`}>
+              <p class="prose" style="padding-top: var(--space-sm);">${item.a}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ============================================================
+       NOTES, PROGRESS & EXPORT
+       ============================================================ */
+    function saveNote(secKey, value) {
+      appState.notes[secKey] = value;
+      updateNoteStatus(secKey);
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateNoteStatus(secKey) {
+      const statusEl = document.getElementById(`status-note-${secKey}`);
+      if (!statusEl) return;
+      const text = (appState.notes[secKey] || ``).trim();
+      statusEl.textContent = text ? `Đã lưu (${text.length} ký tự)` : `Chưa có ghi chú`;
+    }
+
+    function toggleSectionComplete(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const total = 6;
+      const count = appState.completedSections.length;
+      const pct = Math.round((count / total) * 100);
+
+      const label = document.getElementById(`progress-label`);
+      const fill = document.getElementById(`progress-fill`);
+      if (label) label.textContent = `Tiến độ ôn tập: ${count}/${total} phần`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      for (let i = 1; i <= total; i++) {
+        const secId = `sec${i}`;
+        const btn = document.getElementById(`done-btn-${secId}`);
+        if (btn) {
+          const done = appState.completedSections.indexOf(secId) !== -1;
+          btn.classList.toggle(`is-active`, done);
+          btn.setAttribute(`aria-pressed`, String(done));
+          btn.textContent = done ? `Đã nắm vững ✓` : `Đánh dấu đã nắm vững`;
+        }
+      }
+
+      const notesCount = Object.keys(appState.notes).filter(function(k) {
+        return (appState.notes[k] || ``).trim().length > 0;
+      }).length;
+      const notesLabel = document.getElementById(`notes-count-label`);
+      if (notesLabel) notesLabel.textContent = `${notesCount} ghi chú cá nhân`;
+    }
+
+    function exportReflectionTxt() {
+      const secTitles = {
+        sec1: `PHẦN 01 — TƯ DUY GÁN NGHĨA & NỘI LỰC`,
+        sec2: `PHẦN 02 — NGHỊCH LÝ CHO KHẾ NHẬN VÀNG & GIA ĐÌNH`,
+        sec3: `PHẦN 03 — QUY TRÌNH KỸ THUẬT AI THỰC CHIẾN`,
+        sec4: `PHẦN 04 — BỐI CẢNH KINH TẾ 2025–2027 & SINH TỒN`,
+        sec5: `PHẦN 05 — SỨC MẠNH CỘNG ĐỒNG 9 CHUYÊN CƠ`,
+        sec6: `PHẦN 06 — CAM KẾT HÀNH ĐỘNG 24H`
+      };
+
+      const lines = [
+        `BẢN ĐÚC KẾT BÀI GIẢNG 12.12.2026 — THẦY TUẤN TỬ TẾ`,
+        `Hành trình: Kiến tạo Cuộc sống XAI & Diamond 2027`,
+        `Tiến độ ôn tập: ${appState.completedSections.length}/6 phần`,
+        `Checklist sáng (Chìa-Tay-Bóp-Chứng-Kính): ${appState.checkedMantra.length}/5 mục`,
+        `============================================================`,
+        ``
+      ];
+
+      Object.keys(secTitles).forEach(function(k) {
+        const content = (appState.notes[k] || ``).trim() || `(Chưa ghi chú)`;
+        lines.push(secTitles[k]);
+        lines.push(content);
+        lines.push(``);
+      });
+
+      const blobText = lines.join(`\n`);
+      try {
+        window.notebookAppApi.triggerFileDownload({
+          content: blobText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `duc_ket_bai_giang_12_12_2026.txt`
+        });
+      } catch (err) {
+        /* Fallback download if invoked outside host */
+        const a = document.createElement(`a`);
+        a.href = `data:text/plain;charset=utf-8,${encodeURIComponent(blobText)}`;
+        a.download = `duc_ket_bai_giang_12_12_2026.txt`;
+        a.click();
+      }
+    }
+
+    function handleResetStudy(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để xóa ghi chú`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Đặt lại tiến độ`;
+            renderIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Đặt lại tiến độ`;
+      appState.completedSections = [];
+      appState.checkedMantra = [];
+      appState.notes = { sec1: ``, sec2: ``, sec3: ``, sec4: ``, sec5: ``, sec6: `` };
+      restoreUI();
+      renderIcons();
+      persistState();
+    }
+
+    /* ============================================================
+       PRESENTATION MODE
+       ============================================================ */
+    function populateSlideSelect() {
+      const sel = document.getElementById(`slide-jump-select`);
+      if (!sel) return;
+      sel.innerHTML = SLIDES.map(function(s, idx) {
+        const num = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
+        return `<option value="${idx}">${num}. ${s.title}</option>`;
+      }).join(``);
+    }
+
+    function openPresenter(idx) {
+      const overlay = document.getElementById(`presenter-overlay`);
+      if (!overlay) return;
+      currentSlideIdx = Math.max(0, Math.min(SLIDES.length - 1, Number(idx) || 0));
+      overlay.hidden = false;
+      renderSlide();
+      const closeBtn = document.getElementById(`close-presenter-btn`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePresenter() {
+      const overlay = document.getElementById(`presenter-overlay`);
+      if (overlay) overlay.hidden = true;
+    }
+
+    function stepSlide(delta) {
+      const next = currentSlideIdx + delta;
+      if (next < 0 || next >= SLIDES.length) return;
+      currentSlideIdx = next;
+      renderSlide();
+    }
+
+    function jumpToSlide(val) {
+      currentSlideIdx = Math.max(0, Math.min(SLIDES.length - 1, Number(val) || 0));
+      renderSlide();
+    }
+
+    function toggleSpeakerNotes() {
+      const box = document.getElementById(`presenter-notes`);
+      const btn = document.getElementById(`toggle-speaker-btn`);
+      if (!box || !btn) return;
+      const willShow = box.hidden;
+      box.hidden = !willShow;
+      btn.textContent = willShow ? `Ẩn gợi ý lời giảng` : `Hiện gợi ý lời giảng`;
+    }
+
+    function renderSlide() {
+      const slide = SLIDES[currentSlideIdx];
+      if (!slide) return;
+      const numStr = currentSlideIdx + 1 < 10 ? `0${currentSlideIdx + 1}` : `${currentSlideIdx + 1}`;
+
+      const counterEl = document.getElementById(`slide-counter`);
+      const kickerEl = document.getElementById(`slide-kicker`);
+      const titleEl = document.getElementById(`slide-title`);
+      const pointsEl = document.getElementById(`slide-points`);
+      const takeawayEl = document.getElementById(`slide-takeaway`);
+      const speakerEl = document.getElementById(`slide-speaker-text`);
+      const selEl = document.getElementById(`slide-jump-select`);
+      const prevBtn = document.getElementById(`prev-slide-btn`);
+      const nextBtn = document.getElementById(`next-slide-btn`);
+
+      if (counterEl) counterEl.textContent = `Slide ${numStr} / ${SLIDES.length}`;
+      if (kickerEl) kickerEl.textContent = slide.kicker;
+      if (titleEl) titleEl.textContent = slide.title;
+      if (pointsEl) {
+        pointsEl.innerHTML = slide.points.map(function(pt) {
+          return `<li>${pt}</li>`;
+        }).join(``);
+      }
+      if (takeawayEl) takeawayEl.textContent = slide.takeaway;
+      if (speakerEl) speakerEl.textContent = slide.speaker;
+      if (selEl) selEl.value = String(currentSlideIdx);
+      if (prevBtn) prevBtn.disabled = currentSlideIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentSlideIdx === SLIDES.length - 1;
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      const overlay = document.getElementById(`presenter-overlay`);
+      if (!overlay || overlay.hidden) return;
+      if (e.key === `Escape`) {
+        closePresenter();
+      } else if (e.key === `ArrowRight`) {
+        stepSlide(1);
+      } else if (e.key === `ArrowLeft`) {
+        stepSlide(-1);
+      }
+    });
+
+    /* Start app */
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
