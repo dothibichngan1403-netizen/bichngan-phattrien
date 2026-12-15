@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dự án Thay Bữa Sáng Định Tương Lai — Anh Quân</title>
+<meta name="description" content="Bản trình bày chi tiết bài giảng Dự án Thay Bữa Sáng Định Tương Lai của Lãnh đạo Hoàng Quân FCA. Prata · Manrope · Kiến trúc & Tối giản.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+
+:root{--paper:#faf8f3;--stone:#f1ede3;--ink:#24231f;--muted:#6f6a5e;--line:#ddd5c4;--olive:#5c6b3c;--olive2:#eef0e4;--clay:#b45f36;--clay2:#f7e9df;--card:#fff;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--olive),var(--clay));width:0;z-index:50}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.hero{padding:72px 0 44px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf8,var(--paper))}
+.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800;color:var(--olive)}
+.hero h1{font-family:Prata,serif;font-weight:400;font-size:clamp(42px,7vw,82px);line-height:1.08;margin:18px 0;max-width:900px}
+.hero h1 em{color:var(--clay);font-style:normal}
+.lede{font-size:clamp(19px,2.4vw,24px);line-height:1.6;color:#454138;max-width:780px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:end}
+.keybox{border-left:3px solid var(--clay);padding:6px 0 6px 20px}.keybox strong{font-family:Prata,serif;font-size:34px;font-weight:400;color:var(--clay);display:block;line-height:1.2}
+nav.toc{position:sticky;top:0;z-index:40;background:rgba(250,248,243,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+nav.toc a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px}
+nav.toc a span{color:var(--clay);font-family:Prata,serif}
+.chapter{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:76px}
+.chapter-head{display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:start;margin-bottom:28px}
+.chapter-num{font-family:Prata,serif;font-size:76px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--olive)}
+.chapter h2,.closing h2,.calculator h2{font-family:Prata,serif;font-weight:400;font-size:clamp(30px,4.5vw,48px);line-height:1.2;margin:8px 0 0}
+figure{margin:0 0 34px;background:var(--stone);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+figure img{width:100%;max-height:560px;object-fit:contain;display:block;border-radius:10px;background:#fff}
+figcaption{font-size:14px;color:var(--muted);padding:12px 4px 2px}
+.prose{max-width:820px}.prose p{margin:0 0 18px}.prose h3{font-family:Prata,serif;font-weight:400;font-size:27px;line-height:1.3;margin:36px 0 12px;color:#333126}.prose h4{font-size:19px;margin:28px 0 8px}
+.prose strong{color:#3d4a24;background:linear-gradient(transparent 62%,#e6ead2 62%)}
+blockquote{margin:28px 0;padding:22px 26px;border-left:3px solid var(--clay);background:var(--clay2);font-family:Prata,serif;font-size:22px;line-height:1.55;border-radius:0 14px 14px 0}
+ul,ol{padding-left:24px}li{margin:8px 0}.table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}th,td{text-align:left;padding:13px 16px;border-bottom:1px solid #eee5d3;vertical-align:top}th{background:var(--olive2);text-transform:uppercase;letter-spacing:.08em;font-size:12px}tr:last-child td{border-bottom:0}
+.interact{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;max-width:980px}
+.flip{perspective:1200px;min-height:230px;cursor:pointer;outline:none}.flip:focus-visible{box-shadow:0 0 0 3px #b9c48d;border-radius:18px}
+.flip-inner{position:relative;width:100%;height:100%;min-height:230px;transition:transform .65s;transform-style:preserve-3d}.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.flip-front{background:#2f3524;color:#fff}.flip-front .kicker{color:#cfd8ae}.flip-back{background:var(--olive2);border:1px solid #ccd3ae;transform:rotateY(180deg)}
+.flip-face p{font-family:Prata,serif;font-size:23px;line-height:1.45;margin:14px 0}.flip-hint{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}.quiz-q{margin-top:0;font-weight:700}.quiz-opts{display:grid;gap:10px}
+.quiz-opt,.calc-presets button{min-height:48px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 15px;font:inherit;font-weight:700;text-align:left;cursor:pointer;color:var(--ink)}
+.quiz-opt:hover,.calc-presets button:hover{border-color:var(--olive)}.quiz-opt.correct{background:#e7efcf;border-color:var(--olive)}.quiz-opt.wrong{background:#f8ddd2;border-color:var(--clay)}
+.quiz-feedback{min-height:28px;font-weight:800;margin:14px 0 0}
+.calculator{margin:64px 0;padding:clamp(26px,5vw,52px);background:#2f3524;color:#fff;border-radius:26px;scroll-margin-top:76px}
+.calculator .kicker{color:#cfd8ae}.calculator p{color:#e8e6da;max-width:760px}.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.calc-grid label{font-size:14px;font-weight:800;color:#e8e6da}.calc-grid input{display:block;width:100%;min-height:52px;margin-top:8px;border:1px solid #687354;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:20px;font-weight:800;padding:10px 13px}
+.calc-presets{display:flex;flex-wrap:wrap;gap:10px}.calc-presets button{background:transparent;color:#fff;border-color:#8a966d}
+.calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.calc-results div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px}.calc-results span{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#cfd8ae;font-weight:800}.calc-results strong{font-family:Prata,serif;font-weight:400;font-size:32px}
+.closing{padding:56px 0;border-bottom:1px solid var(--line)}
+.notes{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,44px);margin:56px 0}
+.notes h2{font-family:Prata,serif;font-weight:400;font-size:38px;margin:8px 0}.check{display:grid;gap:12px;margin:22px 0}.check label{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer}.check input{width:24px;height:24px;accent-color:var(--olive);flex:0 0 auto}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;line-height:1.6;background:#fffdf8;color:var(--ink)}
+.note-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.note-actions button,.topbtn{min-height:48px;border-radius:999px;border:1px solid var(--olive);background:var(--olive);color:#fff;font:inherit;font-weight:800;padding:11px 20px;cursor:pointer}.note-actions button.secondary{background:#fff;color:var(--olive)}
+footer{padding:44px 0 70px;color:var(--muted);font-size:15px}.topbtn{position:fixed;right:18px;bottom:18px;z-index:45;box-shadow:0 10px 28px rgba(0,0,0,.18);display:none}
+@media(max-width:760px){body{font-size:17px}.wrap{padding:0 18px}.hero{padding:48px 0 34px}.hero-grid,.interact{grid-template-columns:1fr}.chapter{padding:48px 0}.chapter-head{grid-template-columns:64px 1fr;gap:14px}.chapter-num{font-size:50px}.calc-grid{grid-template-columns:1fr 1fr}.calc-results{grid-template-columns:1fr}figure{padding:8px}blockquote{font-size:20px;padding:18px}}
+@media(max-width:430px){.calc-grid{grid-template-columns:1fr}.hero h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip-inner{transition:none}}
+</style></head><body>
+<div id="progress" aria-hidden="true"></div>
+<header class="hero"><div class="wrap"><p class="eyebrow">Bài giảng · Anh Quân · Kiến trúc &amp; Tối giản</p>
+<div class="hero-grid"><div><h1>Thay bữa sáng<br><em>định tương lai</em></h1>
+<p class="lede">Một bữa sáng 49.000 đồng thay cho tô phở 50.000 đồng — và con đường được tính bằng những con số cụ thể để hướng tới thu nhập 200–300 triệu mỗi tháng trong 2–3 năm.</p>
+<div class="meta"><span>Lãnh đạo Hoàng Quân FCA</span><span>Video ~54 phút</span><span>9 phần · Có tương tác</span><span>Prata · Manrope</span><span>Bản trình bày Prata · Manrope — v1 · 15/12/2026</span></div></div>
+<div class="keybox"><span class="kicker">Ý quan trọng nhất</span><strong>Bắt đầu từ chính mình, chia sẻ cho 5 người mình yêu quý.</strong><p>Từ 30 khách hàng đến 6 nhà phân phối; từ 60 triệu đến 420 triệu doanh số.</p></div></div>
+<p style="color:var(--muted);font-size:15px;margin-top:30px">Nguồn: <a href="https://youtu.be/FGNoPV5q728">video YouTube của Anh Quân</a> · Buổi chia sẻ trong video ngày 15/11 · Ghi chép 24/11/2026 · Trình diễn bữa sáng: Nguyễn Thanh Hiền. Bản này chưa có giọng đọc.</p>
+</div></header>
+<nav class="toc" aria-label="Mục lục"><div class="wrap"><a href="#phan-1"><span>01</span>Câu hỏi mở</a><a href="#phan-2"><span>02</span>Mô hình phân phối</a><a href="#phan-3"><span>03</span>Bài toán thu nhập</a><a href="#phan-4"><span>04</span>Kế hoạch hai năm</a><a href="#phan-5"><span>05</span>Sức khỏe</a><a href="#phan-6"><span>06</span>Bữa sáng dinh dưỡng</a><a href="#phan-7"><span>07</span>Lợi ích</a><a href="#phan-8"><span>08</span>Cách triển khai</a><a href="#phan-9"><span>09</span>Hợp tác</a><a href="#may-tinh"><span>∑</span>Máy tính con số</a><a href="#duc-ket"><span>✓</span>Đúc kết & ghi chú</a></div></nav>
+<main class="wrap">
+<section class="chapter" id="phan-1">
+<header class="chapter-head"><div class="chapter-num">01</div><div><p class="kicker">Câu hỏi mở · 00:00–02:15</p><h2>Mở đầu — Câu hỏi mở: bạn có muốn đột phá thu nhập 200–300 triệu/tháng?</h2></div></header>
+<figure><img data-b64="assets/img-01.jpg.b64" alt="Người trẻ làm việc và suy nghĩ về mục tiêu" loading="lazy"><figcaption>Bắt đầu bằng một câu hỏi rõ ràng về mục tiêu 2–3 năm tới.</figcaption></figure>
+<div class="prose"><p>Anh Quân mở đầu bằng câu hỏi trực tiếp với một bạn trẻ tên Thái:</p>
+<blockquote>“Thái có mong muốn là trong thời gian 2 đến 3 năm tới, Thái đạt được cái nguồn thu nhập đột phá lên đến 200–300 triệu trong thời gian sớm nhất 2 đến 3 năm tới không?”</blockquote>
+<p>Thái trả lời “Dạ có.” Anh Quân hỏi tiếp: Thái đã từng nghe qua kế hoạch kinh doanh cùng với Amway chưa, và đã từng có ai chia sẻ cho Thái kế hoạch để đột phá thu nhập lên 200–300 triệu, hay Thái chỉ mới nghe về sản phẩm hay một cơ hội kinh doanh thông thường để tăng thu nhập thôi? Thái cho biết mới chỉ từng nghe nói.</p>
+<p>Anh Quân hỏi cả khán phòng: ai đã từng nghe về Amway trước đây? Khi nghe đến cơ hội kinh doanh Amway, mọi người nghĩ công việc kinh doanh này lớn hay nhỏ?</p>
+<p>Anh Quân nói: khi nghe đến Amway, đa phần chúng ta đã biết đến sản phẩm, hoặc biết đến kinh doanh, có những hiểu biết tích cực, nhưng đôi khi cũng cảm thấy Amway khó làm, hoặc có nhiều thông tin theo chiều hướng tiêu cực — bởi vì có nhiều người đã làm nhưng không thành công, không có kết quả. Tất cả những thông tin đã biết về Amway trước đó, hôm nay mọi người hãy cùng gác lại một bên để cùng tìm hiểu: thông qua cơ hội kinh doanh Amway, trong 2–3 năm tới có thể giúp mình đạt được dòng tiền thu nhập lên đến 100, 200 hoặc 300 triệu một tháng hay không. Điều đó mới là điều quan trọng.</p>
+<p>Anh Quân đặt tiếp câu hỏi: để đạt được 200–300 triệu trong 2–3 năm tới mà không cần đầu tư vốn, không đòi hỏi mặt bằng, không đòi hỏi tài năng hay năng lực đặc biệt, chỉ cần dành thời gian vào cuối tuần hoặc các buổi tối mà vẫn đạt được — liệu cơ hội đó có khả thi không? Khán phòng đồng tình là khả thi và phù hợp.</p>
+<p>Anh Quân nêu rõ mục tiêu của buổi chia sẻ: cùng tìm hiểu xem cách làm Amway mà anh đang triển khai khác gì so với cách mọi người đã từng hiểu, và tập trung vào mục tiêu cuối cùng — chứng minh được rằng trong 2–3 năm, thông qua kế hoạch này, có thể giúp người nghe đạt thu nhập 200–300 triệu, hoặc ít nhất cũng 100 triệu, thì lúc đó mới cùng nhau hợp tác. Trong quá trình chia sẻ, có câu hỏi gì thì ghi lại, cuối giờ cùng trao đổi.</p></div>
+<div class="interact" aria-label="Tương tác phần 1">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 1"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Bạn có muốn đột phá thu nhập trong 2–3 năm mà không cần nghỉ việc hiện tại?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Anh Quân đặt mục tiêu 200–300 triệu/tháng, ít nhất 100 triệu, chỉ làm buổi tối và cuối tuần.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Mục tiêu thu nhập Anh Quân đặt ra là gì?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">20–30 triệu/tháng</button><button type="button" class="quiz-opt" data-correct="1">200–300 triệu/tháng trong 2–3 năm</button><button type="button" class="quiz-opt" data-correct="0">1 tỷ trong 1 tháng</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-2">
+<header class="chapter-head"><div class="chapter-num">02</div><div><p class="kicker">Mô hình phân phối · 02:15–11:45</p><h2>Năm hình thức đưa sản phẩm đến tay người tiêu dùng — và vị trí của Amway</h2></div></header>
+<figure><img data-b64="assets/img-02.jpg.b64" alt="Không gian bán lẻ hiện đại sáng" loading="lazy"><figcaption>Từ nhà sản xuất đến người tiêu dùng: năm con đường, một điểm khác biệt.</figcaption></figure>
+<div class="prose"><h3>Mục tiêu cuối cùng của mọi kinh doanh</h3>
+<p>Anh Quân bắt đầu từ câu hỏi: tất cả hàng hóa bên ngoài thị trường, mục tiêu cuối cùng là gì? Đó là làm sao để nhà sản xuất tạo ra sản phẩm, rồi sản phẩm đó đi được tới tay người tiêu dùng cuối cùng. Có tổng cộng 5 hình thức để đưa sản phẩm từ nhà sản xuất đến tay người tiêu dùng cuối cùng.</p>
+<h3>Cách 1: Tự sản xuất, tự bán</h3>
+<p>Tự mình sản xuất ra sản phẩm, rồi tự bán luôn. Rất phổ biến: nhà có nghề nấu ăn — nấu chè, nấu xôi, nấu phở, nấu hủ tiếu — rồi mở ra bán ngay trước cửa nhà. Quy mô lớn hơn cũng có, ví dụ thương hiệu bánh ABC, hay bánh su kem Trung Thu — người tạo ra bánh và tự bán.</p>
+<h3>Cách 2: Sản xuất rồi nhờ nhà bán lẻ bán</h3>
+<p>Mình sản xuất ra nhưng không bán, mà nhờ một bên là các nhà bán lẻ bán giúp. Ví dụ: Coopmart, Big C, Aeon, Điện Máy Xanh, Thế Giới Di Động, cửa hàng tạp hóa, tiệm bách hóa tổng hợp trước cửa nhà, Bách Hóa Xanh, Circle K, FamilyMart. Nhà sản xuất kết hợp với nhà bán lẻ, giao hàng cho họ bán và cùng nhau chia lợi nhuận.</p>
+<h3>Cách 3: Sản xuất → tổng phân phối → đại lý các cấp → nhà bán lẻ</h3>
+<p>Không đưa trực tiếp tới nhà bán lẻ mà thông qua một tổng phân phối — một đại lý hay nhà tổng phân phối rất lớn, có nhiều đại lý nhỏ bên dưới: đại lý cấp 1, cấp 2, cấp 3… Mỗi đại lý có xe tải, kho chứa hàng, đội ngũ nhân viên tiếp thị để đưa sản phẩm đến các nhà bán lẻ. Ở cách này, nhà bán lẻ không làm việc trực tiếp với nhà sản xuất mà mua bán thông qua các đại lý cấp 1, cấp 2 của nhà tổng phân phối.</p>
+<p>Ví dụ các nhà phân phối lớn như Satra Food, tập đoàn Phú Thái. Unilever (Omo, kem đánh răng P/S, Sunlight) và P&amp;G (dầu gội Head &amp; Shoulders, Sunsilk) là các nhà sản xuất lớn, đưa sản phẩm cho một nhà phân phối lớn ở Việt Nam như Satra Food hay Phú Thái, từ đó qua nhiều đại lý cấp 1, cấp 2 rồi đến nhà bán lẻ (Big C, Coopmart, Metro, Thế Giới Di Động, Bách Hóa Xanh, tiệm tạp hóa).</p>
+<h3>Cách 4: Sàn thương mại điện tử</h3>
+<p>Ngày nay mọi người đã quen mua hàng trên mạng xã hội và các sàn: Shopee, TikTok, Lazada, Tiki và các sàn thương mại nhỏ, cá nhân. Nhà sản xuất kết hợp với sàn thương mại điện tử để phân phối hàng hóa, người tiêu dùng lên đó mua.</p>
+<h3>Cách 5: Kinh doanh cùng với Amway</h3>
+<p>Amway tự sản xuất ra sản phẩm — 450 sản phẩm thuộc các dòng chăm sóc cá nhân, chăm sóc gia dụng, chăm sóc sức khỏe, chăm sóc sắc đẹp. Ngoài ra Amway còn là đối tác nhận phân phối cho hơn 5.500 thương hiệu khác. Trên toàn thế giới, Amway có hơn 7.000 sản phẩm.</p>
+<p>Amway vừa tự sản xuất, vừa tự mở ra những cửa hàng bán lẻ của mình — thay vì Coopmart, Big C, Metro, Vincom, Circle K thì Amway tự mở cửa hàng, tồn tại dưới dạng các shop và siêu thị. Ví dụ: 410 Nguyễn Thị Minh Khai, số 1 Nguyễn Thái Bình, Cần Thơ, Đà Nẵng, Hải Phòng, Thái Nguyên, Bình Dương, Tiền Giang, Mỹ Tho, Kiên Giang, An Giang… Ngoài ra Amway có cả thương mại điện tử — đặt hàng, mua hàng online trên website của Amway — và sẽ mở thêm app để thanh toán, đặt hàng.</p>
+<p>Điểm khác biệt của Amway: tự sản xuất, tự mở cửa hàng. Vậy làm thế nào để đưa sản phẩm đến tay người tiêu dùng?</p>
+<p>Anh Quân lấy ví dụ: chị Ngoãng [không rõ tên chính xác] nghe Quân nói về Amway, một ngày đi đến cửa hàng Amway ở Nguyễn Thị Minh Khai hay Cần Thơ, bước vào định mua hàng — chị có mua được không? Không mua được, vì chị không có mã số khách hàng. Nhân viên công ty sẽ hỏi chị ở đâu — ví dụ chị ở Nhà Bè, TP. Hồ Chí Minh — rồi gọi điện cho một nhà phân phối độc lập ở gần khu vực đó, ví dụ bạn Thái ở Nhà Bè, hỏi anh Thái có đồng ý mở thẻ tiêu dùng để giúp chị Ngoãng sử dụng sản phẩm tại Amway với giảm giá 10% không. Thái đồng ý thì chị Ngoãng mới được mở thẻ để mua hàng.</p>
+<p>Như vậy, sản phẩm Amway không bán trực tiếp cho người tiêu dùng tại cửa hàng, mà người tiêu dùng mua qua các nhà phân phối độc lập — gọi là ABO, hay “chủ sở hữu kinh doanh độc lập” (tiếng Anh là IBO). Việc của nhà phân phối là mở thẻ tiêu dùng cho khách hàng của mình.</p>
+<h3>Tiền hoa hồng đến từ đâu: Amway nhận 60%, nhà phân phối nhận 40%</h3>
+<p>Amway tự sản xuất, tự mở cửa hàng nên Amway nhận 60%. 40% còn lại, Amway dùng để chi trả cho các ABO — các nhà phân phối độc lập.</p>
+<p>Thu nhập của một nhà phân phối cá nhân độc lập không thua gì một nhà bán lẻ như Circle K, không thua một cửa hàng Bách Hóa Xanh, không thua một đại lý cấp 1, cấp 2 theo hình thức thứ ba. Làm lớn thì có thể lớn bằng cả một tổng phân phối.</p>
+<p>Anh Quân chia sẻ về bản thân: làm việc với Amway hơn 15 năm, số lượng người tiêu dùng sử dụng sản phẩm của anh là trên 10.000 người, số lượng nhà phân phối độc lập cùng làm việc kinh doanh là khoảng hơn 2.000 người, doanh thu lên đến hàng chục tỷ mỗi tháng. Hệ thống đó hoàn toàn không hề nhỏ so với một tổng đại lý hay nhà phân phối bên ngoài.</p>
+<p>Công việc của người hợp tác không phải là cầm sản phẩm đi bán, mà là kết nối giúp cho người tiêu dùng biết đến sản phẩm. Ngoài ra, ai muốn khởi nghiệp kinh doanh thì mình được quyền mở thẻ cho họ để họ hợp tác kinh doanh. Người tiêu dùng dùng sản phẩm một thời gian thấy tốt, muốn hợp tác kinh doanh để tăng thêm thu nhập, đột phá lên 200–300 triệu — Quân sẽ hướng dẫn họ làm.</p></div>
+<div class="interact" aria-label="Tương tác phần 2">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 2"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Amway khác bốn hình thức còn lại ở điểm nào?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Amway tự sản xuất 450 sản phẩm, tự mở cửa hàng, người tiêu dùng mua qua nhà phân phối độc lập; Amway nhận 60%, trả 40% cho nhà phân phối.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Tỷ lệ Amway trả cho nhà phân phối là bao nhiêu?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">10%</button><button type="button" class="quiz-opt" data-correct="1">40%</button><button type="button" class="quiz-opt" data-correct="0">60%</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-3">
+<header class="chapter-head"><div class="chapter-num">03</div><div><p class="kicker">Bài toán thu nhập · 11:45–15:30</p><h2>Bài toán thu nhập: từ doanh số 300 triệu đến hoa hồng lãnh đạo 6%</h2></div></header>
+<figure><img data-b64="assets/img-03.jpg.b64" alt="Hai người hợp tác và tính toán kế hoạch" loading="lazy"><figcaption>Doanh số, hoa hồng lãnh đạo và sức mạnh của việc giúp người khác.</figcaption></figure>
+<div class="prose"><p>Anh Quân tính thử bằng một ví dụ nhỏ — chỉ lấy 10% hoa hồng: mở thẻ cho nhiều người tiêu dùng, cộng dồn lại đạt doanh số 100 triệu thì nhận 10 triệu; 200 triệu thì được 20 triệu; 300 triệu thì được 30 triệu; đạt 1 tỷ thì nhận 100 triệu.</p>
+<p>Nhưng đó mới chỉ là mô hình. Mục tiêu là 200 triệu trong 2–3 năm, nên ngoài việc mở thẻ cho nhiều người tiêu dùng, Amway còn cho nhận thêm một khoản hoa hồng về việc giúp đỡ người khác — khoản này mới giúp đạt đến con số 200 triệu.</p>
+<p>Cụ thể: khi mình đã đạt doanh số 300 triệu và có thu nhập 30 triệu, mình giúp một nhà phân phối khác đạt được 300 triệu trở lên — người bạn đó cũng có thu nhập khoảng 30 triệu — thì Amway cho mình nhận thêm khoản hoa hồng đại lý, gọi là hoa hồng lãnh đạo 6%. 6% × 300 triệu = 18 triệu; Quân làm tròn thành 20 triệu cho dễ tính (vì có nhiều sản phẩm).</p>
+<p>Vậy: bản thân đạt 300 triệu thì có 30 triệu; giúp 1 người bạn đạt 300 triệu thì nhận thêm 20 triệu. Muốn đạt 200 triệu thì giúp bao nhiêu người? 20 triệu × 10 người = 200 triệu. Giúp 20 người thì được 400 triệu.</p>
+<p>Nhưng thực tế, kinh doanh Amway có tới hơn 10 khoản hoa hồng, nên không cần giúp tới 10 người mới đạt 200 triệu — chỉ cần giúp 5–6 người là có thể đạt được 200 triệu.</p>
+<p>Bài toán tóm lại:</p>
+<ol>
+<li><strong>Trước tiên, bản thân đạt doanh số 300 triệu.</strong></li>
+<li><strong>Sau đó, giúp nhiều người khác đạt kết quả 300 triệu như mình</strong> (cụ thể giúp 10 người thì đạt 200 triệu theo cách tính một khoản hoa hồng; thực tế chỉ cần 5–6 người nhờ có hơn 10 khoản hoa hồng).</li>
+</ol>
+<p>Câu hỏi tiếp theo: năm thứ nhất làm gì, năm thứ hai làm gì? Năm thứ nhất phải làm nền tảng gì thì năm thứ hai mới đạt thu nhập 200 triệu? Đó là kế hoạch “Thay bữa sáng định giang sơn” — mà tên gọi chính thức của dự án là <strong>“Thay bữa sáng định tương lai”</strong>.</p></div>
+<div class="interact" aria-label="Tương tác phần 3">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 3"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Giúp một người đạt 300 triệu thì điều gì xảy ra?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Bạn nhận hoa hồng lãnh đạo 6% × 300 triệu = 18 triệu, Anh Quân làm tròn khoảng 20 triệu.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Hoa hồng lãnh đạo trong bài là bao nhiêu?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">6%</button><button type="button" class="quiz-opt" data-correct="0">10%</button><button type="button" class="quiz-opt" data-correct="0">21%</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-4">
+<header class="chapter-head"><div class="chapter-num">04</div><div><p class="kicker">Kế hoạch hai năm · 15:30–23:00</p><h2>Kế hoạch 2 năm: năm thứ nhất đạt 30 triệu, năm thứ hai giúp 6 người</h2></div></header>
+<figure><img data-b64="assets/img-04.jpg.b64" alt="Vườn cây xanh dưới nắng" loading="lazy"><figcaption>Cây sầu riêng cần thời gian: nền tảng năm thứ nhất, bứt phá năm thứ hai.</figcaption></figure>
+<div class="prose"><p>Kế hoạch được chia thành 4 giai đoạn trong 2 năm.</p>
+<h3>Năm thứ nhất — Giai đoạn 1: 20 khách hàng</h3>
+<p>Đạt 20 khách hàng. Mỗi khách hàng chỉ cần tiêu dùng 1 triệu đồng thì tạo ra doanh số 20 triệu. Với 20 triệu, thu nhập chỉ tầm khoảng 1–2 triệu — chưa lớn được.</p>
+<p>Anh Quân dùng ẩn dụ trồng sầu riêng: trồng sầu riêng phải 5 năm mới có ăn; trồng năm thứ nhất, năm thứ hai rồi bỏ thì không có tiền. Dự án này phải mất 2–3 năm, nên một hai tháng đầu tiền chưa thành vấn đề — quan trọng là đi tiếp.</p>
+<h3>Năm thứ nhất — Giai đoạn 2: từ 20 khách hàng ra 3 nhà phân phối</h3>
+<p>Từ 20 khách hàng, chia sẻ để có 3 nhà phân phối. Trò chuyện với họ, hỏi họ có mong muốn trong 2–3 năm tới đột phá thu nhập lên 100–200 triệu không. Có người muốn 50, có người muốn 100, có người muốn 500, có người chỉ muốn tiêu dùng thôi. Chỉ lấy xác suất khoảng 10–30% (10% thôi cũng được).</p>
+<p>Ba người này cũng tạo ra doanh số 20 triệu mỗi người. Cộng với 20 triệu của mình, tổng là 80 triệu. Thu nhập lúc này tầm khoảng 6–8 triệu. Anh Quân ví: bắt đầu trồng cây sầu riêng, năm thứ nhất mới có trái chiến — chỉ một vài cây có trái — nhưng đã thấy vui.</p>
+<h3>Năm thứ nhất — Giai đoạn 3: 16 nhà phân phối, doanh số 320 triệu</h3>
+<p>Ba người bạn của mình, mỗi người chia sẻ cho 3 người nữa; bản thân mình cũng chia sẻ thêm cho 3 người mới. Ba người chia sẻ cho 3 là 9, cộng mình chia sẻ thêm 3, cộng với bản thân và 3 người đầu — tổng cộng có 16 nhà phân phối (1 → 4 → 16). Anh Quân nói rõ: không cần nhớ cách tính, chỉ cần biết đầu tiên là mình có 1, sau đó là 4, rồi là 16.</p>
+<p>16 người, mỗi người tạo ra doanh số 20 triệu, thì đạt doanh số 320 triệu — hoàn thành vòng tròn đầu tiên. Thu nhập lúc này đã trên 30 triệu.</p>
+<h3>Thời gian cho năm thứ nhất</h3>
+<p>Nếu mỗi giai đoạn là 1 tháng thì 3 tháng đạt được con số này. Nếu mỗi giai đoạn mất 3 tháng thì 9 tháng. Quân lấy mốc 1 năm cho thoải mái: mỗi giai đoạn mất 4 tháng, 3 giai đoạn là 12 tháng — 1 năm là đạt thu nhập trên 30 triệu.</p>
+<h3>Năm thứ hai: giúp 6 người đạt 320 triệu</h3>
+<p>Năm thứ hai, quay lại giúp những người bạn của mình. Trong 16 người, Quân chỉ tính có 5–6 người đạt được doanh số 320 triệu (mức 21%). Mỗi người đạt 320 triệu thì mình được nhận 6% — làm tròn 20 triệu/người. 6 người × 20 triệu = 120 triệu. Cộng với 30 triệu của bản thân là khoảng 150–160 triệu — chưa bao gồm các khoản hoa hồng khác. Cộng thêm các khoản hoa hồng, khoản thưởng khác thì việc đạt 200 triệu là dư.</p>
+<h3>Chốt lại phần kế hoạch</h3>
+<p>Anh Quân nhắc: hôm nay là ngày 15 tháng 11. Hai năm tới là ngày 15 tháng 11 của năm 2027 [theo lời Anh Quân trong video]. Nếu anh chị có một kế hoạch nào đó không đòi hỏi nghỉ công việc hiện tại, không đòi hỏi mặt bằng lớn vị trí đẹp, không đòi hỏi nguồn vốn vài tỷ, không đòi hỏi năng lực giỏi giang chuyên môn gì, mà giúp đột phá thu nhập hiện tại, tạo thêm nguồn tiền thứ hai đạt trên 100–200 triệu như kế hoạch Quân chia sẻ — thì xin chúc mừng anh chị.</p>
+<p>Còn nếu anh chị vẫn muốn có thêm nguồn thu nhập đột phá lên đến con số đó, nhưng không có vốn, không có mặt bằng, không thể nghỉ công việc hiện tại, chỉ làm được các buổi tối và thứ Bảy, Chủ Nhật — thì kế hoạch kinh doanh này có đáng để dành thời gian tìm hiểu và hợp tác không? Khán phòng trả lời “Có”.</p></div>
+<div class="interact" aria-label="Tương tác phần 4">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 4"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Năm thứ nhất đi theo nhịp nào?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>20 khách hàng → 3 nhà phân phối → 16 nhà phân phối × 20 triệu = 320 triệu, thu nhập trên 30 triệu.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>16 nhà phân phối × 20 triệu bằng bao nhiêu?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">160 triệu</button><button type="button" class="quiz-opt" data-correct="1">320 triệu</button><button type="button" class="quiz-opt" data-correct="0">420 triệu</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-5">
+<header class="chapter-head"><div class="chapter-num">05</div><div><p class="kicker">Sức khỏe · 23:00–27:55</p><h2>Dự án “Thay bữa sáng định tương lai” — sức khỏe là điều quan trọng nhất</h2></div></header>
+<figure><img data-b64="assets/img-05.jpg.b64" alt="Gia đình ăn sáng khỏe mạnh bên cửa sổ" loading="lazy"><figcaption>Khi có sức khỏe, chúng ta có hàng ngàn mơ ước.</figcaption></figure>
+<div class="prose"><p>Anh Quân thừa nhận: nhiều người hiểu mô hình rồi, hiểu 5 phương thức kinh doanh rồi, hiểu Amway tự sản xuất, tự mở cửa hàng, hiểu tiền nhà phân phối đến từ đâu, hiểu kế hoạch năm thứ nhất đạt 30 triệu, năm thứ hai giúp 6 người — nhưng bản thân vẫn chưa tự tin làm được, vì thấy ngay cả 20 khách hàng cũng chưa làm được.</p>
+<p>Vì vậy, phần tiếp theo là dự án cụ thể, chứng minh rằng rất đơn giản để đạt được con số 200 triệu trong 2 năm, và giúp mọi người hoàn toàn tự tin rằng ai cũng làm được. Dự án đó là: <strong>Thay bữa sáng định tương lai</strong>.</p>
+<h3>Kiếm tiền để làm gì?</h3>
+<p>Anh Quân hỏi khán phòng: chúng ta đi làm kiếm tiền để làm gì? Các câu trả lời: lo cho bản thân và gia đình; lo cưới vợ cho con trai, dưỡng già; lo cho con, để dành cho cháu nội, cháu ngoại; mua nhà; đi du lịch; lo cho cha mẹ.</p>
+<p>Anh Quân đặt câu hỏi: nếu hôm nay chúng ta nằm trên giường bệnh, có một đống tiền trong tài khoản ngân hàng lên đến hàng chục tỷ nhưng không đi lại được — nằm trên một đống tiền giống như Steve Jobs (người sáng lập Apple, iPhone), có tiền nhưng không sử dụng được tiền — thì cái gì quan trọng nhất? Tiền ở ngân hàng, người ở trên thiên đàng thì sao?</p>
+<blockquote>“Khi có sức khỏe thì hàng ngàn mơ ước, mà không có sức khỏe thì chúng ta chỉ có một mơ ước duy nhất thôi, đó là sức khỏe.”</blockquote>
+<h3>Sinh – lão – bệnh – tử: chỉ làm chủ được sức khỏe</h3>
+<p>Con người có sinh, lão, bệnh, tử. Chúng ta không quyết định được mình sinh ra trong gia đình giàu hay nghèo; không biết được ngày nào mình còn sống trên cuộc đời này; không kiểm soát được việc già đi (chỉ có thể giảm đi, không mua được thuốc chống già). Cuối cùng, việc duy nhất chúng ta có thể làm chủ, tác động và thay đổi được là “bệnh” — làm chủ sức khỏe của mình.</p>
+<h3>Công cụ của dự án: bữa sáng dinh dưỡng</h3>
+<p>Dự án “Thay bữa sáng định tương lai” giúp đạt 200 triệu thông qua một công cụ: bữa sáng dinh dưỡng. Việc duy nhất cần làm là thay bữa sáng mình ăn bên ngoài — ví dụ một tô phở hay tô hủ tiếu — bằng bữa sáng dinh dưỡng.</p>
+<p>Tô phở, tô hủ tiếu bên ngoài hiện tại trị giá khoảng 50.000 đồng. Bữa sáng dinh dưỡng chi phí cũng tầm khoảng 50.000 đồng, mà có thể giúp thay đổi tương lai, giúp trong 2–3 năm tới đạt 200 triệu một tháng. Mọi người có sẵn sàng thay đổi không? Khán phòng trả lời “Có”.</p>
+<p>Anh Quân mời người hỗ trợ lên trình diễn bữa sáng: anh Nguyễn Minh Vũ vắng mặt nên mời “một nửa còn lại” của anh Vũ — Nguyễn Thanh Hiền — lên làm.</p></div>
+<div class="interact" aria-label="Tương tác phần 5">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 5"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Điều duy nhất chúng ta làm chủ được trong sinh–lão–bệnh–tử là gì?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Sức khỏe. Khi có sức khỏe thì hàng ngàn mơ ước; không có sức khỏe chỉ còn một mơ ước là sức khỏe.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Công cụ của dự án là gì?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Một mặt bằng lớn</button><button type="button" class="quiz-opt" data-correct="1">Bữa sáng dinh dưỡng</button><button type="button" class="quiz-opt" data-correct="0">Vốn vài tỷ</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-6">
+<header class="chapter-head"><div class="chapter-num">06</div><div><p class="kicker">Bữa sáng dinh dưỡng · 27:55–34:05</p><h2>Trình diễn bữa sáng dinh dưỡng: so sánh với tô phở 50.000 đồng</h2></div></header>
+<figure><img data-b64="assets/img-06.jpg.b64" alt="Chuẩn bị bữa sáng dinh dưỡng trong bếp" loading="lazy"><figcaption>49.000 đồng cho một bữa sáng mình kiểm soát được thành phần và nguồn nước.</figcaption></figure>
+<div class="prose"><p>Trong lúc Nguyễn Thanh Hiền chuẩn bị, Anh Quân chia sẻ về bữa sáng.</p>
+<h3>Câu nói quen thuộc — và thực tế</h3>
+<blockquote>“Ăn sáng giống như vua, ăn trưa giống như hoàng tử, mà ăn tối thì giống như kẻ ăn mày.”</blockquote>
+<p>Nhưng thực tế: có người bỏ bữa sáng; có người chỉ uống cà phê là xong; có người ăn khoai, ăn xôi, ăn hủ tiếu, ăn phở. Anh Quân không tính đến người bỏ bữa, mà tính đến người ăn phở.</p>
+<h3>Trong tô phở có gì?</h3>
+<ul>
+<li><strong>Tinh bột:</strong> bánh phở — cho năng lượng.</li>
+<li><strong>Đạm:</strong> từ thịt bò.</li>
+<li><strong>Chất béo:</strong> từ thịt bò, từ mỡ bò.</li>
+<li><strong>Vitamin:</strong> chỉ vài trái ớt — có người ăn được, có người không ăn được.</li>
+<li><strong>Chất xơ:</strong> một ít rau.</li>
+<li><strong>Nước dùng:</strong> không biết ai quyết định — nấu bằng nước máy, nước phong-ten, nước mưa, nước giếng hay nước lọc? Không có chuyện nấu bằng nước lọc.</li>
+</ul>
+<p>Ngoài ra: bánh phở có chất tạo dai; nguồn gốc thịt bò không biết được; hàm lượng có đủ hay không? Một tô phở 50.000 đồng liệu có đạt 100g thịt bò không? 100g thịt bò đã khoảng 30.000–40.000 đồng.</p>
+<h3>Thành phần bữa sáng dinh dưỡng</h3>
+<div class="table-wrap"><table><thead><tr><th>Thành phần</th><th>Lượng</th><th>Chi phí</th></tr></thead><tbody>
+<tr><td>Đạm thực vật Nutrilite (2 muỗng gạt) — từ lúa mì, đậu nành và đậu Hà Lan, cung cấp 16g đạm</td><td>2 muỗng</td><td>36.000 đồng</td></tr>
+<tr><td>Dầu olive ép lạnh</td><td>15 ml</td><td>7.000 đồng (chai 245.000 đồng)</td></tr>
+<tr><td>Viên Daily</td><td>1 viên</td><td>6.000 đồng</td></tr>
+<tr><td>Trái cây theo mùa (chuối nửa trái…), các loại đậu/ngũ cốc (đậu xanh, đậu đen, đậu trắng, đậu đỏ, bo bo, hạt kê, hạt sen, mè đen, gạo lứt) — nấu sẵn, để ngăn đông rồi chuyển ngăn mát qua đêm, sáng lấy ra xay</td><td>tùy nhu cầu năng lượng</td><td>quá nhỏ, không tính vào</td></tr>
+<tr><td>Nước lọc (tự kiểm soát nguồn nước)</td><td>—</td><td>—</td></tr>
+<tr><td><strong>Tổng</strong></td><td></td><td><strong>49.000 đồng</strong></td></tr>
+</tbody></table></div>
+<p>Anh Quân nhấn mạnh: đạm Nutrilite là nhãn hiệu bán chạy số 1 thế giới, trên 90 năm — không cần phải suy nghĩ. Nhiều người mua sản phẩm do người thân mang về từ Pháp, Úc, Mỹ, nhưng sản phẩm đó có phải thương hiệu đứng đầu thế giới không? Dùng Nutrilite thì yên tâm.</p>
+<p>Về các loại đậu: ai cần năng lượng để đi làm việc như người lao động thì cho thêm ngũ cốc; ai muốn quản lý vóc dáng thì chỉ ăn trái cây. Lượng ăn tùy theo nhu cầu năng lượng — cần nhiều thì ăn nhiều, không thì ăn ít.</p>
+<h3>So sánh trực tiếp</h3>
+<ul>
+<li><strong>Đậu với bánh phở:</strong> đậu không có chất bảo quản, không có chất tạo dai, tự mình nấu. Cái nào sạch hơn?</li>
+<li><strong>Thịt bò với 2 muỗng protein:</strong> 2 muỗng đạm 36.000 đồng cung cấp 16g đạm.</li>
+<li><strong>Chất béo:</strong> bên kia dùng chất béo bão hòa, tiềm ẩn ảnh hưởng đến cholesterol; bên đây dùng béo từ dầu olive ép lạnh, 15 ml chỉ 7.000 đồng.</li>
+<li><strong>Thay vì chanh ớt:</strong> bên đây dùng trái cây.</li>
+<li><strong>Chất xơ:</strong> các loại đậu và trái cây đều nhiều chất xơ.</li>
+<li><strong>Nguồn nước:</strong> tự kiểm soát được, dùng nước lọc.</li>
+</ul>
+<p>Tổng cộng: 36.000 + 7.000 + 6.000 = 49.000 đồng — vẫn chưa tới 50.000 đồng. Thêm 6.000 đồng cho viên Daily có làm mình nghèo đi không? Không.</p>
+<h3>Mẹo xay</h3>
+<p>Khi xay, nghiêng bình lên một chút, lắc qua lắc lại cho nhẹ, đừng để nguyên liệu chồng xuống lưỡi xay.</p></div>
+<div class="interact" aria-label="Tương tác phần 6">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 6"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Bữa sáng 49.000 đồng gồm những gì?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Đạm Nutrilite 16g (36.000đ) + dầu olive ép lạnh 15 ml (7.000đ) + viên Daily (6.000đ) + trái cây, đậu và nước lọc.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Dầu olive trong video là bao nhiêu?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">10 ml</button><button type="button" class="quiz-opt" data-correct="1">15 ml</button><button type="button" class="quiz-opt" data-correct="0">50 ml</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-7">
+<header class="chapter-head"><div class="chapter-num">07</div><div><p class="kicker">Lợi ích · 34:05–36:20</p><h2>Lợi ích của bữa sáng dinh dưỡng</h2></div></header>
+<figure><img data-b64="assets/img-07.jpg.b64" alt="Vận động buổi sáng tràn đầy năng lượng" loading="lazy"><figcaption>Nhẹ tiêu hóa, sáng da, làm chủ vóc dáng và tràn đầy năng lượng.</figcaption></figure>
+<div class="prose"><ol>
+<li><strong>Tốt cho hệ tiêu hóa:</strong> không phải co bóp để phân cắt chất đạm như trong thịt bò, hệ tiêu hóa nhẹ nhàng hơn.</li>
+<li><strong>Tốt cho dạ dày:</strong> không có chất gia vị, không có nước dùng, không có bột ngọt, đường, mắm, muối, ớt; thức ăn đã xay nhuyễn nên dạ dày không phải co bóp làm việc nhiều — việc xay đã giúp dạ dày một phần.</li>
+<li><strong>Đại tiện tốt:</strong> ăn nhiều đạm động vật và dầu mỡ chiên xào thì đường ruột không sạch, đi vệ sinh cảm thấy vướng, không hết. Dùng bữa sáng này thì đi đại tiện rất tốt — còn được gọi là “bữa ăn hạnh phúc”.</li>
+<li><strong>Da sáng lên:</strong> dùng một thời gian thì da cải thiện, sáng lên. Anh Quân chia sẻ da mình đẹp mà không dùng mỹ phẩm, chỉ dùng sữa rửa mặt và chăm sóc da cơ bản — vì đã dùng bữa sáng này 15 năm nay.</li>
+<li><strong>Làm chủ vóc dáng:</strong> kiểm soát được năng lượng đầu vào — ăn ít thì chỉ xay trái cây, cần ăn nhiều thì cho thêm ngũ cốc.</li>
+<li><strong>Tràn đầy năng lượng:</strong> ăn dầu mỡ, đồ chiên xào xong cơ thể quá tải, máu phải dồn về dạ dày để làm việc nên buồn ngủ sau khi ăn. Dùng bữa sáng này thì không có trạng thái đó mà rất năng lượng, hưng phấn, khí thế.</li>
+</ol></div>
+<div class="interact" aria-label="Tương tác phần 7">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 7"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Vì sao bữa sáng này được gọi là “bữa ăn hạnh phúc”?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Nhiều chất xơ, đạm thực vật và thức ăn xay nhuyễn giúp tiêu hóa nhẹ nhàng, đại tiện tốt.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Lợi ích nào được nhắc trong bài?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Buồn ngủ sau ăn</button><button type="button" class="quiz-opt" data-correct="1">Tràn đầy năng lượng</button><button type="button" class="quiz-opt" data-correct="0">Tăng mỡ máu</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="chapter" id="phan-8">
+<header class="chapter-head"><div class="chapter-num">08</div><div><p class="kicker">Cách triển khai · 36:20–47:20</p><h2>Cách triển khai: từ chính mình, 5 người yêu quý đến 30 khách hàng</h2></div></header>
+<figure><img data-b64="assets/img-08.jpg.b64" alt="Bạn bè chia sẻ bữa ăn lành mạnh" loading="lazy"><figcaption>Không phải mua bán — chia sẻ bằng tình yêu cho 5 người mình yêu quý.</figcaption></figure>
+<div class="prose"><h3>Bắt đầu từ chính mình — không phải mua và bán</h3>
+<p>Để đạt 200 triệu trong 2–3 năm thì cần đạt doanh số 300 triệu, rồi sao chép cho 10 người. Để đạt 300 triệu thì bắt đầu từ bản thân mình dùng, rồi chia sẻ cho 20 khách hàng. Nhưng nhiều người nói: “Em không muốn bán cho bạn em, em không muốn lấy tiền của bạn em, em không làm được, em không có khách hàng.”</p>
+<p>Anh Quân cho thấy: không cần 20 khách hàng theo cách bán hàng. Chỉ cần bắt đầu từ chính bản thân mình dùng bữa sáng dinh dưỡng. Có kinh doanh hay không, có làm giàu hay không, có đạt 100–200 triệu hay không thì vẫn dùng — vì đã thấy tốt cho tiêu hóa, đường ruột, da, dáng, cơ thể tràn đầy năng lượng. Gạt qua chuyện mua và bán.</p>
+<h3>Tìm 5 người mình yêu quý</h3>
+<p>Trong Zalo có tối đa 1.000 mối quan hệ; danh bạ điện thoại ít nhất 200–500 người; Facebook tối đa 5.000 bạn. Cộng lại cũng đã 5.000–6.000 người.</p>
+<p>Trong số đó, chỉ cần tìm ra 5 người mình yêu quý: ba mình, bạn mình, chị đồng nghiệp hay giúp đỡ mình trong công ty, đứa em họ, người bạn học phổ thông thân thiết. Không phải mua bán — mà muốn giúp 5 người bạn đó hiểu về bữa sáng dinh dưỡng, xay cho họ dùng.</p>
+<p>Sau khi 5 người dùng bữa sáng dinh dưỡng, làm thêm việc chăm sóc cho tới nơi: nói cho họ biết vì sao dùng dầu olive mà không dùng dầu nành, dầu phộng, dầu mè hay dầu chiên rán từ động vật; vì sao cần dùng chất đạm và vì sao chất đạm quan trọng với cơ thể; vì sao dùng các loại đậu; vì sao dùng viên Daily 6.000 đồng — thay vì uống một ly trà sữa, một ly sinh tố, một chai bia. Khi họ hiểu thì họ dùng lâu dài.</p>
+<h3>Từ 5 người thành 25 người — tổng 30 khách hàng</h3>
+<p>Năm người này dùng tốt xong, họ cũng có người thân, bạn bè, gia đình, họ hàng của họ. Mỗi người trong 5 người chia sẻ cho 5 người nữa thì được 25 người khách hàng. Mình giúp thêm cho 25 người này nữa.</p>
+<p>Tổng cộng: 5 người + 25 người = 30 người khách hàng — 30 người yêu quý trong cuộc đời. Một doanh nghiệp bên ngoài mở quán cà phê, quán phở cần bao nhiêu khách hàng? Ở đây chỉ cần 30 người.</p>
+<h3>Bài toán 60 triệu doanh số</h3>
+<p>Mỗi người dùng bữa sáng dinh dưỡng: tô phở bên ngoài 50.000 đồng × 30 ngày = 1,5 triệu đồng một tháng. 1,5 triệu này trả cho quán phở thì mất đi, không giúp thay đổi cuộc đời, không giúp có 200 triệu. Chuyển 1,5 triệu đó qua bữa sáng dinh dưỡng thì có cơ hội đạt 200 triệu trong 2–3 năm tới — mà hoàn toàn không tăng thêm chi phí, chỉ đổi chi phí.</p>
+<p>Cộng thêm các sản phẩm khác — dòng chăm sóc gia dụng, chăm sóc cá nhân, Daily, canxi, vitamin C — và chia sẻ cho họ vì sao cần bổ sung dinh dưỡng, vì sao cần canxi, vì sao cần sắt, vì sao cần Daily, vì sao cần vitamin C. Chỉ cần Daily, vitamin C, canxi cộng với bữa sáng là đủ. Quân làm tròn 1,5 triệu thành 2 triệu/người.</p>
+<p>30 người × 2 triệu = 60 triệu doanh số. Với 60 triệu doanh số, thu nhập khoảng 5–6 triệu. Việc này có thể làm trong 3 tháng hoặc 6 tháng.</p>
+<h3>Từ 30 khách hàng ra 6 nhà phân phối — doanh số 420 triệu</h3>
+<p>Lấy xác suất thống kê 20%: trò chuyện với 30 người, hỏi họ có muốn thu nhập 200–300 triệu trong 2–3 năm tới không — chắc chắn sẽ có người muốn. 20% × 30 người = 6 người cũng giống như mình.</p>
+<p>Sáu người này sao chép đúng việc dùng bữa sáng, thay bữa sáng định tương lai, chăm sóc 5 khách hàng rồi 25 khách hàng như mình — không phải vì mua vì bán mà chia sẻ bằng tình yêu. Mỗi người cũng tạo doanh số 60 triệu. 6 người × 60 triệu = 360 triệu, cộng 60 triệu của mình = 420 triệu. Thu nhập lúc này lên đến 40–50 triệu.</p>
+<p>Lưu ý của Anh Quân: vẫn phải tiếp tục chăm sóc khách hàng của mình, không được bỏ họ khi đã có 6 người này.</p>
+<h3>Bước cuối: 6 người cùng đạt 420 triệu — vượt 200 triệu</h3>
+<p>Sáu nhà phân phối này cũng muốn có thu nhập 40–50 triệu như mình, thậm chí muốn 200 triệu như mình, nên họ tiếp tục giúp đỡ người khác để đạt 420 triệu.</p>
+<p>Khi mỗi người trong 6 người đạt doanh số 420 triệu, mình được nhận 6% × 420 triệu ≈ 25 triệu/người. 25 triệu × 6 người = 150 triệu. Cộng với 40–50 triệu thu nhập của bản thân, tổng đã vượt con số 200 triệu kỳ vọng của dự án.</p></div>
+<div class="interact" aria-label="Tương tác phần 8">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 8"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>Bắt đầu từ đâu để có 30 khách hàng?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Từ chính mình, chia sẻ cho 5 người yêu quý; mỗi người chia sẻ tiếp 5 người thành 25, tổng 30 khách hàng.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>30 khách hàng × 2 triệu bằng bao nhiêu doanh số?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">30 triệu</button><button type="button" class="quiz-opt" data-correct="1">60 triệu</button><button type="button" class="quiz-opt" data-correct="0">420 triệu</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<section class="calculator" id="may-tinh" aria-label="Máy tính minh họa con số">
+<div class="calc-head"><span class="kicker">Tương tác · Bài toán con số</span><h2>Máy tính minh họa theo số Anh Quân chia sẻ</h2>
+<p>Thử thay đổi các con số để thấy mạch tính trong bài. Đây là <strong>minh họa theo số Anh Quân chia sẻ, không phải cam kết thu nhập</strong>.</p></div>
+<div class="calc-grid">
+<label>Số khách hàng<input id="calc-customers" type="number" inputmode="numeric" min="0" max="10000" value="30"></label>
+<label>Tiêu dùng / khách / tháng (triệu đồng)<input id="calc-spend" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="2"></label>
+<label>Số người mình giúp đạt mục tiêu<input id="calc-people" type="number" inputmode="numeric" min="0" max="1000" value="6"></label>
+<label>Doanh số mỗi người (triệu đồng)<input id="calc-sales" type="number" inputmode="numeric" min="0" max="10000" step="10" value="420"></label>
+</div>
+<div class="calc-presets">
+<button type="button" data-preset="30,2,0,420">30 KH × 2 triệu</button>
+<button type="button" data-preset="30,2,6,320">6 người × 320 triệu</button>
+<button type="button" data-preset="30,2,6,420">6 người × 420 triệu</button>
+</div>
+<div class="calc-results" aria-live="polite">
+<div><span>Doanh số từ khách hàng</span><strong id="calc-customer-sales">60 triệu</strong></div>
+<div><span>Tổng doanh số của nhóm người được giúp</span><strong id="calc-team-sales">2.520 triệu</strong></div>
+<div><span>Hoa hồng lãnh đạo minh họa 6%</span><strong id="calc-commission">151,2 triệu</strong></div>
+</div>
+<p class="calc-note">Đối chiếu trong bài: 30 × 2 = 60 triệu; 6 người cùng đạt 420 triệu thì 6% × 420 × 6 ≈ 150 triệu, cộng thu nhập bản thân 40–50 triệu thì vượt 200 triệu.</p>
+</section>
+<section class="chapter" id="phan-9">
+<header class="chapter-head"><div class="chapter-num">09</div><div><p class="kicker">Hợp tác · 47:20–53:57</p><h2>Hợp tác: bài toán “chia” và bài toán “chế độ” — đầu tư nhỏ, kết quả lớn</h2></div></header>
+<figure><img data-b64="assets/img-09.jpg.b64" alt="Cầu thang kiến trúc tối giản nhiều ánh sáng" loading="lazy"><figcaption>Bài toán chế độ: đầu tư nhỏ, kết quả lớn, bền vững theo thời gian.</figcaption></figure>
+<div class="prose"><h3>Bên ngoài: bài toán chia — người chủ là người chia</h3>
+<p>Khi hợp tác kinh doanh bên ngoài, bài toán là bài toán chia. Ví dụ: đi làm cho công ty 20 năm, công ty cân nhắc có đưa mình lên trưởng phòng hay không — ai quyết định? Giám đốc hoặc cơ quan quyết định. Hợp tác với một kinh doanh bên ngoài như đại lý cấp 1, cấp 2, cấp 3 — hoặc làm sale: năm nay doanh số đạt 1 triệu đô la, ban quản trị chia cho 8%. Nhưng đến tháng 11, tháng 12, họ ngồi lại và nói: năm nay anh đạt 1 triệu đô, tôi trả anh 8%; nhưng năm sau anh vẫn 1 triệu đô thì tôi không trả anh 8% đâu, mà anh không có đồng nào luôn. Muốn có 8% thì phải đạt 2,5 triệu đô. Đàm phán lại thì cuối cùng ra con số 1,9 hoặc 2 triệu đô. Bài toán chia — người chia là người chủ.</p>
+<p>Về lời/lỗ bên ngoài: lời thì chia — mà người ta chia cho mình, chứ không phải mình được chia. Lỗ thì cũng chia, thậm chí nhiều khi mình chịu 100%. Ví dụ: lấy một đơn hàng làm nhà phân phối, lấy 5 tỷ hàng thì được 1%; nhưng vì một lỗi nào đó mang tính chung cho toàn thế giới, người ta không muốn dùng sản phẩm đó nữa, mà sản phẩm mình lấy cũng có thành phần đó — lúc đó ai chịu? Nhà sản xuất không chịu, vì không phải lỗi của nhà sản xuất mà do thay đổi của thị trường toàn cầu. Mình chịu 100%.</p>
+<h3>Với Amway: bài toán chế độ — lời thì chia, lỗ thì Amway chịu</h3>
+<p>Hợp tác với Amway là bài toán chế độ. Tất cả doanh số và kế hoạch Amway đưa ra: lên mức 300 triệu đạt thu nhập 30–40 triệu; giúp người khác đạt 300 triệu thì mình có 6% × 300–400 triệu, khoảng 20–25 triệu; giúp 10 người thì lấy 20–25 triệu nhân 10 ra 200 triệu; giúp 20 người thì nhân 20 ra 400–500 triệu. Đó là bài toán chế độ đã định sẵn, tồn tại hơn 60 năm và đã có mặt trên 109 quốc gia. Làm không được thì kiện Amway; làm được thì Amway phải trả — đó gọi là bài toán chế độ.</p>
+<p>Hợp tác với Amway: lời thì chia, mà lỗ thì Amway chịu. Hợp tác làm ăn mà lời thì chia, lỗ thì người ta chịu hết — còn gì nữa.</p>
+<h3>Đầu tư nhỏ mà cho kết quả lớn</h3>
+<p>Có những đầu tư lớn cho ra kết quả lớn — nhưng có câu “lớn thuyền lớn sóng”, đôi khi đầu tư lớn lại lỗ luôn, không có kết quả gì. Có những đầu tư nhỏ cho ra kết quả nhỏ — như bán kim, bán hột vịt lộn — thì mình cũng không muốn.</p>
+<p>Có đầu tư nào bên ngoài mà đầu tư nhỏ mà cho ra kết quả lớn không? Không. Chỉ có duy nhất, cho đến thời điểm này, hơn 40 năm cuộc đời, Quân thấy chỉ có thông qua Amway là cho chúng ta đầu tư nhỏ mà cho ra kết quả lớn mà thôi.</p>
+<p>Chỉ ăn một bữa ăn sáng tốt cho sức khỏe, tốt cho tiêu hóa, tốt cho da, tốt cho dáng, tốt cho tương lai mà trong 2–3 năm tới có thể đạt 2–300 triệu — đó có phải là đầu tư quá nhỏ, rất nhỏ không?</p>
+<h3>Kêu gọi hành động</h3>
+<p>Vấn đề còn lại là mình có quyết định hay không — do mình. Cho thời gian của mình đi trải nghiệm:</p>
+<ol>
+<li><strong>Làm thẻ khách hàng</strong>, trải nghiệm sản phẩm trước đã.</li>
+<li><strong>Dành thời gian đi tìm hiểu:</strong> sắp tới có các chương trình tại nhà ở [không rõ — phụ đề ghi “Đấu Phú Thọ”], tại nhà ở [không rõ — phụ đề ghi “Đấu Quân khu 7”], trung tâm phân phối Amway 410, trung tâm trải nghiệm của Amway ở số 1 [không rõ — phụ đề ghi “Vỹ Tuyến Thành”]. Thậm chí bỏ tiền đi Malaysia, Thái Lan 5–7 triệu để tìm hiểu, đổi lại trong 2–3 năm tới có 200 triệu một tháng dòng tiền.</li>
+</ol>
+<blockquote>“Nếu ngày hôm nay với một kế hoạch cho chúng ta trong thời gian 2–3 năm tới có thể đạt được thu nhập là 200 đến 300 triệu một tháng mà không đòi hỏi mình đầu tư gì mà chúng ta còn không dám ra một quyết định để đi tìm hiểu và trải nghiệm thì trong tương lai một cái dự án nào đó đòi hỏi chúng ta phải đầu tư 1 tỷ, 2 tỷ, 5 tỷ, 10 tỷ thì làm sao chúng ta dám ra quyết định đúng không anh chị?”</blockquote>
+<p>Anh Quân chúc mừng anh chị đã ra quyết định thành công. Kết thúc phần dự án, anh hỏi khán phòng còn câu hỏi gì không — không ai hỏi — thì đăng ký hồ sơ, mua sản phẩm về trải nghiệm ngay trưa hôm nay. Anh cảm ơn các anh chị và trả lại cho MC.</p>
+<hr></div>
+<div class="interact" aria-label="Tương tác phần 9">
+<div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ lật đúc kết phần 9"><div class="flip-inner">
+<div class="flip-face flip-front"><span class="kicker">Chạm để lật · Đúc kết</span><p>“Bài toán chế độ” nghĩa là gì?</p><span class="flip-hint">Chạm vào thẻ →</span></div>
+<div class="flip-face flip-back"><span class="kicker">Ý chính</span><p>Chế độ định sẵn hơn 60 năm, trên 109 quốc gia: lời thì chia, lỗ thì Amway chịu.</p><span class="flip-hint">← Chạm để quay lại</span></div>
+</div></div>
+<div class="quiz"><p class="quiz-q"><span class="kicker">Tự kiểm tra nhanh</span><br>Bước đầu tiên Anh Quân kêu gọi là gì?</p><div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Vay vốn mở quán</button><button type="button" class="quiz-opt" data-correct="1">Làm thẻ khách hàng, trải nghiệm sản phẩm</button><button type="button" class="quiz-opt" data-correct="0">Nghỉ việc hiện tại</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+</div>
+</section>
+<div id="duc-ket"><section class="closing" id="phan-10"><p class="kicker">Phần 10</p><h2>Câu nói giá trị (trích nguyên văn)</h2><div class="prose"><ol>
+<li>“Khi có sức khỏe thì hàng ngàn mơ ước, mà không có sức khỏe thì chúng ta chỉ có một mơ ước duy nhất thôi, đó là sức khỏe.”</li>
+<li>“Ăn sáng giống như vua, ăn trưa giống như hoàng tử, mà ăn tối thì giống như kẻ ăn mày.”</li>
+<li>“Công việc của chúng ta không phải là cầm sản phẩm đi bán mà chúng ta là kết nối giúp cho người tiêu dùng biết đến sản phẩm.”</li>
+<li>“Chúng ta không phải vì mua và vì bán.” (khi chia sẻ bữa sáng dinh dưỡng cho 5 người mình yêu quý)</li>
+<li>“Trồng sầu riêng phải 5 năm mới có ăn” — dự án này phải mất 2–3 năm, một hai tháng đầu tiền chưa thành vấn đề, quan trọng là đi tiếp.</li>
+<li>“Lớn thuyền lớn sóng” — đầu tư lớn cho kết quả lớn nhưng đôi khi lỗ luôn, không có kết quả gì.</li>
+<li>“Chỉ có thông qua Amway là cho chúng ta đầu tư nhỏ mà nó cho ra kết quả lớn mà thôi.”</li>
+<li>“Hợp tác với Amway: lời thì chia, mà lỗ thì Amway chịu.”</li>
+<li>“Bài toán chế độ đã định sẵn, tồn tại hơn 60 năm và đã trên 109 quốc gia. Làm không được thì kiện Amway; làm được thì Amway phải trả.”</li>
+<li>“Nếu ngày hôm nay với một kế hoạch cho chúng ta trong thời gian 2–3 năm tới có thể đạt được thu nhập là 200 đến 300 triệu một tháng mà không đòi hỏi mình đầu tư gì mà chúng ta còn không dám ra một quyết định để đi tìm hiểu và trải nghiệm thì trong tương lai một cái dự án nào đó đòi hỏi chúng ta phải đầu tư 1 tỷ, 2 tỷ, 5 tỷ, 10 tỷ thì làm sao chúng ta dám ra quyết định.”</li>
+</ol></div></section>
+<section class="closing" id="phan-11"><p class="kicker">Phần 11</p><h2>Đúc kết — 8 ý chính</h2><div class="prose"><ol>
+<li><strong>Mục tiêu của dự án:</strong> đột phá thu nhập lên 200–300 triệu/tháng (ít nhất 100 triệu) trong 2–3 năm, không cần vốn, không cần mặt bằng, không cần nghỉ việc hiện tại, chỉ làm buổi tối và cuối tuần.</li>
+<li><strong>Amway là hình thức phân phối thứ 5:</strong> tự sản xuất (450 sản phẩm) + tự mở cửa hàng + phân phối cho hơn 5.500 thương hiệu (tổng hơn 7.000 sản phẩm); người tiêu dùng mua qua nhà phân phối độc lập (ABO) bằng thẻ tiêu dùng giảm giá 10%; Amway nhận 60%, 40% chi trả cho nhà phân phối.</li>
+<li><strong>Bài toán thu nhập:</strong> bản thân đạt doanh số 300 triệu thì thu nhập ~30 triệu; giúp 1 người đạt 300 triệu thì nhận hoa hồng lãnh đạo 6% ≈ 20 triệu; giúp 10 người thì 200 triệu — thực tế chỉ cần giúp 5–6 người vì Amway có hơn 10 khoản hoa hồng.</li>
+<li><strong>Kế hoạch năm thứ nhất:</strong> 20 khách hàng × 1 triệu = 20 triệu → 3 nhà phân phối, tổng 80 triệu → 16 nhà phân phối × 20 triệu = 320 triệu, thu nhập trên 30 triệu trong khoảng 1 năm.</li>
+<li><strong>Kế hoạch năm thứ hai:</strong> giúp 5–6 người đạt 320 triệu, nhận 6% ≈ 120 triệu + 30 triệu của mình = 150–160 triệu, cộng các khoản hoa hồng khác thì vượt 200 triệu.</li>
+<li><strong>Công cụ của dự án là bữa sáng dinh dưỡng 49.000 đồng:</strong> 2 muỗng đạm Nutrilite 16g (36.000 đồng) + dầu olive ép lạnh 15 ml (7.000 đồng) + viên Daily (6.000 đồng) + trái cây, các loại đậu và nước lọc — thay cho tô phở/hủ tiếu 50.000 đồng mà không tăng thêm chi phí.</li>
+<li><strong>Cách triển khai không phải mua bán:</strong> bắt đầu từ chính mình dùng; chia sẻ bằng tình yêu cho 5 người mình yêu quý; mỗi người chia sẻ tiếp 5 người thành 25 người — tổng 30 khách hàng × 2 triệu = 60 triệu doanh số; 20% trong số đó (6 người) muốn kinh doanh, mỗi người cũng làm ra 60 triệu → tổng 420 triệu, thu nhập 40–50 triệu; khi 6 người cùng đạt 420 triệu thì hoa hồng lãnh đạo 6% mang về 150 triệu + 40–50 triệu = vượt 200 triệu.</li>
+<li><strong>Hợp tác với Amway là bài toán chế độ, không phải bài toán chia:</strong> chế độ định sẵn hơn 60 năm, trên 109 quốc gia; lời thì chia, lỗ thì Amway chịu; đây là con đường đầu tư rất nhỏ mà cho kết quả lớn — và bước đầu tiên là làm thẻ khách hàng, trải nghiệm sản phẩm ngay.</li>
+</ol></div></section>
+<section class="closing" id="phan-12"><p class="kicker">Phần 12</p><h2>Bảng con số và mục tiêu quan trọng</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Hạng mục</th><th>Con số (theo bài giảng)</th></tr></thead><tbody>
+<tr><td>Mục tiêu thu nhập</td><td>200–300 triệu/tháng, ít nhất 100 triệu, trong 2–3 năm</td></tr>
+<tr><td>Sản phẩm Amway tự sản xuất</td><td>450 sản phẩm</td></tr>
+<tr><td>Thương hiệu Amway nhận phân phối thêm</td><td>Hơn 5.500 thương hiệu</td></tr>
+<tr><td>Tổng sản phẩm Amway toàn thế giới</td><td>Hơn 7.000 sản phẩm</td></tr>
+<tr><td>Tỷ lệ Amway nhận / trả nhà phân phối</td><td>60% / 40%</td></tr>
+<tr><td>Giảm giá khi mở thẻ tiêu dùng</td><td>10%</td></tr>
+<tr><td>Anh Quân: thời gian với Amway</td><td>Hơn 15 năm</td></tr>
+<tr><td>Anh Quân: người tiêu dùng / nhà phân phối</td><td>Trên 10.000 người / hơn 2.000 người</td></tr>
+<tr><td>Anh Quân: doanh thu</td><td>Hàng chục tỷ/tháng</td></tr>
+<tr><td>Hoa hồng lãnh đạo</td><td>6%</td></tr>
+<tr><td>Số khoản hoa hồng của Amway</td><td>Hơn 10 khoản</td></tr>
+<tr><td>Doanh số mục tiêu cá nhân</td><td>300 triệu → thu nhập ~30 triệu</td></tr>
+<tr><td>Năm 1 — GĐ1: 20 khách hàng × 1 triệu</td><td>20 triệu → thu nhập ~1–2 triệu</td></tr>
+<tr><td>Năm 1 — GĐ2: + 3 nhà phân phối</td><td>80 triệu → thu nhập ~6–8 triệu</td></tr>
+<tr><td>Năm 1 — GĐ3: 16 nhà phân phối × 20 triệu</td><td>320 triệu → thu nhập trên 30 triệu</td></tr>
+<tr><td>Năm 2: 6 người × 320 triệu, hoa hồng 6%</td><td>~120 triệu + 30 triệu = 150–160 triệu → 200 triệu (cộng các khoản khác)</td></tr>
+<tr><td>Tô phở/hủ tiếu bên ngoài</td><td>~50.000 đồng</td></tr>
+<tr><td>Bữa sáng dinh dưỡng: đạm Nutrilite 2 muỗng (16g)</td><td>36.000 đồng</td></tr>
+<tr><td>Bữa sáng dinh dưỡng: dầu olive ép lạnh 15 ml</td><td>7.000 đồng (chai 245.000 đồng)</td></tr>
+<tr><td>Bữa sáng dinh dưỡng: viên Daily</td><td>6.000 đồng</td></tr>
+<tr><td>Bữa sáng dinh dưỡng: tổng</td><td>49.000 đồng</td></tr>
+<tr><td>Nutrilite</td><td>Bán chạy số 1 thế giới, trên 90 năm</td></tr>
+<tr><td>100g thịt bò</td><td>~30.000–40.000 đồng</td></tr>
+<tr><td>Mối quan hệ: Zalo / danh bạ / Facebook</td><td>Tối đa 1.000 / 200–500 / tối đa 5.000</td></tr>
+<tr><td>Triển khai: 5 người → 25 người</td><td>Tổng 30 khách hàng</td></tr>
+<tr><td>30 khách hàng × 2 triệu/tháng</td><td>60 triệu doanh số → thu nhập 5–6 triệu</td></tr>
+<tr><td>Xác suất muốn kinh doanh</td><td>20% → 6 người</td></tr>
+<tr><td>6 người × 60 triệu + 60 triệu</td><td>420 triệu → thu nhập 40–50 triệu</td></tr>
+<tr><td>6% × 420 triệu × 6 người</td><td>~150 triệu + 40–50 triệu = vượt 200 triệu</td></tr>
+<tr><td>Chế độ Amway</td><td>Hơn 60 năm, trên 109 quốc gia</td></tr>
+<tr><td>Ví dụ sale bên ngoài</td><td>Doanh số 1 triệu USD, hoa hồng 8%; năm sau đòi 2,5 triệu USD (đàm phán còn 1,9–2 triệu USD)</td></tr>
+<tr><td>Ví dụ rủi ro bên ngoài</td><td>Lấy 5 tỷ hàng hưởng 1%, hàng lỗi thì chịu 100%</td></tr>
+<tr><td>Chi phí đi tìm hiểu Malaysia/Thái Lan</td><td>5–7 triệu đồng</td></tr>
+</tbody></table></div>
+<hr>
+<p><em>Nguồn: phụ đề tự động video YouTube https://youtu.be/FGNoPV5q728 — bản ghi đã làm sạch và chấm câu lại ngày 24/11/2026. Bản ghi thô có mốc thời gian lưu tại <code>~/workspace/work/du-an-thay-bua-sang-quan/ban-ghi-tho-co-gio.txt</code>.</em></p></div></section></div>
+<section class="notes" id="ghi-chu"><p class="kicker">Tự kiểm tra · Lưu trên máy của bạn</p><h2>Ghi chú sau bài học</h2>
+<p>Đánh dấu điều bạn đã nắm và viết lại cam kết của riêng bạn. Nội dung chỉ lưu trong trình duyệt trên thiết bị này.</p>
+<div class="check">
+<label><input type="checkbox" data-check="c1"><span>Tôi hiểu vì sao Amway là hình thức phân phối thứ năm và tỷ lệ 60/40.</span></label>
+<label><input type="checkbox" data-check="c2"><span>Tôi tính lại được mạch 20 khách hàng → 16 nhà phân phối → 320 triệu.</span></label>
+<label><input type="checkbox" data-check="c3"><span>Tôi nhớ bữa sáng 49.000 đồng gồm đạm 16g, dầu olive 15 ml và viên Daily.</span></label>
+<label><input type="checkbox" data-check="c4"><span>Tôi đã nghĩ ra 5 người mình yêu quý để chia sẻ đầu tiên.</span></label>
+</div>
+<label for="personal-note"><strong>Ghi chú cá nhân</strong></label>
+<textarea id="personal-note" placeholder="Ví dụ: Năm người mình sẽ chia sẻ đầu tiên là… Điều mình sẽ trải nghiệm trong 7 ngày tới là…"></textarea>
+<div class="note-actions"><button type="button" id="save-note">Lưu ghi chú</button><button type="button" class="secondary" id="clear-note">Xóa ghi chú</button><span id="note-status" aria-live="polite" style="align-self:center;font-weight:700"></span></div>
+</section>
+</main>
+<footer><div class="wrap"><p><strong>Dự án Thay Bữa Sáng Định Tương Lai</strong> — bản trình bày chi tiết từ bản ghi bài giảng của Lãnh đạo Hoàng Quân FCA. Số liệu giữ đúng trong video; máy tính trên trang chỉ minh họa theo số Anh Quân chia sẻ, không phải cam kết thu nhập.</p><p>Phông tiêu đề Prata · Phông nội dung Manrope · Khí chất Kiến trúc &amp; Tối giản.</p><p><strong>Bản trình bày Prata · Manrope — v1 · 15/12/2026</strong></p></div></footer>
+<button class="topbtn" id="to-top" type="button" aria-label="Về đầu trang">↑ Đầu trang</button>
+<script>
+(function(){
+"use strict";
+var progress=document.getElementById('progress'),topBtn=document.getElementById('to-top');
+function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;progress.style.width=(max>0?(h.scrollTop/max*100):0)+'%';topBtn.style.display=h.scrollTop>700?'block':'none';}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
+document.querySelectorAll('.flip').forEach(function(card){
+ function toggle(){card.classList.toggle('flipped');card.setAttribute('aria-pressed',card.classList.contains('flipped'));}
+ card.addEventListener('click',toggle);
+ card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+});
+document.querySelectorAll('.quiz').forEach(function(quiz){
+ var fb=quiz.querySelector('.quiz-feedback');
+ quiz.querySelectorAll('.quiz-opt').forEach(function(btn){btn.addEventListener('click',function(){
+  quiz.querySelectorAll('.quiz-opt').forEach(function(b){b.classList.remove('correct','wrong');});
+  if(btn.dataset.correct==='1'){btn.classList.add('correct');fb.textContent='Đúng rồi. Bạn đã nắm ý chính của phần này.';fb.style.color='#5c6b3c';}
+  else{btn.classList.add('wrong');fb.textContent='Chưa đúng. Hãy chạm thẻ lật phía trên để xem lại ý chính rồi thử lại.';fb.style.color='#b45f36';}
+ });});
+});
+function fmt(n){return n.toLocaleString('vi-VN',{maximumFractionDigits:1})+' triệu';}
+function calc(){
+ var c=+document.getElementById('calc-customers').value||0,s=+document.getElementById('calc-spend').value||0,
+ p=+document.getElementById('calc-people').value||0,sales=+document.getElementById('calc-sales').value||0;
+ document.getElementById('calc-customer-sales').textContent=fmt(c*s);
+ document.getElementById('calc-team-sales').textContent=fmt(p*sales);
+ document.getElementById('calc-commission').textContent=fmt(p*sales*0.06);
+}
+['calc-customers','calc-spend','calc-people','calc-sales'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){
+ var v=b.dataset.preset.split(',');document.getElementById('calc-customers').value=v[0];document.getElementById('calc-spend').value=v[1];
+ document.getElementById('calc-people').value=v[2];document.getElementById('calc-sales').value=v[3];calc();
+});});calc();
+var KEY='thay-bua-sang-anh-quan-prata-v1';
+try{
+ var saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+ document.getElementById('personal-note').value=saved.note||'';
+ document.querySelectorAll('[data-check]').forEach(function(cb){cb.checked=!!(saved.checks&&saved.checks[cb.dataset.check]);});
+}catch(e){}
+document.getElementById('save-note').addEventListener('click',function(){
+ var checks={};document.querySelectorAll('[data-check]').forEach(function(cb){checks[cb.dataset.check]=cb.checked;});
+ try{localStorage.setItem(KEY,JSON.stringify({note:document.getElementById('personal-note').value,checks:checks}));
+ document.getElementById('note-status').textContent='Đã lưu trên máy của bạn.';}
+ catch(e){document.getElementById('note-status').textContent='Trình duyệt không cho lưu ghi chú.';}
+});
+document.getElementById('clear-note').addEventListener('click',function(){
+ document.getElementById('personal-note').value='';
+ document.querySelectorAll('[data-check]').forEach(function(cb){cb.checked=false;});
+ try{localStorage.removeItem(KEY);}catch(e){}
+ document.getElementById('note-status').textContent='Đã xóa ghi chú.';
+});
+/* Web version: lazy-load .b64 images */
+var imgs=document.querySelectorAll('img[data-b64]');
+if(imgs.length){
+ var load=function(img){fetch(img.dataset.b64).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(t){img.src='data:image/jpeg;base64,'+t.trim();}).catch(function(){img.alt+=' (ảnh đang tải lại sau)';});};
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'600px'});
+  imgs.forEach(function(i){io.observe(i);});}
+ else imgs.forEach(load);
+}
+})();
+</script></body></html>
