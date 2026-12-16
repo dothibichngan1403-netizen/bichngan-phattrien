@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Tại Sao Mình Chưa Thành Công? — Tóm tắt chuyên đề Diamond Huỳnh Lê Hoàng Quân. Bản tối ưu iPhone — v1 · 16/12/2026.">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Tại Sao Mình Chưa Thành Công? — Tóm Tắt Chuyên Đề Diamond Huỳnh Lê Hoàng Quân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet core palette */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents — Broadsheet core + vivid thematic color accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+
+      --secondary: #0d7680;
+      --teal-container: #dceff0;
+      --on-teal-container: #074c52;
+
+      --tertiary: #0f5499;
+      --tertiary-container: #e0ebf6;
+      --on-tertiary-container: #093563;
+
+      --ochre: #9a6312;
+      --ochre-container: #f7ecd6;
+      --on-ochre-container: #5c3a06;
+
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-5: #1b6e44;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+      --font-body: 'Source Serif 4', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+      --font-label: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared semantic, focus, type, spacing, motion tokens */
+      --positive: #1b6e44;
+      --positive-container: #def0e5;
+      --on-positive-container: #0f472a;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.35rem + 3.1vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Masthead */
+    .masthead-wrap {
+      padding-top: var(--space-md);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-masthead);
+      padding: var(--space-sm) 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-edition {
+      color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .kicker-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
+      line-height: 1.52;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0;
+    }
+    .byline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .byline-strong {
+      color: var(--on-surface);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Section jump nav */
+    .edition-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+    }
+    .edition-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .edition-nav a:hover,
+    .edition-nav a.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Headline KPI hairline columns */
+    .columns-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+    .kpi-col {
+      border-left: var(--rule-column);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-bar {
+      width: 2.5rem;
+      height: 3px;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-bar.claret { background-color: var(--primary); }
+    .kpi-bar.ochre { background-color: var(--ochre); }
+    .kpi-bar.blue { background-color: var(--tertiary); }
+    .kpi-bar.teal { background-color: var(--secondary); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Section openers */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-standfirst {
+      font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+    }
+
+    /* Editorial pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-sm) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    /* Mistake dossier articles — vivid color-coded editorial pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .pillar-article {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .pillar-aside {
+      border-left: 4px solid var(--primary);
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pillar-article[data-theme="ochre"] .pillar-aside { border-left-color: var(--ochre); }
+    .pillar-article[data-theme="blue"] .pillar-aside { border-left-color: var(--tertiary); }
+    .pillar-article[data-theme="teal"] .pillar-aside { border-left-color: var(--secondary); }
+
+    .pillar-num-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-block;
+      width: fit-content;
+    }
+    .theme-claret-badge { background-color: var(--primary-container); color: var(--on-primary-container); }
+    .theme-ochre-badge { background-color: var(--ochre-container); color: var(--on-ochre-container); }
+    .theme-blue-badge { background-color: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .theme-teal-badge { background-color: var(--teal-container); color: var(--on-teal-container); }
+    .theme-positive-badge { background-color: var(--positive-container); color: var(--on-positive-container); }
+
+    .pillar-summary-stat {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .pillar-keywords {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .pillar-keywords li {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      gap: var(--space-xs);
+      align-items: baseline;
+    }
+    .pillar-keywords li strong {
+      color: var(--on-surface);
+    }
+
+    .pillar-body {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pillar-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md) var(--space-lg);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .subpoint {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .subpoint-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
+    .subpoint-text {
+      font-size: 0.98rem;
+      line-height: 1.56;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .subpoint-text strong {
+      color: var(--on-surface);
+    }
+
+    /* Tinted editorial highlight strip inside articles */
+    .story-callout {
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .story-callout.ochre {
+      border-left-color: var(--ochre);
+      background-color: var(--ochre-container);
+      color: var(--on-ochre-container);
+    }
+    .story-callout.blue {
+      border-left-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .story-callout.teal {
+      border-left-color: var(--secondary);
+      background-color: var(--teal-container);
+      color: var(--on-teal-container);
+    }
+    .story-callout.positive {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .story-callout-head {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .story-callout p {
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    /* Interactive Mindset Comparison Table */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .matrix-table-wrap {
+      overflow-x: auto;
+    }
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+    .editorial-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+    .editorial-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .editorial-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .editorial-table td.num,
+    .editorial-table th.num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .col-hidden { display: none; }
+
+    /* Two-column rule-separated principles (3 Chính xác & 3 Trùng khớp) */
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .col-panel {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .col-panel:first-child {
+      padding-left: 0;
+    }
+    .col-panel:last-child {
+      border-left: var(--rule-column);
+      padding-right: 0;
+    }
+    .numbered-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .numbered-list li {
+      display: grid;
+      grid-template-columns: 2.2rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-top: var(--space-xs);
+      border-top: var(--rule-column);
+    }
+    .numbered-list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .idx-box {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .idx-box.teal { color: var(--secondary); }
+
+    /* Section III: Nutrition Science & Health Data */
+    .split-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chart-box {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      height: 330px;
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Interactive 5-Component Breakfast Explorer */
+    .breakfast-explorer {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .component-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .comp-tab {
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .comp-tab:hover {
+      background-color: var(--surface-container-low);
+    }
+    .comp-tab[data-color="claret"] { border-top-color: var(--primary); }
+    .comp-tab[data-color="ochre"] { border-top-color: var(--ochre); }
+    .comp-tab[data-color="blue"] { border-top-color: var(--tertiary); }
+    .comp-tab[data-color="teal"] { border-top-color: var(--secondary); }
+    .comp-tab[data-color="positive"] { border-top-color: var(--positive); }
+
+    .comp-tab.is-selected {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .comp-tab-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .comp-tab-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .comp-detail-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: 5px solid var(--primary);
+    }
+    .comp-detail-panel[data-color="ochre"] { border-left-color: var(--ochre); }
+    .comp-detail-panel[data-color="blue"] { border-left-color: var(--tertiary); }
+    .comp-detail-panel[data-color="teal"] { border-left-color: var(--secondary); }
+    .comp-detail-panel[data-color="positive"] { border-left-color: var(--positive); }
+
+    .organ-grid {
+      display: grid;
+      gap: var(--space-xs);
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      align-content: start;
+    }
+    .organ-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--rule-column);
+      font-size: 0.94rem;
+    }
+    .organ-row:last-child { border-bottom: 0; }
+
+    /* Section IV: 3-Stage OBB Simulator */
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .stage-col {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .stage-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .stage-col:last-child { padding-right: 0; }
+    .stage-income {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.95rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+    .sim-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .sim-readouts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .sim-stat {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sim-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Section V: Diagnostic Checklist & Persistence */
+    .diagnostic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .checklist-group {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .check-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--outline);
+      background-color: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .check-item[data-pillar="0"] { border-left-color: var(--primary); }
+    .check-item[data-pillar="1"] { border-left-color: var(--ochre); }
+    .check-item[data-pillar="2"] { border-left-color: var(--tertiary); }
+    .check-item[data-pillar="3"] { border-left-color: var(--secondary); }
+    .check-item.is-checked {
+      background-color: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .check-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .diagnostic-panel {
+      border-top: var(--rule-section);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meter-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .meter-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .meter-track {
+      height: 10px;
+      background-color: var(--surface-container-high);
+      width: 100%;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.claret { background-color: var(--primary); }
+    .meter-fill.ochre { background-color: var(--ochre); }
+    .meter-fill.blue { background-color: var(--tertiary); }
+    .meter-fill.teal { background-color: var(--secondary); }
+
+    .commitment-field {
+      display: grid;
+      gap: var(--space-xs);
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+    .commitment-field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .commitment-field textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .commitment-field textarea:focus {
+      border-color: var(--primary);
+    }
+    .status-line {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--positive);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .edition-footer {
+      border-top: var(--rule-masthead);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive rules */
+    @media (max-width: 900px) {
+      .columns-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-col:nth-child(3) { border-left: 0; padding-left: 0; }
+      .kpi-col:nth-child(3), .kpi-col:nth-child(4) { border-top: var(--rule-column); padding-top: var(--space-md); }
+      .pillar-article { grid-template-columns: minmax(0, 1fr); }
+      .split-feature,
+      .simulator-grid,
+      .diagnostic-layout,
+      .comp-detail-panel { grid-template-columns: minmax(0, 1fr); }
+      .organ-grid { border-left: 0; border-top: var(--rule-column); padding-left: 0; padding-top: var(--space-md); }
+      .component-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stages-row { grid-template-columns: minmax(0, 1fr); }
+      .stage-col { border-left: 0; border-top: var(--rule-column); padding-inline: 0; }
+      .stage-col:first-child { border-top: 0; }
+      .columns-2 { grid-template-columns: minmax(0, 1fr); }
+      .col-panel:last-child { border-left: 0; border-top: var(--rule-column); padding-left: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .columns-4 { grid-template-columns: minmax(0, 1fr); }
+      .kpi-col { border-left: 0; border-top: var(--rule-column); padding: var(--space-sm) 0; }
+      .kpi-col:first-child { border-top: 0; }
+      .pillar-subgrid { grid-template-columns: minmax(0, 1fr); }
+      .component-tabs { grid-template-columns: minmax(0, 1fr); }
+      .sim-readouts { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+
+    /* ===== Bản tối ưu iPhone — v1 · 16/12/2026 ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: rgba(153, 15, 61, 0.14);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .page-grid {
+      padding-top: calc(var(--space-lg) + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+    }
+    section[id], header[id] { scroll-margin-top: calc(16px + env(safe-area-inset-top, 0px)); }
+    a, button, label, input, textarea { touch-action: manipulation; }
+    p, li, td, blockquote { overflow-wrap: break-word; }
+    canvas { max-width: 100%; }
+    .version-badge {
+      display: inline-flex; align-items: center; min-height: 32px;
+      padding: 4px 10px; border: 1px solid var(--primary);
+      color: var(--primary); background: var(--primary-container);
+      font-family: var(--font-label); font-weight: 700; font-size: var(--label-size);
+      letter-spacing: 0.04em; text-transform: none;
+    }
+    .edition-footer { padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px)); }
+    /* Ô nhập >=16px để Safari iOS không tự phóng to khi chạm vào */
+    .commitment-field textarea { font-size: 16px; }
+    input[type="range"] { height: 44px; }
+    .check-item input[type="checkbox"] { width: 26px; height: 26px; flex: none; }
+
+    @media (max-width: 640px) {
+      :root {
+        --display-size: 2rem;
+        --headline-size: 1.5rem;
+        --subhead-size: 1.2rem;
+        --body-size: 1.0625rem;
+      }
+      body { line-height: 1.68; }
+      .page-grid {
+        padding-left: max(18px, env(safe-area-inset-left, 0px));
+        padding-right: max(18px, env(safe-area-inset-right, 0px));
+        gap: 2rem;
+      }
+      .masthead-line { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .masthead { padding-block: var(--space-md); }
+      .standfirst { font-size: 1.08rem; line-height: 1.58; }
+      .edition-nav { gap: 2px 14px; }
+      .edition-nav a { padding: 6px 2px; font-size: 0.78rem; }
+      /* KPI: 2 cột gọn thay vì 1 cột kéo dài */
+      .columns-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-col { border-left: var(--rule-column); border-top: 0; padding: var(--space-sm) var(--space-md); }
+      .kpi-col:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .kpi-col:nth-child(3), .kpi-col:nth-child(4) { border-top: var(--rule-column); padding-top: var(--space-md); }
+      .kpi-value { font-size: 1.45rem; }
+      .kpi-note { font-size: 0.82rem; }
+      .pillar-article { gap: var(--space-md); padding-top: var(--space-md); }
+      .story-callout { padding: var(--space-md); }
+      .pull-quote blockquote { font-size: 1.22rem; }
+      /* Bảng đối chiếu: xếp thẻ dọc, không vuốt ngang */
+      .matrix-table-wrap { overflow-x: visible; }
+      .editorial-table, .editorial-table tbody, .editorial-table tr, .editorial-table td { display: block; width: 100%; }
+      .editorial-table thead { display: none; }
+      .editorial-table tbody tr {
+        border: 1px solid var(--outline-variant);
+        border-top: 3px solid var(--outline);
+        padding: 6px 14px 10px;
+        margin-bottom: 14px;
+        background: rgba(255,255,255,0.35);
+      }
+      .editorial-table tbody td { padding: 10px 0; border-bottom: var(--rule-column); }
+      .editorial-table tbody td:first-child { font-family: var(--font-headline); font-size: 1.08rem; }
+      .editorial-table tbody td:last-child { border-bottom: 0; }
+      .editorial-table td.col-fail::before {
+        content: "Tư duy dẫn đến thất bại";
+        display: block; margin-bottom: 4px;
+        font-family: var(--font-label); font-weight: 700; font-size: 0.75rem;
+        text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary);
+      }
+      .editorial-table td.col-win::before {
+        content: "Giải pháp đảo ngược để thành công";
+        display: block; margin-bottom: 4px;
+        font-family: var(--font-label); font-weight: 700; font-size: 0.75rem;
+        text-transform: uppercase; letter-spacing: 0.05em; color: var(--positive);
+      }
+      .editorial-table td.col-hidden { display: none; }
+      .controls-bar { flex-direction: column; align-items: stretch; }
+      .btn-group { width: 100%; }
+      .btn { flex: 1 1 auto; justify-content: center; padding-inline: 10px; }
+      .col-panel { padding-inline: 0; }
+      .chart-canvas-wrap { height: 360px; min-height: 360px; }
+      .component-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .comp-tab { padding: 10px 12px; min-height: 64px; }
+      .comp-tab-name { font-size: 0.92rem; }
+      .comp-tab:last-child { grid-column: 1 / -1; }
+      .comp-detail-panel { padding: var(--space-md); }
+      .organ-row { flex-wrap: wrap; }
+      .simulator-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .sim-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .sim-stat-val { font-size: 1.08rem; }
+      .diagnostic-panel { padding: var(--space-md); }
+      .check-item { padding: 14px; gap: 12px; }
+      .stage-col { padding-block: var(--space-md); }
+    }
+    @media (max-width: 400px) {
+      :root { --display-size: 1.86rem; --headline-size: 1.42rem; }
+      .sim-readouts { grid-template-columns: minmax(0, 1fr); }
+      .kpi-value { font-size: 1.32rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span class="masthead-edition">CHUYÊN ĐỀ TƯ DUY &amp; THỰC CHIẾN KINH DOANH</span>
+        <span>BTC ONLINE — THỨ HAI, 14/12/2026</span>
+        <span>DIỄN GIẢ: DIAMOND HUỲNH LÊ HOÀNG QUÂN</span>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-kicker">
+          <span class="kicker-badge">HỒ SƠ BÀI GIẢNG</span>
+          <span class="version-badge">Bản tối ưu iPhone — v1 · 16/12/2026</span>
+          <span class="tag">Đúc kết hơn 20 năm kinh nghiệm · Kết nối Hải Phòng – TP.HCM</span>
+        </div>
+        <h1>Tại Sao Mình Chưa Thành Công? Giải Mã 4 Sai Lầm Cốt Lõi &amp; Lộ Trình Đảo Ngược Tư Duy</h1>
+        <p class="standfirst">“Cuộc đời không có ước mơ thì giống như một bãi đất hoang — không có gì đẹp, không có gì đặc sắc.” Bản tóm tắt hệ thống hóa bốn rào cản khiến nhà phân phối mới chững lại, cơ sở khoa học thần kinh đằng sau “tiếng nói nhỏ”, giá trị giáo dục thị trường của Bữa sáng dinh dưỡng và mô hình nhân bản 3 giai đoạn trong một năm.</p>
+        <div class="byline-row">
+          <span><span class="byline-strong">Khung bài giảng:</span> 4 Sai lầm · Quy tắc 3 Chính xác · Quy tắc 3 Trùng khớp · Khoa học Dinh dưỡng · OBB 1 Năm</span>
+        </div>
+      </div>
+
+      <nav class="edition-nav" aria-label="Mục lục chuyên đề">
+        <a href="#muc-sai-lam" class="is-active">I. Bốn Sai Lầm Cốt Lõi</a>
+        <a href="#muc-dao-nguoc">II. Đảo Ngược &amp; Kỷ Luật</a>
+        <a href="#muc-dinh-duong">III. Khoa Học Bữa Sáng</a>
+        <a href="#muc-lo-trinh">IV. Lộ Trình 3 Giai Đoạn</a>
+        <a href="#muc-chan-doan">V. Tự Chẩn Đoán</a>
+      </nav>
+    </header>
+
+    <!-- HEADLINE KPI ROW -->
+    <section aria-label="Các chỉ số trọng tâm của bài học">
+      <div class="columns-4">
+        <div class="kpi-col">
+          <div class="kpi-bar claret"></div>
+          <span class="kpi-label">Kinh nghiệm đúc kết</span>
+          <span class="kpi-value">20+ Năm</span>
+          <span class="kpi-note">Bài học thực chiến của diễn giả Diamond Huỳnh Lê Hoàng Quân cùng Amway</span>
+        </div>
+        <div class="kpi-col">
+          <div class="kpi-bar ochre"></div>
+          <span class="kpi-label">Tỷ lệ vướng sai lầm 01</span>
+          <span class="kpi-value">~8 / 10</span>
+          <span class="kpi-note">Người mới thất bại vì chưa học đã vội làm, làm theo cảm tính</span>
+        </div>
+        <div class="kpi-col">
+          <div class="kpi-bar blue"></div>
+          <span class="kpi-label">Tiêu hao năng lượng não</span>
+          <span class="kpi-value">20%</span>
+          <span class="kpi-note">Cơ chế tiết kiệm nhiên liệu của não sinh ra “tiếng nói nhỏ” cản trở hành động</span>
+        </div>
+        <div class="kpi-col">
+          <div class="kpi-bar teal"></div>
+          <span class="kpi-label">Mục tiêu OBB 1 năm</span>
+          <span class="kpi-value">45–50 Tr</span>
+          <span class="kpi-note">Thu nhập hàng tháng khi hoàn thành 3 giai đoạn (16 người × 20 khách)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I: 4 CORE MISTAKES -->
+    <section id="muc-sai-lam" class="section-block">
+      <div class="section-open">
+        <div class="section-kicker-row">
+          <span class="section-label">Phần I · Phân tích nguyên nhân thất bại</span>
+          <span class="tag">Bốn rào cản phổ biến nhất của nhà phân phối mới</span>
+        </div>
+        <h2>Bốn Sai Lầm Khiến Nỗ Lực Không Tạo Ra Kết Quả</h2>
+        <p class="section-standfirst">Nhiều anh chị bước vào kinh doanh với lý do và động lực rất rõ ràng, nhưng kết quả lại không như mong đợi. Theo đúc kết hơn 20 năm của diễn giả, mọi sự chững lại đều quy về bốn sai lầm mang tính hệ thống dưới đây.</p>
+      </div>
+
+      <div class="pillars-grid">
+
+        <!-- MISTAKE 01 -->
+        <article class="pillar-article reveal-item" data-theme="claret">
+          <aside class="pillar-aside">
+            <span class="pillar-num-tag theme-claret-badge">Sai lầm 01</span>
+            <h3>Chưa học đã vội làm</h3>
+            <p class="pillar-summary-stat">Chiếm khoảng 8/10 trường hợp thất bại sớm</p>
+            <ul class="pillar-keywords">
+              <li><span>•</span> <span><strong>Bản chất:</strong> Buy – Use – Share</span></li>
+              <li><span>•</span> <span><strong>Quy trình:</strong> 5 bài NO, 3S, BTC</span></li>
+              <li><span>•</span> <span><strong>Thước đo:</strong> 17 năm học phổ thông &amp; đại học</span></li>
+            </ul>
+          </aside>
+
+          <div class="pillar-body">
+            <p>Vì quá hào hứng trước cơ hội kinh doanh mới, người mới thường lao ngay đi bán hàng và bảo trợ khi chưa hiểu bản chất công việc. Gặp một vài người đón nhận thì phấn khởi, nhưng vừa gặp từ chối hoặc phản hồi tiêu cực lập tức nản lòng.</p>
+
+            <div class="pillar-subgrid">
+              <div class="subpoint">
+                <span class="subpoint-title">1. Nghịch lý thời gian học tập</span>
+                <p class="subpoint-text">Chúng ta học 12 năm phổ thông cộng 5 năm đại học — tổng cộng <strong>17 năm</strong> — nhưng ra trường vẫn khó xin việc. Vậy nên không thể vào Amway mà không học vài tháng đã đòi kết quả ngay. Ngoại trừ việc lập gia đình, sinh con thuộc về bản năng, <strong>mọi ngành nghề đều phải học</strong>.</p>
+              </div>
+              <div class="subpoint">
+                <span class="subpoint-title">2. Hệ lụy của việc ỷ lại tuyến trên</span>
+                <p class="subpoint-text">Nhờ tuyến trên đi OBB, demo sản phẩm, đặt hàng và giao hàng giùm khiến bản thân mất trải nghiệm thực tế, đến khi có đội nhóm lại không biết dẫn dắt. Nguy hiểm hơn, nhiều người coi sự giúp đỡ đó là hiển nhiên; khi tuyến trên ngưng làm thay liền quay sang trách móc, oán hận như trẻ con, quên rằng đây là sự nghiệp của chính mình.</p>
+              </div>
+              <div class="subpoint">
+                <span class="subpoint-title">3. Chưa hiểu giá trị “Giáo dục thị trường”</span>
+                <p class="subpoint-text">Nhiều người cầm tuýp kem đánh răng, chai nước rửa chén, nước giặt, nước lau nhà đi demo mà tự ti thấy công việc “rẻ rúng” như tiếp thị dạo. Thực chất, giá trị cốt lõi của sản phẩm Amway là <strong>giáo dục thị trường</strong>: giúp cộng đồng thay thế hàng hóa kém an toàn bằng sản phẩm thân thiện môi trường, bảo vệ sức khỏe (người ta mời nhau thuốc lá, bán rượu bia hại dạ dày còn không ngại, huống chi chia sẻ giải pháp bảo vệ sức khỏe).</p>
+              </div>
+              <div class="subpoint">
+                <span class="subpoint-title">4. Sai chính sách &amp; làm theo cảm tính</span>
+                <p class="subpoint-text">Tự ý đăng bán trên sàn thương mại điện tử (như Lazada), livestream YouTube hay trưng bày ở tạp hóa là vi phạm quy định bảo vệ sự công bằng của công ty (giữa người ở nông thôn không có mặt tiền và người ở thành phố). Đồng thời, áp kinh nghiệm bán hủ tiếu, bất động sản, bảo hiểm hay sale truyền thống vào Amway sẽ thất bại vì Amway là <strong>bán uy tín, bán niềm tin</strong> theo quy trình chuẩn (5 bài NO, quy trình 3S bán hàng từ tâm, Bữa sáng dinh dưỡng).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISTAKE 02 -->
+        <article class="pillar-article reveal-item" data-theme="ochre">
+          <aside class="pillar-aside">
+            <span class="pillar-num-tag theme-ochre-badge">Sai lầm 02</span>
+            <h3>Chưa làm đã nói khó</h3>
+            <p class="pillar-summary-stat">Bị “tiếng nói nhỏ” đánh bại trước khi hành động</p>
+            <ul class="pillar-keywords">
+              <li><span>•</span> <span><strong>Sinh học:</strong> Não tiêu thụ 20% năng lượng</span></li>
+              <li><span>•</span> <span><strong>Điển tích:</strong> Hố huyệt &amp; Tần Thủy Hoàng</span></li>
+              <li><span>•</span> <span><strong>Giải pháp:</strong> Có Huấn luyện viên kỷ luật</span></li>
+            </ul>
+          </aside>
+
+          <div class="pillar-body">
+            <p>Chưa bắt tay làm đúng và làm đủ (mới demo, OBB 1–2 lần chưa đạt) đã vội than vãn “khó lắm, không dễ ăn đâu, không ai mua đâu”. Tâm lý sợ khách hàng từ chối, sợ bị phán xét là “đi bán kem đánh răng, đa cấp”, tự ti cho rằng chỉ người hoạt ngôn mới làm được.</p>
+
+            <div class="pillar-subgrid">
+              <div class="subpoint">
+                <span class="subpoint-title">1. Cơ chế thần kinh của “Tiếng nói nhỏ”</span>
+                <p class="subpoint-text">Não bộ tiêu tốn tới <strong>20% năng lượng cơ thể</strong> (lao động trí óc căng thẳng một ngày hao sức tương đương công nhân bốc vác 8 tiếng). Để <strong>tiết kiệm nhiên liệu nhất</strong>, não tự động hóa thói quen cũ (ngủ đến 5h sáng, lướt TikTok). Khi ta làm điều mới trái thói quen (dậy sớm học Zoom, đọc sách, đội mưa đi chia sẻ), não phải tốn thêm năng lượng nên phát tín hiệu “tiếng nói nhỏ” xúi giục bỏ cuộc.</p>
+              </div>
+              <div class="subpoint">
+                <span class="subpoint-title">2. Tự do là con dao hai lưỡi</span>
+                <p class="subpoint-text">Khi đi làm thuê cho công ty, có KPI ép buộc nên ta buộc phải hoàn thành. Nhưng khi tự đặt mục tiêu kinh doanh tự do, ta rất dễ thỏa hiệp (“hôm nay không bán được thì mai bù”). Vì vậy, ngay cả các siêu sao như Messi, Ronaldo, Tiger Woods, Nadal hay ca sĩ đều phải có <strong>Huấn luyện viên / Quản lý</strong> giám sát kỷ luật. Hãy nhờ tuyến trên (Platinum, Diamond) đặt và theo sát mục tiêu chính xác cho mình.</p>
+              </div>
+            </div>
+
+            <div class="story-callout ochre">
+              <span class="story-callout-head">Hai minh họa kinh điển về Động lực &amp; Kỷ luật mục tiêu</span>
+              <p><strong>Câu chuyện Hố huyệt ban đêm:</strong> Một người say rượu ngã xuống huyệt mộ sâu 2m, nhảy mãi không lên nổi. Khi người bạn tên Năm Rằng cũng rơi xuống và nghe câu “tao nhảy cả tiếng không lên được đâu”, Năm Rằng hoảng sợ tưởng ma nên bật nhảy một cú vọt thẳng lên bờ chạy về nhà — chứng minh <em>động lực đủ lớn sẽ phá vỡ giới hạn</em>.<br>
+              <strong>Điển tích Tần Thủy Hoàng:</strong> Dù là đế vương thống nhất lục quốc, ông vẫn thuê hai người lính đứng trước giường mỗi sáng chỉ thẳng mặt hỏi: <em>“Tần Thủy Hoàng, ngươi đã thống nhất được lục quốc chưa?”</em> để không bao giờ buông lơi mục tiêu.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISTAKE 03 -->
+        <article class="pillar-article reveal-item" data-theme="blue">
+          <aside class="pillar-aside">
+            <span class="pillar-num-tag theme-blue-badge">Sai lầm 03</span>
+            <h3>Làm việc hay đổ thừa</h3>
+            <p class="pillar-summary-stat">1 ngón tay chỉ người khác, 3 ngón chỉ lại chính mình</p>
+            <ul class="pillar-keywords">
+              <li><span>•</span> <span><strong>Nguyên tắc:</strong> Tiên trách kỷ, hậu trách nhân</span></li>
+              <li><span>•</span> <span><strong>Tư duy:</strong> Tìm phương pháp, không tìm lý do</span></li>
+              <li><span>•</span> <span><strong>Minh họa:</strong> Thị trường giày Châu Phi</span></li>
+            </ul>
+          </aside>
+
+          <div class="pillar-body">
+            <p>Đổ thừa hoàn cảnh bận rộn (“chó lạc, mèo bệnh nên không học Zoom”), đổ thừa khách hàng từ chối, thị trường đã biết Amway hết rồi, đổ thừa gia đình ngăn cản hoặc trách tuyến trên, đội nhóm không hỗ trợ — trong khi cùng một thị trường, sản phẩm và thách thức đó, rất nhiều người khác vẫn thành công.</p>
+
+            <div class="pillar-subgrid">
+              <div class="subpoint">
+                <span class="subpoint-title">1. Giải mã chuyện “Gia đình không ủng hộ”</span>
+                <p class="subpoint-text">Thực chất gia đình không phản đối Amway, mà vì <strong>uy tín cá nhân và lịch sử thiếu kiên định</strong> của bạn (từ nhỏ tới lớn làm đâu hỏng đó) khiến người thân lo lắng muốn bảo vệ bạn. Nếu bạn thử mở quán phở hay đánh hàng Quảng Châu về bán, họ cũng sẽ cản tương tự. Ngược lại, khi xây dựng được niềm tin vững chắc từ sớm, gia đình sẽ ủng hộ hết mình.</p>
+              </div>
+              <div class="subpoint">
+                <span class="subpoint-title">2. Hai góc nhìn trước cùng một vấn đề</span>
+                <p class="subpoint-text">Cùng được cử sang Châu Phi khảo sát thị trường: người thứ nhất than <em>“Không bán được đâu sếp ơi, ở đây không ai mang giày”</em>; người thứ hai reo lên <em>“Thắng lớn rồi, chưa ai mang giày nên mình chiếm trọn thị phần!”</em>. Tương tự khi đi gặp tuyến trên: người thất bại than <em>“Khó quá em bỏ cuộc”</em>; người thành công chủ động nhờ tuyến trên nghe thử bài chia sẻ để sửa đúng điểm chưa đạt.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MISTAKE 04 -->
+        <article class="pillar-article reveal-item" data-theme="teal">
+          <aside class="pillar-aside">
+            <span class="pillar-num-tag theme-teal-badge">Sai lầm 04</span>
+            <h3>Làm việc một mình</h3>
+            <p class="pillar-summary-stat">Không kết nối hệ thống là con đường nhanh nhất tới thất bại</p>
+            <ul class="pillar-keywords">
+              <li><span>•</span> <span><strong>Cảnh tỉnh:</strong> Phải biết cách làm “trò”</span></li>
+              <li><span>•</span> <span><strong>Ẩn dụ:</strong> Con bướm tự xé kén</span></li>
+              <li><span>•</span> <span><strong>Tấm gương:</strong> Chị Hồng Trúc &amp; MC Luyến</span></li>
+            </ul>
+          </aside>
+
+          <div class="pillar-body">
+            <p>Tự cho mình là giỏi (“tôi là nhất”), tuyến trên đi hướng A thì mình tách đi hướng B, tự nghiên cứu phương pháp riêng, không tham dự Zoom hay sự kiện đội nhóm. Khi gặp bế tắc lại ngại sĩ diện không dám hỏi tuyến trên, mà chỉ đi tâm sự với <strong>tuyến ngang</strong> — nơi chỉ có lời khen xã giao vì tuyến ngang không nhìn thấy doanh số hay hiệu quả thật của bạn.</p>
+
+            <div class="pillar-subgrid">
+              <div class="subpoint">
+                <span class="subpoint-title">1. Bài học con bướm tự xé kén</span>
+                <p class="subpoint-text">Người tuyến trên có kinh nghiệm 10–20 năm nhìn là biết ngay tuyến dưới đang vướng ở đâu, nhưng họ không tự ý can thiệp vì tôn trọng quá trình trưởng thành (giống như cậu bé rọc kén giúp bướm sẽ khiến cánh bướm yếu ớt mà chết). Tuyến dưới phải <strong>chủ động tham vấn</strong> với thái độ khiêm tốn, lắng nghe: <em>“Mọi người xung quanh đều là thầy, nhưng ta chưa học được vì chưa biết cách làm trò.”</em></p>
+              </div>
+              <div class="subpoint">
+                <span class="subpoint-title">2. Tận dụng sức mạnh tập thể — Có tên trước, có tuổi sau</span>
+                <p class="subpoint-text">Đừng đợi lên danh hiệu (pin) cao mới đóng góp. Chị <strong>Trần Hồng Trúc</strong> (có 2 bằng đại học Dược và Ngôn ngữ Anh) luôn nhiệt tình đặt hàng, làm hồ sơ giúp cả hệ thống; hay MC <strong>Luyến</strong> ở Đức Hòa, Long An (chở hai con nhỏ vượt đường xa đi học, sẵn sàng nhận vai trò MC khi người khác né tránh). Khi bạn có tinh thần phụng sự, chỉ cần bạn bảo trợ được một người mới, cả hệ thống sẽ hợp lực nâng đỡ bạn.</p>
+              </div>
+            </div>
+
+            <div class="story-callout teal">
+              <span class="story-callout-head">Lời nhắc cốt lõi về quyền làm chủ hệ thống</span>
+              <p><strong>“Một ngày nào đó bạn chưa thể dẫn dắt được hệ thống, thì hệ thống đó là của tuyến trên bạn, không phải của bạn.”</strong> Hãy rèn luyện để trở thành cánh tay trái, cánh tay phải của người dẫn đường và chịu trách nhiệm hoàn toàn với đội nhóm của mình.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION II: INTERACTIVE REVERSAL MATRIX & DISCIPLINE RULES -->
+    <section id="muc-dao-nguoc" class="section-block reveal-item">
+      <div class="section-open">
+        <div class="section-kicker-row">
+          <span class="section-label">Phần II · Phương pháp hành động</span>
+          <span class="tag">Bảng đối chiếu tương tác &amp; Hệ thống kỷ luật</span>
+        </div>
+        <h2>Muốn Đổi Kết Quả, Hãy Làm Ngược Lại Bốn Sai Lầm</h2>
+        <p class="section-standfirst">Khi đã nhận diện rõ bốn sai lầm, con đường đi tới thành công chính là đảo ngược hoàn toàn thói quen tư duy cũ và vận hành theo bộ nguyên tắc “3 Chính xác” kết hợp “3 Trùng khớp”.</p>
+      </div>
+
+      <div class="controls-bar">
+        <span class="label-text">Chế độ xem bảng đối chiếu:</span>
+        <div class="btn-group" role="group" aria-label="Lọc cột bảng so sánh tư duy">
+          <button type="button" class="btn is-active" id="btn-view-both" onclick="setMatrixView('both')">Xem song song</button>
+          <button type="button" class="btn" id="btn-view-fail" onclick="setMatrixView('fail')">Chỉ xem Sai lầm</button>
+          <button type="button" class="btn" id="btn-view-win" onclick="setMatrixView('win')">Chỉ xem Đảo ngược</button>
+        </div>
+      </div>
+
+      <div class="matrix-table-wrap">
+        <table class="editorial-table" id="mindset-matrix">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Trụ cột</th>
+              <th class="col-fail" style="width: 41%; color: var(--primary);">Tư duy dẫn đến thất bại</th>
+              <th class="col-win" style="width: 41%; color: var(--positive);">Giải pháp đảo ngược để thành công</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01. Học tập &amp; Quy trình</strong></td>
+              <td class="col-fail">Chưa học đã lao đi bán; ỷ lại tuyến trên làm thay; bán sai kênh (TMĐT, tạp hóa); thấy demo là “rẻ rúng”.</td>
+              <td class="col-win">Học đúng quy trình (5 bài NO, 3S, Bữa sáng dinh dưỡng) trước khi làm; tự chủ trải nghiệm; hiểu giá trị giáo dục thị trường.</td>
+            </tr>
+            <tr>
+              <td><strong>02. Đối diện thử thách</strong></td>
+              <td class="col-fail">Chưa làm đã nói khó; để “tiếng nói nhỏ” ru ngủ; đặt mục tiêu cảm tính và dễ dãi thỏa hiệp với bản thân.</td>
+              <td class="col-win">Chiến thắng tiếng nói nhỏ; khắc ghi “Người khác làm được tôi làm được”; nhờ Huấn luyện viên (tuyến trên) giám sát mục tiêu.</td>
+            </tr>
+            <tr>
+              <td><strong>03. Thái độ trách nhiệm</strong></td>
+              <td class="col-fail">Đổ thừa hoàn cảnh, khách hàng, gia đình, người bảo trợ; chỉ nhìn thấy khó khăn nằm trong cơ hội.</td>
+              <td class="col-win">Tiên trách kỷ, hậu trách nhân; chịu trách nhiệm 100% cuộc đời mình; luôn tìm phương pháp và nhìn thấy cơ hội trong khó khăn.</td>
+            </tr>
+            <tr>
+              <td><strong>04. Kết nối hệ thống</strong></td>
+              <td class="col-fail">Làm việc đơn độc theo ý riêng; ngại hỏi tuyến trên, chỉ than với tuyến ngang; không cống hiến cho tập thể.</td>
+              <td class="col-win">Đồng hành chặt chẽ với người dẫn đường; chủ động tham vấn khó khăn; cống hiến trước và tận dụng đòn bẩy sức mạnh đội nhóm.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="columns-2">
+        <div class="col-panel">
+          <span class="tag">Bộ nguyên tắc thứ nhất</span>
+          <h3>Ba Yếu Tố Phải “Chính Xác”</h3>
+          <ol class="numbered-list">
+            <li>
+              <span class="idx-box">01</span>
+              <div><strong>Mục tiêu chính xác:</strong> Không tự đặt mục tiêu theo cảm tính dễ dãi; phải thống nhất cùng người huấn luyện viên (Platinum/Diamond tuyến trên) để có kỷ luật đo lường.</div>
+            </li>
+            <li>
+              <span class="idx-box">02</span>
+              <div><strong>Ngôn ngữ chính xác:</strong> Sao chép đúng ngôn từ, điểm nhấn và sự tự tin hào hứng từ bài chia sẻ chuẩn của tuyến trên; nói đủ nhiều để ngôn ngữ trở nên sắc bén.</div>
+            </li>
+            <li>
+              <span class="idx-box">03</span>
+              <div><strong>Phương hướng chính xác:</strong> Bám sát dự án trọng tâm của hệ thống thay vì tự tách lẻ đi hướng khác làm phân tán nguồn lực.</div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="col-panel">
+          <span class="tag">Bộ nguyên tắc thứ hai</span>
+          <h3>Ba Sự “Trùng Khớp” Với Người Dẫn Đường</h3>
+          <ol class="numbered-list">
+            <li>
+              <span class="idx-box teal">01</span>
+              <div><strong>Trùng khớp quan niệm tư tưởng:</strong> Kinh doanh chân chính (bán một ít, tuyển một ít, sao chép), không cuồng tín cực đoan hay bỏ bê gia đình.</div>
+            </li>
+            <li>
+              <span class="idx-box teal">02</span>
+              <div><strong>Trùng khớp bước đi:</strong> Hệ thống đang triển khai dự án Bữa sáng dinh dưỡng thì đồng bộ tập trung đúng bước đi đó cùng đội nhóm.</div>
+            </li>
+            <li>
+              <span class="idx-box teal">03</span>
+              <div><strong>Trùng khớp thời gian:</strong> Giờ học Zoom tối thứ Hai hay ngày Đại hội thành công (27/12) là bất khả xâm phạm — không dùng giờ sự kiện chung để hẹn khách riêng.</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION III: NUTRITION SCIENCE & MARKET EDUCATION -->
+    <section id="muc-dinh-duong" class="section-block reveal-item">
+      <div class="section-open">
+        <div class="section-kicker-row">
+          <span class="section-label">Phần III · Chuyên đề khoa học &amp; Giá trị sản phẩm</span>
+          <span class="tag">Vì sao chia sẻ Bữa sáng dinh dưỡng là giáo dục thị trường?</span>
+        </div>
+        <h2>Làm Chủ Bệnh Tật Từ Bữa Ăn Sáng Cân Bằng Dinh Dưỡng</h2>
+        <p class="section-standfirst">Trong bốn quy luật <strong>Sinh – Lão – Bệnh – Tử</strong>, con người không thể quyết định nơi mình sinh ra, không thắng nổi thời gian (Lão) và không biết ngày ra đi (Tử). Kiếm tiền rốt cuộc là để mua thêm thời gian sống khỏe mạnh — vì <strong>chỉ có Bệnh là thứ duy nhất ta có thể làm chủ</strong> thông qua thói quen ăn uống mỗi ngày.</p>
+      </div>
+
+      <div class="split-feature">
+        <div class="chart-box">
+          <h3>Báo Động Sức Khỏe Việt Nam &amp; Gánh Nặng Ăn Sai</h3>
+          <p class="chart-caption">Các số liệu thống kê được diễn giả trích dẫn trong bài giảng nhằm lý giải vì sao việc thay đổi quan niệm ăn uống là nhu cầu cấp thiết.</p>
+          <div class="chart-canvas-wrap">
+            <canvas id="healthChart" aria-label="Biểu đồ các chỉ số sức khỏe cộng đồng tại Việt Nam"></canvas>
+          </div>
+          <p class="chart-caption">Ghi chú bổ sung từ bài giảng (quy mô 100 triệu dân): khoảng <strong>7 triệu người</strong> đang dùng thuốc ổn định đường huyết và có tới <strong>200.000 ca ung thư mới mỗi năm</strong> (đứng thứ 2 toàn cầu theo diễn giả).</p>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md); align-content: start;">
+          <div class="story-callout positive">
+            <span class="story-callout-head">Bằng chứng y học — Giải Nobel 1991</span>
+            <p>Tiến sĩ <strong>Wallach</strong> (giải Nobel Y học năm 1991) đã giải phẫu hơn <strong>2.000 xác chết</strong> (cả người và động vật) và phát hiện nguyên nhân tử vong cốt lõi xuất phát từ việc <strong>thiếu vitamin, khoáng chất và ăn uống sai cách</strong>, khiến đường ruột hấp thu độc tố từ đồ chiên rán, dầu mỡ và đạm thịt dư thừa.</p>
+          </div>
+
+          <div style="border-top: var(--rule-ink); padding-top: var(--space-md);">
+            <h3 style="margin-bottom: var(--space-xs);">Phép Tính 60.000 Bữa Ăn &amp; Lời Dạy Hải Thượng Lãn Ông</h3>
+            <p style="font-size: 0.98rem;">Với 3 bữa/ngày × 365 ngày ≈ <strong>1.000 bữa ăn mỗi năm</strong> (30 tuổi là 30.000 bữa; 60 tuổi là 60.000 bữa). Đại danh y Hải Thượng Lãn Ông đúc kết: <em>“Vạ đến từ miệng, bệnh cũng đến từ miệng”</em> và khuyên: <strong>“Ăn sáng như Vua, ăn trưa như Hoàng tử, ăn tối như Nông dân.”</strong></p>
+            <p style="font-size: 0.98rem; color: var(--on-surface-variant);">Ban đêm gan phải giải độc, thận và tủy xương dài tạo máu, sửa chữa sai hỏng tế bào nên sáng thức dậy cơ thể rất cần dưỡng chất cân bằng. Thế nhưng người hiện đại thường làm ngược lại: bỏ bữa sáng, chỉ uống cà phê, ăn qua loa khoai bắp hoặc nạp tô phở nhiều tinh bột trắng nhưng thiếu đạm và vi chất.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 5-COMPONENT BREAKFAST EXPLORER -->
+      <div class="breakfast-explorer">
+        <div>
+          <span class="tag">Mô hình khám phá cấu trúc bữa sáng</span>
+          <h3 style="margin-top: var(--space-xs);">Giải Phẫu 5 Thành Phần Bữa Sáng Dinh Dưỡng (Không Gia Vị, Không Đường, Không Muối)</h3>
+          <p style="font-size: 0.98rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Chọn từng thành phần bên dưới để xem cơ chế sinh học tác động lên đường huyết, lợi khuẩn đường ruột, dạ dày và ngũ tạng.</p>
+        </div>
+
+        <div class="component-tabs" role="tablist" aria-label="Năm thành phần bữa sáng dinh dưỡng">
+          <button type="button" class="comp-tab is-selected" data-idx="0" data-color="claret" onclick="selectBreakfastPart(0)">
+            <span class="comp-tab-num">Thành phần 01</span>
+            <span class="comp-tab-name">Ngũ cốc nguyên cám &amp; 5 loại đậu</span>
+          </button>
+          <button type="button" class="comp-tab" data-idx="1" data-color="ochre" onclick="selectBreakfastPart(1)">
+            <span class="comp-tab-num">Thành phần 02</span>
+            <span class="comp-tab-name">Chuối, táo &amp; Tinh bột kháng</span>
+          </button>
+          <button type="button" class="comp-tab" data-idx="2" data-color="blue" onclick="selectBreakfastPart(2)">
+            <span class="comp-tab-num">Thành phần 03</span>
+            <span class="comp-tab-name">2 muỗng Đạm thực vật</span>
+          </button>
+          <button type="button" class="comp-tab" data-idx="3" data-color="teal" onclick="selectBreakfastPart(3)">
+            <span class="comp-tab-num">Thành phần 04</span>
+            <span class="comp-tab-name">1 viên Daily đa vi chất</span>
+          </button>
+          <button type="button" class="comp-tab" data-idx="4" data-color="positive" onclick="selectBreakfastPart(4)">
+            <span class="comp-tab-num">Thành phần 05</span>
+            <span class="comp-tab-name">Chất béo tốt từ Dầu Olive</span>
+          </button>
+        </div>
+
+        <div class="comp-detail-panel" id="breakfast-detail-panel" data-color="claret">
+          <div style="display: grid; gap: var(--space-sm); align-content: start;">
+            <span class="label-text" id="bf-badge" style="color: var(--primary);">Cơ chế tinh bột phức &amp; thực dưỡng ngũ sắc</span>
+            <h3 id="bf-title">Gạo lứt đỏ nguyên cám &amp; Đậu ngũ sắc</h3>
+            <p id="bf-desc" style="margin: 0;">Cung cấp hàm lượng chất xơ dồi dào giúp tinh bột chuyển hóa chậm, ngăn đường huyết tăng đột biến như khi ăn cơm trắng, bánh phở, hủ tiếu hay bánh mì. Kết hợp 5 màu sắc theo nguyên lý thực dưỡng cân bằng âm dương giúp nuôi dưỡng đồng bộ ngũ tạng.</p>
+            <p id="bf-benefit" style="margin: 0; font-size: 0.96rem; color: var(--on-surface-variant);"><strong>Lợi ích thực tế:</strong> Thay vì dạ dày phải co bóp nặng nề để nghiền đồ chiên xào, hỗn hợp xay mịn giúp bao tử nhẹ nhàng và hệ tiêu hóa không bị quá tải.</p>
+          </div>
+
+          <div class="organ-grid" id="bf-side-box">
+            <span class="label-text" id="bf-side-title">Đối chiếu nhanh</span>
+            <div id="bf-side-rows">
+              <div class="organ-row"><span>Đậu đen</span><strong>Tốt cho Thận</strong></div>
+              <div class="organ-row"><span>Đậu đỏ</span><strong>Tốt cho Tim</strong></div>
+              <div class="organ-row"><span>Đậu xanh</span><strong>Tốt cho Gan</strong></div>
+              <div class="organ-row"><span>Đậu trắng</span><strong>Tốt cho Tỳ vị &amp; Xương khớp</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); border-top: var(--rule-column); padding-top: var(--space-md);">
+          <div>
+            <span class="label-text" style="color: var(--primary);">Bài toán kinh tế tiêu dùng thông minh</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.98rem;">Không phát sinh chi phí mới: chỉ là <strong>chuyển đổi khoản chi</strong> từ tô phở buổi sáng (khoảng 50.000đ/ngày = 1,5 triệu đồng/tháng) sang bữa sáng dinh dưỡng. Người lớn tuổi hoàn toàn chủ động chăm sóc sức khỏe mà không cần xin thêm tiền con cái.</p>
+          </div>
+          <div>
+            <span class="label-text" style="color: var(--secondary);">Tín hiệu đường ruột khỏe mạnh</span>
+            <p style="margin-top: var(--space-xs); font-size: 0.98rem;">Nhờ đủ chất xơ và tinh bột kháng nuôi lợi khuẩn, phân đi ngoài thành khuôn cong như trái chuối, màu vàng đẹp, nổi trên mặt nước và sạch ruột — khắc phục tình trạng phân đen nát, chìm, nặng mùi và táo bón do ăn nhiều thịt và đồ chiên xào.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION IV: 3-STAGE OBB ROADMAP & SIMULATOR -->
+    <section id="muc-lo-trinh" class="section-block reveal-item">
+      <div class="section-open">
+        <div class="section-kicker-row">
+          <span class="section-label">Phần IV · Thực hành OBB 5 phút</span>
+          <span class="tag">Lộ trình 3 giai đoạn áp dụng cho mọi độ tuổi</span>
+        </div>
+        <h2>Mô Hình Kinh Doanh Từ Bữa Sáng: 9–12 Tháng Đạt 45–50 Triệu/Tháng</h2>
+        <p class="section-standfirst">Trích từ bài chia sẻ OBB thực tế của diễn giả dành cho hai cô chú 70 tuổi: bắt đầu bằng việc tự trải nghiệm bữa sáng dinh dưỡng rồi nhân bản qua ba giai đoạn rõ ràng, dễ sao chép.</p>
+      </div>
+
+      <div class="stages-row">
+        <div class="stage-col">
+          <span class="pillar-num-tag theme-claret-badge">Giai đoạn 1 · 3 tháng đầu</span>
+          <h3>Dùng &amp; Chia sẻ</h3>
+          <span class="stage-income">4 – 5 triệu / tháng</span>
+          <p style="font-size: 0.96rem;">Bản thân dùng thấy tốt cho dạ dày, đại tiện, da dáng rồi chia sẻ cho <strong>20 khách hàng</strong> sử dụng bữa sáng dinh dưỡng (1,5 triệu/tháng). Theo bài giảng, mốc doanh số tham chiếu đạt 45 triệu/tháng cho Amway.</p>
+        </div>
+
+        <div class="stage-col">
+          <span class="pillar-num-tag theme-blue-badge">Giai đoạn 2 · 3 tháng tiếp</span>
+          <h3>Làm &amp; Dạy</h3>
+          <span class="stage-income">18 – 20 triệu / tháng</span>
+          <p style="font-size: 0.96rem;">Từ 20 khách hàng, chỉ cần 20% đồng hành kinh doanh (3 người + bản thân = <strong>4 người</strong>). Mỗi người lặp lại một việc duy nhất là chăm sóc 20 khách hàng, tạo doanh số nhóm <strong>180 triệu/tháng</strong>.</p>
+        </div>
+
+        <div class="stage-col">
+          <span class="pillar-num-tag theme-teal-badge">Giai đoạn 3 · 3 tháng cuối</span>
+          <h3>Chỉ dạy &amp; Nhân bản</h3>
+          <span class="stage-income">45 – 50 triệu / tháng</span>
+          <p style="font-size: 0.96rem;">Giúp 4 người tiếp tục nhân bản mỗi người thành 4 (tổng cộng <strong>16 người</strong>), cùng chăm sóc 20 khách hàng/người (1,5 triệu/tháng) → Doanh số <strong>480 triệu/tháng</strong>. Tổng cộng 9 tháng (tính dư ra là <strong>1 năm</strong>).</p>
+        </div>
+      </div>
+
+      <div class="simulator-grid">
+        <div class="sim-controls">
+          <div>
+            <span class="tag">Mô phỏng độ nhạy mô hình OBB</span>
+            <h3 style="margin-top: var(--space-xs);">Thử Điều Chỉnh Quy Mô Chăm Sóc Khách Hàng</h3>
+            <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Thay đổi các tham số để quan sát quy mô doanh số hệ thống 16 người ở Giai đoạn 3 và tổng thời gian thực hiện.</p>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="slider-customers">Số khách hàng trung bình mỗi người chăm sóc</label>
+              <span class="control-val" id="val-customers">20 khách</span>
+            </div>
+            <input type="range" id="slider-customers" min="10" max="30" step="1" value="20" oninput="updateObbSimulator()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="slider-spend">Mức tiêu dùng bữa sáng / khách / tháng</label>
+              <span class="control-val" id="val-spend">1.5 triệu</span>
+            </div>
+            <input type="range" id="slider-spend" min="1.0" max="2.5" step="0.1" value="1.5" oninput="updateObbSimulator()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="slider-months">Thời gian dự kiến cho mỗi giai đoạn</label>
+              <span class="control-val" id="val-months">3 tháng</span>
+            </div>
+            <input type="range" id="slider-months" min="2" max="4" step="1" value="3" oninput="updateObbSimulator()">
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary" onclick="resetObbDefaults()">Khôi phục kịch bản chuẩn bài giảng</button>
+          </div>
+
+          <div class="sim-readouts">
+            <div class="sim-stat">
+              <span class="kpi-label">Doanh số GĐ 3 (16 người)</span>
+              <span class="sim-stat-val" id="out-revenue">480 Tr</span>
+            </div>
+            <div class="sim-stat">
+              <span class="kpi-label">Ước tính thu nhập (~10%)</span>
+              <span class="sim-stat-val" id="out-income" style="color: var(--primary);">48 Tr</span>
+            </div>
+            <div class="sim-stat">
+              <span class="kpi-label">Tổng thời gian 3 GĐ</span>
+              <span class="sim-stat-val" id="out-timeline">9 tháng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box" style="border: 0; padding: 0;">
+          <h3>Biểu Đồ Tăng Trưởng Doanh Số &amp; Thu Nhập Qua 3 Giai Đoạn</h3>
+          <p class="chart-caption">Đơn vị: Triệu VNĐ/tháng. Cột hiển thị doanh số mô phỏng (GĐ 1 tính theo quy mô 1 người, GĐ 2 quy mô 4 người, GĐ 3 quy mô 16 người) và đường xu hướng thu nhập ước tính.</p>
+          <div class="chart-canvas-wrap">
+            <canvas id="obbChart" aria-label="Biểu đồ doanh số và thu nhập 3 giai đoạn OBB"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION V: INTERACTIVE DIAGNOSTIC CHECKLIST -->
+    <section id="muc-chan-doan" class="section-block reveal-item">
+      <div class="section-open">
+        <div class="section-kicker-row">
+          <span class="section-label">Phần V · Công cụ tự rà soát thực hành</span>
+          <span class="tag">Chẩn đoán điểm nghẽn cá nhân &amp; Lưu cam kết</span>
+        </div>
+        <h2>Bạn Đang Vướng Ở Đâu Trong Bốn Sai Lầm?</h2>
+        <p class="section-standfirst">Đánh dấu trung thực những biểu hiện bạn đang gặp phải trong quá trình làm việc. Hệ thống sẽ phân tích trục rủi ro lớn nhất và gợi ý bước điều chỉnh ưu tiên ngay hôm nay.</p>
+      </div>
+
+      <div class="diagnostic-layout">
+        <div class="checklist-group" id="diagnostic-list">
+          <label class="check-item" data-pillar="0">
+            <input type="checkbox" data-idx="0" onchange="toggleDiagnostic(0, this.checked)">
+            <div>
+              <span class="check-title">Tôi hay lao đi chia sẻ, bán hàng khi chưa thuộc quy trình 5 bài NO, 3S hay dự án Bữa sáng</span>
+              <span class="check-meta">Sai lầm 01 · Chưa học đã vội làm</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="0">
+            <input type="checkbox" data-idx="1" onchange="toggleDiagnostic(1, this.checked)">
+            <div>
+              <span class="check-title">Tôi vẫn còn nhờ tuyến trên đi OBB, demo hoặc đặt hàng giúp, hoặc thấy ngại khi cầm sản phẩm chia sẻ</span>
+              <span class="check-meta">Sai lầm 01 · Chưa học đã vội làm</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="1">
+            <input type="checkbox" data-idx="2" onchange="toggleDiagnostic(2, this.checked)">
+            <div>
+              <span class="check-title">Tôi hay nghe “tiếng nói nhỏ” (ngủ nướng, sợ khách từ chối, sợ bị đánh giá bán đa cấp)</span>
+              <span class="check-meta">Sai lầm 02 · Chưa làm đã nói khó</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="1">
+            <input type="checkbox" data-idx="3" onchange="toggleDiagnostic(3, this.checked)">
+            <div>
+              <span class="check-title">Tôi tự đặt mục tiêu cho bản thân một cách dễ dãi, chưa nhờ tuyến trên giám sát kỷ luật</span>
+              <span class="check-meta">Sai lầm 02 · Chưa làm đã nói khó</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="2">
+            <input type="checkbox" data-idx="4" onchange="toggleDiagnostic(4, this.checked)">
+            <div>
+              <span class="check-title">Tôi từng nghĩ kết quả chậm là do thị trường khó, khách hàng không mua hoặc gia đình không ủng hộ</span>
+              <span class="check-meta">Sai lầm 03 · Làm việc hay đổ thừa</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="2">
+            <input type="checkbox" data-idx="5" onchange="toggleDiagnostic(5, this.checked)">
+            <div>
+              <span class="check-title">Khi gặp thất bại 1–2 lần, tôi có xu hướng muốn đổi bài khác hoặc bỏ cuộc thay vì nhờ sửa bài</span>
+              <span class="check-meta">Sai lầm 03 · Làm việc hay đổ thừa</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="3">
+            <input type="checkbox" data-idx="6" onchange="toggleDiagnostic(6, this.checked)">
+            <div>
+              <span class="check-title">Tôi hay than vãn với tuyến ngang và ngại chia sẻ khó khăn thật sự với tuyến trên dẫn đường</span>
+              <span class="check-meta">Sai lầm 04 · Làm việc một mình</span>
+            </div>
+          </label>
+
+          <label class="check-item" data-pillar="3">
+            <input type="checkbox" data-idx="7" onchange="toggleDiagnostic(7, this.checked)">
+            <div>
+              <span class="check-title">Tôi thỉnh thoảng bỏ giờ học Zoom/Đại hội đội nhóm để làm việc riêng hoặc tự đi hướng khác</span>
+              <span class="check-meta">Sai lầm 04 · Làm việc một mình</span>
+            </div>
+          </label>
+        </div>
+
+        <aside class="diagnostic-panel" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <span class="label-text" style="color: var(--primary);">Kết quả chẩn đoán trực tiếp</span>
+            <span class="label-text" id="diag-count" style="color: var(--on-surface-variant);">0 / 8 dấu hiệu</span>
+          </div>
+
+          <h3 id="diag-headline">Chưa ghi nhận dấu hiệu — Hãy rà soát trung thực</h3>
+          <p id="diag-advice" style="font-size: 0.96rem; margin: 0;">Đánh dấu các mục bên trái phù hợp với thực tế của bạn để nhận đề xuất hành động đảo ngược trọng tâm từ bài giảng.</p>
+
+          <div class="meter-list">
+            <div class="meter-row">
+              <div class="meter-head"><span>01. Chưa học vội làm</span><span id="score-0">0/2</span></div>
+              <div class="meter-track"><div class="meter-fill claret" id="bar-0"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>02. Chưa làm nói khó</span><span id="score-1">0/2</span></div>
+              <div class="meter-track"><div class="meter-fill ochre" id="bar-1"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>03. Hay đổ thừa</span><span id="score-2">0/2</span></div>
+              <div class="meter-track"><div class="meter-fill blue" id="bar-2"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>04. Làm việc một mình</span><span id="score-3">0/2</span></div>
+              <div class="meter-track"><div class="meter-fill teal" id="bar-3"></div></div>
+            </div>
+          </div>
+
+          <div class="commitment-field">
+            <label for="commitment-note">Cam kết hành động đảo ngược trong 7 ngày tới</label>
+            <textarea id="commitment-note" placeholder="Ví dụ: Học kỹ bài OBB Bữa sáng dinh dưỡng, hẹn tuyến trên kiểm tra mục tiêu tháng này và tham gia đầy đủ Zoom tối thứ Hai…" oninput="onCommitmentInput()"></textarea>
+            <span class="status-line" id="save-status"></span>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="exportSummaryNote()">
+              <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>Tải ghi chú (.txt)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-diag" onclick="resetDiagnostic(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span>Đặt lại đánh giá</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="edition-footer">
+      <div class="pull-quote">
+        <blockquote>“Người khác làm được thì tôi làm được; người khác chưa làm được thì tôi là người làm đầu tiên.”</blockquote>
+        <cite>Thông điệp kết bài — Diễn giả Diamond Huỳnh Lê Hoàng Quân</cite>
+      </div>
+      <p><span class="version-badge">Bản tối ưu iPhone — v1 · 16/12/2026</span></p>
+      <p><strong>Nguồn tư liệu:</strong> Tóm tắt từ bản ghi bài giảng chương trình BTC Online (Thứ Hai, ngày 14/12/2026) — Chủ đề “Tại sao mình chưa thành công” của diễn giả Diamond Huỳnh Lê Hoàng Quân, trích từ kênh YouTube Jade3 Jenifer (dinh dưỡng). Nhắc lịch sự kiện hệ thống: Đại hội thành công The Choice số 1 vào ngày 27/12/2026.</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* Read design tokens from :root so JS charts never hardcode inline colors */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* Data: 5 components of Nutritional Breakfast */
+    const breakfastParts = [
+      {
+        color: `claret`,
+        badge: `Cơ chế tinh bột phức & Thực dưỡng ngũ sắc`,
+        title: `Ngũ cốc nguyên cám (Gạo lứt đỏ) & 5 loại đậu`,
+        desc: `Cung cấp hàm lượng chất xơ rất cao giúp bột đường chuyển hóa chậm, đường huyết không bị tăng đột biến như khi ăn gạo trắng, bánh phở, hủ tiếu hay bánh mì. Đồng thời phối hợp đủ năm màu sắc hạt đậu theo y học thực dưỡng để cân bằng âm dương và dưỡng ngũ tạng.`,
+        benefit: `<strong>Tác dụng tiêu hóa:</strong> Không dùng gia vị, bột ngọt, muối hay đường tinh luyện. Khi xay mịn, dạ dày không phải co bóp nặng nhọc, giữ hệ tiêu hóa nhẹ nhàng bền bỉ.`,
+        sideTitle: `Ngũ sắc dưỡng ngũ tạng`,
+        rows: [
+          [`Đậu đen`, `Tốt cho Thận`],
+          [`Đậu đỏ`, `Tốt cho Tim`],
+          [`Đậu xanh`, `Tốt cho Gan`],
+          [`Đậu trắng`, `Tốt cho Tỳ vị, Phổi & Xương khớp`]
+        ]
+      },
+      {
+        color: `ochre`,
+        badge: `Cơ chế vi sinh đường ruột & Huyết áp`,
+        title: `Chuối, táo & Thành phần Tinh bột kháng`,
+        desc: `Chuối và táo mang lại vị ngọt tự nhiên không cần đường tinh luyện, đồng thời bổ sung Kali giúp ổn định huyết áp. Đặc biệt, tinh bột kháng (có trong chuối, vỏ chuối và ngũ cốc nguyên cám) đóng vai trò là thức ăn trực tiếp nuôi dưỡng lợi khuẩn đường ruột.`,
+        benefit: `<strong>Cân bằng hệ khuẩn:</strong> Khi lợi khuẩn phát triển mạnh để cân bằng với hại khuẩn vốn có sẵn trong cơ thể, việc đại tiện trở nên dễ dàng, sạch đường ruột và chấm dứt táo bón.`,
+        sideTitle: `Tác động sinh học chính`,
+        rows: [
+          [`Kali từ chuối`, `Hỗ trợ ổn định huyết áp`],
+          [`Tinh bột kháng`, `Thức ăn nuôi lợi khuẩn`],
+          [`Đường huyết`, `Không tăng đột ngột`],
+          [`Đại tiện`, `Khuôn vàng nổi nhẹ, sạch ruột`]
+        ]
+      },
+      {
+        color: `blue`,
+        badge: `Nguồn đạm tinh khiết nhẹ bụng`,
+        title: `Hai muỗng Đạm thực vật (Protein)`,
+        desc: `Chiết xuất từ lúa mì, đậu Hà Lan và đậu nành, hai muỗng protein cung cấp khoảng 20g đạm tinh khiết — tương đương hàm lượng đạm trong 100g thịt bò nạc, giúp xây dựng cơ bắp và tái tạo tế bào sau một đêm cơ thể sửa chữa sai hỏng.`,
+        benefit: `<strong>Ưu thế vượt trội so với ăn quá nhiều thịt:</strong> Bổ sung đủ đạm mà không kéo theo mỡ xấu, cholesterol hay gánh nặng tiêu hóa như khi ăn bữa sáng nhiều thịt, đồ chiên xào.`,
+        sideTitle: `Quy đổi dinh dưỡng`,
+        rows: [
+          [`Liều lượng`, `2 muỗng Protein`],
+          [`Hàm lượng đạm`, `~20g đạm chuẩn`],
+          [`Tương đương`, `~100g thịt bò nạc`],
+          [`Nguồn gốc`, `Lúa mì, đậu Hà Lan, đậu nành`]
+        ]
+      },
+      {
+        color: `teal`,
+        badge: `Bù đắp thiếu hụt vi chất`,
+        title: `Một viên Daily (12 Vitamin & 10 Khoáng chất)`,
+        desc: `Với chi phí khoảng 6.000đ mỗi ngày, một viên Daily đáp ứng gần 100% nhu cầu vitamin và khoáng chất cơ bản. Diễn giả minh họa: nếu không ăn được một mẫu cà rốt để lấy Vitamin A mà chỉ ăn thịt gà, ta phải ăn cả con gà 1 kg — dẫn tới dư đạm, dư béo mà vẫn mất cân bằng.`,
+        benefit: `<strong>Phòng ngừa gốc rễ bệnh tật:</strong> Trực tiếp giải quyết nguyên nhân tử vong hàng đầu được Tiến sĩ Wallach (Nobel 1991) chỉ ra là sự thiếu hụt vitamin và khoáng chất.`,
+        sideTitle: `Thông số viên Daily`,
+        rows: [
+          [`Chi phí ước tính`, `~6.000đ / viên / ngày`],
+          [`Vitamin`, `12 loại Vitamin thiết yếu`],
+          [`Khoáng chất`, `10 loại Khoáng chất`],
+          [`Vai trò`, `Cân bằng vi chất, chống thừa năng lượng rỗng`]
+        ]
+      },
+      {
+        color: `positive`,
+        badge: `Bảo vệ tim mạch & Não bộ`,
+        title: `Chất béo tốt từ Dầu Olive`,
+        desc: `Thay thế hoàn toàn chất béo bão hòa từ dầu mỡ chiên đi chiên lại ngoài hàng quán, dầu Olive cung cấp nguồn axit béo không bão hòa có lợi cho thành mạch máu, trái tim và hoạt động của não bộ.`,
+        benefit: `<strong>Hoàn thiện bữa ăn cân bằng:</strong> Đủ cả 4 nhóm chất (tinh bột phức giàu xơ, đạm tinh khiết, chất béo tốt, vitamin và khoáng chất) trong một bữa sáng gọn nhẹ.`,
+        sideTitle: `So sánh chất béo`,
+        rows: [
+          [`Dầu Olive`, `Chất béo tốt, bảo vệ tim mạch`],
+          [`Mạch máu & Não`, `Hỗ trợ lưu thông khỏe mạnh`],
+          [`Đồ chiên rán`, `Chất béo bão hòa, quá tải tiêu hóa`],
+          [`Tổng thể`, `Cân bằng tỷ lệ năng lượng buổi sáng`]
+        ]
+      }
+    ];
+
+    /* Diagnostic advice map */
+    const pillarAdvice = [
+      {
+        title: `Ưu tiên số 1: Khắc phục “Chưa học đã vội làm”`,
+        text: `Hãy tạm dừng việc bán hàng theo cảm tính. Dành thời gian học vững 5 bài NO, quy trình 3S bán hàng từ tâm và bài Bữa sáng dinh dưỡng. Tự mình đặt hàng, làm demo và hiểu rõ giá trị giáo dục thị trường thay vì ỷ lại tuyến trên.`
+      },
+      {
+        title: `Ưu tiên số 1: Chiến thắng “Chưa làm đã nói khó”`,
+        text: `Nhận diện ngay “tiếng nói nhỏ” mỗi khi bạn định trì hoãn. Ghi lại câu khẩu quyết: “Người khác làm được thì tôi làm được” và liên hệ ngay người tuyến trên đóng vai trò Huấn luyện viên để thiết lập mục tiêu 3 Chính xác có kiểm soát.`
+      },
+      {
+        title: `Ưu tiên số 1: Ngừng đổ thừa — Nhận trách nhiệm 100%`,
+        text: `Áp dụng “Tiên trách kỷ, hậu trách nhân”. Thay vì than thị trường khó hay gia đình chưa ủng hộ, hãy chủ động đem bài chia sẻ của mình nhờ tuyến trên nghe thử để chỉnh lại điểm nhấn chưa đạt.`
+      },
+      {
+        title: `Ưu tiên số 1: Thoát khỏi trạng thái làm việc một mình`,
+        text: `Ngừng than vãn với tuyến ngang. Hãy thực hiện “3 Trùng khớp” (quan niệm, bước đi, thời gian hội họp), chủ động tham vấn khó khăn với tuyến trên với tâm thế người học trò và đóng góp phụng sự đội nhóm từ những việc nhỏ nhất.`
+      }
+    ];
+
+    /* State */
+    const appState = {
+      selectedBreakfast: 0,
+      matrixView: `both`,
+      customers: 20,
+      spend: 1.5,
+      months: 3,
+      checks: [false, false, false, false, false, false, false, false],
+      commitment: ``
+    };
+
+    let healthChartInstance = null;
+    let obbChartInstance = null;
+
+    /* 1. Matrix view switcher (hoisted function declaration) */
+    function setMatrixView(mode) {
+      appState.matrixView = mode;
+      const btnBoth = document.getElementById(`btn-view-both`);
+      const btnFail = document.getElementById(`btn-view-fail`);
+      const btnWin = document.getElementById(`btn-view-win`);
+      if (btnBoth) btnBoth.classList.toggle(`is-active`, mode === `both`);
+      if (btnFail) btnFail.classList.toggle(`is-active`, mode === `fail`);
+      if (btnWin) btnWin.classList.toggle(`is-active`, mode === `win`);
+
+      const failCells = document.querySelectorAll(`#mindset-matrix .col-fail`);
+      const winCells = document.querySelectorAll(`#mindset-matrix .col-win`);
+      failCells.forEach(function (cell) {
+        cell.classList.toggle(`col-hidden`, mode === `win`);
+      });
+      winCells.forEach(function (cell) {
+        cell.classList.toggle(`col-hidden`, mode === `fail`);
+      });
+      persistState();
+    }
+
+    /* 2. Breakfast component explorer */
+    function selectBreakfastPart(idx) {
+      const part = breakfastParts[idx];
+      if (!part) return;
+      appState.selectedBreakfast = idx;
+
+      const tabs = document.querySelectorAll(`.comp-tab`);
+      tabs.forEach(function (tab, i) {
+        tab.classList.toggle(`is-selected`, i === idx);
+      });
+
+      const panel = document.getElementById(`breakfast-detail-panel`);
+      const badge = document.getElementById(`bf-badge`);
+      const title = document.getElementById(`bf-title`);
+      const desc = document.getElementById(`bf-desc`);
+      const benefit = document.getElementById(`bf-benefit`);
+      const sideTitle = document.getElementById(`bf-side-title`);
+      const sideRows = document.getElementById(`bf-side-rows`);
+
+      if (panel) panel.setAttribute(`data-color`, part.color);
+      if (badge) {
+        badge.textContent = part.badge;
+        const colorVar = part.color === `claret` ? `--primary`
+          : part.color === `ochre` ? `--ochre`
+          : part.color === `blue` ? `--tertiary`
+          : part.color === `teal` ? `--secondary`
+          : `--positive`;
+        badge.style.color = `var(${colorVar})`;
+      }
+      if (title) title.textContent = part.title;
+      if (desc) desc.textContent = part.desc;
+      if (benefit) benefit.innerHTML = part.benefit;
+      if (sideTitle) sideTitle.textContent = part.sideTitle;
+      if (sideRows) {
+        sideRows.innerHTML = part.rows.map(function (r) {
+          return `<div class="organ-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`;
+        }).join(``);
+      }
+      persistState();
+    }
+
+    /* 3. OBB Simulator */
+    function updateObbSimulator() {
+      const sCust = document.getElementById(`slider-customers`);
+      const sSpend = document.getElementById(`slider-spend`);
+      const sMonths = document.getElementById(`slider-months`);
+      if (!sCust || !sSpend || !sMonths) return;
+
+      const cust = parseInt(sCust.value, 10);
+      const spend = parseFloat(sSpend.value);
+      const monthsPerStage = parseInt(sMonths.value, 10);
+
+      appState.customers = cust;
+      appState.spend = spend;
+      appState.months = monthsPerStage;
+
+      const vCust = document.getElementById(`val-customers`);
+      const vSpend = document.getElementById(`val-spend`);
+      const vMonths = document.getElementById(`val-months`);
+      if (vCust) vCust.textContent = `${cust} khách`;
+      if (vSpend) vSpend.textContent = `${spend.toFixed(1)} triệu`;
+      if (vMonths) vMonths.textContent = `${monthsPerStage} tháng`;
+
+      /* Stage math matching speaker's scaling:
+         Base reference in lecture: 20 cust * 1.5M = 30M (speaker quotes 45M in Stage 1, 180M in Stage 2 (4x45M), 480M in Stage 3 (16x30M)).
+         For interactive scaling smoothly:
+         If exactly at default (20 cust, 1.5M), show exact lecture benchmarks [45, 180, 480] and [4.5, 19, 47.5].
+         Otherwise compute proportionally from people * cust * spend (Stage 1: 1.5x single volume, Stage 2: 4x1.5x, Stage 3: 16x). */
+      const isDefault = (cust === 20 && Math.abs(spend - 1.5) < 0.01);
+      const s1Rev = isDefault ? 45 : Math.round(cust * spend * 1.5);
+      const s2Rev = isDefault ? 180 : Math.round(4 * cust * spend * 1.5);
+      const s3Rev = Math.round(16 * cust * spend);
+
+      const s1Inc = isDefault ? 4.5 : +(s1Rev * 0.1).toFixed(1);
+      const s2Inc = isDefault ? 19 : +(s2Rev * 0.1).toFixed(1);
+      const s3Inc = isDefault ? 47.5 : +(s3Rev * 0.1).toFixed(1);
+
+      const outRev = document.getElementById(`out-revenue`);
+      const outInc = document.getElementById(`out-income`);
+      const outTime = document.getElementById(`out-timeline`);
+      if (outRev) outRev.textContent = `${s3Rev} Tr`;
+      if (outInc) outInc.textContent = isDefault ? `45–50 Tr` : `~${s3Inc} Tr`;
+      if (outTime) outTime.textContent = `${monthsPerStage * 3} tháng`;
+
+      if (obbChartInstance) {
+        obbChartInstance.data.datasets[0].data = [s1Rev, s2Rev, s3Rev];
+        obbChartInstance.data.datasets[1].data = [s1Inc, s2Inc, s3Inc];
+        obbChartInstance.update();
+      }
+      persistState();
+    }
+
+    function resetObbDefaults() {
+      const sCust = document.getElementById(`slider-customers`);
+      const sSpend = document.getElementById(`slider-spend`);
+      const sMonths = document.getElementById(`slider-months`);
+      if (sCust) sCust.value = 20;
+      if (sSpend) sSpend.value = 1.5;
+      if (sMonths) sMonths.value = 3;
+      updateObbSimulator();
+    }
+
+    /* 4. Diagnostic checklist */
+    function toggleDiagnostic(idx, checked) {
+      appState.checks[idx] = Boolean(checked);
+      renderDiagnostic();
+      persistState();
+    }
+
+    function onCommitmentInput() {
+      const textarea = document.getElementById(`commitment-note`);
+      if (textarea) appState.commitment = textarea.value;
+      persistState();
+    }
+
+    function renderDiagnostic() {
+      const items = document.querySelectorAll(`#diagnostic-list .check-item`);
+      items.forEach(function (item, i) {
+        const box = item.querySelector(`input[type="checkbox"]`);
+        const val = Boolean(appState.checks[i]);
+        if (box) box.checked = val;
+        item.classList.toggle(`is-checked`, val);
+      });
+
+      const scores = [
+        (appState.checks[0] ? 1 : 0) + (appState.checks[1] ? 1 : 0),
+        (appState.checks[2] ? 1 : 0) + (appState.checks[3] ? 1 : 0),
+        (appState.checks[4] ? 1 : 0) + (appState.checks[5] ? 1 : 0),
+        (appState.checks[6] ? 1 : 0) + (appState.checks[7] ? 1 : 0)
+      ];
+      const total = scores[0] + scores[1] + scores[2] + scores[3];
+
+      for (let p = 0; p < 4; p++) {
+        const sc = document.getElementById(`score-${p}`);
+        const bar = document.getElementById(`bar-${p}`);
+        if (sc) sc.textContent = `${scores[p]}/2`;
+        if (bar) bar.style.width = `${(scores[p] / 2) * 100}%`;
+      }
+
+      const countEl = document.getElementById(`diag-count`);
+      const headEl = document.getElementById(`diag-headline`);
+      const advEl = document.getElementById(`diag-advice`);
+      if (countEl) countEl.textContent = `${total} / 8 dấu hiệu`;
+
+      if (total === 0) {
+        if (headEl) headEl.textContent = `Chưa ghi nhận dấu hiệu — Hãy rà soát trung thực`;
+        if (advEl) advEl.textContent = `Đánh dấu các mục bên trái phù hợp với thực tế của bạn để nhận đề xuất hành động đảo ngược trọng tâm từ bài giảng.`;
+      } else {
+        let maxIdx = 0;
+        for (let i = 1; i < 4; i++) {
+          if (scores[i] > scores[maxIdx]) maxIdx = i;
+        }
+        const advice = pillarAdvice[maxIdx];
+        if (headEl) headEl.textContent = advice.title;
+        if (advEl) advEl.textContent = advice.text;
+      }
+    }
+
+    function resetDiagnostic(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Bấm lần nữa để xác nhận xóa`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Đặt lại đánh giá`;
+      }
+      appState.checks = [false, false, false, false, false, false, false, false];
+      appState.commitment = ``;
+      const textarea = document.getElementById(`commitment-note`);
+      if (textarea) textarea.value = ``;
+      renderDiagnostic();
+      persistState();
+    }
+
+    function exportSummaryNote() {
+      const scores = [
+        (appState.checks[0] ? 1 : 0) + (appState.checks[1] ? 1 : 0),
+        (appState.checks[2] ? 1 : 0) + (appState.checks[3] ? 1 : 0),
+        (appState.checks[4] ? 1 : 0) + (appState.checks[5] ? 1 : 0),
+        (appState.checks[6] ? 1 : 0) + (appState.checks[7] ? 1 : 0)
+      ];
+      const textContent = [
+        `GHI CHÚ TỰ CHẨN ĐOÁN — BÀI HỌC DIAMOND HUỲNH LÊ HOÀNG QUÂN (14/12/2026)`,
+        `-----------------------------------------------------------------------`,
+        `1. Sai lầm 01 (Chưa học vội làm): ${scores[0]}/2 dấu hiệu`,
+        `2. Sai lầm 02 (Chưa làm nói khó): ${scores[1]}/2 dấu hiệu`,
+        `3. Sai lầm 03 (Hay đổ thừa): ${scores[2]}/2 dấu hiệu`,
+        `4. Sai lầm 04 (Làm việc một mình): ${scores[3]}/2 dấu hiệu`,
+        ``,
+        `CAM KẾT HÀNH ĐỘNG ĐẢO NGƯỢC:`,
+        appState.commitment ? appState.commitment : `(Chưa nhập nội dung cam kết)`,
+        ``,
+        `Ghi chú OBB đang mô phỏng: ${appState.customers} khách/người, ${appState.spend.toFixed(1)} triệu/khách, ${appState.months} tháng/giai đoạn.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cam-ket-hanh-dong-14-12-2026.txt`
+        });
+      } else {
+        const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `cam-ket-hanh-dong-14-12-2026.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      const status = document.getElementById(`save-status`);
+      if (status) status.textContent = `Đã xuất tệp ghi chú thành công.`;
+    }
+
+    /* 5. Charts setup */
+    function initCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const cPrimary = getToken(`--data-1`);
+      const cTeal = getToken(`--data-2`);
+      const cBlue = getToken(`--data-3`);
+      const cOchre = getToken(`--data-4`);
+      const cPositive = getToken(`--data-5`);
+      const cInk = getToken(`--on-surface`);
+      const cMuted = getToken(`--on-surface-variant`);
+      const cGrid = getToken(`--outline-variant`);
+      const fLabel = getToken(`--font-label`);
+
+      const healthCanvas = document.getElementById(`healthChart`);
+      if (healthCanvas) {
+        healthChartInstance = new Chart(healthCanvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: window.innerWidth < 640 ? [
+              `Ăn sai gây bệnh`,
+              `Sức khỏe kém`,
+              `Cao HA >30 tuổi`,
+              `Cao HA toàn dân`,
+              `Thừa cân/năm`
+            ] : [
+              `Vấn đề sức khỏe do ăn sai`,
+              `Dân số sức khỏe kém (~50%)`,
+              `Cao huyết áp (trên 30 tuổi)`,
+              `Cao huyết áp (toàn dân số)`,
+              `Tăng trưởng thừa cân/năm`
+            ],
+            datasets: [{
+              label: `Tỷ lệ (%)`,
+              data: [75, 50, 32, 20, 19.5],
+              backgroundColor: [cPrimary, cOchre, cBlue, cTeal, cPositive],
+              borderRadius: 0,
+              barThickness: window.innerWidth < 640 ? 18 : 24
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) { return ` ${ctx.parsed.x}%`; }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 85,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { family: fLabel, size: window.innerWidth < 640 ? 11 : 12 },
+                  callback: function (val) { return `${val}%`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  color: cInk,
+                  font: { family: fLabel, weight: `700`, size: window.innerWidth < 640 ? 11 : 12 }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      const obbCanvas = document.getElementById(`obbChart`);
+      if (obbCanvas) {
+        obbChartInstance = new Chart(obbCanvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: window.innerWidth < 640 ? [`GĐ 1 · 1 người`, `GĐ 2 · 4 người`, `GĐ 3 · 16 người`] : [`Giai đoạn 1 (1 người)`, `Giai đoạn 2 (4 người)`, `Giai đoạn 3 (16 người)`],
+            datasets: [
+              {
+                label: `Doanh số nhóm (Triệu VNĐ)`,
+                data: [45, 180, 480],
+                backgroundColor: cTeal,
+                borderRadius: 0,
+                order: 2
+              },
+              {
+                label: `Thu nhập ước tính (Triệu VNĐ)`,
+                data: [4.5, 19, 47.5],
+                type: `line`,
+                borderColor: cPrimary,
+                backgroundColor: cPrimary,
+                borderWidth: 3,
+                pointRadius: 5,
+                tension: 0.15,
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: {
+                  color: cInk,
+                  font: { family: fLabel, weight: `700`, size: window.innerWidth < 640 ? 11 : 12 },
+                  boxWidth: 14
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  color: cInk,
+                  font: { family: fLabel, weight: `700`, size: window.innerWidth < 640 ? 11 : 12 }
+                }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: cGrid },
+                ticks: {
+                  color: cMuted,
+                  font: { family: fLabel, size: window.innerWidth < 640 ? 11 : 12 },
+                  callback: function (val) { return `${val} Tr`; }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* 6. Scroll reveal observer */
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    /* 7. Persistence via Gemini Notebook Shim API */
+    const LOCAL_STATE_KEY = `tai-sao-minh-chua-thanh-cong-iphone-v1`;
+    async function persistState() {
+      try { localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+        const st = document.getElementById(`save-status`);
+        if (st) st.textContent = `Đã lưu tự động trên máy này.`;
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState(appState);
+        const status = document.getElementById(`save-status`);
+        if (status) status.textContent = `Đã lưu tự động trạng thái thực hành.`;
+      } catch (err) {
+        /* Ignore storage errors silently in offline preview */
+      }
+    }
+
+    async function restoreState() {
+      try {
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem(LOCAL_STATE_KEY) || `null`); } catch (e) {}
+        if (!saved && window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          saved = await window.notebookAppApi.getAppState();
+        }
+        if (!saved) return;
+        if (typeof saved.selectedBreakfast === `number`) appState.selectedBreakfast = saved.selectedBreakfast;
+        if (typeof saved.matrixView === `string`) appState.matrixView = saved.matrixView;
+        if (typeof saved.customers === `number`) appState.customers = saved.customers;
+        if (typeof saved.spend === `number`) appState.spend = saved.spend;
+        if (typeof saved.months === `number`) appState.months = saved.months;
+        if (Array.isArray(saved.checks) && saved.checks.length === 8) appState.checks = saved.checks;
+        if (typeof saved.commitment === `string`) appState.commitment = saved.commitment;
+
+        const sCust = document.getElementById(`slider-customers`);
+        const sSpend = document.getElementById(`slider-spend`);
+        const sMonths = document.getElementById(`slider-months`);
+        const textarea = document.getElementById(`commitment-note`);
+        if (sCust) sCust.value = appState.customers;
+        if (sSpend) sSpend.value = appState.spend;
+        if (sMonths) sMonths.value = appState.months;
+        if (textarea) textarea.value = appState.commitment;
+      } catch (err) {
+        /* Ignore restore errors silently */
+      }
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      initCharts();
+      initScrollReveal();
+      /* iPhone: nội dung không bao giờ bị kẹt ẩn nếu hiệu ứng cuộn không chạy */
+      setTimeout(function () {
+        document.querySelectorAll(`.reveal-item`).forEach(function (el) {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.2) el.classList.add(`is-visible`);
+        });
+      }, 900);
+      let resizeTimer = null;
+      window.addEventListener(`resize`, function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (healthChartInstance) healthChartInstance.resize();
+          if (obbChartInstance) obbChartInstance.resize();
+        }, 180);
+      });
+      window.addEventListener(`orientationchange`, function () {
+        setTimeout(function () {
+          if (healthChartInstance) healthChartInstance.resize();
+          if (obbChartInstance) obbChartInstance.resize();
+        }, 320);
+      });
+      await restoreState();
+
+      /* Apply restored or default UI states */
+      setMatrixView(appState.matrixView);
+      selectBreakfastPart(appState.selectedBreakfast);
+      updateObbSimulator();
+      renderDiagnostic();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
