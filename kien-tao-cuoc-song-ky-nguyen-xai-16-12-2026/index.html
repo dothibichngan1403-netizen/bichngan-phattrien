@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KIẾN TẠO CUỘC SỐNG KỶ NGUYÊN xAI — Bài giảng Thầy Tuấn 16.12.2026</title>
+<meta name="description" content="Sách 4D tương tác: bài giảng ngày 16.12.2026 của Thầy Tuấn, tổng hợp Jenifer_DoNa. Bản v1 dock phụ đề + 6 giao diện nghệ thuật.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050a1e;--page1:#0b1436;--page2:#081026;--card:#0d173c;--card2:#101c4a;
+  --line:#2a3a7a;--btn:#16225a;--input:#0a1230;--gold:#f5c542;--gold2:#ffd970;
+  --text:#f2f4ff;--muted:#aab6e8;--green:#1fbf75;--cyan:#22b8e6;--pink:#e6499b;--orange:#f08c1e;
+  --quote-bg:#0a2e2a;--quote-line:#17614f;--quote-text:#ffe9a8;--hl:#ffd970;--fs:16px;
+}
+body.light{
+  --bg:#f4efe4;--page1:#fffdf7;--page2:#faf3e3;--card:#ffffff;--card2:#fdf6e7;
+  --line:#d8c9a3;--btn:#f3e8cf;--input:#ffffff;--gold:#b8860b;--gold2:#9a6d05;
+  --text:#2b2417;--muted:#6f6350;--quote-bg:#eef7f1;--quote-line:#9fc9ae;--quote-text:#274d36;--hl:#b3540a;
+}
+/* ===== 6 giao diện nghệ thuật (v2) ===== */
+body{--dock:rgba(4,8,26,.94);--on-gold:#201a00}
+body.light{--dock:rgba(255,252,242,.96);--on-gold:#fff8e6}
+body[data-theme="dawn"]{
+  --bg:#fdf3e3;--page1:#fffaf0;--page2:#fdeeda;--card:#ffffff;--card2:#fff4e0;
+  --line:#e3c39a;--btn:#fbe8c8;--input:#ffffff;--gold:#b85c0e;--gold2:#9a4a08;
+  --text:#3a2410;--muted:#7a5a3a;--green:#1e9e57;--cyan:#0e7fa8;--pink:#d6336c;--orange:#e8590c;
+  --quote-bg:#fff1d6;--quote-line:#e0a458;--quote-text:#6b3a08;--hl:#c2410c;--dock:rgba(255,248,235,.97);--on-gold:#ffffff;
+}
+body[data-theme="forest"]{
+  --bg:#071a12;--page1:#0c2a1c;--page2:#081f15;--card:#0f3322;--card2:#123c28;
+  --line:#2a6b4a;--btn:#15452e;--input:#0a2418;--gold:#a7e8bd;--gold2:#c9f5d6;
+  --text:#eefaf1;--muted:#a9cbb4;--green:#2ecc71;--cyan:#4fd1c5;--pink:#f49ac1;--orange:#f5a623;
+  --quote-bg:#0a2e22;--quote-line:#2f8f5f;--quote-text:#ffe9a8;--hl:#ffd970;--dock:rgba(5,26,17,.95);--on-gold:#06240f;
+}
+body[data-theme="night"]{
+  --bg:#03040f;--page1:#0a0d2a;--page2:#05071a;--card:#10143a;--card2:#141a48;
+  --line:#343a7a;--btn:#171c4a;--input:#070a24;--gold:#c9d4ff;--gold2:#e3e9ff;
+  --text:#f4f6ff;--muted:#aab3e0;--green:#1fbf75;--cyan:#22b8e6;--pink:#e6499b;--orange:#f08c1e;
+  --quote-bg:#141038;--quote-line:#4a3f9e;--quote-text:#e6ddff;--hl:#ffd970;--dock:rgba(3,4,18,.96);--on-gold:#10143a;
+}
+body[data-theme="lotus"]{
+  --bg:#fdf0f3;--page1:#fff7f9;--page2:#fdeef2;--card:#ffffff;--card2:#fff0f4;
+  --line:#efc3d2;--btn:#fbe3ec;--input:#ffffff;--gold:#c2185b;--gold2:#a4134f;
+  --text:#3d1a26;--muted:#7d5563;--green:#1e9e57;--cyan:#0e7fa8;--pink:#d6336c;--orange:#e8590c;
+  --quote-bg:#eef7f1;--quote-line:#9fc9ae;--quote-text:#274d36;--hl:#c2185b;--dock:rgba(255,245,248,.97);--on-gold:#ffffff;
+}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.theme-btn{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;text-align:left;
+  background:var(--btn);border:1.5px solid var(--line);border-radius:12px;color:var(--text);
+  font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer}
+.theme-btn:hover{border-color:var(--gold)}
+.theme-btn.on{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.theme-btn .sw{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:2px solid #ffffff88;box-shadow:0 1px 4px #0005}
+@media (max-width:1100px){.theme-btn{min-height:56px;font-size:13px}}
+body{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+body[data-theme="fashion"]::before,body[data-theme="night"]::before,body[data-theme="forest"]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffaa 50%,transparent 51%),
+  radial-gradient(1px 1px at 78% 12%,#ffffff88 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 34% 68%,#ffffff77 50%,transparent 51%),
+  radial-gradient(1px 1px at 62% 44%,#ffffff99 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 90% 74%,#ffffff66 50%,transparent 51%),
+  radial-gradient(1px 1px at 5% 86%,#ffffff88 50%,transparent 51%)}
+body.dragging{user-select:none;cursor:col-resize}
+.wrap{display:flex;gap:14px;max-width:1440px;margin:0 auto;padding:14px;align-items:flex-start;position:relative;z-index:1}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== trang bài giảng ===== */
+.page{flex:1;min-width:0;background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);
+  border-radius:18px;padding:18px 20px 20px;box-shadow:0 10px 40px #0006;position:relative;overflow:hidden}
+.progress{position:absolute;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange));width:3.3%;transition:width .4s}
+.chip{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold2);
+  font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.milestone{display:block;margin-top:9px;border-left:2px solid var(--gold);color:var(--muted);
+  font-size:12px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;padding:2px 0 2px 12px;width:fit-content;max-width:100%}
+.title-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-top:12px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:calc(var(--fs)*2.45);line-height:1.12;font-weight:700;letter-spacing:.2px}
+.title-tools{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.mini-btn{background:var(--btn);border:1px solid var(--line);color:var(--gold2);border-radius:999px;
+  padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mini-btn:hover{border-color:var(--gold)}
+.cols{display:flex;gap:0;margin-top:14px;align-items:stretch}
+.col-img{flex:0 0 var(--imgw,42%);min-width:220px;order:1;display:flex;flex-direction:column}
+.col-text{flex:1;min-width:260px;order:3}
+.splitter{flex:0 0 16px;align-self:stretch;cursor:col-resize;position:relative;touch-action:none;order:2;min-height:300px}
+.cols.swapped .col-img{order:3}.cols.swapped .col-text{order:1}
+.splitter::before{content:"";position:absolute;top:0;bottom:0;left:7px;width:2px;background:var(--line);border-radius:2px}
+.splitter::after{content:"⠿";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--btn);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:6px 2px;font-size:13px;line-height:1}
+.splitter:hover::before,.splitter.dragging::before{background:var(--gold)}
+.media-box{border:1.5px solid #8a6d1a;border-radius:14px;overflow:hidden;background:#000}
+.stage{position:relative;aspect-ratio:16/9;background:#05070f;cursor:zoom-in}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .45s ease}
+.stage video{z-index:2}
+.stage img.show,.stage video.show{opacity:1}
+.stage img{-webkit-user-drag:none;user-select:none}
+.stage-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cdd7ff;
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;z-index:1;text-align:center;padding:12px}
+.media-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--input);font-size:12px;color:var(--muted)}
+.media-bar .play{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--on-gold);border:none;font-size:12px;cursor:pointer;flex-shrink:0;font-weight:700}
+.speeds{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.speeds .lbl{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.speeds button{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.speeds button.on{background:var(--gold);color:var(--on-gold);font-weight:700;border-color:var(--gold)}
+.caption{margin-top:10px;border:1.5px solid #8a6d1a;border-radius:14px;padding:12px 14px;
+  font-size:calc(var(--fs)*.95);line-height:1.55;background:var(--card);flex:1;display:flex;align-items:center}
+.caption b,.block b.hl,.quote b.hl{color:var(--hl)}
+.blocks{display:flex;flex-direction:column;gap:10px}
+.quote{background:var(--quote-bg);border:1px solid var(--quote-line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:calc(var(--fs)*1.32);line-height:1.45;font-style:italic;font-weight:600;color:var(--quote-text)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:var(--fs);line-height:1.6;flex:1;display:flex;align-items:center}
+.block .lead{font-weight:700;letter-spacing:.2px}
+.audio-bar{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--input);
+  border:1px solid var(--line);border-radius:16px;padding:9px 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.audio-bar .listen{background:var(--green);color:#04240f;border:none;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:13px}
+.audio-bar .stop{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 13px;font-weight:600;cursor:pointer;font-size:13px}
+.audio-bar .subtitle{flex:1 1 260px;line-height:1.5;color:var(--text);font-size:calc(var(--fs)*.92)}
+.audio-bar .subtitle b{color:var(--hl)}
+.audio-bar .meta{font-size:12px;white-space:nowrap}
+.cards-head{margin-top:18px;color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px}
+.cards-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8a6d1a,transparent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;align-items:stretch}
+.fcard{perspective:900px;min-height:198px;height:100%;cursor:pointer;background:none;border:none;padding:0;text-align:left;color:inherit}
+.fcard-inner{position:relative;width:100%;height:100%;min-height:198px;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.fcard.flipped .fcard-inner{transform:rotateY(180deg)}
+body.card-slide .fcard-inner{transition:transform .55s ease,opacity .55s ease;transform-style:flat}
+body.card-slide .fcard.flipped .fcard-inner{transform:translateX(-14px)}
+body.card-slide .face.back{transform:translateX(28px);opacity:0;pointer-events:none}
+body.card-slide .fcard.flipped .face.back{transform:none;opacity:1}
+body.card-slide .fcard.flipped .face.front{opacity:0}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  padding:14px 16px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));
+  display:flex;flex-direction:column;transition:opacity .45s ease,transform .55s ease}
+.face.back{transform:rotateY(180deg);border-color:#8a6d1a}
+.face h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold2);
+  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+.face .tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.face p{font-size:calc(var(--fs)*.92);line-height:1.52}
+.face .hint{margin-top:auto;padding-top:10px;font-size:12px;color:var(--muted)}
+.voice-note{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ===== hộp tuỳ chỉnh dọc phải ===== */
+.panel{width:202px;flex-shrink:0;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;
+  background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);border-radius:18px;
+  padding:10px;box-shadow:0 10px 40px #0006;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.panel-grip{position:absolute;left:-7px;top:0;bottom:0;width:14px;cursor:col-resize;touch-action:none;z-index:5}
+.panel-grip::after{content:"⠿";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--btn);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 1px;font-size:12px;line-height:1}
+.panel-grip:hover::after{border-color:var(--gold);color:var(--gold2)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.panel-head b{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:700;color:var(--gold2);letter-spacing:1.5px;white-space:nowrap}
+.collapse{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1}
+.group{margin-top:12px}
+.group h4{font-size:10px;letter-spacing:2px;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.group h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.pbtn{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:999px;
+  padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.pbtn:hover{border-color:var(--gold)}
+.pbtn.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.pbtn.green.on{background:var(--green);border-color:var(--green);color:#04240f}
+.pbtn.cyan.on{background:var(--cyan);border-color:var(--cyan);color:#03222e}
+.pbtn.wide{flex:1;text-align:center}
+.pbtn.full{flex:1 1 100%;text-align:left}
+.pbtn:disabled{opacity:.45;cursor:default}
+select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:10px;
+  padding:6px 8px;font-size:12px;font-family:inherit;margin-bottom:6px}
+.seg{display:flex;background:var(--input);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{flex:1;background:none;border:none;color:var(--muted);padding:6px 0;font-size:11.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--orange);color:#fff}
+.font-ctl{display:flex;align-items:center;gap:6px}
+.font-ctl button{flex:1}
+.font-ctl .pct{min-width:52px;text-align:center;font-weight:700;color:var(--gold2);font-size:13px}
+.row-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:7px 0 5px;line-height:1.35}
+.switch{position:relative;width:42px;height:23px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:#26336e;border-radius:999px;cursor:pointer;transition:.2s}
+body.light .switch span{background:#cbbd97}
+.switch span::before{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked + span{background:var(--green)}
+.switch input:checked + span::before{transform:translateX(19px)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.reopen{display:none;position:sticky;top:14px;flex-shrink:0}
+.reopen button{writing-mode:vertical-rl;background:linear-gradient(180deg,var(--btn),var(--input));
+  border:1.5px solid var(--gold);color:var(--gold2);border-radius:12px;padding:16px 8px;
+  font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px}
+body.panel-closed .panel{display:none}
+body.panel-closed .reopen{display:block}
+.fab{display:none}.scrim{display:none}
+.settings-top{display:none}
+.collapse-x{display:none}
+
+/* modal / lightbox / toast / pháo */
+.modal{position:fixed;inset:0;background:#000a;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);border-radius:18px;
+  max-width:860px;width:100%;max-height:88dvh;overflow-y:auto;padding:18px;color:var(--text)}
+.modal-box h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold2);letter-spacing:1px;margin-bottom:12px}
+.modal-close{float:right;background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.toc-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--text)}
+.toc-item:hover,.toc-item.current{border-color:var(--gold)}
+.toc-item img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px;display:block}
+.toc-item span{display:block;margin-top:7px;font-size:12px;line-height:1.4}
+textarea{width:100%;min-height:180px;background:var(--input);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:12px;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}
+.journal-status{font-size:12px;color:var(--muted);margin-top:8px}
+.lightbox{position:fixed;inset:0;background:#000d;z-index:90;display:none;align-items:center;justify-content:center;overflow:auto}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:94dvh;object-fit:contain;cursor:zoom-in;transition:transform .3s}
+.lightbox img.zoomed{transform:scale(2);cursor:zoom-out}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#101c4a;color:#fff;
+  border:1px solid var(--gold);border-radius:999px;padding:9px 20px;font-size:13.5px;z-index:100;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+@media (max-width:1100px){
+  body.panel-open{overflow:hidden;overscroll-behavior:none}
+  .wrap{padding:10px;z-index:auto} /* ngăn kéo phải nổi trên nền mờ, không bị nền mờ chặn chạm */
+  .page{padding:14px 14px 16px}
+  h1{font-size:calc(var(--fs)*2.05)}
+  .title-tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}
+  .mini-btn{min-height:44px;padding:9px 14px;font-size:13px}
+  .settings-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    background:var(--gold);color:var(--on-gold);border:2px solid #201a00;border-radius:999px;padding:10px 18px;
+    font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px #0008}
+  .audio-bar .listen,.audio-bar .stop{min-height:44px;padding:10px 16px}
+  .speeds button{min-height:44px;padding:8px 13px}
+  .panel{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;max-height:none;
+    width:min(320px,88vw) !important;z-index:70;border-radius:18px 0 0 18px;
+    transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+    padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px))
+      calc(20px + env(safe-area-inset-bottom,0px)) 14px}
+  body.panel-closed .panel{display:block}
+  body.panel-open .panel{transform:none;visibility:visible;transition:transform .3s ease}
+  .panel-head{position:sticky;top:calc(-14px - env(safe-area-inset-top,0px));z-index:2;
+    background:linear-gradient(180deg,var(--page1),var(--page2));padding:10px 0 8px;margin-bottom:2px}
+  .panel-head b{font-size:20px}
+  .collapse{width:48px;height:48px;min-width:48px;border-radius:12px;font-size:20px;font-weight:800}
+  .collapse-arrow{display:none}.collapse-x{display:inline}
+  .group{margin-top:16px}
+  .group h4{font-size:11px;margin-bottom:9px}
+  .btns{gap:8px}
+  .panel .pbtn{min-height:44px;padding:10px 14px;font-size:13.5px}
+  .panel select{min-height:48px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+  .seg button{min-height:44px;padding:10px 6px;font-size:13px}
+  .row-label{min-height:44px;font-size:13.5px;margin:8px 0 4px}
+  .switch{width:54px;height:32px}
+  .switch span::before{width:24px;height:24px;top:4px;left:4px}
+  .switch input:checked + span::before{transform:translateX(22px)}
+  .panel input[type=range]{height:44px;margin:0}
+  .font-ctl .pct{font-size:15px}
+  .panel-grip{display:none}
+  .reopen{display:none !important}
+  .fab{display:flex;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:66;align-items:center;justify-content:center;gap:7px;
+    min-width:148px;min-height:56px;background:var(--gold);color:var(--on-gold);border:2px solid #201a00;
+    border-radius:999px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;
+    box-shadow:0 10px 28px #000c;touch-action:manipulation}
+  body.panel-open .fab{opacity:0;visibility:hidden;pointer-events:none}
+  .scrim{display:block;position:fixed;inset:0;background:#000a;z-index:65;opacity:0;visibility:hidden;
+    pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;touch-action:manipulation}
+  body.panel-open .scrim{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
+}
+@media (max-width:760px){
+  .title-row{flex-direction:column}
+  .title-tools{justify-content:flex-start}
+  .cols{flex-direction:column}
+  .col-img,.col-text{flex:none;width:100%;min-width:0;order:initial}
+  .splitter{display:none}
+  .cards{grid-template-columns:1fr}
+  .fcard,.fcard-inner{min-height:168px}
+  .caption,.block{flex:none;display:block}
+}
+
+/* ===== dock phụ đề (v5) ===== */
+body{padding-bottom:150px}
+.sub-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(1060px,calc(100vw - 24px));z-index:64;background:var(--dock);border:2px solid var(--gold);
+  border-radius:16px;padding:10px 18px 12px;box-shadow:0 14px 40px #000c;text-align:center}
+.sub-dock .sub-head{display:flex;justify-content:center;gap:8px;align-items:center;font-size:10.5px;white-space:nowrap;padding:0 36px;font-weight:800;
+  letter-spacing:2.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.sub-dock .sub-text{font-size:clamp(19px,2.6vw,25px);line-height:1.42;font-weight:600;color:var(--text);min-height:1.42em}
+.sub-dock .sub-text b{color:var(--hl)}
+.sub-dock .sub-close{position:absolute;top:6px;right:8px;background:transparent;border:1px solid var(--line);
+  color:var(--muted);border-radius:8px;width:34px;height:34px;font-size:15px;cursor:pointer}
+body.sub-off .sub-dock{display:none}
+body.sub-off{padding-bottom:0}
+.audio-bar .cc{background:var(--gold);color:var(--on-gold);border:none;border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer;font-size:13px}
+.audio-bar .cc.off{background:transparent;border:1px solid var(--line);color:var(--muted)}
+@media (max-width:1100px){
+  body{padding-bottom:190px}
+  .sub-dock{bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:9px 14px 11px}
+  .sub-dock .sub-text{font-size:20px}
+  .audio-bar .cc{min-height:44px;padding:10px 16px}
+}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="wrap">
+  <main class="page" id="pageMain">
+    <div class="progress" id="progressBar"></div>
+    <span class="chip" id="pageChip"></span>
+    <span class="milestone" id="pageMilestone"></span>
+    <div class="title-row">
+      <h1 id="pageTitle"></h1>
+      <div class="title-tools">
+        <button class="mini-btn" id="btnCopyTop">⧉ Copy Chữ</button>
+        <button class="mini-btn" id="btnJournalTop">📓 Nhật Ký</button>
+        <button class="mini-btn" id="btnTocTop">☰ 30 Trang</button>
+        <button class="settings-top" id="btnSettingsTop" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
+      </div>
+    </div>
+
+    <div class="cols" id="cols">
+      <div class="col-img">
+        <div class="media-box">
+          <div class="stage" id="stage" title="Chạm để phóng to hình">
+            <div class="stage-loading" id="stageLoading">Đang tải tranh…</div>
+            <img id="pageImg" alt="">
+            <video id="pageVideo" muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="media-bar">
+            <button class="play" id="btnMediaPlay" title="Phát / dừng hình động">▶</button>
+            <span id="mediaTime">Ảnh tĩnh</span>
+            <span style="margin-left:auto" id="mediaKind"></span>
+          </div>
+        </div>
+        <div class="speeds" id="speeds">
+          <span class="lbl">Tốc độ</span>
+          <button data-speed="0.75">0.75x</button><button data-speed="0.95">0.95x</button><button data-speed="1">1.0x</button>
+          <button data-speed="1.25">1.25x</button><button data-speed="1.5">1.5x</button>
+        </div>
+        <div class="caption" id="pageCaption"></div>
+      </div>
+
+      <div class="splitter" id="splitter" title="Kéo qua kéo lại để chỉnh rộng cột hình / cột bài giảng"></div>
+
+      <div class="col-text blocks">
+        <div class="quote" id="pageQuote"></div>
+        <div id="pageBlocks" style="display:contents"></div>
+      </div>
+    </div>
+
+    <div class="audio-bar">
+      <button class="listen" id="btnListen">▶ Nghe Thuyết Minh</button>
+      <button class="stop" id="btnStop">■ Dừng</button>
+      <button class="cc" id="btnCC" title="Bật / tắt phụ đề">CC Phụ đề</button>
+      <div class="subtitle" id="pageSubtitle"></div>
+      <span class="meta"><span id="voiceNow"></span> · <span id="audioTime">00:00</span></span>
+    </div>
+
+    <div class="cards-head">✨ 3 Thẻ Chuyển Hoá — chạm để lật</div>
+    <div class="cards" id="pageCards"></div>
+
+    <div class="voice-note" id="voiceNote"></div>
+  </main>
+
+  <aside class="panel" id="panel">
+    <div class="panel-grip" id="panelGrip" title="Kéo để chỉnh rộng hộp tuỳ chỉnh"></div>
+    <div class="panel-head"><b>⚙ TUỲ CHỈNH</b>
+      <button class="collapse" id="collapseBtn" title="Đóng hộp tuỳ chỉnh" aria-label="Đóng hộp tuỳ chỉnh"><span class="collapse-arrow">›</span><span class="collapse-x">✕</span></button></div>
+
+    <div class="group"><h4>📖 Trang bài giảng</h4>
+      <select id="pageSelect" aria-label="Chọn trang"></select>
+      <div class="btns">
+        <button class="pbtn wide" id="btnPrev">‹ Trước</button>
+        <button class="pbtn wide" id="btnNext">Sau ›</button>
+        <button class="pbtn on" id="btnToc" style="flex:1 1 100%;text-align:center">☰ 30 Trang — Mục lục</button>
+      </div>
+    </div>
+
+    <div class="group"><h4>🎙 Giọng đọc</h4>
+      <div class="btns" style="flex-direction:column">
+        <button class="pbtn green full" id="btnRead">▶ Thuyết Minh trang này</button>
+        <button class="pbtn green full" id="btnAuto">▶ Đọc Hết 30 Trang</button>
+        <button class="pbtn full" id="btnStopPanel">■ Dừng đọc</button>
+      </div>
+      <div class="row-label"><span>Giọng đọc</span></div>
+      <div class="seg" id="voiceSeg">
+        <button data-voice="alternate">Xen kẽ</button><button data-voice="male">Nam</button><button data-voice="female">Nữ</button>
+      </div>
+      <div class="row-label"><span>Tự đọc khi chuyển trang</span>
+        <label class="switch"><input type="checkbox" id="autoRead"><span></span></label></div>
+      <div class="row-label"><span>Phụ đề chạy theo giọng đọc</span>
+        <label class="switch"><input type="checkbox" id="subToggle"><span></span></label></div>
+      <div class="row-label"><span>Tiếng kèm theo (nhạc nước chảy nhẹ)</span>
+        <label class="switch"><input type="checkbox" id="waterToggle"><span></span></label></div>
+      <div class="row-label"><span>Âm lượng nước chảy</span><b id="waterVal">40%</b></div>
+      <input type="range" id="waterRange" min="0" max="100" step="1" value="40" aria-label="Âm lượng nhạc nước">
+    </div>
+
+    <div class="group"><h4>🔤 Chữ &amp; hiển thị</h4>
+      <div class="font-ctl">
+        <button class="pbtn" id="fontDown">A−</button>
+        <span class="pct" id="fontPct">100%</span>
+        <button class="pbtn" id="fontUp">A+</button>
+      </div>
+      <div class="btns" style="margin-top:7px">
+        <button class="pbtn wide" id="btnSwap">⇄ Đảo cột hình / chữ</button>
+      </div>
+      <div class="row-label"><span>🎨 Giao diện nghệ thuật</span></div>
+      <div class="theme-grid" id="themeGrid" role="group" aria-label="Chọn giao diện">
+        <button class="theme-btn" data-theme="fashion"><span class="sw" style="background:linear-gradient(135deg,#0b1436 55%,#f5c542)"></span>Thời trang &amp; Nghệ thuật</button>
+        <button class="theme-btn" data-theme="dawn"><span class="sw" style="background:linear-gradient(135deg,#fff3d6 55%,#f08c1e)"></span>Bình minh ấm áp</button>
+        <button class="theme-btn" data-theme="forest"><span class="sw" style="background:linear-gradient(135deg,#0c2a1c 55%,#2ecc71)"></span>Rừng xanh bình an</button>
+        <button class="theme-btn" data-theme="night"><span class="sw" style="background:linear-gradient(135deg,#05071a 55%,#c9d4ff)"></span>Đêm sao trầm lắng</button>
+        <button class="theme-btn" data-theme="lotus"><span class="sw" style="background:linear-gradient(135deg,#fff0f4 55%,#e6499b)"></span>Sen hồng dịu dàng</button>
+        <button class="theme-btn" data-theme="light"><span class="sw" style="background:linear-gradient(135deg,#fffdf7 55%,#b8860b)"></span>Sáng kem nghệ thuật</button>
+      </div>
+    </div>
+
+    <div class="group"><h4>🃏 Thẻ &amp; hiệu ứng</h4>
+      <div class="row-label"><span>Kiểu lật thẻ</span></div>
+      <select id="cardStyle">
+        <option value="flip">Thẻ: Lật 3D</option>
+        <option value="slide">Thẻ: Trượt ngang</option>
+      </select>
+      <div class="row-label"><span>Pháo hoa</span></div>
+      <select id="fireMode">
+        <option value="auto">Pháo: Tự động theo trang</option>
+        <option value="off">Pháo: Tắt</option>
+      </select>
+      <div class="btns"><button class="pbtn wide" id="btnFire">🎆 Bắn Pháo</button></div>
+    </div>
+
+    <div class="group"><h4>🛠 Công cụ</h4>
+      <div class="btns">
+        <button class="pbtn" id="btnZoom">🔍 Kính Lúp</button>
+        <button class="pbtn" id="btnJournal">📓 Nhật Ký</button>
+        <button class="pbtn" id="btnCopy">⧉ Copy Chữ</button>
+        <button class="pbtn" id="btnToc2">☰ Mục Lục</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="reopen"><button id="reopenBtn">⚙ TUỲ CHỈNH</button></div>
+</div>
+
+<div class="sub-dock" id="subDock" role="status" aria-live="polite">
+  <div class="sub-head"><span>💬 Phụ đề</span><span id="subMeta"></span></div>
+  <div class="sub-text" id="subText"></div>
+  <button class="sub-close" id="subClose" aria-label="Tắt phụ đề">✕</button>
+</div>
+<div class="scrim" id="scrim"></div>
+<button class="fab" id="fab" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="tocModal" role="dialog" aria-label="Mục lục 30 trang">
+  <div class="modal-box">
+    <button class="modal-close" data-close="tocModal">✕</button>
+    <h2>Mục Lục — 30 Trang</h2>
+    <div class="toc-grid" id="tocGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="journalModal" role="dialog" aria-label="Nhật ký">
+  <div class="modal-box" style="max-width:640px">
+    <button class="modal-close" data-close="journalModal">✕</button>
+    <h2 id="journalTitle">Nhật Ký</h2>
+    <textarea id="journalText" placeholder="Viết điều bạn tâm đắc ở trang này… Ghi chú được lưu ngay trên máy của bạn."></textarea>
+    <div class="journal-status" id="journalStatus"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Hình phóng to"></div>
+
+<script>
+"use strict";
+const PAGES = [{"n": 1, "title": "Kiến Tạo Cuộc Sống Kỷ Nguyên AI — Sổ Tay Thực Chiến & Tư Duy Thịnh Vượng", "subtitle": "Sổ tay thực chiến giúp bạn tự chủ nội lực, làm chủ trí tuệ nhân tạo và kiến tạo tư duy thịnh vượng bước vào năm 2027.", "sentences": ["Trang 1.", "Chào mừng quý anh chị đến với bài giảng ngày 16 tháng 12 năm 2026: Kiến Tạo Cuộc Sống Kỷ Nguyên AI — Sổ tay thực chiến và tư duy thịnh vượng.", "Đây là hành trình 30 trang giúp chúng ta định vị mục tiêu rõ ràng, làm chủ trí tuệ nhân tạo, tối ưu thời gian và bước vào năm mới thật rực rỡ."], "section": "Khai Mở Hành Trình", "milestone": "Bài học ngày 16.12.2026 • Sổ Tay Thực Chiến", "quote": "Sổ tay thực chiến giúp bạn tự chủ nội lực, làm chủ trí tuệ nhân tạo và kiến tạo tư duy thịnh vượng bước vào năm 2027.", "caption": "Mở đầu bài giảng ngày 16.12.2026 cùng CMA Đỗ Thị Bích Ngân - Jenifer_DoNa - Kiến Tạo Cuộc Sống xAI.", "blocks": [{"lead": "Sổ tay thực chiến:", "text": "Đúc kết gọn nhẹ, dễ áp dụng ngay trong công việc và đời sống hằng ngày."}, {"lead": "Tư duy thịnh vượng:", "text": "Chuyển từ làm việc vất vả thủ công sang làm chủ mục tiêu và đòn bẩy AI."}, {"lead": "Hành trình 30 trang:", "text": "Xuyên suốt 5 bước chuyển mình vững chắc cho học viên tuổi 38–58."}], "cards": [{"title": "Sổ tay thực chiến", "front": "Lúng túng trước tốc độ thay đổi chóng mặt của kỷ nguyên AI", "back": "Nắm trong tay sổ tay thực chiến rõ ràng từng bước để chủ động bứt phá"}, {"title": "Tư duy thịnh vượng", "front": "Chỉ nghe lý thuyết rời rạc mà chưa biết bắt đầu từ đâu", "back": "Sở hữu bản đồ tư duy thịnh vượng và lộ trình hành động ngay hôm nay"}, {"title": "Hành trình 30 trang", "front": "Tự xoay xở một mình trong sự bận rộn và mệt mỏi kéo dài", "back": "Đồng hành cùng cộng đồng tử tế để sống tỉnh thức và tự do hơn"}]}, {"n": 2, "title": "Bức Tranh Của Sự Chuyển Hóa Trong Kỷ Nguyên Số", "subtitle": "Kỷ nguyên số không chờ đợi ai. Sự chăm chỉ thủ công đã nhường chỗ cho tư duy mục tiêu và khả năng hợp lực cùng trí tuệ nhân tạo.", "sentences": ["Trang 2.", "Bức tranh của sự chuyển hóa.", "Kỷ nguyên số không chờ đợi ai.", "Sự chăm chỉ thủ công đơn thuần đã nhường chỗ cho tư duy mục tiêu và khả năng hợp lực cùng trí tuệ nhân tạo.", "Bài học này đúc kết những tinh hoa giúp anh chị tự chủ nội lực, sống tỉnh thức và tạo nên giá trị bền vững."], "section": "Khai Mở Hành Trình", "milestone": "Bài học ngày 16.12.2026 • Thích Ứng Kỷ Nguyên Số", "quote": "Kỷ nguyên số không chờ đợi ai. Sự chăm chỉ thủ công đã nhường chỗ cho tư duy mục tiêu và khả năng hợp lực cùng trí tuệ nhân tạo.", "caption": "Đúc kết tinh hoa giúp bạn tự chủ nội lực, sống tỉnh thức và kiến tạo giá trị bền vững.", "blocks": [{"lead": "Quy luật thời đại:", "text": "Kỷ nguyên số chuyển động không ngừng và không chờ đợi sự do dự."}, {"lead": "Dịch chuyển giá trị:", "text": "Sự chăm chỉ thủ công nhường chỗ cho tư duy mục tiêu và hợp lực cùng AI."}, {"lead": "Đích đến sâu sắc:", "text": "Tự chủ nội lực, sống tỉnh thức và kiến tạo những giá trị bền vững."}], "cards": [{"title": "Quy luật thời đại", "front": "Tin rằng chỉ cần làm việc thủ công chăm chỉ hơn là đủ để giữ vững vị thế", "back": "Kết hợp tư duy mục tiêu sắc bén với sức mạnh hợp lực của trí tuệ nhân tạo"}, {"title": "Dịch chuyển giá trị", "front": "Chờ đợi hoàn cảnh ổn định rồi mới chịu tìm hiểu công nghệ mới", "back": "Chủ động chuyển hóa ngay lúc này để làm chủ cuộc chơi kỷ nguyên số"}, {"title": "Đích đến sâu sắc", "front": "Chạy theo những thành tích nhất thời khiến tinh thần kiệt sức", "back": "Tự chủ nội lực, sống tỉnh thức và kiến tạo giá trị lâu dài"}]}, {"n": 3, "title": "Lộ Trình 5 Bước Chuyển Mình Trong Kỷ Nguyên AI", "subtitle": "Từ đặt mục tiêu sắc nét đến hành động thực chiến — 5 bước nối tiếp nhau tạo nên bước nhảy vọt bền vững.", "sentences": ["Trang 3.", "Năm bước chuyển mình trong kỷ nguyên AI.", "Bước 1: Đặt mục tiêu sắc nét.", "Bước 2: Làm chủ AI.", "Bước 3: Tối ưu thời gian.", "Bước 4: Tư duy thịnh vượng.", "Và Bước 5: Hành động thực chiến.", "Hãy cùng nhau đi sâu vào từng bước một anh chị nhé."], "section": "Khai Mở Hành Trình", "milestone": "Lộ Trình 5 Bước Chuyển Mình", "quote": "Từ đặt mục tiêu sắc nét đến hành động thực chiến — 5 bước nối tiếp nhau tạo nên bước nhảy vọt bền vững.", "caption": "Năm trụ cột xuyên suốt bài học: Mục tiêu → Làm chủ AI → Tối ưu thời gian → Tư duy thịnh vượng → Hành động.", "blocks": [{"lead": "Bước 1 & Bước 2:", "text": "Đặt mục tiêu sắc nét và học cách làm chủ, giao việc cho AI."}, {"lead": "Bước 3 & Bước 4:", "text": "Tối ưu ma trận thời gian và nâng tầm tư duy thịnh vượng."}, {"lead": "Bước 5 — Chốt hạ:", "text": "Hành động thực chiến dứt khoát, cắt đứt sự trì hoãn ngay hôm nay."}], "cards": [{"title": "Bước 1 & Bước 2", "front": "Học lan man không có lộ trình rõ ràng nên dễ quên và bỏ dở", "back": "Đi đúng 5 bước chuyển mình mạch lạc từ mục tiêu đến hành động thực chiến"}, {"title": "Bước 3 & Bước 4", "front": "Chỉ học công cụ AI mà quên rèn tư duy và quản trị thời gian", "back": "Kết hợp đồng bộ Mục tiêu, AI, Thời gian, Tư duy và Hành động"}, {"title": "Bước 5 — Chốt hạ", "front": "Biết nhiều điều hay nhưng không chuyển hóa thành kết quả cụ thể", "back": "Khép vòng trọn vẹn ở Bước 5 để tạo ra thay đổi đo đếm được"}]}, {"n": 4, "title": "Định Vị Mục Tiêu: Nhìn Thấy Rõ Mới Có Thể Chạm Tới", "subtitle": "“Người ta sẽ không bao giờ chạm tới mục tiêu nếu người ta không nhìn thấy nó.”", "sentences": ["Trang 4.", "Bước 1: Định vị mục tiêu.", "Người ta sẽ không bao giờ chạm tới mục tiêu nếu không nhìn thấy nó.", "Bắn cung khi đang bịt mắt thì mũi tên có đắt giá đến mấy cũng trở nên vô nghĩa, tỷ lệ ăn may là vô cùng hiếm.", "Vì vậy, thấy rõ đích đến luôn là điều đầu tiên."], "section": "Bước 1 · Đặt Mục Tiêu Sắc Nét", "milestone": "Bước 1 • Định Vị Mục Tiêu", "quote": "“Người ta sẽ không bao giờ chạm tới mục tiêu nếu người ta không nhìn thấy nó.”", "caption": "Bắn cung khi bịt mắt thì mũi tên đắt giá đến mấy cũng trở nên vô nghĩa. Tỷ lệ ăn may là vô cùng hiếm.", "blocks": [{"lead": "Tầm nhìn quyết định kết quả:", "text": "Không thể bắn trúng tấm bia mà chính mình chưa nhìn rõ."}, {"lead": "Công cụ chỉ là mũi tên:", "text": "Bịt mắt bắn cung thì mũi tên đắt giá hay AI mạnh đến mấy cũng vô nghĩa."}, {"lead": "Không trông chờ ăn may:", "text": "Thành công bền vững đến từ sự định vị chính xác ngay từ vạch xuất phát."}], "cards": [{"title": "Tầm nhìn quyết định kết quả", "front": "Mua đủ loại công cụ đắt tiền nhưng chưa rõ mình muốn đạt điều gì", "back": "Định vị rõ tấm bia mục tiêu trước khi giương cung sử dụng sức mạnh AI"}, {"title": "Công cụ chỉ là mũi tên", "front": "Làm việc theo cảm hứng và hy vọng vào sự may mắn ngẫu nhiên", "back": "Nhìn sắc nét đích đến để mỗi mũi tên hành động đều đi đúng hướng"}, {"title": "Không trông chờ ăn may", "front": "Loay hoay bận rộn cả năm nhưng nhìn lại không thấy tiến bộ rõ rệt", "back": "Tập trung toàn bộ năng lượng vào mục tiêu đã nhìn thấy minh bạch"}]}, {"n": 5, "title": "Bạn Đang Đi Đâu? (Bài Học Từ Alice Ở Xứ Sở Thần Tiên)", "subtitle": "Cả vũ trụ chỉ hợp lực khi khát khao của bạn đủ lớn và đích đến của bạn đủ rõ ràng.", "sentences": ["Trang 5.", "Bạn đang đi đâu?", "Trong câu chuyện Alice ở Xứ Sở Thần Tiên có một câu nói kinh điển: nếu bạn không biết mình muốn đi đâu, thì đi đường nào cũng vậy.", "Cả vũ trụ chỉ thực sự hợp lực khi khát khao của bạn đủ lớn và đích đến của bạn đủ rõ ràng."], "section": "Bước 1 · Đặt Mục Tiêu Sắc Nét", "milestone": "Bước 1 • Câu Chuyện Alice", "quote": "Cả vũ trụ chỉ hợp lực khi khát khao của bạn đủ lớn và đích đến của bạn đủ rõ ràng.", "caption": "Câu chuyện Alice ở Xứ Sở Thần Tiên: Nếu bạn không biết mình muốn đi đâu, thì đi đường nào cũng vậy.", "blocks": [{"lead": "Ngã ba cuộc đời:", "text": "Như câu chuyện Alice, nếu không biết mình muốn đến đâu thì chọn lối nào cũng giống nhau."}, {"lead": "Khát khao đủ lớn:", "text": "Sự rõ ràng tạo ra sức hút mạnh mẽ cho mọi nguồn lực xung quanh."}, {"lead": "Vũ trụ hợp lực:", "text": "Khi đích đến minh bạch, cơ hội và quý nhân sẽ tự nhiên xuất hiện hỗ trợ bạn."}], "cards": [{"title": "Ngã ba cuộc đời", "front": "Đứng trước nhiều ngã rẽ công nghệ mà không biết mình thực sự cần gì", "back": "Chốt rõ điểm đến mong muốn để mọi bước đi đều có chủ đích"}, {"title": "Khát khao đủ lớn", "front": "Ước muốn mơ hồ khiến bản thân dễ bị cuốn theo trào lưu của người khác", "back": "Nuôi dưỡng khát khao đủ lớn và lộ trình rõ ràng cho riêng mình"}, {"title": "Vũ trụ hợp lực", "front": "Cảm thấy đi mãi mà chưa nhận được sự nâng đỡ từ hoàn cảnh", "back": "Làm rõ đích đến để cả vũ trụ và cộng đồng cùng hợp lực nâng bước"}]}, {"n": 6, "title": "Mục Tiêu S.M.A.R.T Trong Kỷ Nguyên AI", "subtitle": "Không rõ ràng không thể dễ dàng. Không có hạn chót, mục tiêu mãi chỉ là giấc mơ.", "sentences": ["Trang 6.", "Thiết lập mục tiêu theo 5 tiêu chí S.M.A.R.T.", "S là cụ thể rõ ràng, vì không rõ ràng thì không thể dễ dàng.", "M là đo đếm được bằng con số.", "A là khả thi phù hợp nội lực.", "R là thực tế với biến động kỷ nguyên AI.", "Và T là thời hạn rõ ràng, bởi không có hạn chót thì chỉ là giấc mơ."], "section": "Bước 1 · Đặt Mục Tiêu Sắc Nét", "milestone": "Bước 1 • 5 Tiêu Chí S.M.A.R.T", "quote": "Không rõ ràng không thể dễ dàng. Không có hạn chót, mục tiêu mãi chỉ là giấc mơ.", "caption": "5 chữ cái vàng thiết lập mục tiêu: Specific – Measurable – Achievable – Realistic – Time-bound.", "blocks": [{"lead": "S (Cụ thể) & M (Đo đếm được):", "text": "Rõ ràng từng chi tiết và bắt buộc phải có con số định lượng."}, {"lead": "A (Khả thi) & R (Thực tế):", "text": "Phù hợp với nội lực hiện tại và bám sát biến động kỷ nguyên AI."}, {"lead": "T (Thời hạn rõ ràng):", "text": "Ấn định ngày giờ hoàn thành cụ thể để biến giấc mơ thành kế hoạch."}], "cards": [{"title": "S (Cụ thể) & M (Đo đếm được)", "front": "Đặt mục tiêu chung chung kiểu “muốn giỏi hơn, muốn kiếm nhiều tiền hơn”", "back": "Viết mục tiêu chuẩn S.M.A.R.T: rõ ràng, có con số đo đếm cụ thể"}, {"title": "A (Khả thi) & R (Thực tế)", "front": "Mơ ước xa rời thực tế hoặc thiếu niềm tin vào nội lực hiện có", "back": "Cân bằng giữa tính khả thi với nội lực và xu thế biến động AI"}, {"title": "T (Thời hạn rõ ràng)", "front": "Để ngỏ thời gian nên cứ lần lữa hết tháng này sang năm khác", "back": "Gắn hạn chót (Time-bound) rõ ràng để não bộ kích hoạt hành động"}]}, {"n": 7, "title": "Không Thể Chỉ Là Ước Mơ — Sức Mạnh Của Con Số 68", "subtitle": "Miệng nói ước mơ mà không có con số, ước mơ chỉ là lời gió thoảng. Khi bạn đặt rõ con số 68 học viên tinh hoa lên bàn cờ, cả vũ trụ lập tức chuyển mình mở lối.", "sentences": ["Trang 7.", "Không thể chỉ là ước mơ.", "Miệng nói ước mơ mà không có con số thì ước mơ chỉ là lời gió thoảng.", "Khi bạn đặt rõ con số 68 học viên tinh hoa lên bàn cờ, ngay lập tức tâm trí và cả vũ trụ xung quanh sẽ chuyển mình mở lối."], "section": "Bước 1 · Đặt Mục Tiêu Sắc Nét", "milestone": "Bước 1 • Sức Mạnh Của Con Số Định Lượng", "quote": "Miệng nói ước mơ mà không có con số, ước mơ chỉ là lời gió thoảng. Khi bạn đặt rõ con số 68 học viên tinh hoa lên bàn cờ, cả vũ trụ lập tức chuyển mình mở lối.", "caption": "Biến lời nói gió thoảng thành cam kết đo đếm được ngay trên bàn cờ mục tiêu.", "blocks": [{"lead": "Cảnh báo lời gió thoảng:", "text": "Nói về ước mơ mà thiếu con số định lượng sẽ rất nhanh tan biến."}, {"lead": "Con số neo bàn cờ:", "text": "Đặt rõ một con số cụ thể như 68 học viên tinh hoa làm điểm tựa hành động."}, {"lead": "Hiệu ứng mở lối:", "text": "Khi con số đã rõ ràng, tư duy tự khắc tìm ra chiến lược và nguồn lực tương xứng."}], "cards": [{"title": "Cảnh báo lời gió thoảng", "front": "Chỉ nói ước mơ chung chung bằng miệng nên năng lượng dễ phân tán", "back": "Gắn con số định lượng sắc nét lên bàn cờ kế hoạch của mình"}, {"title": "Con số neo bàn cờ", "front": "Ngại cam kết con số vì sợ mình không đạt được trọn vẹn", "back": "Mạnh dạn đặt con số rõ ràng để kích hoạt tinh thần tiến công"}, {"title": "Hiệu ứng mở lối", "front": "Không biết mình đang đi được bao nhiêu phần trăm chặng đường", "back": "Theo dõi tiến độ minh bạch từng ngày hướng về con số mục tiêu"}]}, {"n": 8, "title": "Radar Của Não Bộ: Lọc Nhiễu Loạn, Đón Quý Nhân", "subtitle": "Khi mục tiêu 2027 được khắc họa sắc nét từng chi tiết, radar của não bộ tự động gạt bỏ nhiễu loạn. Nó giúp bạn phát hiện đúng cơ hội, gặp đúng quý nhân giữa muôn trùng thông tin ngoài kia.", "sentences": ["Trang 8.", "Radar của não bộ.", "Khi mục tiêu năm 2027 được khắc họa sắc nét đến từng chi tiết, chiếc radar bên trong não bộ sẽ tự động gạt bỏ mọi nhiễu loạn.", "Nó giúp anh chị tinh tường phát hiện đúng cơ hội và gặp đúng quý nhân giữa muôn trùng thông tin ngoài kia."], "section": "Bước 1 · Đặt Mục Tiêu Sắc Nét", "milestone": "Bước 1 • Cơ Chế Lọc Thông Tin Của Não Bộ", "quote": "Khi mục tiêu 2027 được khắc họa sắc nét từng chi tiết, radar của não bộ tự động gạt bỏ nhiễu loạn. Nó giúp bạn phát hiện đúng cơ hội, gặp đúng quý nhân giữa muôn trùng thông tin ngoài kia.", "caption": "Tận dụng hệ thống lưới hoạt hóa (Radar não bộ) để chỉ thu hút những gì phục vụ mục tiêu 2027.", "blocks": [{"lead": "Bối cảnh nhiễu loạn:", "text": "Mỗi ngày chúng ta đối mặt với muôn trùng tin tức, lời mời gọi và xao nhãng."}, {"lead": "Bật Radar não bộ:", "text": "Mục tiêu 2027 càng khắc họa sắc nét, bộ lọc tự nhiên càng hoạt động mạnh mẽ."}, {"lead": "Hút đúng người đúng việc:", "text": "Tự động nhận ra cơ hội vàng và gặp đúng quý nhân giữa đám đông."}], "cards": [{"title": "Bối cảnh nhiễu loạn", "front": "Bị cuốn vào hàng trăm tin tức giật gân, tốn năng lượng vô ích mỗi ngày", "back": "Bật Radar mục tiêu 2027 để não bộ tự động gạt bỏ mọi thông tin nhiễu"}, {"title": "Bật Radar não bộ", "front": "Cơ hội và quý nhân đi ngang qua nhưng không nhận ra để nắm bắt", "back": "Nhạy bén phát hiện đúng cơ hội, đúng đối tác nhờ đích đến sắc nét"}, {"title": "Hút đúng người đúng việc", "front": "Đầu óc căng thẳng vì cố ghi nhớ quá nhiều thứ không liên quan", "back": "Giữ tâm trí sáng trong, tập trung đúng tần số cho mục tiêu cốt lõi"}]}, {"n": 9, "title": "Bước 2: Kỷ Nguyên Giao Việc Cho Trí Tuệ Nhân Tạo", "subtitle": "Không phải cặm cụi chạy theo công nghệ, mà là học khả năng GIAO VIỆC cho AI. Để AI chạy theo phục vụ mục tiêu của chúng ta.", "sentences": ["Trang 9.", "Bước sang Bước 2: Làm chủ AI — Kỷ nguyên giao việc.", "Chúng ta không cần cặm cụi chạy theo công nghệ, mà cần học khả năng giao việc cho AI, để chính AI phải chạy theo phục vụ mục tiêu của chúng ta."], "section": "Bước 2 · Làm Chủ AI", "milestone": "Bước 2 • Từ Chạy Theo Sang Giao Việc", "quote": "Không phải cặm cụi chạy theo công nghệ, mà là học khả năng GIAO VIỆC cho AI. Để AI chạy theo phục vụ mục tiêu của chúng ta.", "caption": "Đảo ngược vị thế: Con người là người chỉ huy, AI là đội ngũ thực thi tận tụy.", "blocks": [{"lead": "Ngừng chạy đuổi:", "text": "Công nghệ ra mới mỗi tuần, sức người không thể chạy theo từng tính năng nhỏ lẻ."}, {"lead": "Năng lực cốt lõi:", "text": "Rèn kỹ năng GIAO VIỆC rõ ràng, đặt đầu bài sắc bén cho trí tuệ nhân tạo."}, {"lead": "Đảo ngược thế cờ:", "text": "Để AI chạy theo phục vụ mục tiêu của bạn, thay vì bạn bị công nghệ dắt mũi."}], "cards": [{"title": "Ngừng chạy đuổi", "front": "Hụt hơi chạy theo hết công cụ AI này đến phần mềm khác mỗi tuần", "back": "Nắm vững kỹ năng giao việc để điều khiển AI phục vụ đúng mục tiêu mình"}, {"title": "Năng lực cốt lõi", "front": "Tự tay làm hết mọi khâu vì nghĩ mình làm mới yên tâm", "back": "Chuyển giao các khâu nặng nhọc cho trợ lý AI xử lý nhanh gọn"}, {"title": "Đảo ngược thế cờ", "front": "Cảm thấy mình bị công nghệ chi phối và áp lực", "back": "Đứng ở vị thế làm chủ, để công nghệ trở thành cánh tay nối dài"}]}, {"n": 10, "title": "Từ Cố Gắng Chân Tay Đến Điều Phối Tự Động Hóa", "subtitle": "Làn sóng mới không đo bằng sự chăm chỉ chân tay, mà đo bằng năng lực điều phối các chuỗi công việc tự động.", "sentences": ["Trang 10.", "Từ cố gắng đến tối ưu.", "Làn sóng mới không đo bằng sự chăm chỉ chân tay, mà đo bằng năng lực điều phối các chuỗi công việc tự động.", "Những ai không nhận ra tư duy dịch chuyển vĩ đại này sẽ rất dễ bị loại khỏi cuộc chơi trong sự mệt nhoài."], "section": "Bước 2 · Làm Chủ AI", "milestone": "Bước 2 • Tư Duy Dịch Chuyển Vĩ Đại", "quote": "Làn sóng mới không đo bằng sự chăm chỉ chân tay, mà đo bằng năng lực điều phối các chuỗi công việc tự động.", "caption": "Thấu hiểu sự dịch chuyển vĩ đại để không bị loại khỏi cuộc chơi trong sự mệt nhoài.", "blocks": [{"lead": "Thước đo mới:", "text": "Thành quả không còn đo bằng số giờ gõ phím hay lao động chân tay vất vả."}, {"lead": "Điều phối tự động:", "text": "Sức mạnh nằm ở khả năng kết nối và điều phối các chuỗi công việc tự động."}, {"lead": "Cảnh tỉnh kịp thời:", "text": "Không hiểu tư duy dịch chuyển này sẽ rất dễ kiệt sức và tụt lại phía sau."}], "cards": [{"title": "Thước đo mới", "front": "Cố gắng làm việc 14 tiếng mỗi ngày bằng thao tác tay thủ công", "back": "Thiết kế và điều phối các chuỗi quy trình tự động chạy êm ái"}, {"title": "Điều phối tự động", "front": "Tự hào về sự bận rộn mệt nhoài nhưng kết quả tăng trưởng chậm", "back": "Đo lường hiệu quả bằng mức độ tối ưu và giá trị thực tế tạo ra"}, {"title": "Cảnh tỉnh kịp thời", "front": "Bám chặt quy trình cũ dù thị trường đã bước sang làn sóng mới", "back": "Đón đầu cuộc dịch chuyển vĩ đại với tâm thế nhẹ nhàng, chủ động"}]}, {"n": 11, "title": "Đồng Nghiệp Tương Lai: Làm Sếp Của Các Trợ Thủ AI", "subtitle": "Kỹ năng sinh tồn mới: Biết cách điều khiển và làm sếp của các trợ thủ AI.", "sentences": ["Trang 11.", "Đồng nghiệp tương lai.", "Một tập đoàn tại Nhật Bản đã lập hẳn một phòng ban chỉ toàn nhân viên AI với chi phí siêu rẻ khoảng 20.000 yên mỗi tháng nhưng mang lại hiệu suất khổng lồ, nơi các AI tự đánh giá và giám sát lẫn nhau.", "Kỹ năng sinh tồn mới chính là biết cách điều khiển và làm sếp của các trợ thủ AI."], "section": "Bước 2 · Làm Chủ AI", "milestone": "Bước 2 • Thực Tiễn Tại Nhật Bản", "quote": "Kỹ năng sinh tồn mới: Biết cách điều khiển và làm sếp của các trợ thủ AI.", "caption": "Ví dụ thực tế: Tập đoàn tại Nhật lập phòng ban toàn nhân viên AI chỉ 20.000 yên/tháng nhưng hiệu suất khổng lồ.", "blocks": [{"lead": "Thực tế tại Nhật Bản:", "text": "Một tập đoàn lập phòng ban toàn nhân viên AI với chi phí chỉ 20.000 yên mỗi tháng."}, {"lead": "Tự giám sát thông minh:", "text": "Các trợ thủ AI tự động phối hợp, đánh giá và kiểm tra chéo lẫn nhau."}, {"lead": "Kỹ năng sinh tồn mới:", "text": "Trở thành người sếp biết dẫn dắt, phân công và kiểm định đội ngũ AI."}], "cards": [{"title": "Thực tế tại Nhật Bản", "front": "Nghĩ rằng phải có đội ngũ nhân sự đông đúc mới làm được dự án lớn", "back": "Sở hữu cả một phòng ban trợ thủ AI chi phí siêu thấp, hiệu suất khổng lồ"}, {"title": "Tự giám sát thông minh", "front": "Xem AI như món đồ chơi công nghệ xa vời chưa ứng dụng thực tế", "back": "Rèn kỹ năng làm sếp điều phối các đồng nghiệp AI làm việc chuẩn xác"}, {"title": "Kỹ năng sinh tồn mới", "front": "Tự kiểm tra thủ công từng lỗi nhỏ tốn rất nhiều công sức", "back": "Để các AI tự đánh giá, phản biện và giám sát chất lượng cho nhau"}]}, {"n": 12, "title": "Đổi Rìu Cùn Lấy Cưa Máy: Mài Sắc Tư Duy & Prompt", "subtitle": "“Nếu cho tôi 6 giờ để đốn cây, tôi sẽ dành 4 giờ để mài sắc lưỡi rìu.” — Abraham Lincoln", "sentences": ["Trang 12.", "Đổi rìu cùn lấy cưa máy.", "Tổng thống Abraham Lincoln từng nói: nếu cho tôi 6 giờ để đốn cây, tôi sẽ dành 4 giờ để mài sắc lưỡi rìu.", "Trong kỷ nguyên mới, sự chuẩn bị tư duy, kỹ năng trò chuyện, lên câu lệnh Prompt và giao việc cho AI chính là hành động mài sắc lưỡi rìu quan trọng nhất."], "section": "Bước 2 · Làm Chủ AI", "milestone": "Bước 2 • Triết Lý Abraham Lincoln", "quote": "“Nếu cho tôi 6 giờ để đốn cây, tôi sẽ dành 4 giờ để mài sắc lưỡi rìu.” — Abraham Lincoln", "caption": "Chuẩn bị tư duy, kỹ năng trò chuyện, lên Prompt và giao việc cho AI là hành động mài rìu quan trọng nhất.", "blocks": [{"lead": "Lời dạy của Lincoln:", "text": "Dành 4 giờ trong 6 giờ để mài rìu giúp công việc đốn cây nhanh gấp nhiều lần."}, {"lead": "Mài rìu kỷ nguyên AI:", "text": "Rèn tư duy, cách đặt câu hỏi, viết Prompt chuẩn và giao việc mạch lạc."}, {"lead": "Đừng vung rìu hùng hục:", "text": "Hiệu quả không đến từ sự hùng hục thiếu chuẩn bị mà từ độ sắc của công cụ."}], "cards": [{"title": "Lời dạy của Lincoln", "front": "Cắm đầu vung chiếc rìu cùn làm thủ công hùng hục suốt cả ngày", "back": "Dành thời gian mài sắc tư duy và đổi sang chiếc cưa máy trí tuệ nhân tạo"}, {"title": "Mài rìu kỷ nguyên AI", "front": "Gõ vài chữ vội vàng cho AI rồi chê AI trả lời chưa sâu sắc", "back": "Đầu tư lên Prompt sắc bén để nhận lại kết quả chuẩn xác vượt mong đợi"}, {"title": "Đừng vung rìu hùng hục", "front": "Tiếc 15 phút chuẩn bị nên phải mất 5 tiếng sửa sai về sau", "back": "Áp dụng nguyên tắc 4 giờ mài rìu để hoàn thành mục tiêu nhẹ tênh"}]}, {"n": 13, "title": "Tiết Kiệm 260 Giờ Vàng Mỗi Năm Nhờ Giao Việc Vặt Cho AI", "subtitle": "Giao việc vặt cho AI giúp bạn lấy lại ít nhất 5 giờ quý giá mỗi tuần — tương đương 260 giờ vàng (hơn 30 ngày làm việc) mỗi năm.", "sentences": ["Trang 13.", "Tiết kiệm 260 giờ mỗi năm.", "Khi biết giao những việc vặt cho AI, anh chị sẽ lấy lại ít nhất 5 giờ quý giá mỗi tuần, tương đương 260 giờ vàng — tức là hơn 30 ngày làm việc mỗi năm.", "Đó chính là quỹ thời gian để ta rong chơi, chạy bộ, chăm sóc gia đình và đào sâu tri thức."], "section": "Bước 2 · Làm Chủ AI", "milestone": "Bước 2 • Quỹ Thời Gian Vàng", "quote": "Giao việc vặt cho AI giúp bạn lấy lại ít nhất 5 giờ quý giá mỗi tuần — tương đương 260 giờ vàng (hơn 30 ngày làm việc) mỗi năm.", "caption": "Quỹ thời gian quý báu để rong chơi, chạy bộ, chăm sóc gia đình và đầu tư vào chiều sâu tri thức.", "blocks": [{"lead": "Con số biết nói:", "text": "Chỉ cần tiết kiệm 5 giờ mỗi tuần nhờ AI, bạn có ngay 260 giờ vàng trong một năm."}, {"lead": "Hơn 1 tháng sống thêm:", "text": "260 giờ tương đương hơn 30 ngày làm việc trọn vẹn được trả lại cho bạn."}, {"lead": "Sống trọn vẹn hơn:", "text": "Dùng thời gian ấy để chạy bộ, rong chơi, bên gia đình và học sâu tri thức."}], "cards": [{"title": "Con số biết nói", "front": "Mỗi tuần mất hàng chục giờ cho việc soạn thảo, tổng hợp, lặp đi lặp lại", "back": "Giao việc vặt cho AI để thu hồi ngay tối thiểu 5 giờ vàng mỗi tuần"}, {"title": "Hơn 1 tháng sống thêm", "front": "Luôn than không có thời gian tập thể dục hay trò chuyện cùng gia đình", "back": "Sở hữu thêm 260 giờ mỗi năm để chăm sóc sức khỏe và người thân yêu"}, {"title": "Sống trọn vẹn hơn", "front": "Làm nhiều việc nhỏ khiến đầu óc không còn chỗ cho việc lớn", "back": "Đầu tư quỹ thời gian tiết kiệm được vào chiều sâu tri thức và sáng tạo"}]}, {"n": 14, "title": "Micro Là Vũ Khí: 60 Giây Trò Chuyện Thay Ngàn Cú Gõ Phím", "subtitle": "Không cần gõ phím vất vả, hãy bỏ chiếc mặt nạ bận rộn. Chỉ cần 60 giây trò chuyện qua micro để AI làm việc thay bạn.", "sentences": ["Trang 14.", "Micro là vũ khí.", "Anh chị không cần gõ phím vất vả nữa, hãy bỏ chiếc mặt nạ bận rộn xuống.", "Chỉ cần 60 giây trò chuyện tự nhiên qua micro, AI sẽ tự động làm ba việc lớn: một là phân tích và tóm tắt dữ liệu khổng lồ, hai là lên lộ trình hành động, và ba là kiểm định chéo hàng nghìn trang văn bản ngay lập tức."], "section": "Bước 2 · Làm Chủ AI", "milestone": "Bước 2 • Sức Mạnh Giọng Nói 60 Giây", "quote": "Không cần gõ phím vất vả, hãy bỏ chiếc mặt nạ bận rộn. Chỉ cần 60 giây trò chuyện qua micro để AI làm việc thay bạn.", "caption": "3 siêu năng lực chỉ sau 60 giây nói chuyện qua micro với AI: Tóm tắt – Lên lộ trình – Kiểm định chéo.", "blocks": [{"lead": "1. Phân tích & tóm tắt:", "text": "Biến biển dữ liệu khổng lồ thành những ý cốt lõi súc tích ngay lập tức."}, {"lead": "2. Lên lộ trình hành động:", "text": "Biến lời tâm sự, ý tưởng thô thành kế hoạch từng bước rõ ràng."}, {"lead": "3. Kiểm định chéo tức thì:", "text": "Rà soát hàng nghìn trang văn bản chính xác mà không cần gõ phím mỏi tay."}], "cards": [{"title": "1. Phân tích & tóm tắt", "front": "Ngại dùng AI vì mắt mỏi, gõ bàn phím chậm ở tuổi trung niên", "back": "Bật micro trò chuyện tự nhiên 60 giây, để AI tự chuyển hóa thành văn bản"}, {"title": "2. Lên lộ trình hành động", "front": "Mất nhiều ngày đọc và đối chiếu hàng trăm trang tài liệu dày đặc", "back": "Giao AI phân tích, tóm tắt và kiểm định chéo chỉ trong vài giây"}, {"title": "3. Kiểm định chéo tức thì", "front": "Ý tưởng hay thoáng qua rồi quên mất vì ngại ngồi mở máy gõ lại", "back": "Nói ngay vào micro để AI đóng gói thành lộ trình hành động hoàn chỉnh"}]}, {"n": 15, "title": "Bước 3: Ma Trận Thời Gian & Nghệ Thuật Quản Trị Cuộc Đời", "subtitle": "Quản trị cuộc đời thực chất là nghệ thuật phân bổ sự chú ý và năng lượng vào đúng những ô mang lại giá trị vĩnh cửu nhất.", "sentences": ["Trang 15.", "Bước sang Bước 3: Tối ưu thời gian — Ma trận thời gian.", "Quản trị cuộc đời thực chất là nghệ thuật phân bổ sự chú ý và năng lượng của mình vào đúng những ô mang lại giá trị vĩnh cửu nhất."], "section": "Bước 3 · Tối Ưu Thời Gian", "milestone": "Bước 3 • Nghệ Thuật Phân Bổ Năng Lượng", "quote": "Quản trị cuộc đời thực chất là nghệ thuật phân bổ sự chú ý và năng lượng vào đúng những ô mang lại giá trị vĩnh cửu nhất.", "caption": "Mỗi người đều có 24 giờ như nhau — sự khác biệt nằm ở nơi bạn đặt sự chú ý.", "blocks": [{"lead": "Bản chất quản trị:", "text": "Không phải cố nhồi nhét thêm việc, mà là chọn đúng việc xứng đáng để đặt tâm."}, {"lead": "Sự chú ý là tài sản:", "text": "Năng lượng chảy về đâu, cuộc đời và sự thịnh vượng nở hoa ở đó."}, {"lead": "Hướng về giá trị vĩnh cửu:", "text": "Ưu tiên sức khỏe, trí tuệ, gia đình và di sản dài lâu."}], "cards": [{"title": "Bản chất quản trị", "front": "Cố gắng làm nhanh hơn mọi việc vặt mà không xét xem việc đó có đáng làm không", "back": "Phân loại sắc bén bằng Ma Trận Thời Gian để đặt năng lượng vào ô giá trị"}, {"title": "Sự chú ý là tài sản", "front": "Để sự chú ý bị xé nhỏ bởi thông báo điện thoại và chuyện vụn vặt", "back": "Làm chủ sự chú ý, bảo vệ những khung giờ vàng cho điều quan trọng nhất"}, {"title": "Hướng về giá trị vĩnh cửu", "front": "Cảm thấy thời gian trôi vèo qua mà chưa kịp sống cho điều có ý nghĩa", "back": "Quản trị cuộc đời tỉnh thức hướng tới những giá trị bền vững vĩnh cửu"}]}, {"n": 16, "title": "Bẫy Cấp Cứu & Vụn Vặt (Ô O1, O3, O4): Ảo Giác Bận Rộn", "subtitle": "“Bận rộn thường là chiếc mặt nạ che giấu sự yếu kém trong quản lý.”", "sentences": ["Trang 16.", "Bẫy cấp cứu và vụn vặt ở các ô O1, O3, O4.", "Bận rộn thường là chiếc mặt nạ che giấu sự yếu kém trong quản lý.", "Khi rơi vào ảo giác bận rộn, suốt ngày chạy theo tiếng ồn, tin đồn tiêu cực và những sự cố phát sinh đột ngột, sinh lực tuổi trung niên của chúng ta sẽ bị bào mòn âm thầm."], "section": "Bước 3 · Tối Ưu Thời Gian", "milestone": "Bước 3 • Nhận Diện Ô O1, O3, O4", "quote": "“Bận rộn thường là chiếc mặt nạ che giấu sự yếu kém trong quản lý.”", "caption": "Chạy theo tiếng ồn, tin đồn tiêu cực và sự cố phát sinh đột ngột âm thầm bào mòn sinh lực tuổi trung niên.", "blocks": [{"lead": "Chiếc mặt nạ bận rộn:", "text": "Bận rộn tối ngày thường che giấu sự thiếu ưu tiên và yếu kém trong quản trị."}, {"lead": "Cạm bẫy O1 – O3 – O4:", "text": "Liên tục đi chữa cháy sự cố, chiều theo việc gấp của người khác và tin đồn vô bổ."}, {"lead": "Hệ quả âm thầm:", "text": "Bào mòn nhanh chóng sinh lực, sự minh mẫn và niềm vui sống ở tuổi trung niên."}], "cards": [{"title": "Chiếc mặt nạ bận rộn", "front": "Tự hào vì lịch trình kín mít nhưng suốt ngày chỉ đi chữa cháy sự cố", "back": "Nhận diện và tháo bỏ chiếc mặt nạ bận rộn để tổ chức cuộc sống chủ động"}, {"title": "Cạm bẫy O1 – O3 – O4", "front": "Cuốn vào tin đồn tiêu cực, tranh cãi trên mạng và những việc vụn vặt", "back": "Kiên quyết nói KHÔNG với tiếng ồn O3, O4 để giữ gìn sinh lực quý giá"}, {"title": "Hệ quả âm thầm", "front": "Cuối ngày rã rời kiệt sức vì chạy theo hàng chục việc không tên", "back": "Tỉnh thức thoát khỏi ảo giác bận rộn, giữ tâm thân khỏe khoắn mỗi ngày"}]}, {"n": 17, "title": "Ô O2 — Nơi Kiến Tạo Vận Mệnh Cả Một Thập Kỷ", "subtitle": "Bảo vệ 20% thời gian ở ô O2 sẽ quyết định 80% sức khỏe, thu nhập và sự thịnh vượng của toàn bộ thập kỷ tới.", "sentences": ["Trang 17.", "Ô O2 — Nơi kiến tạo vận mệnh.", "Đây là ô của những việc quan trọng nhưng không khẩn cấp: nơi anh chị học tập, dưỡng tâm, rèn luyện thể lực và làm chủ AI.", "Chỉ cần bảo vệ trọn vẹn 20 phần trăm thời gian ở ô này sẽ quyết định 80 phần trăm sức khỏe, thu nhập và sự thịnh vượng của cả thập kỷ tới."], "section": "Bước 3 · Tối Ưu Thời Gian", "milestone": "Bước 3 • Quy Luật 20/80 Của Ô O2", "quote": "Bảo vệ 20% thời gian ở ô O2 sẽ quyết định 80% sức khỏe, thu nhập và sự thịnh vượng của toàn bộ thập kỷ tới.", "caption": "Ô O2: Quan trọng nhưng Không Khẩn Cấp — nơi bạn học tập, dưỡng tâm, rèn thể lực và làm chủ AI.", "blocks": [{"lead": "Định nghĩa Ô O2:", "text": "Những việc cực kỳ Quan trọng nhưng chưa hề Khẩn cấp ngay lúc này."}, {"lead": "4 trụ cột O2:", "text": "Học tập phát triển, dưỡng tâm bình an, rèn luyện thể lực và làm chủ AI."}, {"lead": "Đòn bẩy 20/80:", "text": "Giữ chặt 20% quỹ thời gian cho Ô O2 sẽ kiến tạo 80% thịnh vượng suốt 10 năm tới."}], "cards": [{"title": "Định nghĩa Ô O2", "front": "Dành 100% thời gian cho việc gấp trước mắt, bỏ trống hoàn toàn ô O2", "back": "Khóa cứng 20% khung giờ vàng mỗi ngày cho học tập, dưỡng tâm và rèn thể lực"}, {"title": "4 trụ cột O2", "front": "Chỉ lo cho thu nhập tháng này mà quên chuẩn bị cho 10 năm tới", "back": "Đầu tư vào ô O2 hôm nay để quyết định 80% sức khỏe và thịnh vượng thập kỷ tới"}, {"title": "Đòn bẩy 20/80", "front": "Nghĩ rằng dưỡng tâm và học AI có thể để khi nào rảnh mới làm", "back": "Xem ô O2 là pháo đài bất khả xâm phạm nơi kiến tạo vận mệnh đời mình"}]}, {"n": 18, "title": "Nghịch Lý Sự Im Lặng: Việc Lớn Không Bao Giờ Réo Chuông", "subtitle": "Tập thể dục, học kiến thức mới, xây dựng gia đình tử tế... không bao giờ réo chuông hối thúc bạn mỗi ngày.", "sentences": ["Trang 18.", "Nghịch lý sự im lặng: Việc lớn không bao giờ réo chuông.", "Tập thể dục, học kiến thức mới hay xây dựng gia đình tử tế không bao giờ reo chuông hối thúc ta mỗi ngày.", "Người thiếu tỉnh thức rất dễ gạt chúng sang một bên để chạy theo tiếng ồn khẩn cấp của việc vặt."], "section": "Bước 3 · Tối Ưu Thời Gian", "milestone": "Bước 3 • Việc Lớn Không Bao Giờ Réo Chuông", "quote": "Tập thể dục, học kiến thức mới, xây dựng gia đình tử tế... không bao giờ réo chuông hối thúc bạn mỗi ngày.", "caption": "Kẻ thiếu tỉnh thức rất dễ gạt việc lớn sang một bên để chạy theo tiếng ồn khẩn cấp của việc vặt.", "blocks": [{"lead": "Sự im lặng của việc lớn:", "text": "Đọc sách, chạy bộ, học AI, trò chuyện cùng con không hề kêu chuông báo động."}, {"lead": "Sự ồn ào của việc vặt:", "text": "Tin nhắn, cuộc gọi gấp, chuyện lặt vặt luôn réo liên hồi đòi chú ý ngay."}, {"lead": "Bản lĩnh người tỉnh thức:", "text": "Nghe được tiếng gọi thầm lặng của điều quan trọng thay vì chạy theo tiếng ồn."}], "cards": [{"title": "Sự im lặng của việc lớn", "front": "Chỉ làm những việc có người hối thúc hoặc chuông điện thoại reo gấp", "back": "Chủ động lắng nghe và thực hiện những việc lớn dù chúng hoàn toàn im lặng"}, {"title": "Sự ồn ào của việc vặt", "front": "Gạt buổi tập thể dục và giờ học bài sang một bên vì vài việc lặt vặt", "back": "Đặt việc rèn thân, học mới và vun đắp gia đình lên vị trí ưu tiên số một"}, {"title": "Bản lĩnh người tỉnh thức", "front": "Để tiếng ồn bên ngoài điều khiển toàn bộ cảm xúc và lịch trình", "back": "Giữ tâm tỉnh thức để phân biệt rạch ròi giữa tiếng ồn và giá trị thật"}]}, {"n": 19, "title": "Nguyên Lý Ưu Tiên: Đặt Đá Tảng O2 & Sửa Mái Nhà Lúc Nắng Ráo", "subtitle": "“Hãy sửa mái nhà tri thức lúc trời còn nắng ráo, đừng đợi dông bão ập tới mới cuống cuồng tìm chỗ trú ẩn.”", "sentences": ["Trang 19.", "Nguyên lý ưu tiên.", "Hãy đặt những viên đá tảng ở ô O2 vào lịch trình trước, còn cát sỏi việc nhỏ sẽ tự khắc lọt khe.", "Hãy sửa mái nhà tri thức lúc trời còn nắng ráo, đừng đợi dông bão ập tới mới cuống cuồng đi tìm chỗ trú ẩn."], "section": "Bước 3 · Tối Ưu Thời Gian", "milestone": "Bước 3 • Viên Đá Tảng & Mái Nhà Tri Thức", "quote": "“Hãy sửa mái nhà tri thức lúc trời còn nắng ráo, đừng đợi dông bão ập tới mới cuống cuồng tìm chỗ trú ẩn.”", "caption": "Đặt những Viên đá tảng O2 vào lịch trình trước, cát sỏi (việc nhỏ) tự khắc lọt khe.", "blocks": [{"lead": "Bỏ đá tảng trước:", "text": "Xếp lịch các việc lớn O2 vào ngày trước tiên, cát sỏi việc nhỏ tự khắc lọt khe."}, {"lead": "Sửa mái lúc nắng ráo:", "text": "Học AI, giữ sức khỏe và xây cộng đồng ngay khi cuộc sống còn đang thuận lợi."}, {"lead": "Bình an trước giông bão:", "text": "Khi thị trường biến động, người đã sửa mái nhà luôn vững vàng an nhiên."}], "cards": [{"title": "Bỏ đá tảng trước", "front": "Đổ đầy cát sỏi việc vặt vào ngày trước nên không còn chỗ cho đá tảng O2", "back": "Đặt những viên đá tảng O2 vào khung giờ đẹp nhất ngay từ đầu ngày"}, {"title": "Sửa mái lúc nắng ráo", "front": "Đợi sức khỏe xuống cấp hoặc công việc gặp biến cố mới cuống cuồng lo", "back": "Chủ động sửa mái nhà tri thức và sức khỏe ngay lúc trời còn nắng ráo"}, {"title": "Bình an trước giông bão", "front": "Sống bị động theo những cơn bão bất ngờ của thời cuộc", "back": "Xây dựng ngôi nhà nội lực và công nghệ kiên cố trước mọi biến động"}]}, {"n": 20, "title": "Bước 4: Tinh Thần Tiên Phong Của Người Đi Trước", "subtitle": "Lịch sử khắc tên những người đi trước. Tương lai vinh danh những ai dám đặt bước chân đầu tiên giữa lúc thiên hạ còn nghi ngại.", "sentences": ["Trang 20.", "Bước sang Bước 4: Tư duy thịnh vượng — Tinh thần tiên phong.", "Lịch sử khắc tên những người đi trước.", "Tương lai vinh danh những ai dám đặt bước chân đầu tiên ngay giữa lúc thiên hạ còn đang nghi ngại."], "section": "Bước 4 · Tư Duy Thịnh Vượng", "milestone": "Bước 4 • Dám Đặt Bước Chân Đầu Tiên", "quote": "Lịch sử khắc tên những người đi trước. Tương lai vinh danh những ai dám đặt bước chân đầu tiên giữa lúc thiên hạ còn nghi ngại.", "caption": "Khởi đầu Bước 4 (Tư duy thịnh vượng): Bản lĩnh dấn thân khi cơ hội kỷ nguyên mới vừa hé mở.", "blocks": [{"lead": "Vị thế người đi trước:", "text": "Lịch sử luôn ghi nhớ và đền đáp xứng đáng cho những người dám mở đường."}, {"lead": "Bước đi giữa nghi ngại:", "text": "Trong khi đám đông còn đứng ngoài bàn tán, người tiên phong đã bắt đầu thực hành."}, {"lead": "Tạo lợi thế dẫn đầu:", "text": "Đi trước một bước trong kỷ nguyên AI là tạo khoảng cách bứt phá cho nhiều năm."}], "cards": [{"title": "Vị thế người đi trước", "front": "Đứng ngoài quan sát, chờ tất cả mọi người làm thành công hết rồi mới thử", "back": "Dám đặt bước chân tiên phong ngay lúc thiên hạ còn đang nghi ngại"}, {"title": "Bước đi giữa nghi ngại", "front": "Sợ lời bàn tán hoặc sợ sai ở những bước chập chững đầu tiên", "back": "Tự hào mang tâm thế người mở đường kiến tạo tương lai cho chính mình"}, {"title": "Tạo lợi thế dẫn đầu", "front": "Chấp nhận đi sau và hưởng lại phần giá trị đã bão hòa", "back": "Nắm trọn lợi thế tiên phong của kỷ nguyên Diamond xAI 2027"}]}, {"n": 21, "title": "Phần Thưởng Dành Cho Người Hành Động: Hoàn Thành Hơn Hoàn Hảo", "subtitle": "Không nhất thiết phải là người giỏi nhất, cơ hội đẹp nhất luôn thuộc về người dám giơ tay bước tới khi cánh cửa vừa mở ra.", "sentences": ["Trang 21.", "Phần thưởng dành cho người hành động.", "Không nhất thiết phải là người giỏi nhất, cơ hội đẹp nhất luôn thuộc về người dám giơ tay bước tới khi cánh cửa vừa mở ra.", "Hãy dám thử thách bản thân với tư duy: hoàn thành quan trọng hơn hoàn hảo."], "section": "Bước 4 · Tư Duy Thịnh Vượng", "milestone": "Bước 4 • Hoàn Thành Hơn Hoàn Hảo", "quote": "Không nhất thiết phải là người giỏi nhất, cơ hội đẹp nhất luôn thuộc về người dám giơ tay bước tới khi cánh cửa vừa mở ra.", "caption": "Dám thử thách bản thân với tư duy: Hoàn thành quan trọng hơn hoàn hảo.", "blocks": [{"lead": "Cơ hội cho người giơ tay:", "text": "Không cần đợi giỏi nhất, người dám bước tới khi cửa mở luôn đón phần thưởng."}, {"lead": "Phá bẫy cầu toàn:", "text": "Chờ đợi hoàn hảo 100% khiến ta mãi đứng yên không bao giờ xuất phát."}, {"lead": "Hoàn thành để trưởng thành:", "text": "Làm xong phiên bản đầu tiên rồi tối ưu dần mỗi ngày mới là bí quyết thắng."}], "cards": [{"title": "Cơ hội cho người giơ tay", "front": "Trì hoãn không dám làm vì tự thấy mình chưa đủ giỏi, chưa đủ hoàn hảo", "back": "Hành động ngay với tư duy Hoàn thành quan trọng hơn hoàn hảo"}, {"title": "Phá bẫy cầu toàn", "front": "Rụt rè ngồi yên nhìn cơ hội đẹp trôi qua trước mắt", "back": "Mạnh dạn giơ tay bước tới ngay khoảnh khắc cánh cửa cơ hội vừa hé mở"}, {"title": "Hoàn thành để trưởng thành", "front": "Sửa đi sửa lại trong đầu mãi mà không có sản phẩm thật nào ra đời", "back": "Xuất bản sản phẩm đầu tay rồi nâng cấp liên tục cùng trợ thủ AI"}]}, {"n": 22, "title": "Nạn Nhân vs. Kiến Trúc Sư Cuộc Đời", "subtitle": "Tư duy cũ đổ lỗi hoàn cảnh và giữ an toàn; Tư duy mới chịu trách nhiệm 100%, tự định giá nội lực và đo chiến thắng bằng giá trị trao đi.", "sentences": ["Trang 22.", "Nạn nhân đối lập với Kiến trúc sư.", "Người mang tư duy nạn nhân thường đổ lỗi hoàn cảnh, khư khư giữ an toàn và chỉ mong đủ ăn đủ tiêu.", "Còn người mang tư duy Kiến trúc sư chịu trách nhiệm 100 phần trăm, tự định giá nội lực, gán nghĩa tích cực và đo lường chiến thắng bằng giá trị trao đi."], "section": "Bước 4 · Tư Duy Thịnh Vượng", "milestone": "Bước 4 • Đổi Trục Tư Duy Cốt Lõi", "quote": "Tư duy cũ đổ lỗi hoàn cảnh và giữ an toàn; Tư duy mới chịu trách nhiệm 100%, tự định giá nội lực và đo chiến thắng bằng giá trị trao đi.", "caption": "So sánh trực diện hai thái cực sống: Tư duy Nạn nhân (thụ động) và Tư duy Kiến trúc sư (chủ động).", "blocks": [{"lead": "Tư duy cũ (Nạn nhân):", "text": "Đổ lỗi hoàn cảnh bất trắc, khư khư giữ an toàn, chỉ mong đủ ăn đủ tiêu tránh rủi ro."}, {"lead": "Tư duy mới (Kiến trúc sư):", "text": "Chịu trách nhiệm 100%, tự định giá nội lực và gán nghĩa tích cực cho mọi việc."}, {"lead": "Thước đo chiến thắng:", "text": "Không đo bằng nỗi sợ mất mát, mà đo bằng giá trị lớn lao mình trao đi."}], "cards": [{"title": "Tư duy cũ (Nạn nhân)", "front": "Đổ lỗi cho tuổi tác, hoàn cảnh hay thị trường bất trắc", "back": "Đứng vào vai Kiến Trúc Sư chịu trách nhiệm 100% với cuộc đời mình"}, {"title": "Tư duy mới (Kiến trúc sư)", "front": "Khư khư giữ vùng an toàn, chỉ mong đủ ăn đủ tiêu không rủi ro", "back": "Tự định giá nội lực, gán nghĩa tích cực để mở rộng tầm vóc bản thân"}, {"title": "Thước đo chiến thắng", "front": "Đo thành công bằng việc giữ chặt cho riêng mình", "back": "Đo lường chiến thắng bằng giá trị tử tế trao đi cho cộng đồng"}]}, {"n": 23, "title": "Tình Yêu Nội Lực: Vững Chãi Để Thắp Sáng Xung Quanh", "subtitle": "Sự tử tế và tình yêu không đến từ sự vay mượn bên ngoài, mà khởi nguồn từ ánh sáng nội lực bên trong. Khi bạn đứng vững chãi, bạn tự động thắp sáng cho cả đồng đội và gia đình.", "sentences": ["Trang 23.", "Tình yêu nội lực.", "Sự tử tế và tình yêu không đến từ sự vay mượn bên ngoài, mà khởi nguồn từ ánh sáng nội lực bên trong.", "Khi anh chị đứng thật vững chãi, chính anh chị sẽ tự động thắp sáng cho cả đồng đội và gia đình xung quanh."], "section": "Bước 4 · Tư Duy Thịnh Vượng", "milestone": "Bước 4 • Ánh Sáng Từ Bên Trong", "quote": "Sự tử tế và tình yêu không đến từ sự vay mượn bên ngoài, mà khởi nguồn từ ánh sáng nội lực bên trong. Khi bạn đứng vững chãi, bạn tự động thắp sáng cho cả đồng đội và gia đình.", "caption": "Nuôi dưỡng ngọn đèn tự thân để lan tỏa bình an tự nhiên tới những người thương yêu.", "blocks": [{"lead": "Không vay mượn bên ngoài:", "text": "Tình yêu thương đích thực và sự tử tế luôn phát ra từ nội lực tự thân."}, {"lead": "Đứng vững chãi trước:", "text": "Khi chính bạn bình an và vững vàng, bạn trở thành điểm tựa tin cậy."}, {"lead": "Tự động thắp sáng:", "text": "Không cần gồng ép, ánh sáng bên trong bạn tự nhiên sưởi ấm gia đình và đồng đội."}], "cards": [{"title": "Không vay mượn bên ngoài", "front": "Đi tìm kiếm sự công nhận và tình thương vay mượn từ bên ngoài", "back": "Thắp sáng ngọn đèn tình yêu và sự tử tế ngay từ nội lực bên trong"}, {"title": "Đứng vững chãi trước", "front": "Bản thân còn chênh vênh nhưng cố gồng mình gánh vác cho người khác", "back": "Xây nền tảng tâm thân vững chãi để tự nhiên lan tỏa năng lượng lành"}, {"title": "Tự động thắp sáng", "front": "Dễ tắt lửa nhiệt huyết khi môi trường xung quanh có chút tiêu cực", "back": "Trở thành nguồn sáng bình an thắp sáng cho gia đình và đồng đội"}]}, {"n": 24, "title": "Bức Tường Tuổi Tác Là Ảo Ảnh: Độ Chín Vàng + Đôi Cánh AI", "subtitle": "Không bao giờ là quá muộn để bắt đầu. Độ tuổi trung niên (38–58) chính là độ chín vàng của trải nghiệm — chỉ cần gắn thêm đôi cánh AI, sức bật sẽ là vô hạn.", "sentences": ["Trang 24.", "Bức tường tuổi tác chỉ là ảo ảnh.", "Có người khởi nghiệp KFC ở tuổi 65, có người chạy Marathon ở tuổi 80.", "Độ tuổi trung niên từ 38 đến 58 chính là độ chín vàng của trải nghiệm.", "Không bao giờ là quá muộn để bắt đầu; chỉ cần gắn thêm đôi cánh AI, sức bật của trải nghiệm sẽ là vô hạn."], "section": "Bước 4 · Tư Duy Thịnh Vượng", "milestone": "Bước 4 • Các Mốc Tuổi 38 – 58 – 65 – 80", "quote": "Không bao giờ là quá muộn để bắt đầu. Độ tuổi trung niên (38–58) chính là độ chín vàng của trải nghiệm — chỉ cần gắn thêm đôi cánh AI, sức bật sẽ là vô hạn.", "caption": "Cảm hứng từ các cột mốc: 38–58 độ chín vàng, 65 tuổi khởi nghiệp KFC, 80 tuổi chinh phục Marathon.", "blocks": [{"lead": "Phá tan ảo ảnh tuổi tác:", "text": "Khởi nghiệp KFC ở tuổi 65 hay chạy Marathon ở tuổi 80 đều là sự thật sống động."}, {"lead": "Độ chín vàng 38–58:", "text": "Bạn đang sở hữu kho tàng trải nghiệm sống, nhân sinh quan và bản lĩnh chín muồi."}, {"lead": "Sức bật vô hạn:", "text": "Khi kinh nghiệm chín vàng được gắn thêm đôi cánh AI, không giới hạn nào cản nổi bạn."}], "cards": [{"title": "Phá tan ảo ảnh tuổi tác", "front": "Tự dựng bức tường tuổi tác nghĩ rằng 40–50 tuổi là hết thời học cái mới", "back": "Nhận ra 38–58 là độ chín vàng giàu trải nghiệm nhất của đời người"}, {"title": "Độ chín vàng 38–58", "front": "Lo sợ thua kém thế hệ trẻ về tốc độ thao tác công nghệ", "back": "Gắn đôi cánh AI vào vốn sống dày dạn để tạo sức bật vô hạn"}, {"title": "Sức bật vô hạn", "front": "Nghĩ rằng đã quá muộn để viết tiếp một chương mới rực rỡ", "back": "Lấy cảm hứng từ tuổi 65 lập KFC, tuổi 80 chạy Marathon để bắt đầu ngay"}]}, {"n": 25, "title": "Bước 5: Sức Mạnh Khởi Sự — Hành Động Đánh Bại Bất Động", "subtitle": "Người thành công không trì hoãn. Kẻ trì hoãn thì không thành công. Hành động đánh bại hoàn toàn sự bất động.", "sentences": ["Trang 25.", "Bước 5: Hành động thực chiến — Sức mạnh khởi sự.", "Người thành công không trì hoãn, còn kẻ trì hoãn thì không thành công.", "Hành động luôn đánh bại hoàn toàn sự bất động."], "section": "Bước 5 · Hành Động Thực Chiến", "milestone": "Bước 5 • Đánh Bại Sự Bất Động", "quote": "Người thành công không trì hoãn. Kẻ trì hoãn thì không thành công. Hành động đánh bại hoàn toàn sự bất động.", "caption": "Khởi đầu Bước 5 (Hành động thực chiến): Biến nhận thức sắc bén thành bước đi đầu tiên dứt khoát.", "blocks": [{"lead": "Chân lý thẳng thắn:", "text": "Người thành công không trì hoãn; ngược lại, kẻ trì hoãn thì khó thành công."}, {"lead": "Phá vỡ quán tính:", "text": "Trạng thái bất động sinh ra lo âu; chỉ một hành động nhỏ lập tức tạo ra đà tiến."}, {"lead": "Khởi sự ngay lúc này:", "text": "Bước đi đầu tiên luôn là bước quan trọng nhất để mở khóa mọi kết quả."}], "cards": [{"title": "Chân lý thẳng thắn", "front": "Ngồi suy nghĩ mãi, phân tích quá nhiều dẫn đến tê liệt bất động", "back": "Khởi sự hành động ngay để đánh tan mọi lo âu và sự ì ạch"}, {"title": "Phá vỡ quán tính", "front": "Chờ đủ cảm hứng rồi mới chịu bắt tay vào thực hành bài học", "back": "Hành động trước để chính hành động tự sinh ra cảm hứng mạnh mẽ"}, {"title": "Khởi sự ngay lúc này", "front": "Để thói quen trì hoãn kéo lùi những ước mơ lớn của cuộc đời", "back": "Rèn khí chất của người thành công: đã rõ đích là lập tức khởi sự"}]}, {"n": 26, "title": "Lời Hứa Ngọt Ngào Nhất: Đừng Đánh Đổi Hôm Nay Lấy Hai Chữ “Giá Như”", "subtitle": "Ngày mai là lời hẹn ngọt ngào nhất của sự chần chừ và là kẻ đánh cắp giấc mơ thầm lặng nhất. Giá đắt nhất của đời người không phải là học phí, mà là hai chữ GIÁ NHƯ.", "sentences": ["Trang 26.", "Lời hứa ngọt ngào nhất.", "Ngày mai chính là lời hẹn ngọt ngào nhất của sự chần chừ và là kẻ đánh cắp giấc mơ thầm lặng nhất.", "Giá đắt nhất của đời người không phải là học phí, mà là hai chữ giá như.", "Hãy chọn bắt đầu ngay hôm nay anh chị nhé."], "section": "Bước 5 · Hành Động Thực Chiến", "milestone": "Bước 5 • Ngày Mai vs. Hôm Nay", "quote": "Ngày mai là lời hẹn ngọt ngào nhất của sự chần chừ và là kẻ đánh cắp giấc mơ thầm lặng nhất. Giá đắt nhất của đời người không phải là học phí, mà là hai chữ GIÁ NHƯ.", "caption": "Lựa chọn dứt khoát giữa cái bẫy “Ngày Mai” và món quà hiện tại “Hôm Nay”.", "blocks": [{"lead": "Kẻ đánh cắp thầm lặng:", "text": "Câu nói “để ngày mai làm” nghe thật êm tai nhưng âm thầm cướp đi giấc mơ."}, {"lead": "Cái giá đắt nhất đời người:", "text": "Không phải tiền bạc hay học phí, mà là nỗi nuối tiếc của hai chữ “giá như”."}, {"lead": "Chọn HÔM NAY:", "text": "Mỗi hành động thực hiện ngay hôm nay là một viên gạch xây tương lai không hối tiếc."}], "cards": [{"title": "Kẻ đánh cắp thầm lặng", "front": "Tự an ủi bản thân bằng lời hứa ngọt ngào “để ngày mai rồi bắt đầu”", "back": "Trân trọng Hôm Nay và làm ngay việc cần làm không để lỡ nhịp"}, {"title": "Cái giá đắt nhất đời người", "front": "Ngần ngại đầu tư thời gian, học hỏi vì sợ tốn công sức trước mắt", "back": "Hiểu rằng cái giá đắt nhất cuộc đời chính là hai chữ “giá như”"}, {"title": "Chọn HÔM NAY", "front": "Để giấc mơ bị đánh cắp từng ngày bởi những lần chần chừ nhỏ", "back": "Bảo vệ trọn vẹn giấc mơ bằng kỷ luật hành động trong hiện tại"}]}, {"n": 27, "title": "Cắt Đứt Vòng Lặp Trì Hoãn: Đếm Ngược 5 – 4 – 3 – 2 – 1 → BẬT DẬY!", "subtitle": "Trì hoãn không phải là lười biếng, mà là cơ chế tự vệ của não bộ. Áp dụng đếm ngược 5-4-3-2-1 để chặn đứng lập tức sự mặc cả của tâm trí và hành động ngay.", "sentences": ["Trang 27.", "Cắt đứt vòng lặp.", "Trì hoãn không phải là lười biếng, mà là cơ chế tự vệ tự nhiên của não bộ.", "Hãy áp dụng ngay quy tắc đếm ngược 5, 4, 3, 2, 1 rồi bật dậy, để chặn đứng lập tức sự mặc cả của tâm trí và đưa ra quyết định hành động ngay."], "section": "Bước 5 · Hành Động Thực Chiến", "milestone": "Bước 5 • Quy Tắc Đếm Ngược 5-4-3-2-1", "quote": "Trì hoãn không phải là lười biếng, mà là cơ chế tự vệ của não bộ. Áp dụng đếm ngược 5-4-3-2-1 để chặn đứng lập tức sự mặc cả của tâm trí và hành động ngay.", "caption": "Công thức thực chiến cắt đứt mặc cả nội tâm: 5 → 4 → 3 → 2 → 1 → BẬT DẬY hành động!", "blocks": [{"lead": "Hiểu đúng về trì hoãn:", "text": "Không phải do bạn lười biếng, mà do não bộ đang bật cơ chế tự vệ trước cái mới."}, {"lead": "Quy tắc 5 giây:", "text": "Ngay khi ý định tốt lóe lên, đếm ngược dứt khoát 5 – 4 – 3 – 2 – 1 và nhúc nhích cơ thể."}, {"lead": "Chặn đứng mặc cả:", "text": "Cắt đứt vòng lặp lý do trước khi tâm trí kịp thuyết phục bạn quay lại vùng an toàn."}], "cards": [{"title": "Hiểu đúng về trì hoãn", "front": "Tự trách bản thân lười biếng rồi càng rơi sâu vào cảm giác tội lỗi", "back": "Hiểu cơ chế tự vệ của não bộ để bình tĩnh vượt qua bằng kỹ thuật đúng"}, {"title": "Quy tắc 5 giây", "front": "Nằm mặc cả với tâm trí thêm 5 phút, 10 phút rồi bỏ luôn kế hoạch", "back": "Đếm ngược 5 – 4 – 3 – 2 – 1 và BẬT DẬY hành động dứt khoát ngay"}, {"title": "Chặn đứng mặc cả", "front": "Để những ý tưởng tuyệt vời tắt lịm sau vài giây do dự", "back": "Biến quy tắc đếm ngược thành công tắc phóng tên lửa mỗi sáng"}]}, {"n": 28, "title": "Lời Cảm Ơn Từ Tương Lai: Bức Thư Gửi Chính Mình 31.12.2027", "subtitle": "Hãy tự viết một bức thư cho chính mình vào ngày 31.12.2027. Để trái tim bạn rung động chân thực trước phiên bản mạnh mẽ, hạnh phúc của bản thân sau 1 năm — cảm xúc đó sẽ đánh tan mọi nghi ngại của thực tại.", "sentences": ["Trang 28.", "Lời cảm ơn từ tương lai.", "Hãy tự viết một bức thư gửi cho chính mình vào ngày 31 tháng 12 năm 2027.", "Hãy để trái tim anh chị rung động thật chân thực trước phiên bản mạnh mẽ, hạnh phúc của bản thân sau một năm.", "Chính cảm xúc ấy sẽ đánh tan mọi nghi ngại của thực tại."], "section": "Bước 5 · Hành Động Thực Chiến", "milestone": "Bước 5 • Bức Thư Ngày 31.12.2027", "quote": "Hãy tự viết một bức thư cho chính mình vào ngày 31.12.2027. Để trái tim bạn rung động chân thực trước phiên bản mạnh mẽ, hạnh phúc của bản thân sau 1 năm — cảm xúc đó sẽ đánh tan mọi nghi ngại của thực tại.", "caption": "Thực hành neo cảm xúc tương lai: Đóng dấu con dấu năm 2027 cho phiên bản rực rỡ của chính bạn.", "blocks": [{"lead": "Bài tập kỳ diệu:", "text": "Viết một bức thư cảm ơn từ chính bạn ở thời điểm ngày 31 tháng 12 năm 2027."}, {"lead": "Rung động chân thực:", "text": "Cảm nhận rõ niềm vui, sức khỏe, sự tự tin và bình an của phiên bản sau 1 năm."}, {"lead": "Đánh tan nghi ngại:", "text": "Cảm xúc mạnh mẽ từ tương lai sẽ kéo bạn tiến lên và xóa tan mọi hoài nghi hôm nay."}], "cards": [{"title": "Bài tập kỳ diệu", "front": "Chỉ nhìn vào những khó khăn và nghi ngại nhỏ bé của thực tại", "back": "Kết nối cảm xúc với phiên bản mạnh mẽ, hạnh phúc của mình ngày 31.12.2027"}, {"title": "Rung động chân thực", "front": "Đặt mục tiêu khô khan trên giấy mà trái tim chưa thực sự rung động", "back": "Viết bức thư cảm ơn từ tương lai để trái tim tràn đầy động lực sống"}, {"title": "Đánh tan nghi ngại", "front": "Dễ lung lay niềm tin khi gặp vài trở ngại ban đầu", "back": "Mở lại bức thư năm 2027 như chiếc la bàn tiếp thêm sức mạnh mỗi ngày"}]}, {"n": 29, "title": "Di Sản Của Sự Tiên Phong: Làn Sóng Lan Tỏa Nhiều Thế Hệ", "subtitle": "Một hành động dứt khoát của bạn hôm nay không chỉ thay đổi bạn, mà sẽ tạo ra làn sóng ảnh hưởng vô tận đến gia đình, cộng đồng và trở thành di sản mẫu mực cho nhiều thế hệ mai sau.", "sentences": ["Trang 29.", "Di sản của sự tiên phong.", "Một hành động dứt khoát của anh chị hôm nay không chỉ thay đổi cuộc đời riêng mình, mà còn tạo ra làn sóng ảnh hưởng vô tận đến gia đình, cộng đồng và trở thành di sản mẫu mực cho nhiều thế hệ mai sau."], "section": "Bước 5 · Hành Động Thực Chiến", "milestone": "Bước 5 • Làn Sóng Ảnh Hưởng Thế Hệ", "quote": "Một hành động dứt khoát của bạn hôm nay không chỉ thay đổi bạn, mà sẽ tạo ra làn sóng ảnh hưởng vô tận đến gia đình, cộng đồng và trở thành di sản mẫu mực cho nhiều thế hệ mai sau.", "caption": "Hiệu ứng cánh bướm tích cực từ quyết định dũng cảm của người đi trước.", "blocks": [{"lead": "Vượt khỏi giới hạn cá nhân:", "text": "Sự chuyển hóa của bạn không bao giờ chỉ dừng lại ở riêng một mình bạn."}, {"lead": "Truyền cảm hứng gia đình:", "text": "Con cháu và người thân sẽ nhìn thấy tấm gương không ngừng học hỏi đầy tự hào."}, {"lead": "Di sản mẫu mực:", "text": "Hành động dứt khoát hôm nay tạo nên làn sóng tử tế lan rộng đến nhiều thế hệ sau."}], "cards": [{"title": "Vượt khỏi giới hạn cá nhân", "front": "Nghĩ rằng việc mình học tập hay thay đổi chỉ là chuyện nhỏ của cá nhân", "back": "Thấy rõ mỗi bước tiến của mình đang tạo làn sóng tích cực cho cả gia đình"}, {"title": "Truyền cảm hứng gia đình", "front": "Dạy con cháu bằng lời nói lý thuyết mà thiếu tấm gương thực hành", "back": "Trở thành tấm gương sống động về tinh thần học hỏi và làm chủ kỷ nguyên mới"}, {"title": "Di sản mẫu mực", "front": "Để cuộc đời trôi qua lặng lẽ mà chưa khắc dấu ấn giá trị nào", "back": "Kiến tạo một di sản tiên phong mẫu mực lưu truyền cho thế hệ mai sau"}]}, {"n": 30, "title": "Khởi Hành Cùng Tinh Hoa: Bước Vào Năm Mới Rực Rỡ Như Kim Cương", "subtitle": "Bạn không cần phải đi một mình, hãy cất cánh đồng bộ cùng cộng đồng tử tế. Nâng đỡ nhau, mài sắc trí tuệ và cùng bước vào một năm mới rực rỡ như kim cương. Quyết định nằm trong tay bạn ngay lúc này.", "sentences": ["Trang 30.", "Khởi hành cùng tinh hoa.", "Anh chị không cần phải đi một mình, hãy cất cánh đồng bộ cùng cộng đồng tử tế.", "Chúng ta cùng nâng đỡ nhau, mài sắc trí tuệ và bước vào một năm mới rực rỡ như kim cương.", "Quyết định nằm trong tay anh chị ngay lúc này.", "Xin cảm ơn anh chị đã lắng nghe trọn vẹn 30 trang bài giảng ngày 16 tháng 12 năm 2026 cùng CMA Đỗ Thị Bích Ngân — Jenifer DoNa, Kiến Tạo Cuộc Sống xAI.", "Chúc anh chị thật nhiều bình an, sức khỏe và thành công rực rỡ!"], "section": "Khởi Hành 2027", "milestone": "Khép Lại Bài Học 16.12.2026 • Cất Cánh Đồng Bộ", "quote": "Bạn không cần phải đi một mình, hãy cất cánh đồng bộ cùng cộng đồng tử tế. Nâng đỡ nhau, mài sắc trí tuệ và cùng bước vào một năm mới rực rỡ như kim cương. Quyết định nằm trong tay bạn ngay lúc này.", "caption": "Thông điệp kết thúc bài học ngày 16.12.2026 — CMA Đỗ Thị Bích Ngân - Jenifer_DoNa đồng hành cùng Kiến Tạo Cuộc Sống xAI.", "blocks": [{"lead": "Cất cánh đồng bộ:", "text": "Bạn không cần đi một mình — hãy sải cánh cùng cộng đồng tử tế đồng tần số."}, {"lead": "Mài sắc trí tuệ chung:", "text": "Nâng đỡ nhau mỗi ngày để biến tri thức AI thành sức mạnh thực chiến."}, {"lead": "Quyết định ngay lúc này:", "text": "Một năm mới rực rỡ như kim cương bắt đầu từ lựa chọn trong tay bạn hôm nay."}], "cards": [{"title": "Cất cánh đồng bộ", "front": "Nghe xong một bài giảng hay rồi đóng máy quay về nếp sống cũ", "back": "Ra quyết định khởi hành ngay lúc này để mở ra năm 2027 rực rỡ như kim cương"}, {"title": "Mài sắc trí tuệ chung", "front": "Cố gắng đơn độc tự mày mò và dễ bỏ cuộc giữa đường", "back": "Cất cánh đồng bộ cùng cộng đồng tinh hoa tử tế nâng đỡ từng bước"}, {"title": "Quyết định ngay lúc này", "front": "Chờ đợi thời điểm hoàn hảo nào đó trong tương lai xa", "back": "Nắm chặt quyền quyết định ngay trong tay mình ở phút giây hiện tại"}]}];
+const MEDIA = {"img1": "media/img/p01.jpg.b64", "a1_female": "media/audio/s01_female-v1.mp3.b64", "a1_male": "media/audio/s01_male-v1.mp3.b64", "img2": "media/img/p02.jpg.b64", "a2_female": "media/audio/s02_female-v1.mp3.b64", "a2_male": "media/audio/s02_male-v1.mp3.b64", "img3": "media/img/p03.jpg.b64", "a3_female": "media/audio/s03_female-v1.mp3.b64", "a3_male": "media/audio/s03_male-v1.mp3.b64", "img4": "media/img/p04.jpg.b64", "a4_female": "media/audio/s04_female-v1.mp3.b64", "a4_male": "media/audio/s04_male-v1.mp3.b64", "img5": "media/img/p05.jpg.b64", "a5_female": "media/audio/s05_female-v1.mp3.b64", "a5_male": "media/audio/s05_male-v1.mp3.b64", "img6": "media/img/p06.jpg.b64", "a6_female": "media/audio/s06_female-v1.mp3.b64", "a6_male": "media/audio/s06_male-v1.mp3.b64", "img7": "media/img/p07.jpg.b64", "a7_female": "media/audio/s07_female-v1.mp3.b64", "a7_male": "media/audio/s07_male-v1.mp3.b64", "img8": "media/img/p08.jpg.b64", "a8_female": "media/audio/s08_female-v1.mp3.b64", "a8_male": "media/audio/s08_male-v1.mp3.b64", "img9": "media/img/p09.jpg.b64", "a9_female": "media/audio/s09_female-v1.mp3.b64", "a9_male": "media/audio/s09_male-v1.mp3.b64", "img10": "media/img/p10.jpg.b64", "a10_female": "media/audio/s10_female-v1.mp3.b64", "a10_male": "media/audio/s10_male-v1.mp3.b64", "img11": "media/img/p11.jpg.b64", "a11_female": "media/audio/s11_female-v1.mp3.b64", "a11_male": "media/audio/s11_male-v1.mp3.b64", "img12": "media/img/p12.jpg.b64", "a12_female": "media/audio/s12_female-v1.mp3.b64", "a12_male": "media/audio/s12_male-v1.mp3.b64", "img13": "media/img/p13.jpg.b64", "a13_female": "media/audio/s13_female-v1.mp3.b64", "a13_male": "media/audio/s13_male-v1.mp3.b64", "img14": "media/img/p14.jpg.b64", "a14_female": "media/audio/s14_female-v1.mp3.b64", "a14_male": "media/audio/s14_male-v1.mp3.b64", "img15": "media/img/p15.jpg.b64", "a15_female": "media/audio/s15_female-v1.mp3.b64", "a15_male": "media/audio/s15_male-v1.mp3.b64", "img16": "media/img/p16.jpg.b64", "a16_female": "media/audio/s16_female-v1.mp3.b64", "a16_male": "media/audio/s16_male-v1.mp3.b64", "img17": "media/img/p17.jpg.b64", "a17_female": "media/audio/s17_female-v1.mp3.b64", "a17_male": "media/audio/s17_male-v1.mp3.b64", "img18": "media/img/p18.jpg.b64", "a18_female": "media/audio/s18_female-v1.mp3.b64", "a18_male": "media/audio/s18_male-v1.mp3.b64", "img19": "media/img/p19.jpg.b64", "a19_female": "media/audio/s19_female-v1.mp3.b64", "a19_male": "media/audio/s19_male-v1.mp3.b64", "img20": "media/img/p20.jpg.b64", "a20_female": "media/audio/s20_female-v1.mp3.b64", "a20_male": "media/audio/s20_male-v1.mp3.b64", "img21": "media/img/p21.jpg.b64", "a21_female": "media/audio/s21_female-v1.mp3.b64", "a21_male": "media/audio/s21_male-v1.mp3.b64", "img22": "media/img/p22.jpg.b64", "a22_female": "media/audio/s22_female-v1.mp3.b64", "a22_male": "media/audio/s22_male-v1.mp3.b64", "img23": "media/img/p23.jpg.b64", "a23_female": "media/audio/s23_female-v1.mp3.b64", "a23_male": "media/audio/s23_male-v1.mp3.b64", "img24": "media/img/p24.jpg.b64", "a24_female": "media/audio/s24_female-v1.mp3.b64", "a24_male": "media/audio/s24_male-v1.mp3.b64", "img25": "media/img/p25.jpg.b64", "a25_female": "media/audio/s25_female-v1.mp3.b64", "a25_male": "media/audio/s25_male-v1.mp3.b64", "img26": "media/img/p26.jpg.b64", "a26_female": "media/audio/s26_female-v1.mp3.b64", "a26_male": "media/audio/s26_male-v1.mp3.b64", "img27": "media/img/p27.jpg.b64", "a27_female": "media/audio/s27_female-v1.mp3.b64", "a27_male": "media/audio/s27_male-v1.mp3.b64", "img28": "media/img/p28.jpg.b64", "a28_female": "media/audio/s28_female-v1.mp3.b64", "a28_male": "media/audio/s28_male-v1.mp3.b64", "img29": "media/img/p29.jpg.b64", "a29_female": "media/audio/s29_female-v1.mp3.b64", "a29_male": "media/audio/s29_male-v1.mp3.b64", "img30": "media/img/p30.jpg.b64", "a30_female": "media/audio/s30_female-v1.mp3.b64", "a30_male": "media/audio/s30_male-v1.mp3.b64", "water": "media/water/water-loop.mp3.b64"};
+const AUDIO_DUR = {"1_female": 22.6, "1_male": 22.4, "2_female": 18.36, "2_male": 17.76, "3_female": 23.64, "3_male": 24.4, "4_female": 19.48, "4_male": 19.28, "5_female": 19.96, "5_male": 19.08, "6_female": 20.8, "6_male": 20.96, "7_female": 16.08, "7_male": 15.6, "8_female": 16.24, "8_male": 17.32, "9_female": 15.96, "9_male": 15.72, "10_female": 16.68, "10_male": 15.36, "11_female": 21.16, "11_male": 21.16, "12_female": 23.6, "12_male": 21.44, "13_female": 20.4, "13_male": 19.68, "14_female": 23.8, "14_male": 23.88, "15_female": 14.12, "15_male": 15.24, "16_female": 19.76, "16_male": 20.08, "17_female": 24.36, "17_male": 24.6, "18_female": 19.28, "18_male": 20.56, "19_female": 15.44, "19_male": 16.84, "20_female": 14.88, "20_male": 15.0, "21_female": 17.6, "21_male": 17.28, "22_female": 17.92, "22_male": 18.92, "23_female": 15.84, "23_male": 16.28, "24_female": 20.96, "24_male": 21.84, "25_female": 14.4, "25_male": 13.4, "26_female": 16.36, "26_male": 17.08, "27_female": 18.12, "27_male": 16.84, "28_female": 19.64, "28_male": 19.48, "29_female": 15.6, "29_male": 15.88, "30_female": 32.72, "30_male": 32.4};
+const MODE = "web";
+const VIDEO_PAGES = new Set([]); // bản v1 dùng tranh tĩnh nguyên tấm
+const TOTAL = PAGES.length;
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem('ktcsxai1612_'+k); return v===null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('ktcsxai1612_'+k,String(v)); }catch(e){} }
+};
+const state = {
+  page:1, narrating:false, auto:false, token:0,
+  voiceMode: LS.get('voice','alternate'),
+  speed: parseFloat(LS.get('speed_v1','0.95')),
+  waterOn: LS.get('water_on','1') !== '0',
+  waterVol: parseInt(LS.get('water_vol','40'),10),
+  autoRead: LS.get('auto_read','0') === '1',
+  fontPct: parseInt(LS.get('font_pct','100'),10),
+  theme: LS.get('theme','dark'),
+  cardStyle: LS.get('card_style','flip'),
+  fireMode: LS.get('fire_mode','auto'),
+  swapped: LS.get('swapped','0') === '1',
+  subOn: LS.get('sub_on','1') !== '0'
+};
+if(!['alternate','female','male'].includes(state.voiceMode)) state.voiceMode='alternate';
+if(!(state.speed>=0.5&&state.speed<=2)) state.speed=0.95;
+if(!(state.waterVol>=0&&state.waterVol<=100)) state.waterVol=40;
+if(!(state.fontPct>=70&&state.fontPct<=200)) state.fontPct=100;
+
+/* ---------- media -> Blob URL ---------- */
+const blobCache=new Map(), blobPending=new Map();
+function mimeOf(key){
+  if(key.startsWith('img')) return 'image/jpeg';
+  if(key.startsWith('vid')) return 'video/mp4';
+  return 'audio/mpeg';
+}
+function b64ToBlob(b64,mime){
+  const bin=atob(b64), bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+}
+function loadBlobURL(key){
+  if(blobCache.has(key)) return Promise.resolve(blobCache.get(key));
+  if(blobPending.has(key)) return blobPending.get(key);
+  const p=(async()=>{
+    let url;
+    if(MODE==='embedded'){
+      const d=MEDIA[key];
+      url=URL.createObjectURL(b64ToBlob(d.slice(d.indexOf(',')+1),mimeOf(key)));
+    }else{
+      const paths=Array.isArray(MEDIA[key])?MEDIA[key]:[MEDIA[key]];
+      let b64='';
+      for(const pth of paths){
+        const res=await fetch(pth);
+        if(!res.ok) throw new Error('fetch '+key+' '+res.status);
+        b64+=(await res.text()).trim();
+      }
+      url=URL.createObjectURL(b64ToBlob(b64,mimeOf(key)));
+    }
+    blobCache.set(key,url); blobPending.delete(key);
+    return url;
+  })();
+  blobPending.set(key,p);
+  p.catch(()=>blobPending.delete(key));
+  return p;
+}
+const imgKey=n=>'img'+n;
+const audioKey=(n,v)=>'a'+n+'_'+v;
+function voiceFor(n){
+  if(state.voiceMode==='female') return 'female';
+  if(state.voiceMode==='male') return 'male';
+  return n%2===1?'female':'male';
+}
+function prefetch(n){
+  if(n<1||n>TOTAL) return;
+  Promise.allSettled([loadBlobURL(imgKey(n)),loadBlobURL(audioKey(n,voiceFor(n)))])
+    .then(()=>{ if(n+1<=TOTAL){
+      loadBlobURL(imgKey(n+1)).catch(()=>{});
+      loadBlobURL(audioKey(n+1,voiceFor(n+1))).catch(()=>{});
+    }});
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function showToast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ---------- chữ ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>'); }
+function plain(s){ return String(s).replace(/\*\*/g,''); }
+function highlightSubtitle(text){
+  return esc(text).replace(/(Thân - Tâm - Trí|AI|Tình Thương|tử tế|phục hồi|bình an)/g,'<b>$1</b>');
+}
+const pad=n=>String(n).padStart(2,'0');
+function fmtTime(sec){
+  if(!isFinite(sec)||sec<0) sec=0;
+  return pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60));
+}
+
+/* ---------- hình / video ---------- */
+let imgRetry=0;
+function setPageImage(n){
+  const img=$('pageImg'); imgRetry=0;
+  const apply=url=>{
+    img.onerror=()=>{
+      if(state.page!==n) return;
+      if(imgRetry<3){ imgRetry++; setTimeout(()=>{ if(state.page===n) img.src=url; },600*imgRetry); }
+    };
+    img.onload=()=>{ if(state.page===n){ img.classList.add('show'); $('stageLoading').style.display='none'; } };
+    img.src=url;
+    if(img.complete&&img.naturalWidth>0){ img.classList.add('show'); $('stageLoading').style.display='none'; }
+  };
+  if(blobCache.has(imgKey(n))) apply(blobCache.get(imgKey(n)));
+  else{
+    img.classList.remove('show');
+    $('stageLoading').style.display='flex';
+    $('stageLoading').textContent='Đang tải tranh trang '+n+'…';
+    loadBlobURL(imgKey(n)).then(url=>{ if(state.page===n) apply(url); })
+      .catch(()=>{ if(state.page===n) $('stageLoading').textContent='Chưa tải được tranh trang '+n+'. Bạn chuyển trang rồi quay lại nhé.'; });
+  }
+}
+let videoRetryTimer=null;
+function stopPageVideo(){
+  const v=$('pageVideo');
+  if(videoRetryTimer){ clearInterval(videoRetryTimer); videoRetryTimer=null; }
+  v.pause(); v.classList.remove('show');
+}
+function showPageVideo(n){
+  const v=$('pageVideo');
+  $('mediaKind').textContent=VIDEO_PAGES.has(n)?'Hình động · vòng lặp 48 giây':'Tranh tĩnh';
+  $('btnMediaPlay').textContent=VIDEO_PAGES.has(n)?'❚❚':'🔍';
+  $('mediaTime').textContent=VIDEO_PAGES.has(n)?'Đang tải hình động…':'Ảnh tĩnh · chạm để phóng to';
+  if(!VIDEO_PAGES.has(n)){ stopPageVideo(); v.removeAttribute('src'); v.dataset.page=''; return; }
+  const key='vid'+n;
+  const start=url=>{
+    if(state.page!==n) return;
+    if(blobCache.has(imgKey(n))) v.poster=blobCache.get(imgKey(n));
+    if(v.dataset.page!==String(n)){ v.dataset.page=String(n); v.src=url; v.load(); }
+    v.playbackRate=state.speed;
+    v.classList.add('show');
+    $('stageLoading').style.display='none';
+    const tryPlay=()=>{ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); };
+    tryPlay();
+    if(videoRetryTimer) clearInterval(videoRetryTimer);
+    let tries=0;
+    videoRetryTimer=setInterval(()=>{
+      tries++;
+      if(state.page!==n||tries>15){ clearInterval(videoRetryTimer); videoRetryTimer=null; return; }
+      if(v.paused||v.readyState<2) tryPlay();
+    },2000);
+  };
+  if(blobCache.has(key)) start(blobCache.get(key));
+  else loadBlobURL(key).then(start).catch(()=>{ if(state.page===n) $('mediaTime').textContent='Chưa tải được hình động'; });
+}
+$('pageVideo').addEventListener('timeupdate',e=>{
+  const v=e.target;
+  if(VIDEO_PAGES.has(state.page)) $('mediaTime').textContent=fmtTime(v.currentTime)+' / '+fmtTime(v.duration||48);
+});
+$('btnMediaPlay').onclick=()=>{
+  if(!VIDEO_PAGES.has(state.page)){ openLightbox(); return; }
+  const v=$('pageVideo');
+  if(v.paused){ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); $('btnMediaPlay').textContent='❚❚'; }
+  else{ v.pause(); $('btnMediaPlay').textContent='▶'; }
+};
+
+
+/* ---------- dock phụ đề đồng bộ từng câu (v5) ---------- */
+let subIdx=-1;
+function subSentences(n){ const p=PAGES[n-1]; return (p.sentences&&p.sentences.length)?p.sentences:[p.subtitle]; }
+function setSubtitle(n,frac){
+  const sents=subSentences(n);
+  let idx=0;
+  if(frac>0){
+    const weights=sents.map(t=>Math.max(8,t.length));
+    const total=weights.reduce((a,b)=>a+b,0);
+    let acc=0; idx=sents.length-1;
+    for(let i=0;i<sents.length;i++){ acc+=weights[i]/total; if(frac<acc){ idx=i; break; } }
+  }
+  if(idx===subIdx&&setSubtitle._page===n) return;
+  subIdx=idx; setSubtitle._page=n;
+  $('subText').innerHTML=highlightSubtitle(sents[idx]);
+  $('subMeta').textContent='Trang '+n+'/'+TOTAL+' · '+(voiceFor(n)==='female'?'Giọng nữ':'Giọng nam')+' · Câu '+(idx+1)+'/'+sents.length;
+}
+function resetSubtitle(n){ subIdx=-1; setSubtitle._page=0; setSubtitle(n,0); }
+function syncSubUI(){
+  document.body.classList.toggle('sub-off',!state.subOn);
+  $('btnCC').classList.toggle('off',!state.subOn);
+  $('btnCC').textContent=state.subOn?'CC Phụ đề: Bật':'CC Phụ đề: Tắt';
+  $('subToggle').checked=state.subOn;
+}
+function setSubOn(on,announce){
+  state.subOn=on; LS.set('sub_on',on?'1':'0'); syncSubUI();
+  if(on) resetSubtitle(state.page);
+  if(announce) showToast(on?'Đã bật phụ đề chạy theo giọng đọc.':'Đã tắt phụ đề. Bấm nút CC Phụ đề để bật lại.');
+}
+/* ---------- hiển thị trang ---------- */
+function renderPage(n,opts){
+  opts=opts||{};
+  state.page=n;
+  const p=PAGES[n-1];
+  $('progressBar').style.width=(n/TOTAL*100)+'%';
+  $('pageChip').textContent='Kiến Tạo Cuộc Sống Kỷ Nguyên xAI • Trang '+pad(n)+' / '+TOTAL+' • '+p.section;
+  $('pageMilestone').textContent=p.milestone;
+  $('pageTitle').textContent=p.title;
+  $('pageCaption').innerHTML='<div>📍 '+rich(p.caption)+'</div>';
+  $('pageQuote').innerHTML='<div>💬 '+rich(p.quote)+'</div>';
+  $('pageBlocks').innerHTML=p.blocks.map(b=>
+    '<div class="block"><div><span class="lead">'+esc(b.lead)+'</span> '+rich(b.text)+'</div></div>').join('');
+  $('pageSubtitle').innerHTML='<b>Phụ đề:</b> '+highlightSubtitle(p.subtitle);
+  resetSubtitle(n);
+  $('voiceNow').textContent=voiceFor(n)==='female'?'Giọng nữ Aria':'Giọng nam Helio';
+  $('audioTime').textContent='00:00 / '+fmtTime(AUDIO_DUR[n+'_'+voiceFor(n)]||0);
+  $('pageSelect').value=String(n);
+  $('btnPrev').disabled=n<=1;
+  $('btnNext').disabled=n>=TOTAL;
+  $('pageImg').alt='Tranh trang '+n+': '+p.title;
+  document.title='Trang '+n+'/'+TOTAL+' — '+p.title;
+  $('pageCards').innerHTML=p.cards.map((c,i)=>
+    '<button class="fcard" aria-label="Thẻ '+(i+1)+': '+esc(c.title)+'. Chạm để lật."><div class="fcard-inner">'+
+    '<div class="face front"><div class="tag">Thói quen cũ</div><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>'+rich(c.front)+'</p><div class="hint">✦ Chạm để lật xem hướng mới</div></div>'+
+    '<div class="face back"><div class="tag">Hướng chuyển hoá</div><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>'+rich(c.back)+'</p><div class="hint">✦ Chạm để lật lại</div></div>'+
+    '</div></button>').join('');
+  document.querySelectorAll('.fcard').forEach(card=>{
+    card.onclick=()=>card.classList.toggle('flipped');
+  });
+  document.querySelectorAll('.toc-item').forEach((el,i)=>el.classList.toggle('current',i===n-1));
+  setPageImage(n);
+  showPageVideo(n);
+  prefetch(n);
+  if(opts.fire&&state.fireMode==='auto') fireworkBurst(2);
+}
+function gotoPage(n,opts){
+  opts=opts||{};
+  n=Math.max(1,Math.min(TOTAL,n));
+  const wasAuto=state.auto;
+  if(!opts.keepReading) stopNarration(true);
+  renderPage(n,{fire:!opts.noFire});
+  if(opts.keepReading&&wasAuto) speakPage(n,true);
+  else if(state.autoRead&&!opts.silent){ getNarrationAudio(); speakPage(n,false); }
+  if(opts.scroll!==false) window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- nhạc nước chảy ---------- */
+let waterAudio=null;
+function ensureWater(){
+  if(!waterAudio){ waterAudio=new Audio(); waterAudio.loop=true; waterAudio.preload='auto'; }
+  waterAudio.volume=state.waterVol/100*0.85;
+  return waterAudio;
+}
+function startWater(){
+  if(!state.waterOn) return;
+  const w=ensureWater();
+  const play=url=>{
+    if(!w.src){ w.src=url; w.load(); }
+    const pr=w.play(); if(pr&&pr.catch) pr.catch(()=>{});
+  };
+  if(blobCache.has('water')) play(blobCache.get('water'));
+  else loadBlobURL('water').then(play).catch(()=>{});
+}
+function stopWater(){ if(waterAudio) waterAudio.pause(); }
+function syncWaterUI(){
+  $('waterToggle').checked=state.waterOn;
+  $('waterRange').value=state.waterVol;
+  $('waterVal').textContent=state.waterVol+'%';
+  if(waterAudio) waterAudio.volume=state.waterVol/100*0.85;
+}
+
+/* ---------- chuỗi đọc FIX9 ---------- */
+let narrationAudio=null, deadlineTimer=null, progressTimer=null;
+function getNarrationAudio(){
+  if(!narrationAudio){ narrationAudio=new Audio(); narrationAudio.preload='auto'; }
+  return narrationAudio;
+}
+function clearDeadline(){ if(deadlineTimer){ clearTimeout(deadlineTimer); deadlineTimer=null; } }
+function syncPlayUI(){
+  $('btnAuto').textContent=state.auto?'⏸ Đang đọc hết 30 trang… bấm để dừng':'▶ Đọc Hết 30 Trang';
+  $('btnAuto').classList.toggle('on',state.auto);
+  $('btnListen').textContent=state.narrating&&!state.auto?'🎙 Đang đọc trang này…':'▶ Nghe Thuyết Minh';
+}
+function startProgress(n,token){
+  if(progressTimer) clearInterval(progressTimer);
+  const dur=AUDIO_DUR[n+'_'+voiceFor(n)]||0;
+  progressTimer=setInterval(()=>{
+    if(token!==state.token||!state.narrating){ clearInterval(progressTimer); progressTimer=null; return; }
+    const a=narrationAudio;
+    const cur=a&&isFinite(a.currentTime)?a.currentTime:0;
+    $('audioTime').textContent=fmtTime(cur)+' / '+fmtTime(dur);
+    if(dur>0) setSubtitle(n,Math.min(0.999,cur/dur));
+  },400);
+}
+function finishNarration(token){
+  if(token!==state.token) return;
+  setSubtitle(state.page,0.999);
+  clearDeadline();
+  const wasAuto=state.auto, next=state.page+1;
+  if(wasAuto&&next<=TOTAL){
+    renderPage(next);
+    showToast('Đang đọc trang '+next+' / '+TOTAL+'…');
+    speakPage(next,true);
+  }else{
+    state.narrating=false; state.auto=false; syncPlayUI();
+    if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+    if(wasAuto){ showToast('Đã đọc xong cả bài. Chúc bạn một ngày an lành.'); if(state.fireMode==='auto') fireworkBurst(5); }
+  }
+}
+function startClip(n,url,token){
+  const audio=getNarrationAudio(), v=voiceFor(n);
+  audio.pause();
+  audio.src=url;
+  audio.load();
+  const rate=Math.max(0.25,Math.min(4,state.speed));
+  try{ audio.playbackRate=rate; }catch(e){}
+  audio.onended=()=>finishNarration(token);
+  audio.onerror=()=>{};
+  const dur=AUDIO_DUR[n+'_'+v]||30;
+  clearDeadline();
+  deadlineTimer=setTimeout(()=>finishNarration(token),dur/rate*1000+5000);
+  startProgress(n,token);
+  const pr=audio.play();
+  if(pr&&pr.catch) pr.catch(()=>{});
+  prefetch(n+1);
+}
+function speakPage(n,auto){
+  state.auto=!!auto; state.narrating=true; syncPlayUI();
+  const token=++state.token;
+  const key=audioKey(n,voiceFor(n));
+  startWater();
+  setTimeout(()=>{ if(state.narrating&&state.waterOn) startWater(); },1500);
+  if(blobCache.has(key)){
+    startClip(n,blobCache.get(key),token);
+  }else{
+    loadBlobURL(key).then(url=>{ if(token===state.token) startClip(n,url,token); })
+      .catch(()=>{
+        if(token!==state.token) return;
+        showToast('Chưa tải được giọng trang '+n+', đang tự chuyển tiếp…');
+        const dur=AUDIO_DUR[n+'_'+voiceFor(n)]||15;
+        clearDeadline();
+        deadlineTimer=setTimeout(()=>finishNarration(token),Math.min(dur,15)*1000);
+      });
+  }
+}
+function stopNarration(silent){
+  state.token++;
+  state.narrating=false; state.auto=false;
+  clearDeadline();
+  if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+  if(narrationAudio) narrationAudio.pause();
+  syncPlayUI();
+  if(!silent) showToast('Đã dừng đọc. Nhạc nước vẫn chạy, bạn tắt ở hộp tuỳ chỉnh nếu muốn.');
+}
+/* ---------- điều khiển chính ---------- */
+$('btnPrev').onclick=()=>gotoPage(state.page-1,{keepReading:state.auto});
+$('btnNext').onclick=()=>gotoPage(state.page+1,{keepReading:state.auto});
+$('pageSelect').onchange=e=>gotoPage(parseInt(e.target.value,10),{keepReading:state.auto});
+function readCurrent(){ getNarrationAudio(); speakPage(state.page,false); }
+$('btnRead').onclick=readCurrent;
+$('btnListen').onclick=readCurrent;
+$('btnAuto').onclick=()=>{
+  getNarrationAudio();
+  if(state.auto){ stopNarration(); return; }
+  showToast('Đang đọc liên tục từ trang '+state.page+'…');
+  speakPage(state.page,true);
+};
+$('btnStop').onclick=()=>stopNarration();
+$('btnStopPanel').onclick=()=>stopNarration();
+$('btnCC').onclick=()=>setSubOn(!state.subOn,true);
+$('subClose').onclick=()=>setSubOn(false,true);
+$('subToggle').onchange=e=>setSubOn(e.target.checked,true);
+
+function setVoiceMode(mode,announce){
+  state.voiceMode=mode; LS.set('voice',mode);
+  document.querySelectorAll('#voiceSeg button').forEach(b=>b.classList.toggle('on',b.dataset.voice===mode));
+  $('voiceNow').textContent=voiceFor(state.page)==='female'?'Giọng nữ Aria':'Giọng nam Helio';
+  $('audioTime').textContent='00:00 / '+fmtTime(AUDIO_DUR[state.page+'_'+voiceFor(state.page)]||0);
+  prefetch(state.page); prefetch(state.page+1);
+  if(announce) showToast(mode==='alternate'?'Giọng xen kẽ: nữ Aria trang lẻ, nam Helio trang chẵn.':(mode==='female'?'Đọc cố định giọng nữ Aria.':'Đọc cố định giọng nam Helio.'));
+  if(state.narrating) speakPage(state.page,state.auto);
+}
+document.querySelectorAll('#voiceSeg button').forEach(b=>{ b.onclick=()=>setVoiceMode(b.dataset.voice,true); });
+
+$('autoRead').checked=state.autoRead;
+$('autoRead').onchange=e=>{
+  state.autoRead=e.target.checked; LS.set('auto_read',state.autoRead?'1':'0');
+  showToast(state.autoRead?'Đã bật tự đọc khi chuyển trang.':'Đã tắt tự đọc khi chuyển trang.');
+  if(state.autoRead){ getNarrationAudio(); speakPage(state.page,false); }
+};
+$('waterToggle').onchange=e=>{
+  state.waterOn=e.target.checked; LS.set('water_on',state.waterOn?'1':'0'); syncWaterUI();
+  if(state.waterOn){ startWater(); showToast('Đã bật nhạc nước chảy kèm theo.'); }
+  else{ stopWater(); showToast('Đã tắt nhạc nước chảy.'); }
+};
+$('waterRange').oninput=e=>{
+  state.waterVol=parseInt(e.target.value,10); LS.set('water_vol',state.waterVol); syncWaterUI();
+  if(state.waterOn) startWater();
+};
+
+/* tốc độ đọc + hình động */
+function syncSpeedUI(){
+  document.querySelectorAll('#speeds button').forEach(b=>
+    b.classList.toggle('on',Math.abs(parseFloat(b.dataset.speed)-state.speed)<0.01));
+}
+document.querySelectorAll('#speeds button').forEach(b=>{
+  b.onclick=()=>{
+    state.speed=parseFloat(b.dataset.speed); LS.set('speed_v1',state.speed); syncSpeedUI();
+    if(narrationAudio&&state.narrating){
+      narrationAudio.playbackRate=state.speed;
+      const token=state.token, n=state.page, dur=AUDIO_DUR[n+'_'+voiceFor(n)]||30;
+      const remain=Math.max(0,dur-(narrationAudio.currentTime||0));
+      clearDeadline();
+      deadlineTimer=setTimeout(()=>finishNarration(token),remain/state.speed*1000+5000);
+    }
+    const v=$('pageVideo'); if(v) v.playbackRate=state.speed;
+    showToast('Tốc độ '+state.speed.toFixed(2).replace(/0$/,'')+'x');
+  };
+});
+
+/* cỡ chữ */
+function applyFont(){
+  document.documentElement.style.setProperty('--fs',(16*state.fontPct/100)+'px');
+  $('fontPct').textContent=state.fontPct+'%';
+}
+$('fontUp').onclick=()=>{ state.fontPct=Math.min(200,state.fontPct+10); LS.set('font_pct',state.fontPct); applyFont(); };
+$('fontDown').onclick=()=>{ state.fontPct=Math.max(70,state.fontPct-10); LS.set('font_pct',state.fontPct); applyFont(); };
+
+/* đảo cột */
+function syncSwap(){
+  $('cols').classList.toggle('swapped',state.swapped);
+  $('btnSwap').classList.toggle('on',state.swapped);
+}
+$('btnSwap').onclick=()=>{
+  state.swapped=!state.swapped; LS.set('swapped',state.swapped?'1':'0'); syncSwap();
+  showToast(state.swapped?'Đã đưa cột bài giảng sang trái, cột hình sang phải.':'Đã đưa cột hình sang trái, cột bài giảng sang phải.');
+};
+
+/* giao diện + kiểu thẻ + pháo */
+const THEMES={fashion:'Thời trang & Nghệ thuật',dawn:'Bình minh ấm áp',forest:'Rừng xanh bình an',
+  night:'Đêm sao trầm lắng',lotus:'Sen hồng dịu dàng',light:'Sáng kem nghệ thuật'};
+function applyTheme(){
+  if(state.theme==='dark') state.theme='fashion';
+  if(!THEMES[state.theme]) state.theme='fashion';
+  document.body.dataset.theme=state.theme;
+  document.body.classList.toggle('light',['dawn','lotus','light'].includes(state.theme));
+  document.querySelectorAll('.theme-btn').forEach(b=>{
+    const on=b.dataset.theme===state.theme;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>b.onclick=()=>{
+  state.theme=b.dataset.theme; LS.set('theme',state.theme); applyTheme();
+  showToast('Giao diện '+THEMES[state.theme]+'.');
+});
+function applyCardStyle(){
+  document.body.classList.toggle('card-slide',state.cardStyle==='slide');
+  $('cardStyle').value=state.cardStyle;
+}
+$('cardStyle').onchange=e=>{
+  state.cardStyle=e.target.value; LS.set('card_style',state.cardStyle); applyCardStyle();
+  document.querySelectorAll('.fcard').forEach(c=>c.classList.remove('flipped'));
+  showToast(state.cardStyle==='slide'?'Thẻ trượt ngang. Chạm vào một thẻ để thử.':'Thẻ lật 3D. Chạm vào một thẻ để thử.');
+};
+$('fireMode').value=state.fireMode;
+$('fireMode').onchange=e=>{
+  state.fireMode=e.target.value; LS.set('fire_mode',state.fireMode);
+  showToast(state.fireMode==='auto'?'Pháo tự động khi chuyển trang.':'Đã tắt pháo tự động.');
+};
+$('btnFire').onclick=()=>fireworkBurst(5);
+
+/* pháo hoa canvas */
+const fw=$('fireworks'), fctx=fw.getContext('2d');
+let particles=[], fwRunning=false;
+function sizeFireworks(){ fw.width=innerWidth; fw.height=innerHeight; }
+addEventListener('resize',sizeFireworks); sizeFireworks();
+function fireworkBurst(count){
+  const colors=['#ffd970','#f5c542','#22b8e6','#e6499b','#1fbf75','#ffffff'];
+  for(let b=0;b<count;b++){
+    const cx=innerWidth*(0.18+Math.random()*0.64), cy=innerHeight*(0.16+Math.random()*0.4);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<70;i++){
+      const a=Math.random()*Math.PI*2, sp=1.4+Math.random()*4.6;
+      particles.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,color,r:1.4+Math.random()*2});
+    }
+  }
+  if(!fwRunning){ fwRunning=true; requestAnimationFrame(fwTick); }
+}
+function fwTick(){
+  fctx.clearRect(0,0,fw.width,fw.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.045; p.vx*=0.99; p.life-=p.decay;
+    fctx.globalAlpha=Math.max(0,p.life);
+    fctx.fillStyle=p.color;
+    fctx.beginPath(); fctx.arc(p.x,p.y,p.r,0,Math.PI*2); fctx.fill();
+  }
+  fctx.globalAlpha=1;
+  if(particles.length) requestAnimationFrame(fwTick);
+  else{ fwRunning=false; fctx.clearRect(0,0,fw.width,fw.height); }
+}
+
+/* mục lục */
+let tocBuilt=false;
+function buildToc(){
+  if(tocBuilt) return; tocBuilt=true;
+  const grid=$('tocGrid');
+  PAGES.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='toc-item'+(p.n===state.page?' current':'');
+    b.innerHTML='<img alt="Tranh trang '+p.n+'"><span><b>'+p.n+'.</b> '+esc(p.title)+'</span>';
+    b.onclick=()=>{
+      $('tocModal').classList.remove('open');
+      closePanel();
+      gotoPage(p.n,{keepReading:state.auto});
+    };
+    grid.appendChild(b);
+    loadBlobURL(imgKey(p.n)).then(url=>{ b.querySelector('img').src=url; }).catch(()=>{});
+  });
+}
+function openToc(){ buildToc(); $('tocModal').classList.add('open'); }
+$('btnToc').onclick=openToc;
+$('btnToc2').onclick=openToc;
+$('btnTocTop').onclick=openToc;
+
+/* nhật ký */
+function journalKey(){ return 'journal_'+state.page; }
+function openJournal(){
+  const p=PAGES[state.page-1];
+  $('journalTitle').textContent='Nhật Ký — Trang '+state.page+': '+p.title;
+  $('journalText').value=LS.get(journalKey(),'');
+  $('journalStatus').textContent='Ghi chú riêng cho trang '+state.page+', lưu tự động trên máy này.';
+  $('journalModal').classList.add('open');
+  setTimeout(()=>$('journalText').focus(),60);
+}
+$('btnJournal').onclick=openJournal;
+$('btnJournalTop').onclick=openJournal;
+$('journalText').addEventListener('input',e=>{
+  LS.set(journalKey(),e.target.value);
+  $('journalStatus').textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN')+' · trang '+state.page+'.';
+});
+
+/* copy chữ */
+async function copyPageText(){
+  const p=PAGES[state.page-1];
+  const text=[
+    'KIẾN TẠO CUỘC SỐNG KỶ NGUYÊN xAI — BÀI GIẢNG 16.12.2026',
+    'Bài giảng ngày 16.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa',
+    '',
+    'Trang '+p.n+'/30 — '+p.title,
+    '',
+    '“'+plain(p.quote)+'”',
+    '',
+    ...p.blocks.map(b=>b.lead+' '+plain(b.text)),
+    '',
+    'Phụ đề thuyết minh: '+p.subtitle,
+    '',
+    '3 thẻ chuyển hoá:',
+    ...p.cards.map((c,i)=>(i+1)+'. '+c.title+'\n   Thói quen cũ: '+plain(c.front)+'\n   Hướng mới: '+plain(c.back))
+  ].join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast('Đã sao chép chữ trang '+p.n+'. Bạn dán vào nơi cần dùng nhé.');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false;
+    try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove();
+    showToast(ok?'Đã sao chép chữ trang '+p.n+'.':'Chưa sao chép được trên trình duyệt này.');
+  }
+}
+$('btnCopy').onclick=copyPageText;
+$('btnCopyTop').onclick=copyPageText;
+
+/* kính lúp */
+function openLightbox(){
+  const img=$('pageImg');
+  const show=url=>{
+    $('lightboxImg').src=url;
+    $('lightboxImg').classList.remove('zoomed');
+    $('lightbox').classList.add('open');
+  };
+  if(blobCache.has(imgKey(state.page))) show(blobCache.get(imgKey(state.page)));
+  else loadBlobURL(imgKey(state.page)).then(show).catch(()=>showToast('Tranh đang tải, bạn thử lại sau ít giây nhé.'));
+}
+$('btnZoom').onclick=openLightbox;
+$('stage').onclick=openLightbox;
+$('lightboxImg').onclick=e=>{ e.stopPropagation(); e.target.classList.toggle('zoomed'); };
+$('lightbox').onclick=()=>$('lightbox').classList.remove('open');
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick=()=>$(b.dataset.close).classList.remove('open');
+});
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+/* hộp tuỳ chỉnh: thu gọn / ngăn kéo điện thoại (kể cả xoay ngang, chế độ máy tính) */
+const phonePanelQuery=window.matchMedia('(max-width:1100px)');
+function setPanelOpen(open){
+  if(open&&phonePanelQuery.matches){
+    document.body.classList.remove('panel-closed');
+    document.body.classList.add('panel-open');
+    document.documentElement.style.overflow='hidden';
+    document.body.style.overflow='hidden';
+  }else{
+    document.body.classList.remove('panel-open');
+    document.documentElement.style.overflow='';
+    document.body.style.overflow='';
+  }
+}
+function closePanel(){ setPanelOpen(false); }
+$('collapseBtn').onclick=()=>{
+  if(phonePanelQuery.matches) closePanel();
+  else document.body.classList.add('panel-closed');
+};
+$('reopenBtn').onclick=()=>document.body.classList.remove('panel-closed');
+$('fab').onclick=()=>setPanelOpen(!document.body.classList.contains('panel-open'));
+$('btnSettingsTop').onclick=()=>setPanelOpen(true);
+$('scrim').onclick=closePanel;
+if(phonePanelQuery.addEventListener) phonePanelQuery.addEventListener('change',e=>{
+  if(!e.matches) closePanel();
+  else document.body.classList.remove('panel-closed');
+});
+if(phonePanelQuery.matches) document.body.classList.remove('panel-closed');
+
+/* kéo cột hình / cột bài giảng */
+const cols=$('cols'), splitter=$('splitter');
+const savedImgW=LS.get('imgw','');
+if(savedImgW) cols.style.setProperty('--imgw',savedImgW);
+splitter.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.body.classList.add('dragging');
+  splitter.classList.add('dragging');
+  const rect=cols.getBoundingClientRect();
+  const move=ev=>{
+    let pct=(ev.clientX-rect.left)/rect.width*100;
+    if(state.swapped) pct=100-pct;
+    pct=Math.max(22,Math.min(72,pct));
+    cols.style.setProperty('--imgw',pct+'%');
+    LS.set('imgw',pct+'%');
+  };
+  const up=()=>{
+    document.body.classList.remove('dragging');
+    splitter.classList.remove('dragging');
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+});
+
+/* kéo mép hộp tuỳ chỉnh */
+const panel=$('panel'), grip=$('panelGrip');
+const savedPanelW=LS.get('panelw','');
+if(savedPanelW&&innerWidth>1100) panel.style.width=savedPanelW;
+grip.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.body.classList.add('dragging');
+  const startX=e.clientX, startW=panel.offsetWidth;
+  const move=ev=>{
+    const w=Math.max(168,Math.min(340,startW+(startX-ev.clientX)));
+    panel.style.width=w+'px';
+    LS.set('panelw',w+'px');
+  };
+  const up=()=>{
+    document.body.classList.remove('dragging');
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    $('lightbox').classList.remove('open');
+    document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));
+    closePanel();
+    return;
+  }
+  if(e.target.matches('textarea,input,select')) return;
+  if(e.key==='ArrowRight') gotoPage(state.page+1,{keepReading:state.auto});
+  else if(e.key==='ArrowLeft') gotoPage(state.page-1,{keepReading:state.auto});
+});
+
+/* ---------- khởi động ---------- */
+$('pageSelect').innerHTML=PAGES.map(p=>'<option value="'+p.n+'">Trang '+pad(p.n)+': '+esc(p.title)+'</option>').join('');
+$('voiceNote').innerHTML=
+  '🎙 <b>Giọng đọc:</b> giọng nữ Aria (trang lẻ) và giọng nam Helio (trang chẵn), chuẩn giọng bài Hành Trình Tìm Lẽ Sống 28.11.2026 chị Ngân đã chốt cho tất cả các bài; giọng tổng hợp, chưa phải giọng miền Nam chuẩn FPT.AI. '+
+  'Bạn có thể chọn đọc cố định Nam hoặc Nữ trong hộp tuỳ chỉnh.<br>'+
+  '💧 <b>Nhạc nền nước chảy:</b> “Het kabbelen van water”, Nederlands Instituut voor Beeld en Geluid, '+
+  'CC-BY-SA 3.0, via Wikimedia Commons. Nhạc chỉ dừng khi bạn tắt trong hộp tuỳ chỉnh.<br>'+
+  '📖 Bài giảng ngày 16.12.2026 của Thầy Tuấn — tổng hợp: Jenifer_DoNa · Bản v1 dock phụ đề chạy theo giọng đọc + 6 giao diện nghệ thuật.';
+applyFont(); applyTheme(); applyCardStyle(); syncSwap(); syncSpeedUI(); syncWaterUI(); syncSubUI();
+setVoiceMode(state.voiceMode,false);
+renderPage(1);
+prefetch(1);
+window.__book={state,PAGES,AUDIO_DUR,blobCache,speakPage,renderPage,gotoPage,stopNarration,
+  finishNarration,fireworkBurst,voiceFor,audio:()=>narrationAudio,water:()=>waterAudio};
+
+</script>
+</body>
+</html>
