@@ -910,6 +910,13 @@
 #audio-dock .n{font-size:13px;color:#c9d2e6;margin-top:6px}
 body{padding-bottom:170px}
 </style>
+
+<style>
+#night-overlay{position:fixed;inset:0;background:#000;color:#8a7a4a;z-index:10000;display:none;align-items:center;justify-content:center;text-align:center;font-family:Arial,sans-serif;padding:24px}
+#night-overlay.on{display:flex}
+#night-overlay .big{font-size:20px;line-height:1.6}
+#night-overlay button{margin-top:22px;background:transparent;color:#e8b34b;border:1px solid #e8b34b;border-radius:999px;padding:12px 22px;font-size:16px}
+</style>
 </head>
 <body>
   <main class="page-grid">
@@ -2781,6 +2788,7 @@ body{padding-bottom:170px}
 <div id="audio-dock" role="region" aria-label="Nghe sách nói">
   <div class="row">
     <button id="dock-play" type="button">▶ Nghe sách nói · 15 phút 13 giây</button>
+    <button type="button" id="dock-night">🌙 Nghe đêm · màn hình đen</button>
     <span class="t">Trang lẻ Aria · Trang chẵn Helio</span>
   </div>
   <div class="row" style="margin-top:8px">
@@ -2838,9 +2846,30 @@ body{padding-bottom:170px}
     await player.play();btn.textContent='⏸ Tạm dừng';
     status.firstChild.textContent='Đang nghe Trang '+n+'. Tắt màn hình vẫn nghe tiếp. ';
   };
+  var nightBtn=document.getElementById('dock-night');
+  if(nightBtn)nightBtn.onclick=async function(){try{await ensure();}catch(e){return;} if(player.paused)await player.play(); if(window.__nightMode)window.__nightMode();};
   player.onpause=function(){if(loaded)btn.textContent='▶ Nghe tiếp';};
   player.onplay=function(){btn.textContent='⏸ Tạm dừng';if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';};
   player.addEventListener('timeupdate',function(){if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&player.duration){try{navigator.mediaSession.setPositionState({duration:player.duration,playbackRate:player.playbackRate,position:player.currentTime});}catch(e){}}});
+})();
+</script>
+
+<div id="night-overlay"><div><div class="big">🌙 Đang nghe trong đêm<br><span style="font-size:15px;color:#6b5f3f">Màn hình đã tối đen để chị nghỉ mắt, bài vẫn đọc tiếp.<br>Chạm nút dưới đây khi muốn dừng.</span></div><button type="button" id="night-stop">⏸ Dừng nghe</button></div></div>
+<script>
+(function(){
+  var overlay=document.getElementById('night-overlay'),wake=null;
+  async function keepAwake(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen');}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&overlay.classList.contains('on'))keepAwake();});
+  window.__nightMode=async function(){
+    overlay.classList.add('on');await keepAwake();
+    try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(e){}
+  };
+  document.getElementById('night-stop').onclick=async function(){
+    var p=document.getElementById('dock-player');if(p)p.pause();
+    overlay.classList.remove('on');
+    try{if(wake)await wake.release();}catch(e){}
+    try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){}
+  };
 })();
 </script>
 </body>
