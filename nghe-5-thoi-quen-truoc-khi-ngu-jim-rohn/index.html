@@ -1,51 +1,2481 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5 Thói Quen Trước Khi Ngủ — Jim Rohn | Nghe tắt màn hình</title>
-<meta property="og:title" content="5 Thói Quen Trước Khi Ngủ Có Thể Thay Đổi Cuộc Đời Bạn — Jim Rohn">
-<meta property="og:description" content="Bài nghe 15 phút 19 giây. Nhìn lại hôm nay, chốt 3 việc ngày mai, chọn lọc tâm trí, biết ơn và giữ lời với chính mình. Ngân Đỗ">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>5 Thói Quen Trước Khi Ngủ Có Thể Thay Đổi Cuộc Đời Bạn — Triết Lý Jim Rohn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet warm ivory newsprint) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --ochre: #9a6312;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Shape (Broadsheet strict square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-accent-claret: 3px solid var(--primary);
+      --rule-accent-teal: 3px solid var(--secondary);
+      --rule-accent-blue: 3px solid var(--tertiary);
+      --rule-accent-ochre: 3px solid var(--ochre);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-optical-sizing: auto;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .edition-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .edition-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .edition-nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .edition-nav a.active-link {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .nav-sep {
+      color: var(--outline-variant);
+      user-select: none;
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.32rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* Broadsheet Hairline Columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .two-col-ruled {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .two-col-ruled > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .two-col-ruled > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .two-col-ruled > :last-child {
+      padding-right: 0;
+    }
+
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+    }
+    .fig-delta.claret { color: var(--primary); }
+    .fig-delta.blue { color: var(--tertiary); }
+    .fig-delta.ochre { color: var(--ochre); }
+
+    /* Section openers */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .section-deck {
+      color: var(--on-surface-variant);
+      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.1875rem);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Bare teal tag */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .tag.claret { color: var(--primary); }
+    .tag.blue { color: var(--tertiary); }
+    .tag.ochre { color: var(--ochre); }
+
+    /* Editorial prose + sidebar layout */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-md) 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.42;
+      color: var(--on-surface);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Aside / Reading object */
+    .news-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-column);
+      padding: var(--space-lg);
+    }
+    .news-panel h3 {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Bullet lists */
+    .editorial-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .editorial-list li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Buttons (Square Broadsheet) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Habit Index Strip */
+    .habit-index-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+
+    /* Habit Article Blocks */
+    .habit-stack {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .habit-entry {
+      container-type: inline-size;
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .habit-entry.is-highlighted {
+      border-top: 3px solid var(--primary);
+    }
+    .habit-header {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .habit-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1;
+      padding-right: var(--space-md);
+      border-right: var(--rule-column);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .habit-num.c1 { color: var(--primary); }
+    .habit-num.c2 { color: var(--secondary); }
+    .habit-num.c3 { color: var(--tertiary); }
+    .habit-num.c4 { color: var(--ochre); }
+    .habit-num.c5 { color: var(--on-surface); }
+
+    .habit-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .habit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .habit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Interactive Question Accordion / Step Cards */
+    .audit-list {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      display: grid;
+    }
+    .audit-item {
+      border-top: var(--rule-column);
+    }
+    .audit-item:first-child { border-top: 0; }
+    .audit-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: var(--space-md) 0;
+      min-height: 44px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .audit-trigger:hover { color: var(--primary); }
+    .audit-body {
+      padding: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+      display: none;
+    }
+    .audit-item.open .audit-body { display: block; }
+    .audit-item.open .audit-trigger { color: var(--primary); }
+
+    /* Interactive Vague vs Concrete Toggle */
+    .compare-toggle-box {
+      border-top: var(--rule-accent-teal);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .plan-examples {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .plan-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-column);
+      align-items: baseline;
+    }
+    .plan-domain {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .plan-text.is-vague {
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+    .plan-text.is-concrete {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Identity Ballot Interactive Box */
+    .ballot-box {
+      border-top: var(--rule-accent-claret);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ballot-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .ballot-btn {
+      justify-content: flex-start;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .ballot-meters {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .meter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 175px) minmax(0, 1fr) 54px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .meter-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .meter-track {
+      height: 10px;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-count {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    /* Interactive 5-Link System Diagram */
+    .system-chain-wrap {
+      display: grid;
+      gap: var(--space-lg);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+    }
+    .chain-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .chain-node {
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chain-node:first-child { border-left: 0; }
+    .chain-node:hover { background-color: var(--surface-container-low); }
+    .chain-node.is-selected {
+      background-color: var(--primary-container);
+      border-top: 3px solid var(--primary);
+    }
+    .chain-step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .chain-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .chain-step-outcome {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .chain-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      padding-top: var(--space-sm);
+    }
+    .chain-detail-grid > * {
+      border-left: var(--rule-column);
+      padding: 0 var(--space-lg);
+    }
+    .chain-detail-grid > :first-child { border-left: 0; padding-left: 0; }
+    .chain-detail-grid > :last-child { padding-right: 0; }
+
+    /* Broadsheet Table (Comparison) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    .broadsheet-table th:first-child { padding-left: 0; }
+    .broadsheet-table td {
+      padding: var(--space-md);
+      border-top: var(--rule-column);
+      vertical-align: top;
+      font-size: 0.98rem;
+    }
+    .broadsheet-table td:first-child {
+      padding-left: 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      width: 170px;
+    }
+    .broadsheet-table td.good-col {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Chart Section */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: end;
+      padding: var(--space-md) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .slider-pair {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    .slider-pair input[type="range"] {
+      accent-color: var(--primary);
+      width: 180px;
+      cursor: pointer;
+    }
+    .slider-readout {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 90px;
+      color: var(--primary);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      min-height: 360px;
+      padding: var(--space-md) 0;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    /* Interactive 5-Line Notebook Form */
+    .notebook-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .notebook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .field-group.full-span {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .news-input,
+    .news-textarea,
+    .news-select {
+      width: 100%;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .news-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .news-select {
+      min-height: 44px;
+      padding-right: var(--space-xl);
+    }
+    .news-input:focus,
+    .news-textarea:focus,
+    .news-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .promise-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .notebook-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+    .status-banner {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background: var(--background);
+      color: var(--on-surface);
+      display: none;
+    }
+    .status-banner.visible { display: block; }
+    .status-banner.is-error { border-left-color: var(--error); color: var(--error); }
+
+    /* Saved Logs List */
+    .log-history {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .log-empty {
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px dashed var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .log-entries {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .log-card {
+      background: var(--background);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .log-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    /* Footer / Colophon */
+    .colophon {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(3) { border-left: 0; padding-left: 0; }
+      .editorial-split,
+      .habit-grid,
+      .notebook-grid,
+      .top3-grid,
+      .chain-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chain-detail-grid > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .chain-detail-grid > :first-child { border-top: 0; }
+      .chain-nodes {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chain-node {
+        border-left: 0;
+        border-top: var(--rule-column);
+      }
+      .chain-node:first-child { border-top: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns,
+      .two-col-ruled {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > *,
+      .two-col-ruled > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child,
+      .two-col-ruled > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .ballot-buttons {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .meter-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .notebook-panel {
+        padding: var(--space-md);
+      }
+      .plan-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
 <style>
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#141b2e;color:#f5efe2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
-.card{max-width:640px;width:100%;text-align:center}
-.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#e8b34b;font-family:Arial,sans-serif;font-weight:700}
-h1{font-size:clamp(28px,6vw,44px);line-height:1.2;margin:14px 0}
-p{font-size:18px;line-height:1.6;color:#d9d2c0}
-audio{width:100%;margin:22px 0 10px}
-button{background:#e8b34b;color:#141b2e;border:0;border-radius:999px;padding:14px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif}
-.note{font-size:15px;color:#a9b2c7}
-.sig{margin-top:26px;color:#e8b34b;font-style:italic}
+#audio-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#141b2e;color:#f5efe2;border:2px solid #e8b34b;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#audio-dock .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#audio-dock button{background:#e8b34b;color:#141b2e;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer}
+#audio-dock a{color:#e8b34b;font-weight:700}
+#audio-dock audio{width:100%;margin-top:8px;display:none}
+#audio-dock .t{font-weight:700;font-size:15px}
+#audio-dock .n{font-size:13px;color:#c9d2e6}
+body{padding-bottom:150px}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="kicker">Phát triển bản thân · Triết lý Jim Rohn</div>
-<h1>5 Thói Quen Trước Khi Ngủ Có Thể Thay Đổi Cuộc Đời Bạn</h1>
-<p>Bài nghe 15 phút 19 giây, giọng nam nữ trầm ấm, nhẹ nhàng. Bấm nút dưới đây, chờ vài giây tải xong rồi nghe. Muốn tắt màn hình nghe tiếp, chị tải file MP3 về máy rồi mở bằng trình phát nhạc nhé.</p>
-<button id="load">▶ Nghe bài này</button>
-<audio id="player" controls preload="none" style="display:none"></audio>
-<p class="note" id="status"></p>
-<p class="sig">Ngân Đỗ</p>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Chuyên Đề Tư Duy &amp; Kỷ Luật Bản Thân · Triết Lý Jim Rohn</span>
+        <span class="masthead-meta">Nghi thức 10–20 phút cuối ngày</span>
+      </div>
+
+      <nav class="edition-nav" aria-label="Điều hướng nội dung chính">
+        <a href="#dat-van-de">01. Nguyên lý gốc</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="#nam-thoi-quen">02. 5 Thói quen cốt lõi</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="#he-thong-lien-ket">03. Chuỗi liên kết</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="#tich-luy">04. Tích lũy 100 đêm</a>
+        <span class="nav-sep" aria-hidden="true">/</span>
+        <a href="#thuc-hanh">05. Sổ tay 5 dòng</a>
+      </nav>
+
+      <div class="masthead">
+        <span class="masthead-kicker">Tổng hợp hệ thống hóa &amp; thực hành</span>
+        <h1>5 Thói Quen Trước Khi Ngủ Có Thể Thay Đổi Cuộc Đời Bạn</h1>
+        <p class="standfirst">
+          Không có phép màu nào xảy ra khi bạn đặt lưng xuống giường. Điều âm thầm định hình buổi sáng ngày mai — và con người bạn trở thành sau nhiều năm — là cách bạn khép lại 10 đến 20 phút cuối cùng của ngày hôm nay một cách có ý thức.
+        </p>
+
+        <div class="columns" aria-label="Các thông số cốt lõi của hệ thống">
+          <div>
+            <span class="fig-label">Thời lượng mỗi tối</span>
+            <span class="fig-value">10–20 Phút</span>
+            <span class="fig-delta">Không cần thiết bị hay chi phí</span>
+          </div>
+          <div>
+            <span class="fig-label">Cấu trúc logic</span>
+            <span class="fig-value">5 Mắt Xích</span>
+            <span class="fig-delta claret">Nhận thức đến Lòng tin nội tại</span>
+          </div>
+          <div>
+            <span class="fig-label">Ngưỡng chuyển hóa</span>
+            <span class="fig-value">100 Buổi Tối</span>
+            <span class="fig-delta blue">Đổi con người sống cuộc đời đó</span>
+          </div>
+          <div>
+            <span class="fig-label">Tích lũy 10 trang/tối</span>
+            <span class="fig-value">3.650 Trang</span>
+            <span class="fig-delta ochre">Sau 1 năm đọc kiên trì</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PHẦN I: ĐẶT VẤN ĐỀ -->
+    <section id="dat-van-de" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Phần I · Nguyên lý khởi nguồn</span>
+        <h2>Cách bạn kết thúc ngày hôm nay quyết định cách bạn bước vào ngày mai</h2>
+        <p class="section-deck">
+          Cuối ngày là khoảng thời gian nhiều người xem như "phần thừa": công việc đã xong, điện thoại vẫn trên tay, cơ thể mệt mỏi. Nhưng đó lại là điểm bản lề tâm lý quan trọng nhất trước khi bước sang ngày mới.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            Một người đi ngủ với đầu óc hỗn loạn thường thức dậy trong sự hỗn loạn. Một người đặt lưng xuống với hàng chục việc chưa sắp xếp thường mở mắt bằng cảm giác bị cuộc đời đuổi theo. Một người khép ngày bằng so sánh, tiếc nuối và thất vọng sẽ mang nguyên trạng thái ấy sang sáng hôm sau.
+          </p>
+          <p>
+            Ngược lại, khi một người biết dừng lại, nhìn lại, sắp xếp và khép ngày có ý thức, họ không chỉ chuẩn bị cho một giấc ngủ — họ đang chuẩn bị cho chính con người mà họ muốn trở thành. Năm thói quen này không phải mẹo tạo cảm xúc tích cực trong vài phút, mà là một hệ thống rèn luyện cách suy nghĩ, hành động và nhìn nhận bản thân.
+          </p>
+          <p>
+            Điều đáng chú ý nhất là không thói quen nào quá phức tạp. Tuy nhiên, <strong>đơn giản chưa bao giờ đồng nghĩa với dễ</strong>: thử thách thật sự không nằm ở việc bạn biết phải làm gì, mà ở việc bạn có đủ nghiêm túc để lặp lại điều đó hết ngày này qua ngày khác hay không.
+          </p>
+        </div>
+
+        <aside class="news-panel" aria-label="Hình mẫu lịch sử Benjamin Franklin">
+          <span class="tag claret">Hình mẫu lịch sử</span>
+          <h3>Nguyên tắc tự kiểm tra của Benjamin Franklin</h3>
+          <p>
+            Benjamin Franklin xây dựng cho mình một lịch sinh hoạt kỷ luật: buổi sáng đặt câu hỏi về điều tốt mình sẽ làm trong ngày, và khi ngày kết thúc, ông dành thời gian kiểm tra lại những gì đã xảy ra.
+          </p>
+          <p>
+            Dù thời đại, nhịp sống và áp lực hiện nay hoàn toàn khác, nguyên tắc cốt lõi vẫn giữ nguyên giá trị: <strong>đừng chỉ sống cho hết một ngày — hãy kiểm tra lại ngày mình vừa sống.</strong>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PHẦN II: 5 THÓI QUEN CỐT LÕI -->
+    <section id="nam-thoi-quen" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Phần II · Cấu trúc 5 thói quen cốt lõi</span>
+        <h2>Từ nhận thức bản thân đến xây dựng lòng tin nội tại</h2>
+        <p class="section-deck">
+          Mỗi thói quen giải quyết một lỗ hổng cụ thể trong tâm trí cuối ngày. Chọn nhanh một thói quen bên dưới để đánh dấu và di chuyển tới phần phân tích chi tiết.
+        </p>
+      </div>
+
+      <div class="habit-index-bar" role="navigation" aria-label="Chọn nhanh thói quen">
+        <button type="button" class="btn btn-ghost" onclick="jumpToHabit(1)">01. Nhìn lại hôm nay</button>
+        <button type="button" class="btn btn-ghost" onclick="jumpToHabit(2)">02. Sắp xếp ngày mai</button>
+        <button type="button" class="btn btn-ghost" onclick="jumpToHabit(3)">03. Lựa chọn tâm trí</button>
+        <button type="button" class="btn btn-ghost" onclick="jumpToHabit(4)">04. Cảm giác biết đủ</button>
+        <button type="button" class="btn btn-ghost" onclick="jumpToHabit(5)">05. Giữ lời với mình</button>
+      </div>
+
+      <div class="habit-stack">
+
+        <!-- THÓI QUEN 01 -->
+        <article id="habit-1" class="habit-entry">
+          <div class="habit-header">
+            <span class="habit-num c1">01</span>
+            <div class="habit-title-wrap">
+              <span class="tag claret">Vấn đề giải quyết: Nhận thức (Awareness)</span>
+              <h3>Nhìn lại ngày hôm nay trước khi nghĩ về ngày mai</h3>
+            </div>
+          </div>
+
+          <div class="habit-grid">
+            <div>
+              <p>
+                Một người có thể sống 30, 40 hoặc 50 năm, nhưng sống nhiều năm không đồng nghĩa với học được nhiều bài học. Nhiều người lặp lại cùng một sai lầm hàng trăm lần — cùng một kiểu trì hoãn, nóng giận, bỏ cuộc, chi tiêu hay thất hứa — bởi họ không thiếu trải nghiệm, mà <strong>thiếu thói quen rút kinh nghiệm từ chính trải nghiệm của mình</strong>.
+              </p>
+              <p>
+                Giống như người lái xe phát hiện đi nhầm đường nhưng hôm sau vẫn đi đúng con đường đó rồi than phiền không tới đích. Mỗi tối, hãy trở thành <strong>người quan sát bình tĩnh</strong> cuộc đời mình — không phải quan tòa kết án, cũng không phải nạn nhân đổ lỗi.
+              </p>
+              <blockquote class="pull-quote">
+                “Hôm nay tôi đã làm chưa tốt — điều đó hoàn toàn khác với việc kết luận tôi là người thất bại. Sai lầm là một hành động, nó không phải danh tính của bạn.”
+              </blockquote>
+            </div>
+
+            <div>
+              <span class="fig-label">Thực hành tương tác · 3 câu hỏi tự kiểm điểm (nhấn để xem chi tiết)</span>
+              <div class="audit-list">
+                <div class="audit-item open">
+                  <button type="button" class="audit-trigger" onclick="toggleAuditItem(this)" aria-expanded="true">
+                    <span>1. Hôm nay tôi đã làm đúng điều gì?</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="audit-body">
+                    Đừng bỏ qua câu này vì nhiều người chỉ biết tự phê bình. Hãy ghi nhận dù nhỏ: hoàn thành việc khó, giữ bình tĩnh khi tranh luận, đi tập dù thiếu động lực, từ chối việc vô ích, gọi hỏi thăm cha mẹ hay giữ lời với ai đó — không phải để tự mãn, mà để biết <strong>hành vi nào đáng lặp lại</strong>.
+                  </div>
+                </div>
+                <div class="audit-item">
+                  <button type="button" class="audit-trigger" onclick="toggleAuditItem(this)" aria-expanded="false">
+                    <span>2. Hôm nay tôi đã để mình yếu đuối ở đâu?</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="audit-body">
+                    Nhận diện trung thực: trì hoãn việc quan trọng, mất 1 giờ lướt điện thoại vô định, nói lời làm tổn thương người khác hay tìm lý do cho lời hứa. Nguyên tắc vàng: <strong>không biện hộ, nhưng cũng không tự xúc phạm bản thân</strong>.
+                  </div>
+                </div>
+                <div class="audit-item">
+                  <button type="button" class="audit-trigger" onclick="toggleAuditItem(this)" aria-expanded="false">
+                    <span>3. Ngày mai tôi sẽ sửa một điều gì?</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="audit-body">
+                    Chỉ chọn <strong>một điều duy nhất</strong>, không viết danh sách dài. Nếu hôm nay trì hoãn → ngày mai làm ngay trong giờ đầu tiên. Nếu hôm nay mất bình tĩnh → ngày mai im lặng thêm vài giây trước khi phản ứng. Nếu lãng phí vì điện thoại → đặt điện thoại xa bàn làm việc.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- THÓI QUEN 02 -->
+        <article id="habit-2" class="habit-entry">
+          <div class="habit-header">
+            <span class="habit-num c2">02</span>
+            <div class="habit-title-wrap">
+              <span class="tag">Vấn đề giải quyết: Định hướng (Direction)</span>
+              <h3>Đưa việc chưa hoàn thành ra khỏi đầu và chốt 3 việc quan trọng nhất</h3>
+            </div>
+          </div>
+
+          <div class="habit-grid">
+            <div>
+              <p>
+                Khi đèn tắt và cơ thể đã nằm trên giường, bộ não thường mở hàng chục cánh cửa cùng lúc: cuộc gọi ngày mai, hóa đơn chưa thanh toán, tin nhắn chưa trả lời, ý tưởng sợ quên. Sai lầm phổ biến là nghĩ phải giải quyết tất cả trước khi ngủ. Thực tế, đầu óc chỉ cần biết rằng những việc đó <strong>đã có một nơi lưu giữ để quay lại vào ngày mai</strong>.
+              </p>
+              <p>
+                Nguyên tắc then chốt: <strong>Đừng bắt bộ não làm công việc mà một tờ giấy có thể làm tốt hơn.</strong> Sau khi xả hết xuống giấy, hãy chọn ra <strong>3 việc quan trọng nhất của ngày mai</strong> — vì căng thẳng không đến từ thiếu thời gian, mà từ việc đối xử với 15 đầu việc như thể chúng quan trọng ngang nhau.
+              </p>
+              <p>
+                Người sống <em>phản ứng</em> thức dậy rồi mới hỏi "Hôm nay chuyện gì chờ tôi?" — để tin nhắn, email và việc phát sinh quyết định hộ, tối về bận cả ngày mà chẳng xong việc trọng tâm. Người sống <em>chủ động</em> đã chốt từ tối hôm trước: <em>đây là 3 điều tôi phải bảo vệ</em>. Kế hoạch tốt không làm ngày mai dễ hơn, mà làm ngày mai <strong>bớt hỗn loạn hơn</strong>.
+              </p>
+            </div>
+
+            <div class="compare-toggle-box">
+              <span class="fig-label">Thực hành tương tác · Cách viết kế hoạch khả thi</span>
+              <p class="field-hint">
+                Hãy tự hỏi: "Nếu ngày mai tôi chỉ hoàn thành được 3 việc, 3 việc nào khiến tôi hài lòng nhất?" Sau đó chuyển đổi từ cách viết mơ hồ sang hành động cụ thể:
+              </p>
+              <div class="toggle-row" role="group" aria-label="Chế độ xem kế hoạch">
+                <button type="button" id="btn-plan-vague" class="btn btn-ghost" onclick="setPlanMode('vague')">Xem cách viết mơ hồ</button>
+                <button type="button" id="btn-plan-concrete" class="btn btn-primary is-active" onclick="setPlanMode('concrete')">Xem cách viết cụ thể</button>
+              </div>
+              <div id="plan-examples-list" class="plan-examples" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- THÓI QUEN 03 -->
+        <article id="habit-3" class="habit-entry">
+          <div class="habit-header">
+            <span class="habit-num c3">03</span>
+            <div class="habit-title-wrap">
+              <span class="tag blue">Vấn đề giải quyết: Chất lượng tư duy (Thinking Quality)</span>
+              <h3>Lựa chọn thứ cuối cùng bạn cho phép bước vào tâm trí mình</h3>
+            </div>
+          </div>
+
+          <div class="habit-grid">
+            <div>
+              <p>
+                Rất nhiều người cẩn thận với từng món ăn đưa vào cơ thể nhưng lại hoàn toàn bất cẩn với thứ mình đưa vào tâm trí. Họ kết thúc ngày bằng việc giao quyền chú ý cho thuật toán — lướt qua cuộc đời hàng chục người xa lạ (họ đi đâu, mua gì, thành công, xinh đẹp ra sao), rồi tắt điện thoại nằm lại với cuộc đời mình và thấy thiếu thốn.
+              </p>
+              <p>
+                Thay vì tiêu thụ ngẫu nhiên, hãy chủ động chọn một thứ có giá trị: đọc vài trang sách, nghe một bài nói gợi suy nghĩ, xem lại đoạn ghi chú hoặc ngồi yên nghiền ngẫm một ý tưởng. Tuy nhiên, cần tránh cái bẫy <strong>"trì hoãn tinh vi"</strong> — liên tục học, xem, ghi chú để cảm thấy mình đang tiến bộ nhưng không bao giờ áp dụng.
+              </p>
+            </div>
+
+            <div class="news-panel">
+              <span class="tag claret">Quy tắc 1 Ý Tưởng</span>
+              <h3>Kiến thức không áp dụng chỉ là thông tin</h3>
+              <p>
+                Bạn không cần nhồi 10 ý tưởng mới mỗi tối; bạn chỉ cần <strong>1 ý tưởng đủ quan trọng để mang sang ngày mai</strong> và sống thử với nó:
+              </p>
+              <ul class="editorial-list">
+                <li><em>“Ngày mai tôi sẽ làm việc quan trọng trước việc dễ.”</em></li>
+                <li><em>“Ngày mai khi người khác nói, tôi sẽ nghe hết trước khi phản hồi.”</em></li>
+                <li><em>“Ngày mai tôi sẽ ngừng phàn nàn về điều mình có thể thay đổi.”</em></li>
+              </ul>
+              <p style="margin-top: var(--space-sm);">
+                10 trang sách mỗi tối nghe nhỏ bé, nhưng 1 năm là hàng nghìn trang; 1 ý đáng suy ngẫm mỗi tối là hàng trăm lần tự đối thoại. Lặp lại đủ lâu, <strong>tiêu chuẩn suy nghĩ sẽ thay đổi tiêu chuẩn hành động</strong>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- THÓI QUEN 04 -->
+        <article id="habit-4" class="habit-entry">
+          <div class="habit-header">
+            <span class="habit-num c4">04</span>
+            <div class="habit-title-wrap">
+              <span class="tag ochre">Vấn đề giải quyết: Trạng thái tinh thần (Emotional Grounding)</span>
+              <h3>Kết thúc ngày bằng cảm giác biết đủ thay vì cảm giác thiếu thốn</h3>
+            </div>
+          </div>
+
+          <div class="habit-grid">
+            <div>
+              <p>
+                Con người có xu hướng tự nhiên nhìn vào thứ còn thiếu: có nhà rồi nhìn nhà lớn hơn, có xe rồi nhìn xe đắt hơn, có chút thành công lại lo người khác tiến nhanh hơn. Khi khát vọng biến thành sự bất mãn thường trực (<em>"khi đạt được X tôi mới hạnh phúc"</em>), cuộc đời trở thành một chuỗi trì hoãn hạnh phúc.
+              </p>
+              <p>
+                Lòng biết ơn không yêu cầu bạn giả vờ mọi thứ đều hoàn hảo hay phủ nhận khó khăn hiện tại — nó chỉ ngăn phần chưa hoàn hảo che khuất toàn bộ những điều tốt đẹp đang hiện hữu. <strong>Tham vọng và lòng biết ơn không phải kẻ thù:</strong> sự biết ơn khiến tham vọng không trở thành lòng tham vô tận, còn tham vọng khiến lòng biết ơn không trở thành sự tự mãn.
+              </p>
+              <p>
+                Khi biết trân trọng điều đang có, bạn không trở nên yếu đuối mà vững vàng hơn: bạn vẫn tiến lên, nhưng tiến lên từ <strong>sự trân trọng</strong>, chứ không phải từ <strong>sự tuyệt vọng</strong>.
+              </p>
+            </div>
+
+            <div class="news-panel">
+              <span class="tag claret">3 Câu hỏi trước khi ngủ</span>
+              <h3>Đổi từ "Tôi thiếu gì?" sang "Tôi không muốn đánh mất gì?"</h3>
+              <ul class="editorial-list">
+                <li><strong>Điều gì hôm nay tôi nhận được đáng biết ơn?</strong> (Một bữa cơm, công việc, cuộc gọi, cơn mưa, khoảng yên tĩnh, cơ thể khỏe mạnh).</li>
+                <li><strong>Hôm nay có ai tôi muốn biết ơn?</strong> (Cha mẹ, bạn đời, bạn bè, đồng nghiệp hoặc người giúp một việc nhỏ).</li>
+                <li><strong>Có điều bình thường nào tôi đã xem là hiển nhiên quá lâu?</strong> (Sức khỏe, cha mẹ đang còn, thời gian, sự bình yên — những thứ thường chỉ thấy quý khi mất đi).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- THÓI QUEN 05 -->
+        <article id="habit-5" class="habit-entry">
+          <div class="habit-header">
+            <span class="habit-num c5">05</span>
+            <div class="habit-title-wrap">
+              <span class="tag claret">Vấn đề giải quyết: Lòng tin nội tại (Self-Trust) · Quyết định sức mạnh 4 thói quen trước</span>
+              <h3>Kiểm tra xem hôm nay bạn có giữ lời với chính mình hay không</h3>
+            </div>
+          </div>
+
+          <div class="habit-grid">
+            <div>
+              <p>
+                Chúng ta rất giữ chữ tín với người khác — hẹn 8 giờ cố đến đúng giờ, vay tiền biết phải trả — nhưng lại thường xuyên thất hứa với chính mình: <em>từ mai tập thể dục, tuần này đọc sách, tháng này tiết kiệm</em>, rồi vài hôm sau lại bỏ. Hậu quả thầm lặng là bạn mất niềm tin vào lời nói của chính mình; mỗi khi đặt mục tiêu mới, bên trong lại vang lên giọng nói: <strong>"Rồi cũng bỏ thôi."</strong>
+              </p>
+              <p>
+                Sự tự tin bền vững không được xây bằng lời khẳng định tích cực, mà được xây bằng <strong>bằng chứng</strong> rằng bạn có thể tin vào bản thân. Bằng chứng ấy đến từ những cam kết rất nhỏ: nói 7 giờ dậy thì dậy, nói đi bộ 20 phút thì đi. Nếu chưa giữ lời, hãy quan sát nguyên nhân: có thể mục tiêu quá lớn (đang nghỉ tập 1 năm mà đặt mục tiêu 1 giờ/ngày — hãy thu nhỏ thành đi bộ 15 phút/ngày), kế hoạch mơ hồ, bị phân tâm hay để cảm xúc quyết định hành động.
+              </p>
+              <p>
+                Đừng xem thường lời hứa nhỏ: kỷ luật được xây từ việc giữ một cam kết nhỏ, rồi thêm một cam kết khác, cho đến khi bạn trở thành người đủ sức gánh vác mục tiêu lớn hơn.
+              </p>
+            </div>
+
+            <div class="ballot-box">
+              <span class="fig-label">Mô phỏng tương tác · "Lá phiếu cho con người bạn đang trở thành"</span>
+              <p class="field-hint">
+                Mỗi hành động lặp lại là một lá phiếu tích lũy. Nhấn vào các hành động dưới đây để bỏ phiếu và quan sát sự hình thành bản sắc:
+              </p>
+              <div class="ballot-buttons">
+                <button type="button" class="btn btn-secondary ballot-btn" onclick="castIdentityVote('reliable')">
+                  <i data-lucide="check-square" aria-hidden="true"></i>
+                  <span>Hoàn thành việc đã hứa</span>
+                </button>
+                <button type="button" class="btn btn-secondary ballot-btn" onclick="castIdentityVote('disciplined')">
+                  <i data-lucide="shield" aria-hidden="true"></i>
+                  <span>Kiên trì dù không hứng thú</span>
+                </button>
+                <button type="button" class="btn btn-secondary ballot-btn" onclick="castIdentityVote('conscious')">
+                  <i data-lucide="eye" aria-hidden="true"></i>
+                  <span>Dừng lại nhìn lại ngày sống</span>
+                </button>
+                <button type="button" class="btn btn-secondary ballot-btn" onclick="castIdentityVote('mature')">
+                  <i data-lucide="heart" aria-hidden="true"></i>
+                  <span>Biết ơn điều đang có</span>
+                </button>
+              </div>
+              <div class="ballot-meters" aria-live="polite">
+                <div class="meter-row">
+                  <span class="meter-label">Phiên bản đáng tin cậy</span>
+                  <div class="meter-track"><div id="bar-reliable" class="meter-fill" style="width: 10%;"></div></div>
+                  <span id="val-reliable" class="meter-count">1 phiếu</span>
+                </div>
+                <div class="meter-row">
+                  <span class="meter-label">Phiên bản kỷ luật</span>
+                  <div class="meter-track"><div id="bar-disciplined" class="meter-fill" style="width: 10%;"></div></div>
+                  <span id="val-disciplined" class="meter-count">1 phiếu</span>
+                </div>
+                <div class="meter-row">
+                  <span class="meter-label">Phiên bản có ý thức</span>
+                  <div class="meter-track"><div id="bar-conscious" class="meter-fill" style="width: 10%;"></div></div>
+                  <span id="val-conscious" class="meter-count">1 phiếu</span>
+                </div>
+                <div class="meter-row">
+                  <span class="meter-label">Phiên bản trưởng thành</span>
+                  <div class="meter-track"><div id="bar-mature" class="meter-fill" style="width: 10%;"></div></div>
+                  <span id="val-mature" class="meter-count">1 phiếu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PHẦN III: CHUỖI HỆ THỐNG LIÊN KẾT & ĐỐI CHIẾU -->
+    <section id="he-thong-lien-ket" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Phần III · Kiến trúc hệ thống</span>
+        <h2>Năm thói quen là một chuỗi logic khép kín, không phải danh sách rời rạc</h2>
+        <p class="section-deck">
+          Chọn từng mắt xích bên dưới để xem cơ chế kết nối: nhận thức mở đường cho định hướng, định hướng bảo vệ tư duy, tư duy kết hợp lòng biết ơn tạo thế cân bằng, và giữ lời hứa khóa chặt toàn bộ hệ thống.
+        </p>
+      </div>
+
+      <div class="system-chain-wrap">
+        <div class="chain-nodes" role="tablist" aria-label="Sơ đồ 5 mắt xích hệ thống">
+          <button type="button" class="chain-node is-selected" role="tab" aria-selected="true" onclick="selectChainStep(0)">
+            <span class="chain-step-num">Bước 01</span>
+            <span class="chain-step-title">Nhìn lại ngày hôm nay</span>
+            <span class="chain-step-outcome">Tạo Nhận thức</span>
+          </button>
+          <button type="button" class="chain-node" role="tab" aria-selected="false" onclick="selectChainStep(1)">
+            <span class="chain-step-num">Bước 02</span>
+            <span class="chain-step-title">Chốt 3 việc ngày mai</span>
+            <span class="chain-step-outcome">Tạo Định hướng</span>
+          </button>
+          <button type="button" class="chain-node" role="tab" aria-selected="false" onclick="selectChainStep(2)">
+            <span class="chain-step-num">Bước 03</span>
+            <span class="chain-step-title">Chọn lọc tâm trí</span>
+            <span class="chain-step-outcome">Nâng Tư duy</span>
+          </button>
+          <button type="button" class="chain-node" role="tab" aria-selected="false" onclick="selectChainStep(3)">
+            <span class="chain-step-num">Bước 04</span>
+            <span class="chain-step-title">Cảm giác biết đủ</span>
+            <span class="chain-step-outcome">Ổn định Trạng thái</span>
+          </button>
+          <button type="button" class="chain-node" role="tab" aria-selected="false" onclick="selectChainStep(4)">
+            <span class="chain-step-num">Bước 05</span>
+            <span class="chain-step-title">Giữ lời với chính mình</span>
+            <span class="chain-step-outcome">Xây Niềm tin nội tại</span>
+          </button>
+        </div>
+
+        <div id="chain-detail-panel" class="chain-detail-grid" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+        <h3>Đối chiếu hai mô hình kết thúc một ngày</h3>
+        <div class="table-wrap">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Phương diện</th>
+                <th>Người thứ nhất · Kết thúc phản ứng</th>
+                <th>Người thứ hai · Kết thúc có chủ đích</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Phút cuối ngày</td>
+                <td>Nằm xuống giường, tay vẫn cầm điện thoại lướt nội dung ngẫu nhiên của thuật toán.</td>
+                <td class="good-col">Đặt điện thoại xuống sớm hơn, dành 10–20 phút yên tĩnh cho bản thân.</td>
+              </tr>
+              <tr>
+                <td>Bài học trong ngày</td>
+                <td>Ngày trôi qua, sai lầm trôi qua, bài học trôi qua — lặp lại sai lầm cũ hàng trăm lần.</td>
+                <td class="good-col">Ghi nhận 1 điều làm đúng và 1 điều cần sửa dưới góc nhìn người quan sát.</td>
+              </tr>
+              <tr>
+                <td>Kế hoạch ngày mai</td>
+                <td>Hàng chục việc nằm lộn xộn trong đầu; sáng dậy mới hỏi hôm nay làm gì.</td>
+                <td class="good-col">Xả hết ra giấy và bảo vệ đúng 3 việc quan trọng, viết cụ thể rõ ràng.</td>
+              </tr>
+              <tr>
+                <td>Thức ăn tâm trí</td>
+                <td>Tiêu thụ cuộc đời người lạ rồi cảm thấy cuộc đời mình thiếu thốn.</td>
+                <td class="good-col">Đọc vài trang sách hoặc chọn 1 ý tưởng giá trị mang sang ngày mai.</td>
+              </tr>
+              <tr>
+                <td>Trạng thái &amp; Tự tin</td>
+                <td>Bất mãn, so sánh; các lời hứa với bản thân tiếp tục bị lãng quên.</td>
+                <td class="good-col">Biết ơn điều đang có, kiểm tra lời hứa nhỏ để tích lũy bằng chứng tự tin.</td>
+              </tr>
+              <tr>
+                <td>Quỹ đạo sau 10 năm</td>
+                <td>Sáng hôm sau thức dậy và lặp lại ngày hôm qua gần như y hệt.</td>
+                <td class="good-col">Biến mỗi tối thành lần điều chỉnh hướng đi, sống một cuộc đời hoàn toàn khác.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN IV: HIỆU ỨNG TÍCH LŨY & BIỂU ĐỒ -->
+    <section id="tich-luy" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Phần IV · Động lực học tích lũy</span>
+        <h2>Một buổi tối không đổi đời bạn, nhưng 100 buổi tối sẽ thay đổi con người bạn</h2>
+        <p class="section-deck">
+          Nhiều người bỏ cuộc sau 1 tuần vì đánh giá thói quen bằng cảm giác tức thì. Thay đổi lớn hiếm khi trông lớn lúc mới bắt đầu — nhưng sự tích lũy đều đặn sẽ tạo thành khoảng cách không thể san lấp.
+        </p>
+      </div>
+
+      <div class="chart-controls">
+        <div class="control-group">
+          <span class="control-label">Mốc thời gian quan sát</span>
+          <div class="btn-row" role="group" aria-label="Chọn mốc thời gian">
+            <button type="button" class="btn btn-secondary time-btn" data-days="7" onclick="setTimeframe(7, this)">7 Ngày</button>
+            <button type="button" class="btn btn-secondary time-btn" data-days="30" onclick="setTimeframe(30, this)">1 Tháng</button>
+            <button type="button" class="btn btn-secondary time-btn is-active" data-days="100" onclick="setTimeframe(100, this)">100 Buổi tối</button>
+            <button type="button" class="btn btn-secondary time-btn" data-days="365" onclick="setTimeframe(365, this)">1 Năm</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="pages-slider" class="control-label">Số trang sách đọc mỗi tối</label>
+          <div class="slider-pair">
+            <input type="range" id="pages-slider" min="5" max="20" step="1" value="10" oninput="syncPagesFromSlider(this.value)">
+            <span id="pages-readout" class="slider-readout">10 trang/tối</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns" aria-live="polite">
+        <div>
+          <span class="fig-label">Tổng trang sách tích lũy</span>
+          <span id="stat-pages" class="fig-value">1.000 trang</span>
+          <span class="fig-delta claret">Thay đổi tiêu chuẩn suy nghĩ</span>
+        </div>
+        <div>
+          <span class="fig-label">Số lần tự đối thoại &amp; sửa lỗi</span>
+          <span id="stat-reflections" class="fig-value">100 lần</span>
+          <span class="fig-delta">Ngưng lặp lại sai lầm cũ</span>
+        </div>
+        <div>
+          <span class="fig-label">Việc trọng tâm được bảo vệ</span>
+          <span id="stat-priorities" class="fig-value">300 việc</span>
+          <span class="fig-delta blue">3 việc cốt lõi mỗi ngày</span>
+        </div>
+        <div>
+          <span class="fig-label">Số lá phiếu giữ lời hứa</span>
+          <span id="stat-votes" class="fig-value">100 phiếu</span>
+          <span class="fig-delta ochre">Xây lòng tin nội tại</span>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="compounding-chart" aria-label="Biểu đồ minh họa quỹ đạo tích lũy giữa kết thúc ngày có chủ đích và kết thúc ngẫu nhiên"></canvas>
+      </div>
+      <div class="chart-source">
+        Ghi chú phương pháp: Mô hình định lượng minh họa quy luật tích lũy từ các con số nêu trong bài học (10 trang sách/tối, 1 bài học/tối, 3 việc trọng tâm/ngày, và ngưỡng chuyển biến qua 1 tuần → 1 tháng → 100 buổi tối → 1 năm). Đường đỏ tía thể hiện sự cộng dồn có chủ đích; đường xám nét đứt thể hiện trạng thái lặp lại ngẫu nhiên.
+      </div>
+
+      <blockquote class="pull-quote">
+        “Bạn không biết ngày nào cơ hội sẽ gõ cửa, nhưng qua mỗi tối rèn luyện, bạn trở thành người đủ tỉnh táo để nhận ra nó, đủ kỷ luật để nắm lấy nó và đủ trưởng thành để giữ được nó.”
+        <cite>Nguyên lý chuẩn bị bản thân · Jim Rohn &amp; Benjamin Franklin</cite>
+      </blockquote>
+    </section>
+
+    <!-- PHẦN V: THỰC HÀNH CUỐN SỔ 5 DÒNG -->
+    <section id="thuc-hanh" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Phần V · Áp dụng thực tế ngay tối nay</span>
+        <h2>Nghi thức "Cuốn Sổ 5 Dòng" trong 10–20 phút trước khi ngủ</h2>
+        <p class="section-deck">
+          Đừng cố thực hiện cả 5 thói quen một cách hoàn hảo ngay tối đầu tiên. Cách đơn giản nhất để bắt đầu là viết đúng 5 dòng trước khi đóng sổ — không cần hoàn hảo, chỉ cần đừng ngừng quá lâu.
+        </p>
+      </div>
+
+      <div class="notebook-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); border-bottom: var(--rule-ink); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="section-label">Phiếu thực hành tương tác</span>
+            <h3>Nhật ký khép ngày hôm nay</h3>
+          </div>
+          <span id="notebook-date-label" class="fig-label" style="margin: 0;">Ngày thực hành</span>
+        </div>
+
+        <div class="notebook-grid">
+          <div class="field-group">
+            <label for="input-good" class="field-label">Dòng 1 · Hôm nay tôi đã làm đúng điều gì?</label>
+            <span class="field-hint">Ghi nhận 1 hành vi tốt đáng lặp lại (dù rất nhỏ).</span>
+            <textarea id="input-good" class="news-textarea" placeholder="Ví dụ: Hoàn thành báo cáo trước giờ hẹn và giữ bình tĩnh khi trao đổi..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="input-fix" class="field-label">Dòng 2 · Ngày mai tôi sẽ sửa đúng 1 điều gì?</label>
+            <span class="field-hint">Nhìn thẳng điểm yếu mà không tự trách, chọn 1 hành động sửa cụ thể.</span>
+            <textarea id="input-fix" class="news-textarea" placeholder="Ví dụ: Sáng mai đặt điện thoại ngoài phòng làm việc trong 60 phút đầu tiên..."></textarea>
+          </div>
+
+          <div class="field-group full-span">
+            <span class="field-label">Dòng 3 · 3 việc quan trọng nhất ngày mai (viết cụ thể, chống mơ hồ)</span>
+            <span class="field-hint">Xả hết việc trong đầu ra giấy và chỉ bảo vệ 3 việc khiến bạn hài lòng nhất nếu hoàn thành.</span>
+            <div class="top3-grid">
+              <div>
+                <label for="input-top1" class="fig-label">Việc trọng tâm 01</label>
+                <input type="text" id="input-top1" class="news-input" placeholder="Mở tài liệu &amp; viết xong mục 1...">
+              </div>
+              <div>
+                <label for="input-top2" class="fig-label">Việc trọng tâm 02</label>
+                <input type="text" id="input-top2" class="news-input" placeholder="Đi bộ 30 phút sau khi thức dậy...">
+              </div>
+              <div>
+                <label for="input-top3" class="fig-label">Việc trọng tâm 03</label>
+                <input type="text" id="input-top3" class="news-input" placeholder="Gọi điện cho khách hàng A lúc 14h...">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-idea" class="field-label">Dòng 4 · 1 ý tưởng đáng mang sang ngày mai</label>
+            <span class="field-hint">Rút ra từ vài trang sách, bài nói hoặc chiêm nghiệm — để áp dụng, không chỉ đọc.</span>
+            <textarea id="input-idea" class="news-textarea" placeholder="Ví dụ: Nghe hết lời người khác trước khi phản hồi..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="input-gratitude" class="field-label">Dòng 5 · 1 điều tôi biết ơn hôm nay</label>
+            <span class="field-hint">Nhớ lại điều mình đang có mà không muốn đánh mất.</span>
+            <textarea id="input-gratitude" class="news-textarea" placeholder="Ví dụ: Bữa cơm tối ấm áp cùng gia đình và sức khỏe ổn định..."></textarea>
+          </div>
+
+          <div class="field-group full-span">
+            <div class="promise-row">
+              <div style="flex: 1 1 240px; display: grid; gap: var(--space-xs);">
+                <label for="input-promise-status" class="field-label">Kiểm tra cuối sổ · Hôm nay tôi có giữ lời với chính mình không?</label>
+                <select id="input-promise-status" class="news-select" onchange="toggleReasonSelect(this.value)">
+                  <option value="kept">Có — Đã giữ lời (Bỏ 1 phiếu cho sự đáng tin cậy)</option>
+                  <option value="missed">Chưa — Cần quan sát nguyên nhân để điều chỉnh</option>
+                </select>
+              </div>
+              <div id="promise-reason-wrap" style="flex: 1 1 260px; display: none; gap: var(--space-xs);">
+                <label for="input-promise-reason" class="field-label">Nguyên nhân quan sát được (không phán xét)</label>
+                <select id="input-promise-reason" class="news-select">
+                  <option value="Mục tiêu đặt ra quá lớn so với sức hiện tại">Mục tiêu đặt ra quá lớn so với sức hiện tại</option>
+                  <option value="Kế hoạch còn mơ hồ, chưa rõ giờ và hành động">Kế hoạch còn mơ hồ, chưa rõ giờ và hành động</option>
+                  <option value="Bị phân tâm bởi điện thoại hoặc việc phát sinh">Bị phân tâm bởi điện thoại hoặc việc phát sinh</option>
+                  <option value="Để cảm xúc nhất thời quyết định thay vì kỷ luật">Để cảm xúc nhất thời quyết định thay vì kỷ luật</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="notebook-status" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="notebook-actions">
+          <button type="button" class="btn btn-primary" onclick="saveNightlyEntry()">
+            <i data-lucide="bookmark-check" aria-hidden="true"></i>
+            <span>Lưu vào sổ tối nay</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="fillSampleEntry()">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            <span>Điền ví dụ gợi ý</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportEntries()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Tải bản ghi (.txt)</span>
+          </button>
+          <button type="button" id="btn-reset-form" class="btn btn-ghost" onclick="handleResetForm(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Xóa nội dung đang nhập</span>
+          </button>
+        </div>
+
+        <!-- Saved Logs -->
+        <div class="log-history">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <div>
+              <span class="fig-label" style="margin-bottom: 0;">Chuỗi tích lũy cá nhân</span>
+              <h3 id="log-counter-heading">Nhật ký đã lưu (0 buổi tối)</h3>
+            </div>
+            <button type="button" id="btn-clear-history" class="btn btn-ghost" onclick="handleClearHistory(this)" style="display: none;">
+              <span>Xóa lịch sử đã lưu</span>
+            </button>
+          </div>
+          <div id="log-container" aria-live="polite">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <strong>Nguồn tư liệu &amp; Ghi chú biên tập</strong>
+      <span>
+        Nội dung được tổng hợp, hệ thống hóa mạch lạc từ bài chia sẻ <em>“5 Thói Quen Trước Khi Ngủ Có Thể Thay Đổi Cuộc Đời Bạn | Động Lực Từ Jim Rohn”</em> (Kênh Hành Trình Thành Công), đối chiếu với phương pháp tự kiểm điểm sáng–tối của Benjamin Franklin.
+      </span>
+      <span>
+        Thông điệp cốt lõi: <em>“Thành công hiếm khi được xây trong những khoảnh khắc hào nhoáng, mà trong những giờ không ai quan sát — những buổi tối bạn đủ thành thật để nhìn lại chính mình.”</em>
+      </span>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Read theme tokens for Chart.js directly from :root
+    function getThemeColor(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    // Data for Habit 2 Vague vs Concrete toggle
+    const planComparisonData = {
+      vague: [
+        { domain: `Công việc`, text: `“Làm dự án” — Mơ hồ, kéo dài hàng tuần, não không biết bắt đầu từ đâu nên dễ trì hoãn.` },
+        { domain: `Sức khỏe`, text: `“Tập thể dục” — Thiếu thời điểm và định lượng cụ thể, dễ bỏ qua khi mệt.` },
+        { domain: `Học tập`, text: `“Học thêm” — Quá chung chung, dễ biến thành lướt nội dung ngẫu nhiên.` }
+      ],
+      concrete: [
+        { domain: `Công việc`, text: `“Buổi sáng mở tài liệu và hoàn thành phần đầu tiên.” — Rõ hành động mở khóa ngay lập tức.` },
+        { domain: `Sức khỏe`, text: `“Sau khi thức dậy, đi bộ 30 phút.” — Gắn mốc thời gian và thời lượng đo được.` },
+        { domain: `Học tập`, text: `“Đọc 10 trang sách và ghi lại 3 ý chính.” — Giới hạn rõ ràng, khả năng thực hiện cao.` }
+      ]
+    };
+
+    // Data for 5-step system chain explorer
+    const chainStepsData = [
+      {
+        title: `01 · Nhìn lại ngày hôm nay`,
+        problem: `Sống nhiều năm nhưng lặp lại sai lầm cũ do thiếu thói quen rút kinh nghiệm.`,
+        mechanism: `Trả lời 3 câu hỏi (điều làm đúng, điểm yếu đuối, 1 điều sửa ngày mai) với tâm thế người quan sát bình tĩnh.`,
+        output: `Nhận thức (Awareness): Biến mỗi ngày đã sống thành bài học cụ thể cho ngày tiếp theo.`
+      },
+      {
+        title: `02 · Chốt 3 việc ngày mai`,
+        problem: `Não mở hàng chục cánh cửa lúc tắt đèn; căng thẳng vì coi 15 việc quan trọng ngang nhau.`,
+        mechanism: `Viết hết việc ra giấy để giải phóng trí nhớ, lọc đúng 3 việc trọng tâm với hành động cụ thể.`,
+        output: `Định hướng (Direction): Chuyển từ sống phản ứng (để điện thoại dẫn dắt) sang sống chủ động.`
+      },
+      {
+        title: `03 · Lựa chọn tâm trí`,
+        problem: `Giao những phút cuối ngày cho thuật toán mạng xã hội rồi thấy đời mình thiếu thốn.`,
+        mechanism: `Đọc vài trang sách hoặc chọn duy nhất 1 ý tưởng đủ sâu để áp dụng thử vào ngày mai.`,
+        output: `Chất lượng tư duy (Thinking Quality): Biến thông tin thành hành động, tích lũy nghìn trang mỗi năm.`
+      },
+      {
+        title: `04 · Cảm giác biết đủ`,
+        problem: `Bất mãn thường trực và trì hoãn hạnh phúc vì chỉ nhìn vào thứ còn thiếu.`,
+        mechanism: `Hỏi 3 câu biết ơn về điều nhận được, người giúp đỡ, và điều hiển nhiên dễ mất đi.`,
+        output: `Trạng thái vững vàng (Emotional Grounding): Tiến lên từ sự trân trọng thay vì tuyệt vọng.`
+      },
+      {
+        title: `05 · Giữ lời với chính mình`,
+        problem: `Thất hứa với bản thân khiến bên trong hình thành giọng nói "rồi cũng bỏ thôi".`,
+        mechanism: `Kiểm tra việc giữ cam kết nhỏ mỗi tối; quan sát nguyên nhân và điều chỉnh kích thước mục tiêu.`,
+        output: `Lòng tin nội tại (Self-Trust): Tích lũy bằng chứng tự tin và khuếch đại sức mạnh của 4 thói quen trên.`
+      }
+    ];
+
+    // App State
+    let appState = {
+      planMode: 'concrete',
+      selectedChainIndex: 0,
+      timeframeDays: 100,
+      pagesPerNight: 10,
+      ballots: {
+        reliable: 1,
+        disciplined: 1,
+        conscious: 1,
+        mature: 1
+      },
+      draft: {
+        good: ``,
+        fix: ``,
+        top1: ``,
+        top2: ``,
+        top3: ``,
+        idea: ``,
+        gratitude: ``,
+        promiseStatus: `kept`,
+        promiseReason: `Mục tiêu đặt ra quá lớn so với sức hiện tại`
+      },
+      logs: []
+    };
+
+    let compoundingChart = null;
+
+    // Persistence Helper
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-blocking fallback
+      }
+    }
+
+    // Habit 2: Jump to habit
+    function jumpToHabit(num) {
+      const target = document.getElementById(`habit-${num}`);
+      if (!target) return;
+      const allEntries = document.querySelectorAll('.habit-entry');
+      allEntries.forEach(function (el) {
+        el.classList.remove('is-highlighted');
+      });
+      target.classList.add('is-highlighted');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Habit 1: Toggle Audit Accordion
+    function toggleAuditItem(btn) {
+      if (!btn) return;
+      const item = btn.closest('.audit-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    // Habit 2: Render Plan Comparison
+    function setPlanMode(mode) {
+      appState.planMode = mode === 'vague' ? 'vague' : 'concrete';
+      renderPlanMode();
+      persistState();
+    }
+
+    function renderPlanMode() {
+      const btnVague = document.getElementById('btn-plan-vague');
+      const btnConcrete = document.getElementById('btn-plan-concrete');
+      const container = document.getElementById('plan-examples-list');
+      if (!container) return;
+
+      if (btnVague && btnConcrete) {
+        if (appState.planMode === 'vague') {
+          btnVague.className = 'btn btn-primary is-active';
+          btnConcrete.className = 'btn btn-ghost';
+        } else {
+          btnConcrete.className = 'btn btn-primary is-active';
+          btnVague.className = 'btn btn-ghost';
+        }
+      }
+
+      const items = planComparisonData[appState.planMode] || planComparisonData.concrete;
+      const textClass = appState.planMode === 'vague' ? 'plan-text is-vague' : 'plan-text is-concrete';
+
+      container.innerHTML = items.map(function (item) {
+        return `<div class="plan-row">
+          <span class="plan-domain">${item.domain}</span>
+          <span class="${textClass}">${item.text}</span>
+        </div>`;
+      }).join('');
+    }
+
+    // Habit 5: Cast Identity Ballot
+    function castIdentityVote(key) {
+      if (!appState.ballots || typeof appState.ballots[key] !== 'number') return;
+      if (appState.ballots[key] < 20) {
+        appState.ballots[key] += 1;
+      } else {
+        appState.ballots[key] = 1;
+      }
+      renderBallots();
+      persistState();
+    }
+
+    function renderBallots() {
+      const keys = ['reliable', 'disciplined', 'conscious', 'mature'];
+      keys.forEach(function (k) {
+        const count = appState.ballots[k] || 1;
+        const pct = Math.min(100, Math.round((count / 10) * 100));
+        const bar = document.getElementById(`bar-${k}`);
+        const val = document.getElementById(`val-${k}`);
+        if (bar) bar.style.width = `${pct}%`;
+        if (val) val.textContent = `${count} phiếu`;
+      });
+    }
+
+    // Section 3: Chain Explorer
+    function selectChainStep(idx) {
+      appState.selectedChainIndex = idx;
+      renderChainExplorer();
+      persistState();
+    }
+
+    function renderChainExplorer() {
+      const idx = appState.selectedChainIndex || 0;
+      const nodes = document.querySelectorAll('.chain-node');
+      nodes.forEach(function (node, i) {
+        const selected = i === idx;
+        node.classList.toggle('is-selected', selected);
+        node.setAttribute('aria-selected', String(selected));
+      });
+
+      const panel = document.getElementById('chain-detail-panel');
+      const data = chainStepsData[idx] || chainStepsData[0];
+      if (!panel) return;
+
+      panel.innerHTML = `
+        <div>
+          <span class="fig-label">Vấn đề cốt lõi được xử lý</span>
+          <p><strong>${data.title}:</strong> ${data.problem}</p>
+        </div>
+        <div>
+          <span class="fig-label">Cơ chế thực hành</span>
+          <p>${data.mechanism}</p>
+        </div>
+        <div>
+          <span class="fig-label">Giá trị đầu ra cho hệ thống</span>
+          <p>${data.output}</p>
+        </div>
+      `;
+    }
+
+    // Section 4: Compounding Chart & Stats
+    function setTimeframe(days, btnEl) {
+      appState.timeframeDays = Number(days) || 100;
+      const btns = document.querySelectorAll('.time-btn');
+      btns.forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+      if (btnEl) btnEl.classList.add('is-active');
+      updateCompoundingSection();
+      persistState();
+    }
+
+    function syncPagesFromSlider(val) {
+      appState.pagesPerNight = Number(val) || 10;
+      updateCompoundingSection();
+      persistState();
+    }
+
+    function formatNumberVi(n) {
+      return n.toLocaleString('vi-VN');
+    }
+
+    function updateCompoundingSection() {
+      const days = appState.timeframeDays;
+      const pages = appState.pagesPerNight;
+
+      const slider = document.getElementById('pages-slider');
+      const readout = document.getElementById('pages-readout');
+      if (slider) slider.value = String(pages);
+      if (readout) readout.textContent = `${pages} trang/tối`;
+
+      const statPages = document.getElementById('stat-pages');
+      const statRefl = document.getElementById('stat-reflections');
+      const statPri = document.getElementById('stat-priorities');
+      const statVotes = document.getElementById('stat-votes');
+
+      if (statPages) statPages.textContent = `${formatNumberVi(days * pages)} trang`;
+      if (statRefl) statRefl.textContent = `${formatNumberVi(days)} lần`;
+      if (statPri) statPri.textContent = `${formatNumberVi(days * 3)} việc`;
+      if (statVotes) statVotes.textContent = `${formatNumberVi(days)} phiếu`;
+
+      renderCompoundingChart(days, pages);
+    }
+
+    function renderCompoundingChart(days, pages) {
+      const canvas = document.getElementById('compounding-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const steps = 10;
+      const labels = [];
+      const intentionalSeries = [];
+      const reactiveSeries = [];
+
+      // Normalized index reflecting compounding lessons + habits + reading growth
+      // Intentionally starts near 100 (imperceptible on Day 1) and compounds over time
+      const dailyRate = 0.008 + (pages - 10) * 0.00025;
+      for (let i = 0; i <= steps; i++) {
+        const d = Math.round((days / steps) * i);
+        labels.push(d === 0 ? `Ngày 0` : `Ngày ${d}`);
+        const intentionalVal = Math.round(100 * Math.pow(1 + dailyRate, d));
+        const reactiveVal = Math.round(100 - Math.min(18, d * 0.04));
+        intentionalSeries.push(intentionalVal);
+        reactiveSeries.push(reactiveVal);
+      }
+
+      const claretColor = getThemeColor('--data-1') || getThemeColor('--primary');
+      const contextColor = getThemeColor('--on-surface-variant');
+      const gridColor = getThemeColor('--outline-variant');
+      const inkColor = getThemeColor('--on-surface');
+      const labelFont = getThemeColor('--font-label');
+
+      if (compoundingChart) {
+        compoundingChart.destroy();
+      }
+
+      compoundingChart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Kết thúc có chủ đích (5 thói quen + ${pages} trang/tối)`,
+              data: intentionalSeries,
+              borderColor: claretColor,
+              backgroundColor: claretColor,
+              borderWidth: 2.5,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              tension: 0.2,
+              fill: false
+            },
+            {
+              label: `Kết thúc phản ứng (lặp lại vòng lặp cũ)`,
+              data: reactiveSeries,
+              borderColor: contextColor,
+              backgroundColor: contextColor,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 2,
+              tension: 0.1,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              align: 'start',
+              labels: {
+                color: inkColor,
+                boxWidth: 18,
+                boxHeight: 2,
+                font: {
+                  family: labelFont,
+                  weight: '700',
+                  size: 12
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: inkColor,
+              cornerRadius: 0,
+              titleFont: { family: labelFont, weight: '700' },
+              bodyFont: { family: labelFont }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: inkColor, width: 1 },
+              ticks: {
+                color: contextColor,
+                font: { family: labelFont, weight: '600', size: 11 }
+              }
+            },
+            y: {
+              grid: { color: gridColor },
+              border: { display: false },
+              title: {
+                display: true,
+                text: `CHỈ SỐ NĂNG LỰC TÍCH LŨY (MỐC KHỞI ĐIỂM = 100)`,
+                color: contextColor,
+                font: { family: labelFont, weight: '700', size: 11 }
+              },
+              ticks: {
+                color: contextColor,
+                font: { family: labelFont, weight: '600', size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Section 5: Nightly Notebook Form
+    function toggleReasonSelect(val) {
+      const wrap = document.getElementById('promise-reason-wrap');
+      if (!wrap) return;
+      wrap.style.display = val === 'missed' ? 'grid' : 'none';
+    }
+
+    function showNotebookStatus(msg, isError) {
+      const banner = document.getElementById('notebook-status');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add('visible');
+      banner.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function readFormValues() {
+      const g = function (id) {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      };
+      return {
+        good: g('input-good'),
+        fix: g('input-fix'),
+        top1: g('input-top1'),
+        top2: g('input-top2'),
+        top3: g('input-top3'),
+        idea: g('input-idea'),
+        gratitude: g('input-gratitude'),
+        promiseStatus: g('input-promise-status') || 'kept',
+        promiseReason: g('input-promise-reason') || ''
+      };
+    }
+
+    function writeFormValues(d) {
+      const s = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      s('input-good', d.good);
+      s('input-fix', d.fix);
+      s('input-top1', d.top1);
+      s('input-top2', d.top2);
+      s('input-top3', d.top3);
+      s('input-idea', d.idea);
+      s('input-gratitude', d.gratitude);
+      s('input-promise-status', d.promiseStatus || 'kept');
+      s('input-promise-reason', d.promiseReason || 'Mục tiêu đặt ra quá lớn so với sức hiện tại');
+      toggleReasonSelect(d.promiseStatus || 'kept');
+    }
+
+    function fillSampleEntry() {
+      const sample = {
+        good: `Giữ bình tĩnh trong cuộc họp chiều nay và gọi điện hỏi thăm cha mẹ đúng như đã định.`,
+        fix: `Sáng mai đặt điện thoại xa bàn làm việc trong 60 phút đầu ngày để không trì hoãn việc khó.`,
+        top1: `Mở tài liệu dự án và hoàn thành phần mở đầu trước 10h.`,
+        top2: `Sau khi thức dậy đi bộ 20 phút.`,
+        top3: `Đọc 10 trang sách buổi tối và ghi lại 3 ý chính.`,
+        idea: `“Ngày mai tôi sẽ làm việc quan trọng trước việc dễ.”`,
+        gratitude: `Biết ơn bữa cơm tối bình yên và cơ thể khỏe mạnh giúp mình hoàn thành công việc.`,
+        promiseStatus: `kept`,
+        promiseReason: `Mục tiêu đặt ra quá lớn so với sức hiện tại`
+      };
+      writeFormValues(sample);
+      appState.draft = sample;
+      showNotebookStatus(`Đã điền ví dụ minh họa theo cấu trúc 5 dòng. Bạn có thể chỉnh sửa theo ngày của riêng mình rồi nhấn “Lưu vào sổ tối nay”.`, false);
+      persistState();
+    }
+
+    function saveNightlyEntry() {
+      const vals = readFormValues();
+      if (!vals.good && !vals.fix && !vals.top1 && !vals.idea && !vals.gratitude) {
+        showNotebookStatus(`Vui lòng điền ít nhất một dòng trước khi lưu vào cuốn sổ.`, true);
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('vi-VN', {
+        weekday: 'long',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
+      const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+      const entry = {
+        id: String(Date.now()),
+        timestamp: `${dateStr} · ${timeStr}`,
+        good: vals.good,
+        fix: vals.fix,
+        top3: [vals.top1, vals.top2, vals.top3].filter(Boolean),
+        idea: vals.idea,
+        gratitude: vals.gratitude,
+        promiseStatus: vals.promiseStatus,
+        promiseReason: vals.promiseStatus === 'missed' ? vals.promiseReason : ''
+      };
+
+      appState.logs.unshift(entry);
+      if (appState.logs.length > 30) appState.logs = appState.logs.slice(0, 30);
+
+      // Award a ballot vote if promise kept
+      if (vals.promiseStatus === 'kept') {
+        appState.ballots.reliable = Math.min(20, (appState.ballots.reliable || 1) + 1);
+        appState.ballots.conscious = Math.min(20, (appState.ballots.conscious || 1) + 1);
+        renderBallots();
+      }
+
+      appState.draft = {
+        good: ``, fix: ``, top1: ``, top2: ``, top3: ``, idea: ``, gratitude: ``,
+        promiseStatus: `kept`, promiseReason: `Mục tiêu đặt ra quá lớn so với sức hiện tại`
+      };
+      writeFormValues(appState.draft);
+      renderLogs();
+      showNotebookStatus(`Đã lưu ghi chép buổi tối thành công. Bạn đã tích lũy được ${appState.logs.length} buổi tối có chủ đích.`, false);
+      persistState();
+    }
+
+    function handleResetForm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Nhấn lại để xác nhận xóa`;
+        setTimeout(function () {
+          btn.dataset.armed = 'false';
+          const s = btn.querySelector('span');
+          if (s) s.textContent = `Xóa nội dung đang nhập`;
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `Xóa nội dung đang nhập`;
+
+      appState.draft = {
+        good: ``, fix: ``, top1: ``, top2: ``, top3: ``, idea: ``, gratitude: ``,
+        promiseStatus: `kept`, promiseReason: `Mục tiêu đặt ra quá lớn so với sức hiện tại`
+      };
+      writeFormValues(appState.draft);
+      showNotebookStatus(`Đã làm trống các ô nhập liệu hiện tại.`, false);
+      persistState();
+    }
+
+    function handleClearHistory(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Nhấn lại để xóa toàn bộ lịch sử`;
+        setTimeout(function () {
+          btn.dataset.armed = 'false';
+          btn.textContent = `Xóa lịch sử đã lưu`;
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Xóa lịch sử đã lưu`;
+      appState.logs = [];
+      renderLogs();
+      showNotebookStatus(`Đã xóa toàn bộ nhật ký đã lưu.`, false);
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('log-container');
+      const heading = document.getElementById('log-counter-heading');
+      const clearBtn = document.getElementById('btn-clear-history');
+      if (!container) return;
+
+      const count = appState.logs.length;
+      if (heading) heading.textContent = `Nhật ký đã lưu (${count} buổi tối)`;
+      if (clearBtn) clearBtn.style.display = count > 0 ? 'inline-flex' : 'none';
+
+      if (count === 0) {
+        container.innerHTML = `<div class="log-empty">
+          <strong>Chưa có ghi chép nào được lưu.</strong> Hãy viết 5 dòng cho tối hôm nay (hoặc nhấn <em>“Điền ví dụ gợi ý”</em>) và lưu lại để bắt đầu chuỗi 100 buổi tối của riêng bạn.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="log-entries">` + appState.logs.map(function (log) {
+        const topList = (log.top3 && log.top3.length > 0)
+          ? log.top3.map(function (t, i) { return `${i + 1}. ${escapeHtml(t)}`; }).join(' · ')
+          : `Chưa ghi`;
+        const promiseText = log.promiseStatus === 'kept'
+          ? `Đã giữ lời với chính mình (+1 phiếu tin cậy)`
+          : `Chưa giữ lời (${escapeHtml(log.promiseReason || 'Cần quan sát thêm')})`;
+
+        return `<article class="log-card">
+          <div class="log-card-head">
+            <span>${escapeHtml(log.timestamp)}</span>
+            <span>${promiseText}</span>
+          </div>
+          ${log.good ? `<p><strong>Làm đúng:</strong> ${escapeHtml(log.good)}</p>` : ''}
+          ${log.fix ? `<p><strong>Sửa ngày mai:</strong> ${escapeHtml(log.fix)}</p>` : ''}
+          <p><strong>3 việc trọng tâm:</strong> ${topList}</p>
+          ${log.idea ? `<p><strong>1 ý tưởng:</strong> ${escapeHtml(log.idea)}</p>` : ''}
+          ${log.gratitude ? `<p><strong>Biết ơn:</strong> ${escapeHtml(log.gratitude)}</p>` : ''}
+        </article>`;
+      }).join('') + `</div>`;
+    }
+
+    function exportEntries() {
+      const current = readFormValues();
+      const lines = [
+        `CUỐN SỔ 5 DÒNG TRƯỚC KHI NGỦ — TRIẾT LÝ JIM ROHN`,
+        `====================================================`,
+        ``
+      ];
+
+      if (current.good || current.fix || current.top1 || current.idea || current.gratitude) {
+        lines.push(`[BẢN NHÁP HIỆN TẠI]`);
+        lines.push(`1. Điều làm đúng hôm nay: ${current.good || '-'}`);
+        lines.push(`2. Điều cần sửa ngày mai: ${current.fix || '-'}`);
+        lines.push(`3. 3 việc quan trọng ngày mai: ${[current.top1, current.top2, current.top3].filter(Boolean).join(' | ') || '-'}`);
+        lines.push(`4. 1 ý tưởng mang sang ngày mai: ${current.idea || '-'}`);
+        lines.push(`5. 1 điều biết ơn: ${current.gratitude || '-'}`);
+        lines.push(`- Giữ lời với mình: ${current.promiseStatus === 'kept' ? 'Có' : 'Chưa (' + current.promiseReason + ')'}`);
+        lines.push(``);
+      }
+
+      if (appState.logs.length > 0) {
+        lines.push(`[NHẬT KÝ ĐÃ LƯU (${appState.logs.length} BUỔI TỐI)]`);
+        appState.logs.forEach(function (log, idx) {
+          lines.push(`--- Buổi #${appState.logs.length - idx} (${log.timestamp}) ---`);
+          lines.push(`1. Điều làm đúng: ${log.good || '-'}`);
+          lines.push(`2. Điều cần sửa: ${log.fix || '-'}`);
+          lines.push(`3. 3 việc trọng tâm: ${(log.top3 || []).join(' | ') || '-'}`);
+          lines.push(`4. Ý tưởng mang theo: ${log.idea || '-'}`);
+          lines.push(`5. Điều biết ơn: ${log.gratitude || '-'}`);
+          lines.push(`- Giữ lời: ${log.promiseStatus === 'kept' ? 'Có' : 'Chưa (' + log.promiseReason + ')'}`);
+          lines.push(``);
+        });
+      }
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'cuon-so-5-dong-buoi-toi.txt'
+        });
+        showNotebookStatus(`Đã xuất tệp cuon-so-5-dong-buoi-toi.txt thành công.`, false);
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cuon-so-5-dong-buoi-toi.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showNotebookStatus(`Đã tải xuống tệp cuon-so-5-dong-buoi-toi.txt.`, false);
+      }
+    }
+
+    // Track draft changes softly
+    function attachDraftListeners() {
+      const ids = ['input-good', 'input-fix', 'input-top1', 'input-top2', 'input-top3', 'input-idea', 'input-gratitude', 'input-promise-status', 'input-promise-reason'];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', function () {
+          appState.draft = readFormValues();
+          persistState();
+        });
+      });
+    }
+
+    // Initialization
+    async function initApp() {
+      // Set today's date label
+      const dateLabel = document.getElementById('notebook-date-label');
+      if (dateLabel) {
+        const today = new Date().toLocaleDateString('vi-VN', {
+          weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+        });
+        dateLabel.textContent = today;
+      }
+
+      // Restore state from notebookAppApi
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.planMode) appState.planMode = saved.planMode;
+            if (typeof saved.selectedChainIndex === 'number') appState.selectedChainIndex = saved.selectedChainIndex;
+            if (typeof saved.timeframeDays === 'number') appState.timeframeDays = saved.timeframeDays;
+            if (typeof saved.pagesPerNight === 'number') appState.pagesPerNight = saved.pagesPerNight;
+            if (saved.ballots) appState.ballots = Object.assign({}, appState.ballots, saved.ballots);
+            if (saved.draft) appState.draft = Object.assign({}, appState.draft, saved.draft);
+            if (Array.isArray(saved.logs)) appState.logs = saved.logs;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      // Sync timeframe button active state
+      const timeBtns = document.querySelectorAll('.time-btn');
+      timeBtns.forEach(function (b) {
+        b.classList.toggle('is-active', Number(b.dataset.days) === appState.timeframeDays);
+      });
+
+      renderPlanMode();
+      renderBallots();
+      renderChainExplorer();
+      updateCompoundingSection();
+      writeFormValues(appState.draft);
+      renderLogs();
+      attachDraftListeners();
+
+      if ('IntersectionObserver' in window) {
+        const navLinks = document.querySelectorAll('.edition-nav a');
+        const sections = document.querySelectorAll('section[id]');
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active-link', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        }, { threshold: 0.25 });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<div id="audio-dock" role="region" aria-label="Nghe bài này">
+  <div class="row">
+    <button id="dock-play" type="button">▶ Nghe bài này · 15 phút 19 giây</button>
+    <span class="t">Giọng nam nữ trầm ấm, nhẹ nhàng</span>
+  </div>
+  <audio id="dock-player" controls preload="none"></audio>
+  <div class="n" id="dock-status">Bấm nghe ngay trên mọi thiết bị. Muốn tắt màn hình nghe tiếp: bấm nghe xong, chạm “Tải MP3 về máy” rồi mở bằng trình phát nhạc.</div>
 </div>
 <script>
-const btn=document.getElementById('load'),player=document.getElementById('player'),status=document.getElementById('status');
-let blobUrl=null;
-btn.onclick=async()=>{
-  btn.disabled=true;status.textContent='Đang tải bài nghe, chờ vài giây nhé…';
-  try{
-    let t='';
-    for(let i=0;i<5;i++){t+=await (await fetch('audio-'+i+'.mp3.b64?v=v1')).text();}
-    const bin=atob(t.replace(/\s/g,''));
-    const bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    blobUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-    player.src=blobUrl;player.style.display='block';btn.style.display='none';
-    status.innerHTML='<a href="'+blobUrl+'" download="5-Thoi-Quen-Truoc-Khi-Ngu-Jim-Rohn.mp3" style="color:#e8b34b">Tải file MP3 về máy để nghe khi tắt màn hình</a>';
-    if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'5 Thói Quen Trước Khi Ngủ — Jim Rohn',artist:'Ngân Đỗ'});}
-    await player.play();
-  }catch(e){status.textContent='Tải chưa được, chị bấm lại giúp em nhé.';btn.disabled=false;}
-};
+(function(){
+  var btn=document.getElementById('dock-play'),player=document.getElementById('dock-player'),status=document.getElementById('dock-status'),loaded=false;
+  btn.onclick=async function(){
+    if(loaded){ if(player.paused){player.play();btn.textContent='⏸ Tạm dừng';}else{player.pause();btn.textContent='▶ Nghe tiếp';} return; }
+    btn.disabled=true;status.textContent='Đang tải giọng đọc, chờ vài giây nhé…';
+    try{
+      var t='';
+      if(window.__AUDIO_B64__){ t=window.__AUDIO_B64__.join(''); }
+      else{ for(var i=0;i<5;i++){ t+=await (await fetch('audio-'+i+'.mp3.b64?v=v1')).text(); } }
+      var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+      for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+      var url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      player.src=url;player.style.display='block';loaded=true;btn.disabled=false;btn.textContent='⏸ Tạm dừng';
+      status.innerHTML='<a href="'+url+'" download="5-Thoi-Quen-Truoc-Khi-Ngu-Jim-Rohn.mp3">⬇ Tải MP3 về máy để nghe khi tắt màn hình</a>';
+      if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'5 Thói Quen Trước Khi Ngủ — Jim Rohn',artist:'Ngân Đỗ'});}
+      await player.play();
+    }catch(e){status.textContent='Tải chưa được, chị bấm lại giúp em nhé.';btn.disabled=false;}
+  };
+  player.onpause=function(){if(loaded)btn.textContent='▶ Nghe tiếp';};
+  player.onplay=function(){btn.textContent='⏸ Tạm dừng';};
+})();
 </script>
 </body>
 </html>
