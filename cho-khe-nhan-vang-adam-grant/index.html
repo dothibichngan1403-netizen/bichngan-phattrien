@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Cho Khế Nhận Vàng — Tóm Tắt Chi Tiết & Sách Nói Tương Tác</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Broadsheet tokens */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      --display-size: clamp(2.35rem, 1.35rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.32rem);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .key-figure-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-edition { color: var(--primary); }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg) 0;
+    }
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-quote {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      font-style: italic;
+      color: var(--on-surface-variant);
+      font-size: 1rem;
+    }
+    .masthead-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Quick navigation strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-top: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--primary);
+      text-decoration-color: var(--primary);
+    }
+    .toc-link.active {
+      color: var(--primary);
+      text-decoration-color: var(--primary);
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .columns-2 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+    }
+    .columns-2 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Audio Studio Desk (filled newsprint panel, used once as focal control object) */
+    .audio-desk {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      border-left: var(--rule-column);
+      border-right: var(--rule-column);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .audio-desk-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .audio-status-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .audio-controls-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Broadsheet square buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background-color: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      cursor: pointer;
+      margin-bottom: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .voice-box {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .segmented-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      line-height: 1.25;
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { background-color: var(--surface-container-high); }
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .seg-sub {
+      display: block;
+      font-weight: 400;
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .controls-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-sm);
+    }
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+    .select-input:focus {
+      border-color: var(--primary);
+    }
+
+    .synth-disclaimer {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin-top: var(--space-sm);
+    }
+    .bg-support-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Articles (Pages 1 to 8) */
+    .story-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .story-section.is-reading {
+      border-top-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+      padding-left: var(--space-md);
+    }
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .voice-pill-inline {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .article-prose { max-width: 65ch; }
+    .article-aside {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .pull-quote footer {
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+    }
+    .broadsheet-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Chart Box */
+    .viz-frame {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-block: var(--space-sm) var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+    }
+    .source-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* SVG Diagram */
+    .diagram-frame {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Energy & Boundary Simulator */
+    .sim-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .slider-row {
+      margin-bottom: var(--space-md);
+    }
+    .slider-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 90px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .meter-bar-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      margin-block: var(--space-xs) var(--space-sm);
+    }
+    .meter-bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Assessment */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quiz-item {
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-opt[aria-checked="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .quiz-result-box {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+
+    /* Floating Mini Audio Bar for quick pause/play while scrolling */
+    .mini-player {
+      position: fixed;
+      bottom: var(--space-md);
+      right: var(--space-md);
+      z-index: 40;
+      background-color: var(--on-surface);
+      color: var(--background);
+      border: 2px solid var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      max-width: calc(100vw - 2rem);
+    }
+    .mini-player[hidden] { display: none; }
+    .mini-player-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.3;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mini-btn {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      cursor: pointer;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .mini-btn-ghost {
+      background: transparent;
+      color: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Collapsible details */
+    details.editorial-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    details.editorial-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    @container (max-width: 680px) {
+      .audio-controls-layout { grid-template-columns: minmax(0, 1fr); }
+      .voice-box {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .sim-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .masthead-grid,
+      .article-layout,
+      .quiz-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .masthead-quote,
+      .article-aside {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .columns,
+      .columns-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > *,
+      .columns-2 > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-block: var(--space-md);
+      }
+      .columns > :first-child,
+      .columns-2 > :first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-md) var(--space-3xl); gap: var(--space-lg); }
+      .segmented-group { grid-template-columns: minmax(0, 1fr); }
+      .controls-pair { grid-template-columns: minmax(0, 1fr); }
+      .mini-player { left: var(--space-sm); right: var(--space-sm); bottom: var(--space-sm); justify-content: space-between; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+#audio-studio,#mini-player{display:none!important}
+#audio-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#141b2e;color:#f5efe2;border:2px solid #e8b34b;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#audio-dock .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#audio-dock button{background:#e8b34b;color:#141b2e;border:0;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:700;cursor:pointer}
+#audio-dock .pg{background:transparent;color:#e8b34b;border:1px solid #e8b34b;padding:7px 11px;font-size:14px}
+#audio-dock a{color:#e8b34b;font-weight:700}
+#audio-dock audio{width:100%;margin-top:8px;display:none}
+#audio-dock .t{font-weight:700;font-size:15px}
+#audio-dock .n{font-size:13px;color:#c9d2e6;margin-top:6px}
+body{padding-bottom:170px}
+</style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>Chuyên Đề Sách Kinh Doanh &amp; Tâm Lý Học Tổ Chức</span>
+        <span class="masthead-edition">Ấn Bản Tóm Tắt Tương Tác · 8 Trang · Sách Nói Nền</span>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-grid">
+          <div>
+            <span class="tag">Adam Grant · Đại học Wharton</span>
+            <h1>Cho Khế Nhận Vàng: Vì Sao Người Tử Tế Khôn Ngoan Lại Dẫn Đầu</h1>
+            <p class="standfirst">
+              Phân tích chuyên sâu động lực cho – nhận trong đời sống và kinh doanh: lật tẩy lầm tưởng kẻ ích kỷ thống trị, giải mã nghịch lý người cho đi đứng ở cả đáy lẫn đỉnh, và lộ trình trở thành người vị tha khôn ngoan bền vững.
+            </p>
+          </div>
+          <blockquote class="masthead-quote">
+            “Những người đã cho sẽ nhận lại rất nhiều. Những người chưa cho — những gì đã có từ từ sẽ lấy đi hết.”
+            <cite>— Đề từ sách Cho Khế Nhận Vàng (Khuyết danh)</cite>
+          </blockquote>
+        </div>
+
+        <nav class="toc-strip" aria-label="Mục lục 8 trang">
+          <button type="button" class="toc-link active" data-jump="1" onclick="jumpToPage(1)">Trang 1 · Nghịch Lý Đáy–Đỉnh</button>
+          <button type="button" class="toc-link" data-jump="2" onclick="jumpToPage(2)">Trang 2 · Chim Công &amp; Gấu Trúc</button>
+          <button type="button" class="toc-link" data-jump="3" onclick="jumpToPage(3)">Trang 3 · Hiệu Ứng Lan Tỏa</button>
+          <button type="button" class="toc-link" data-jump="4" onclick="jumpToPage(4)">Trang 4 · Tìm Ngọc &amp; Ôn Hòa</button>
+          <button type="button" class="toc-link" data-jump="5" onclick="jumpToPage(5)">Trang 5 · Ranh Giới Khôn Ngoan</button>
+          <button type="button" class="toc-link" data-jump="6" onclick="jumpToPage(6)">Trang 6 · Quy Tắc 100 Giờ</button>
+          <button type="button" class="toc-link" data-jump="7" onclick="jumpToPage(7)">Trang 7 · Vòng Tròn Hệ Thống</button>
+          <button type="button" class="toc-link" data-jump="8" onclick="jumpToPage(8)">Trang 8 · Hành Động &amp; Trắc Nghiệm</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- KEY METRICS STRIP -->
+    <section aria-label="Những con số nền tảng">
+      <div class="columns">
+        <div>
+          <span class="label-voice">Tỷ lệ đề xuất thành công</span>
+          <div class="key-figure-num" style="font-size: 2.25rem; margin-block: var(--space-xs);">89%</div>
+          <span class="tag">David Hornik (25/28 thương vụ)</span>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Vượt xa mức trung bình ~50% của giới đầu tư mạo hiểm nhờ luôn đặt lợi ích nhà khởi nghiệp lên trước.</p>
+        </div>
+        <div>
+          <span class="label-voice">Chênh lệch hiệu suất bán hàng</span>
+          <div class="key-figure-num" style="font-size: 2.25rem; margin-block: var(--space-xs);">+50% vs −60%</div>
+          <span class="tag">Nghiên cứu Bắc Carolina</span>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Nhóm Cho đứng ở cả hai cực: người mù quáng thua 2,5 lần, còn người khôn ngoan vượt trội 50% doanh số.</p>
+        </div>
+        <div>
+          <span class="label-voice">Ngưỡng vàng tình nguyện</span>
+          <div class="key-figure-num" style="font-size: 2.25rem; margin-block: var(--space-xs);">100–800 giờ</div>
+          <span class="tag">Khảo sát Mỹ &amp; Úc</span>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">Đầu tư tối thiểu 100 giờ/năm theo lựa chọn tự nguyện giúp tối đa hóa sinh lực và sức khỏe lâu dài.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO CONSOLE & BACKGROUND PLAYBACK STUDIO -->
+    <section class="audio-desk" id="audio-studio" aria-label="Trình phát sách nói và tùy chỉnh giọng đọc">
+      <div class="audio-desk-header">
+        <div>
+          <span class="section-label">Phòng Thu Báo Chí · Nghe Sách Nói Đa Thiết Bị</span>
+          <h2 style="font-size: 1.4rem; margin-top: var(--space-xs);">Trình Phát Sách Nói Hỗ Trợ Phát Nền Khi Tắt Màn Hình</h2>
+        </div>
+        <div class="audio-status-line" id="audio-status-badge" aria-live="polite">
+          <i data-lucide="volume-2" width="16" height="16"></i>
+          <span id="audio-status-text">Sẵn sàng · Trang 1 · Giọng Nữ Aria</span>
+        </div>
+      </div>
+
+      <div class="audio-controls-layout">
+        <div>
+          <div class="transport-row">
+            <button type="button" class="btn btn-primary" id="btn-play-toggle" onclick="togglePlay()">
+              <i data-lucide="play" width="16" height="16"></i>
+              <span id="btn-play-label">Phát Sách Nói</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-prev-page" onclick="prevPage()" aria-label="Trang trước">
+              <i data-lucide="skip-back" width="16" height="16"></i>
+              <span>Trang trước</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-next-page" onclick="nextPage()" aria-label="Trang tiếp">
+              <span>Trang tiếp</span>
+              <i data-lucide="skip-forward" width="16" height="16"></i>
+            </button>
+            <button type="button" class="btn btn-compact" id="btn-stop-audio" onclick="stopAudio()">
+              <i data-lucide="square" width="14" height="14"></i>
+              <span>Dừng hẳn</span>
+            </button>
+          </div>
+
+          <div class="progress-track" id="audio-progress-track" onclick="seekPageByClick(event)" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-label="Tiến độ 8 trang sách">
+            <div class="progress-fill" id="audio-progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-page-label">Đang chọn: Trang 1 / 8 (Trang lẻ)</span>
+            <span id="progress-chunk-label">Đoạn 0 / 0</span>
+          </div>
+
+          <div class="bg-support-note">
+            <span>
+              <i data-lucide="smartphone" width="15" height="15" style="vertical-align: text-bottom;"></i>
+              <strong>Phát nền &amp; Màn hình khóa:</strong> Đã tích hợp luồng giữ phiên âm thanh + Media Session API cho điện thoại (Android/iOS) ngay cả khi tắt hoặc tối màn hình.
+            </span>
+            <button type="button" class="btn btn-compact" id="btn-wakelock" onclick="toggleWakeLock()">
+              <i data-lucide="sun" width="15" height="15"></i>
+              <span id="wakelock-label">Giữ sáng: Tắt</span>
+            </button>
+          </div>
+          <div id="audio-inline-notice" class="source-caption" style="color: var(--primary); font-weight: 600;" aria-live="polite"></div>
+        </div>
+
+        <!-- HỘP TÙY CHỈNH GIỌNG ĐỌC -->
+        <div class="voice-box">
+          <span class="field-label">Hộp Tùy Chỉnh Giọng Đọc (Aria &amp; Helio)</span>
+          <div class="segmented-group" role="group" aria-label="Chế độ chọn giọng đọc">
+            <button type="button" class="seg-btn" id="mode-auto" aria-pressed="true" onclick="setVoiceMode('auto')">
+              Xen kẽ theo trang
+              <span class="seg-sub">Lẻ: Nữ Aria · Chẵn: Nam Helio</span>
+            </button>
+            <button type="button" class="seg-btn" id="mode-aria" aria-pressed="false" onclick="setVoiceMode('aria')">
+              Cố định Nữ (Aria)
+              <span class="seg-sub">Đọc toàn bộ 8 trang</span>
+            </button>
+            <button type="button" class="seg-btn" id="mode-helio" aria-pressed="false" onclick="setVoiceMode('helio')">
+              Cố định Nam (Helio)
+              <span class="seg-sub">Đọc toàn bộ 8 trang</span>
+            </button>
+          </div>
+
+          <div class="controls-pair">
+            <div>
+              <label class="field-label" for="speech-rate">Tốc độ đọc</label>
+              <select id="speech-rate" class="select-input" onchange="setSpeechRate(this.value)">
+                <option value="0.85">0.85× Chậm rãi</option>
+                <option value="1" selected>1.00× Chuẩn</option>
+                <option value="1.15">1.15× Nhanh nhẹ</option>
+                <option value="1.3">1.30× Tóm lược</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="system-voice-select">Bộ máy giọng trên thiết bị</label>
+              <select id="system-voice-select" class="select-input" onchange="setManualSystemVoice(this.value)">
+                <option value="auto">Tự động chọn giọng Việt (Aria/Helio)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="synth-disclaimer">
+            <strong>Ghi chú giọng đọc:</strong> Đây là <em>giọng tổng hợp trình duyệt</em> (Web Speech API, tinh chỉnh cao độ và nhịp điệu mô phỏng chuẩn <strong>Nữ Aria</strong> cho trang lẻ và <strong>Nam Helio</strong> cho trang chẵn), <strong>chưa phải giọng miền Nam chuẩn FPT.AI</strong>. Chất lượng phát âm có thể thay đổi tùy bộ gói giọng tiếng Việt cài sẵn trên máy.
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden silent WAV keep-alive audio element for background playback -->
+      <audio id="bg-keepalive" loop playsinline preload="auto" aria-hidden="true"></audio>
+    </section>
+
+    <!-- PAGE 1 (ODD -> ARIA) -->
+    <article class="story-section reveal" id="page-1" data-page="1">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 1 (Lẻ) · Chương 1</span>
+          <span class="voice-pill-inline" data-voice-badge="1">Giọng đọc: Nữ Aria</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(1)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 1</span>
+        </button>
+      </div>
+
+      <h2>Nghịch Lý Đáy–Đỉnh Và Sự Sụp Đổ Của Huyền Thoại Kẻ Ích Kỷ</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Trong một buổi chiều Chủ nhật bên sân bóng ở thung lũng Silicon, nhà đầu tư mạo hiểm <strong>David Hornik</strong> tình cờ bắt chuyện với doanh nhân kỳ cựu <strong>Danny Shader</strong> — người từng bán Accept.com cho Amazon (175 triệu USD) và Good Technology cho Motorola (500 triệu USD). Khi Shader chia sẻ ý tưởng giải quyết thanh toán trực tuyến cho gần 1/4 dân số Mỹ không có thẻ tín dụng, Hornik lập tức đề nghị rót vốn nhưng <em>từ chối áp đặt thời hạn chót</em> để ép đối tác ký kết như thông lệ giới đầu tư.
+          </p>
+          <p>
+            Thoạt đầu, chính sự tử tế đó suýt khiến Hornik thua cuộc: Shader chọn một nhà đầu tư khác vì lo ngại Hornik “quá hòa nhã” và thiếu áp lực trên bàn họp. Thế nhưng chỉ ngay sau đó, bị day dứt bởi sự chân thành của Hornik, Shader chủ động mời lại anh cùng góp vốn vào <strong>PayNearMe</strong> (tăng trưởng 30%/tháng, hợp tác với 7-Eleven và Greyhound), rồi tiếp tục tiến cử Hornik cho CEO của Rocket Lawyer. Trong 11 năm sự nghiệp, Hornik đạt tỷ lệ chốt <strong>25/28 thương vụ (89%)</strong>.
+          </p>
+          <p>
+            Adam Grant chỉ ra rằng bên cạnh ba yếu tố quen thuộc là <em>chăm chỉ, tài năng và may mắn</em>, thành công còn phụ thuộc vào yếu tố thứ tư: <strong>cách chúng ta tương tác cho – nhận với người khác</strong>. Ông chia con người tại công sở thành ba phong cách: <strong>Nhóm Nhận</strong> (chỉ muốn nhận nhiều hơn cho, coi đời là cuộc thắng–thua), <strong>Nhóm Dung Hòa</strong> (có qua có lại mới toại lòng nhau, chiếm phần lớn môi trường chuyên nghiệp), và <strong>Nhóm Cho</strong> (hào phóng chia sẻ thời gian, ý tưởng, mối quan hệ mà không toan tính đền đáp).
+          </p>
+          <p>
+            Cũng như câu chuyện chính trị gia nông dân <strong>“Sampson” — tức Abraham Lincoln</strong> — người từng rút lui khi đang dẫn đầu để dâng phiếu cho đối thủ Lyman Trumbull nhằm ngăn kẻ tham nhũng Joel Matteson và bảo vệ lý tưởng xóa bỏ nô lệ, rồi sau này lập nội các gồm toàn các đối thủ từng chê bai mình (<em>Team of Rivals</em>). Về ngắn hạn, người cho đi dễ chịu thiệt. Nhưng trong nền kinh tế dịch vụ (chiếm hơn 80% lao động Hoa Kỳ) và làm việc nhóm (>50% công ty Âu–Mỹ), lòng tin tích lũy theo thời gian biến người cho đi thành người thắng lớn nhất.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <span class="tag">Bằng chứng thực nghiệm</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Vì Sao Người Cho Đi Đứng Ở Cả Đáy Lẫn Đỉnh?</h3>
+          <p style="font-size: 0.95rem;">
+            Nghiên cứu trên >160 kỹ sư California, >600 sinh viên Y khoa Bỉ và đội ngũ bán hàng Bắc Carolina cho thấy một quy luật bất ngờ:
+          </p>
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Nhóm phong cách</th>
+                <th style="text-align: right;">Vị trí thành công</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nhóm Cho (Khôn ngoan)</strong></td>
+                <td class="num-cell" style="color: var(--secondary);">Đỉnh cao nhất (+50% doanh số)</td>
+              </tr>
+              <tr>
+                <td>Nhóm Dung Hòa &amp; Nhóm Nhận</td>
+                <td class="num-cell">Nhóm giữa</td>
+              </tr>
+              <tr>
+                <td><strong>Nhóm Cho (Mù quáng)</strong></td>
+                <td class="num-cell" style="color: var(--primary);">Đáy bảng (−60% doanh số)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            Ở đại học y Bỉ, sinh viên Nhóm Cho điểm rất thấp năm nhất do mải giúp bạn, nhưng đến năm 6–7 khi vào phòng bệnh thực tập, họ bỏ xa toàn bộ phần còn lại.
+          </p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE EMPIRICAL CHART -->
+      <div class="viz-frame" aria-label="Biểu đồ dữ liệu thực nghiệm từ sách">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <div>
+            <h3>Dữ Liệu Thực Nghiệm: Lật Tẩy Quan Niệm Kẻ Ích Kỷ Thống Trị</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: 0;">Chọn bộ dữ liệu nghiên cứu để đối chiếu kết quả giữa ba nhóm phong cách.</p>
+          </div>
+          <div class="viz-controls" role="group" aria-label="Chọn bộ dữ liệu">
+            <button type="button" class="btn btn-compact btn-active" id="chart-btn-sales" onclick="switchChartDataset('sales')">Doanh số Bắc Carolina</button>
+            <button type="button" class="btn btn-compact" id="chart-btn-med" onclick="switchChartDataset('med')">Sinh viên Y khoa Bỉ</button>
+            <button type="button" class="btn btn-compact" id="chart-btn-ceo" onclick="switchChartDataset('ceo')">Dấu hiệu Chim Công (CEO)</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="empirical-chart"></canvas>
+        </div>
+        <p class="source-caption" id="chart-source-note">
+          Nguồn: Nghiên cứu của Adam Grant trên nhân viên kinh doanh Bắc Carolina (mức chuẩn 100% là doanh số trung bình của Nhóm Nhận và Nhóm Dung Hòa).
+        </p>
+      </div>
+    </article>
+
+    <!-- PAGE 2 (EVEN -> HELIO) -->
+    <article class="story-section reveal" id="page-2" data-page="2">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 2 (Chẵn) · Chương 2</span>
+          <span class="voice-pill-inline" data-voice-badge="2">Giọng đọc: Nam Helio</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(2)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 2</span>
+        </button>
+      </div>
+
+      <h2>Chim Công Và Gấu Trúc: Hai Chiến Lược Xây Dựng Mạng Lưới Quan Hệ</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Để hiểu vì sao kẻ ích kỷ vẫn có thể trèo lên đỉnh cao tạm thời rồi sụp đổ, hãy nhìn vào <strong>Kenneth Lay</strong> — cựu CEO tập đoàn năng lượng Enron. Bên ngoài, Lay dựng vỏ bọc từ thiện hào nhoáng (đóng góp 2,5 triệu USD cho hơn 250 tổ chức), giao du thân mật với hai đời Tổng thống Bush và Bill Clinton. Nhưng đằng sau cánh gà, ông ta hành xử kiểu <em>“thượng đội, hạ đạp”</em> (kissing up, kicking out): xum xoe với Phố Wall và Nhà Trắng, thuê 70 người đóng giả giao dịch viên, nhưng lại rút hơn 70 triệu USD cổ phiếu trước khi Enron phá sản khiến 20.000 nhân viên mất trắng tiền dành dụm.
+          </p>
+          <p>
+            Khi mọi thủ đoạn bị phơi bày trong kỷ nguyên mạng xã hội công khai, <strong>Nhóm Dung Hòa</strong> sẽ thực thi công lý bằng cách cắt đứt hợp tác và trừng phạt danh tiếng — đúng như thí nghiệm chia 10 đô-la của nhà kinh tế học đạt giải Nobel <strong>Daniel Kahneman</strong>: đa số người chơi thà mất trắng 2 đô-la chứ không chấp nhận tỷ lệ chia bất công 8:2. Nghiên cứu trên hơn 100 CEO công nghệ của Chatterjee &amp; Hambrick cũng chỉ ra dấu vết của những “con chim công” vị kỷ: họ sử dụng đại từ ngôi thứ nhất số ít (<em>tôi, của tôi</em>) tới <strong>39%</strong> (so với mức trung bình 21%) và in ảnh mình choán trọn cả trang báo cáo thường niên.
+          </p>
+          <p>
+            Ở thái cực ngược lại là <strong>Adam Rifkin</strong> — lập trình viên trầm lặng được mệnh danh là <em>“Gấu trúc vĩ đại”</em> ở thung lũng Silicon, đồng sáng lập mạng lưới <strong>106 Miles</strong>. Năm 2011, tạp chí <em>Fortune</em> xếp Rifkin là người có nhiều liên kết chất lượng nhất thế giới với <strong>640 kết nối quyền lực</strong> trên LinkedIn (vượt cả Michael Dell). Bí quyết của anh không phải thu thập danh thiếp để đổi chác, mà là triết lý <strong>“Món quà 5 phút”</strong>: sẵn sàng bỏ ra năm phút giới thiệu việc làm, góp ý chân thành hoặc kết nối hai người xa lạ mà không hề đòi hỏi hồi đáp — như khi anh giúp Graham Spencer (nhà sáng lập Excite) quảng bá nhạc punk rock năm 1994 rồi 5 năm sau được Spencer kết nối trực tiếp với nhà đầu tư mạo hiểm.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <span class="tag">Kho báu bị bỏ quên</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Sức Mạnh Của Liên Kết Mỏng Manh &amp; Quan Hệ “Ngủ Đông”</h3>
+          <p style="font-size: 0.95rem;">
+            <strong>1. Liên kết mỏng manh (Mark Granovetter):</strong> Chỉ <strong>17%</strong> người tìm được việc qua bạn bè thân thiết, nhưng tới <strong>28%</strong> có cơ hội mới nhờ người quen xã giao — vì họ mang lại luồng thông tin mới mẻ nằm ngoài vòng tròn quen thuộc.
+          </p>
+          <p style="font-size: 0.95rem;">
+            <strong>2. Quan hệ “ngủ đông” (Levin, Walter &amp; Murnighan):</strong> Khảo sát trên 200 nhà điều hành chứng minh lời khuyên từ đồng nghiệp cũ mất liên lạc từ 3 năm trở lên có giá trị cao hơn hẳn quan hệ hiện tại — vừa có góc nhìn mới lạ vừa có sẵn nền tảng tin cậy.
+          </p>
+          <p style="font-size: 0.95rem;">
+            Người Nhóm Cho như Rifkin dễ dàng đánh thức kho báu này vì quá khứ tử tế tạo ra <em>Pronoia</em> — niềm tin rằng mọi người luôn sẵn lòng hỗ trợ lại họ.
+          </p>
+        </aside>
+      </div>
+    </article>
+
+    <!-- PAGE 3 (ODD -> ARIA) -->
+    <article class="story-section reveal" id="page-3" data-page="3">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 3 (Lẻ) · Chương 3</span>
+          <span class="voice-pill-inline" data-voice-badge="3">Giọng đọc: Nữ Aria</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(3)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 3</span>
+        </button>
+      </div>
+
+      <h2>Hiệu Ứng Lan Tỏa: Tại Sao “Người Tạo Nên Thiên Tài” Thắng Thế Trong Hợp Tác</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Trong môi trường sáng tạo, nhiều người lầm tưởng tài năng lớn buộc phải đi kèm cái tôi vị kỷ. Kiến trúc sư vĩ đại <strong>Frank Lloyd Wright</strong> là minh chứng cho cái giá của lối sống đơn độc đó: ông từng quỵt lương chính con trai mình, hét phí tư vấn công trình Fallingwater lên 135.000 USD (gấp ba thỏa thuận), rồi tách khỏi cộng sự về khu biệt thự Taliesin hẻo lánh. Kết quả là suốt chín năm đen tối (1924–1933), hiệu suất làm việc của Wright lao dốc <strong>35 lần</strong>, có lúc trắng tay hoàn toàn.
+          </p>
+          <p>
+            Ngược lại, <strong>George Meyer</strong> — biên tập viên và linh hồn đứng sau 16 năm đỉnh cao của loạt phim hoạt hình <em>The Simpsons</em> (giành 6 giải Emmy cá nhân) — lại chọn đứng sau hậu trường như một <strong>“người tạo nên các thiên tài”</strong> (khái niệm của Liz Wiseman). Từ thời tự đánh máy phát miễn phí tạp chí hài <em>Army Man</em> cho 200 bạn bè, đến khi dẫn dắt phòng biên kịch Hollywood, Meyer luôn trao cơ hội tỏa sáng cho đồng đội và biến ngay cả đối thủ cũ thời Harvard thành bạn thân.
+          </p>
+          <p>
+            Trong bản đồ năng lượng tổ chức do Wayne Baker, Rob Cross và Andrew Parker vẽ nên, <strong>Nhóm Nhận là những “lỗ đen”</strong> hút cạn sinh lực của tập thể vì giành hết công trạng và áp đặt cái tôi. Trái lại, <strong>Nhóm Cho là những “mặt trời”</strong> tỏa nhiệt: họ sẵn sàng nhận phần việc khó, đứng mũi chịu sào cho đồng đội và lắng nghe ý kiến trái chiều với thái độ tôn trọng. Nhờ thoát khỏi “cái tôi chủ quan”, họ kết nối thành công tập thể và cùng nâng mọi người lên tầm cao mới.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <div class="diagram-frame">
+            <span class="tag">Sơ đồ dòng chảy năng lượng</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Lỗ Đen Vị Kỷ vs. Mặt Trời Vị Tha</h3>
+            <svg class="diagram-svg" viewBox="0 0 360 220" aria-hidden="true">
+              <!-- Left: Black Hole (Taker) -->
+              <rect x="6" y="10" width="164" height="200" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="88" y="30" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">LỖ ĐEN (NHÓM NHẬN)</text>
+              <circle cx="88" cy="115" r="24" fill="var(--on-surface)"/>
+              <text x="88" y="119" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--background)">TÔI</text>
+              <circle cx="32" cy="65" r="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <circle cx="144" cy="65" r="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <circle cx="32" cy="165" r="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <circle cx="144" cy="165" r="10" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+              <line x1="41" y1="73" x2="66" y2="95" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="135" y1="73" x2="110" y2="95" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="41" y1="157" x2="66" y2="135" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="135" y1="157" x2="110" y2="135" stroke="var(--primary)" stroke-width="2"/>
+              <text x="88" y="198" text-anchor="middle" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Hút cạn năng lượng về mình</text>
+
+              <!-- Right: Sun (Giver) -->
+              <rect x="190" y="10" width="164" height="200" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="272" y="30" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">MẶT TRỜI (NHÓM CHO)</text>
+              <circle cx="272" cy="115" r="24" fill="var(--secondary)"/>
+              <text x="272" y="119" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" font-weight="700" fill="var(--on-primary)">CHÚNG TA</text>
+              <circle cx="216" cy="65" r="11" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <circle cx="328" cy="65" r="11" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <circle cx="216" cy="165" r="11" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <circle cx="328" cy="165" r="11" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <line x1="252" y1="97" x2="226" y2="75" stroke="var(--secondary)" stroke-width="2"/>
+              <line x1="292" y1="97" x2="318" y2="75" stroke="var(--secondary)" stroke-width="2"/>
+              <line x1="252" y1="133" x2="226" y2="155" stroke="var(--secondary)" stroke-width="2"/>
+              <line x1="292" y1="133" x2="318" y2="155" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="272" y="198" text-anchor="middle" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Lan tỏa cơ hội &amp; cộng hưởng</text>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- PAGE 4 (EVEN -> HELIO) -->
+    <article class="story-section reveal" id="page-4" data-page="4">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 4 (Chẵn) · Chương 4 &amp; Chương 5</span>
+          <span class="voice-pill-inline" data-voice-badge="4">Giọng đọc: Nam Helio</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(4)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 4</span>
+        </button>
+      </div>
+
+      <h2>Tìm Ngọc Trong Cát &amp; Quyền Năng Của Phong Cách Giao Tiếp Ôn Hòa</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Sự khác biệt giữa Nhóm Cho và Nhóm Nhận còn bộc lộ rõ ở cách họ phát hiện và bồi dưỡng nhân tài (<em>Chương 4</em>). Người vị kỷ thường bị trói chặt vào <strong>“sự leo thang của cam kết”</strong>: một khi đã lỡ đầu tư vào sai người hoặc dự án thất bại, họ cố chấp đổ thêm tiền bạc và quyền lực chỉ để bảo vệ cái tôi và danh tiếng cá nhân. Trái lại, những người hướng đến lợi ích tập thể như nhà tuyển trạch bóng rổ <strong>Stu Inman</strong> hay giảng viên <strong>C.J. Skender</strong> sẵn sàng đặt lợi ích tổ chức lên trên sĩ diện: họ kiên nhẫn mài giũa những viên ngọc thô còn bị đánh giá thấp, nhưng cũng đủ tỉnh táo để dừng lại kịp thời khi nhận ra giới hạn, tránh kéo tập thể xuống vực thẳm.
+          </p>
+          <p>
+            Trong nghệ thuật thuyết phục và bán hàng (<em>Chương 5</em>), định kiến cho rằng phải nói năng áp đảo, tự tin tuyệt đối mới chốt được thương vụ đã bị thực tế bác bỏ. Câu chuyện chuyên viên tư vấn tài chính người Áo <strong>Peter Audet</strong> là bài học sống động: khi đồng nghiệp chê khách hàng làm việc tại bãi phế liệu với quỹ hưu chỉ 70.000 USD là mất thời gian, Peter vẫn tận tâm đến thăm căn nhà nhỏ bề bộn. Ông ngỡ ngàng phát hiện anh công nhân đó thực chất là ông chủ bãi phế liệu sở hữu bộ sưu tập xe cổ Chevy Camaro 1966, xe đua 1.000 mã lực và khu bất động sản 1,4 triệu USD — khởi đầu cho mối quan hệ cố vấn sinh lời suốt nhiều năm.
+          </p>
+          <p>
+            Tương tự, nghiên cứu trên hơn <strong>1.000 nhân viên kinh doanh bảo hiểm</strong> chứng minh người ưu tiên lợi ích khách hàng vượt trội về cả doanh số, số hợp đồng lẫn hoa hồng. Thay vì áp đặt như kẻ vị kỷ, họ sử dụng <strong>lối nói chuyện thăm dò, nhún nhường và đặt câu hỏi</strong> như trường hợp chuyên viên y tế Kildare Escoto hay cựu CEO Deloitte <strong>Jim Quigley</strong> — người tự đặt kỷ luật không nói quá <strong>20% thời lượng</strong> cuộc họp để lắng nghe 80% còn lại.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <blockquote class="pull-quote" style="margin-top: 0;">
+            “Bạn không có quyền từ chối người khác chỉ vì suy nghĩ rằng họ không đủ quan trọng. Tất cả những gì tôi làm đều bắt đầu từ việc thực hiện những nghĩa cử.”
+            <footer>— Peter Audet, Chuyên gia tư vấn tài chính</footer>
+          </blockquote>
+          <p style="font-size: 0.94rem;">
+            <strong>Nguyên tắc giao tiếp ôn hòa:</strong>
+          </p>
+          <ul style="padding-left: 1.2rem; margin: 0; font-size: 0.94rem;">
+            <li style="margin-bottom: var(--space-xs);">Lắng nghe thay vì ngắt lời và áp đặt.</li>
+            <li style="margin-bottom: var(--space-xs);">Hỏi xin lời khuyên thay vì cố chứng tỏ mình đúng.</li>
+            <li>Thể hiện sự yếu thế chân thành để hóa giải tâm lý phòng thủ của đối phương.</li>
+          </ul>
+        </aside>
+      </div>
+    </article>
+
+    <!-- PAGE 5 (ODD -> ARIA) -->
+    <article class="story-section reveal" id="page-5" data-page="5">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 5 (Lẻ) · Chương 6 (Phần 1)</span>
+          <span class="voice-pill-inline" data-voice-badge="5">Giọng đọc: Nữ Aria</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(5)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 5</span>
+        </button>
+      </div>
+
+      <h2>Mù Quáng Hay Khôn Ngoan? Nghệ Thuật Thiết Lập Ranh Giới Để Không Kiệt Sức</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Nếu lòng tốt luôn chiến thắng, tại sao vẫn có những người Nhóm Cho kiếm ít tiền hơn <strong>14%</strong>, dễ thành nạn nhân cao gấp <strong>2 lần</strong> và ít cơ hội thăng tiến hơn <strong>22%</strong>? Adam Grant phân tách Nhóm Cho thành hai kiểu hoàn toàn khác biệt: <strong>người vị tha mù quáng</strong> (<em>selfless</em>) và <strong>người vị tha khôn ngoan</strong> (<em>otherish</em>).
+          </p>
+          <p>
+            Người vị tha mù quáng coi việc giúp người và lợi ích cá nhân là hai thái cực đối lập: họ nói “Có” với mọi yêu cầu cho đến khi cạn kiệt sức lực, bỏ bê việc của bản thân. Nghiên cứu của <strong>Barbara Oakley</strong> gọi đây là dạng <em>“vị tha bệnh lý”</em>. Ngược lại, nghiên cứu về những người chiến thắng giải thưởng <em>Caring Canadians</em> hé lộ bí mật chấn động: họ không chỉ đề cập đến hành động giúp người khác <strong>gấp 3 lần</strong> nhóm bình thường, mà tham vọng và mục tiêu cá nhân của họ cũng cao <strong>gấp 2 lần</strong>! Đúng như Bill Gates phát biểu: hai động lực giúp người và thỏa mãn khát vọng bản thân hoàn toàn độc lập và có thể song hành.
+          </p>
+          <p>
+            Để chuyển hóa từ mù quáng sang khôn ngoan, cuốn sách đề xuất ba kỹ thuật giữ năng lượng cốt lõi:
+          </p>
+          <p>
+            <strong>1. Thiết lập ranh giới thời gian (Thí nghiệm của Perlow):</strong> Kỹ sư tên Andy từng làm từ 8 giờ sáng tới 8 giờ 15 tối nhưng trước 5 giờ chiều chỉ làm được vỏn vẹn 20 phút việc chính vì liên tục giải cứu đồng nghiệp. Bà Perlow đã quy định <strong>3 ngày mỗi tuần</strong> làm việc độc lập hoàn toàn không quấy rầy, dồn việc hỗ trợ vào các khung giờ còn lại. Kết quả: <strong>2/3 kỹ sư đạt hiệu suất trên trung bình</strong> và hoàn thành sản phẩm đúng hạn.
+          </p>
+          <p>
+            <strong>2. Lấp đầy khoảng lặng bằng phản hồi (Howard Heevner):</strong> Nhân viên gọi điện gây quỹ đại học đối mặt tỷ lệ từ chối >90% rất dễ bỏ cuộc, nhưng khi được gặp trực tiếp sinh viên nhận học bổng, họ nhận thấy ý nghĩa công việc và hồi sinh nhiệt huyết.
+          </p>
+          <p>
+            <strong>3. Thay đổi bối cảnh &amp; gộp việc tốt (Conrey Callahan):</strong> Thay vì kiệt sức dạy thêm ngay sau giờ học, cô giáo Conrey dồn việc tư vấn đại học cho học sinh nghèo vào cuối tuần khi tinh thần sung mãn nhất.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <span class="tag">Bảng đối chiếu bản chất</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Vị Tha Mù Quáng vs. Vị Tha Khôn Ngoan</h3>
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Mù quáng</th>
+                <th>Khôn ngoan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mục tiêu cá nhân</td>
+                <td>Bỏ quên bản thân</td>
+                <td>Tham vọng cao (×2)</td>
+              </tr>
+              <tr>
+                <td>Phân bổ giúp đỡ</td>
+                <td>Dàn trải mọi lúc</td>
+                <td>Gộp theo khối thời gian</td>
+              </tr>
+              <tr>
+                <td>Ranh giới</td>
+                <td>Không biết nói “Không”</td>
+                <td>Giữ khung giờ độc lập</td>
+              </tr>
+              <tr>
+                <td>Kết cục</td>
+                <td style="color: var(--primary);">Kiệt sức &amp; tụt hạng</td>
+                <td style="color: var(--secondary);">Bền vững &amp; dẫn đầu</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </article>
+
+    <!-- PAGE 6 (EVEN -> HELIO) -->
+    <article class="story-section reveal" id="page-6" data-page="6">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 6 (Chẵn) · Chương 6 (Phần 2)</span>
+          <span class="voice-pill-inline" data-voice-badge="6">Giọng đọc: Nam Helio</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(6)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 6</span>
+        </button>
+      </div>
+
+      <h2>Quy Tắc Tình Nguyện 100 Giờ &amp; Bộ Mô Phỏng Bảo Toàn Sinh Lực Cho Đi</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Khi nào thì sự cho đi không làm ta mệt mỏi mà trái lại còn bơm thêm sinh lực? Nghiên cứu tại Hoa Kỳ và khảo sát trên hơn <strong>2.000 người trưởng thành tại Úc</strong> đã tìm ra ngưỡng chuẩn mang tên <strong>Quy tắc tình nguyện 100 giờ</strong>: những người dành từ <strong>100 đến 800 giờ mỗi năm</strong> (tương đương khoảng 2 giờ mỗi tuần) để giúp đỡ cộng đồng đạt mức độ hạnh phúc, thoải mái và sức khỏe thể chất cao nhất. Nếu vượt quá 800 giờ hoặc cho đi thiếu kiểm soát, lợi ích sức khỏe không tăng thêm mà nguy cơ kiệt quệ lại trỗi dậy.
+          </p>
+          <p>
+            Bên cạnh liều lượng thời gian, hai nhà tâm lý học <strong>Netta Weinstein và Richard Ryan</strong> phát hiện một điều kiện tiên quyết: việc cho đi chỉ tạo ra năng lượng tái tạo khi xuất phát từ <strong>lựa chọn tự nguyện, vui thích và giàu ý nghĩa</strong>, tuyệt đối không phải cảm giác nghĩa vụ hay bị ép buộc. Đồng thời, khi căng thẳng ập đến, người vị tha khôn ngoan biết tìm về mạng lưới hỗ trợ (cơ chế <em>tìm kiếm kết nối</em> theo Shelley Taylor) để được tiếp sức, thay vì gặm nhấm áp lực một mình. Nhờ tự bảo vệ mình khỏi kiệt sức, người vị tha khôn ngoan cuối cùng lại <strong>cho đi được nhiều hơn</strong> hẳn kẻ mù quáng.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <span class="tag">Ghi chú hành động</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Chiến Lược Gộp 5 Việc Tốt</h3>
+          <p style="font-size: 0.94rem;">
+            Thử nghiệm so sánh hai cách thực hiện 5 việc tốt mỗi tuần: rải mỗi ngày 1 việc vs. gộp cả 5 việc vào một ngày cố định. Kết quả cho thấy <strong>gộp lại trong một ngày</strong> tạo ra mức độ hạnh phúc cao hơn rõ rệt và bảo vệ sự tập trung cho công việc chuyên môn trong suốt tuần.
+          </p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE BOUNDARY & 100-HOUR SIMULATOR -->
+      <div class="sim-panel" aria-label="Bộ mô phỏng Ranh giới và Năng lượng cho đi">
+        <span class="section-label">Công Cụ Thực Hành · Chương 6</span>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Mô Phỏng Mức Sinh Lực Theo Quy Tắc 100 Giờ &amp; Ranh Giới Thời Gian</h3>
+
+        <div class="sim-grid">
+          <div>
+            <div class="slider-row">
+              <label class="field-label" for="sim-hours-number">Số giờ giúp đỡ / tình nguyện mỗi năm (Ngưỡng vàng: 100–800 giờ)</label>
+              <div class="slider-inputs">
+                <input type="range" id="sim-hours-slider" min="0" max="1000" step="10" value="120" oninput="syncSimFromSlider(this.value)">
+                <input type="number" id="sim-hours-number" class="num-input" min="0" max="1000" step="10" value="120" oninput="syncSimFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <span class="field-label">Cơ chế phân bổ thời gian giúp đỡ</span>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs);">
+                <button type="button" class="seg-btn" id="sim-block-perlow" aria-pressed="true" onclick="setSimSchedule('perlow')">
+                  Gộp khối (Perlow)
+                  <span class="seg-sub">Giữ 3 ngày làm việc độc lập</span>
+                </button>
+                <button type="button" class="seg-btn" id="sim-block-scattered" aria-pressed="false" onclick="setSimSchedule('scattered')">
+                  Dàn trải mọi lúc (Andy)
+                  <span class="seg-sub">Ai gọi cũng dừng việc chính</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Động lực &amp; Phản hồi</span>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs);">
+                <button type="button" class="seg-btn" id="sim-motive-voluntary" aria-pressed="true" onclick="setSimMotive('voluntary')">
+                  Tự nguyện &amp; Thấy kết quả
+                  <span class="seg-sub">Có phản hồi từ người nhận</span>
+                </button>
+                <button type="button" class="seg-btn" id="sim-motive-forced" aria-pressed="false" onclick="setSimMotive('forced')">
+                  Nghĩa vụ / Thiếu phản hồi
+                  <span class="seg-sub">Cảm giác bị ép buộc</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-left: var(--rule-column); padding-left: var(--space-lg);">
+            <span class="tag" id="sim-status-tag">Trạng thái: Vị tha khôn ngoan</span>
+            <h4 id="sim-headline" style="font-size: 1.25rem; margin-top: var(--space-xs); margin-bottom: var(--space-md);">Cân bằng sinh lực tối ưu và bền vững</h4>
+
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); font-weight: 700;">
+              <span>NĂNG LƯỢNG &amp; HIỆU SUẤT CÁ NHÂN</span>
+              <span id="sim-energy-val">92 / 100</span>
+            </div>
+            <div class="meter-bar-track">
+              <div class="meter-bar-fill" id="sim-energy-bar" style="width: 92%; background-color: var(--secondary);"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size); font-weight: 700;">
+              <span>SỨC LAN TỎA CỘNG ĐỒNG</span>
+              <span id="sim-impact-val">86 / 100</span>
+            </div>
+            <div class="meter-bar-track">
+              <div class="meter-bar-fill" id="sim-impact-bar" style="width: 86%; background-color: var(--tertiary);"></div>
+            </div>
+
+            <p id="sim-explanation" style="font-size: 0.94rem; margin-top: var(--space-md); color: var(--on-surface-variant);">
+              Với 120 giờ/năm nằm trong ngưỡng vàng 100–800 giờ, kết hợp phân bổ theo khối thời gian (Perlow) và động lực tự nguyện, bạn vừa bảo toàn được hiệu suất cá nhân vừa tạo ảnh hưởng tích cực lâu dài.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PAGE 7 (ODD -> ARIA) -->
+    <article class="story-section reveal" id="page-7" data-page="7">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 7 (Lẻ) · Chương 7 &amp; Chương 8</span>
+          <span class="voice-pill-inline" data-voice-badge="7">Giọng đọc: Nữ Aria</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(7)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 7</span>
+        </button>
+      </div>
+
+      <h2>Lan Truyền Sự Cho Đi Trong Hệ Thống: Biến Chuẩn Mực Chung Thành Lá Chắn</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Điều gì ngăn cản các đồng nghiệp vị tha bộc lộ bản chất thật nơi công sở? Khảo sát chỉ ra có tới <strong>92%</strong> người được hỏi không sẵn sàng cho đi vô điều kiện tại nơi làm việc (như trường hợp nữ quản lý tài chính <strong>Sherryann Plesse</strong> phải giấu kết quả trắc nghiệm điểm mạnh “sự tử tế” vì sợ bị coi là yếu đuối), và tỷ lệ áp dụng phong cách Nhận/Dung Hòa gấp hơn 3 lần Nhóm Cho. Trong khi đó, khảo sát toàn cầu của <strong>Shalom Schwartz</strong> tại 12 quốc gia bằng 12 ngôn ngữ khẳng định ở tất cả 12/12 quốc gia, con người đều xem “giúp đỡ người khác” là giá trị sống cốt lõi nhất.
+          </p>
+          <p>
+            Chìa khóa để thu hẹp khoảng cách này là xây dựng <strong>Vòng tròn Cho – Nhận</strong> trong cộng đồng và doanh nghiệp. Thay vì trao đổi song phương A trả ơn A, các nền tảng như <strong>Freecycle</strong>, <strong>Wikipedia</strong> hay mạng lưới <strong>ServiceSpace</strong> của Nipun Mehta (hơn 400.000 thành viên, hoạt động theo nguyên tắc “không nhân viên, không ngân sách, không cần đền đáp”) vận hành theo chuỗi truyền tiếp: <strong>A tặng B → B trao cho C → C giúp tiếp D</strong>. Tại nhà hàng <strong>Karma Kitchen</strong>, thực khách nhận hóa đơn 0 đồng với lời nhắn: <em>“Bữa ăn của bạn là món quà từ người đi trước; hãy trả cho người đến sau bạn”</em>.
+          </p>
+          <p>
+            Khi văn hóa cho đi trở thành chuẩn mực công khai (như công cụ <strong>SendLove</strong> giúp mọi người gửi lời cảm ơn hiển thị chung), ngay cả người dung hòa lẫn kẻ vị kỷ cũng tự điều chỉnh hành vi theo hướng đóng góp để không đứng ngoài cộng đồng. Hơn nữa, nhà tâm lý <strong>Jack Dovidio</strong> chứng minh sức mạnh của <strong>sự nhận diện điểm chung</strong>: khi một người bị ngã trên đường mặc áo phông trơn, chỉ <strong>33%</strong> cổ động viên Manchester United dừng lại giúp; nhưng nếu người đó mặc áo đồng phục Manchester United, tỷ lệ giúp đỡ vọt lên <strong>92%</strong>. Tìm ra điểm chung biến việc giúp người khác thành tự giúp chính tập thể của mình.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <span class="tag">Khảo sát 12 quốc gia · Shalom Schwartz</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">12/12 Quốc Gia Đều Chọn Nhóm Cho Làm Giá Trị Cốt Lõi</h3>
+          <p style="font-size: 0.94rem;">
+            Từ Hoa Kỳ, Đức, Pháp, Phần Lan, Thụy Điển, Hà Lan, Tây Ban Nha đến Úc, Chile, Israel, Malaysia và Nam Phi — đa số người trưởng thành đều đặt <em>sự hữu ích, trách nhiệm, bình đẳng và lòng trắc ẩn</em> cao hơn tiền bạc và quyền lực.
+          </p>
+          <div style="border-top: var(--rule-ink); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span class="label-voice">Áo trơn (không điểm chung)</span>
+              <span class="key-figure-num" style="font-size: 1.4rem; color: var(--on-surface-variant);">33%</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space-xs);">
+              <span class="label-voice">Áo Man Utd (cùng bản sắc)</span>
+              <span class="key-figure-num" style="font-size: 1.6rem; color: var(--secondary);">92%</span>
+            </div>
+            <p class="source-caption">Thí nghiệm của Jack Dovidio (ĐH Yale) tại Vương quốc Anh.</p>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- PAGE 8 (EVEN -> HELIO) -->
+    <article class="story-section reveal" id="page-8" data-page="8">
+      <div class="section-header-bar">
+        <div class="section-kicker">
+          <span class="section-label">Trang 8 (Chẵn) · Kế Hoạch Hành Động</span>
+          <span class="voice-pill-inline" data-voice-badge="8">Giọng đọc: Nam Helio</span>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="playSpecificPage(8)">
+          <i data-lucide="play-circle" width="16" height="16"></i>
+          <span>Nghe Trang 8</span>
+        </button>
+      </div>
+
+      <h2>Những Hành Động Gây Ảnh Hưởng &amp; Trắc Nghiệm Phong Cách Cho – Nhận</h2>
+
+      <div class="article-layout">
+        <div class="article-prose">
+          <p>
+            Thay vì chờ đợi thành công rồi mới quay lại giúp đời, thông điệp xuyên suốt của <em>Cho Khế Nhận Vàng</em> là: <strong>hãy cho đi trước một cách khôn ngoan, thành công sẽ đến như hệ quả tự nhiên</strong> và mang tính cộng hưởng để mọi người cùng vui khi bạn chiến thắng. Bạn có thể khởi động ngay từ hôm nay bằng 4 bước cụ thể đúc kết ở cuối sách:
+          </p>
+          <p>
+            <strong>Bước 1 — Thực hành “Món quà 5 phút”:</strong> Mỗi tuần chọn 2 người trên LinkedIn hoặc danh bạ để gửi lời góp ý chân thành hoặc kết nối họ với cơ hội phù hợp mà không đặt điều kiện đền đáp.
+          </p>
+          <p>
+            <strong>Bước 2 — Hâm nóng quan hệ ngủ đông mỗi tháng một lần:</strong> Chủ động nhắn tin hỏi thăm một người quen cũ đã lâu không liên lạc để xem mình có thể hỗ trợ gì cho công việc hiện tại của họ.
+          </p>
+          <p>
+            <strong>Bước 3 — Quy tắc đối thoại khiêm nhường 80/20:</strong> Tập đặt câu hỏi thăm dò và giữ thời lượng phát biểu của bản thân dưới 20% trong các cuộc họp, nhưng vẫn kiên quyết bảo vệ ranh giới cá nhân khi thương lượng lương bổng hay khối lượng việc.
+          </p>
+          <p>
+            <strong>Bước 4 — Tham gia hoặc lập Vòng tròn Cho – Nhận:</strong> Áp dụng công cụ ghi nhận công khai như SendLove trong nhóm làm việc, hoặc tham gia các cộng đồng quà tặng như Freecycle và ServiceSpace.
+          </p>
+        </div>
+
+        <aside class="article-aside">
+          <span class="tag">Tổng kết toàn thư</span>
+          <blockquote class="pull-quote" style="margin-top: var(--space-xs);">
+            “Trong thế giới của những người hết lòng vì người khác, thành công không đánh đổi bằng thất bại của kẻ khác, mà tất cả mọi người cùng được hưởng lợi nhiều hơn.”
+            <footer>— Adam Grant, Cho Khế Nhận Vàng</footer>
+          </blockquote>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE SELF-ASSESSMENT QUIZ -->
+      <div class="sim-panel" aria-label="Trắc nghiệm nhanh phong cách Cho - Nhận">
+        <span class="section-label">Tự Đánh Giá Thực Tế · 5 Tình Huống Kinh Điển</span>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">Bạn Đang Hành Xử Theo Nhóm Nào Tại Nơi Làm Việc?</h3>
+
+        <div class="quiz-grid">
+          <div id="quiz-questions-container">
+            <div class="quiz-item">
+              <div class="label-voice">Tình huống 01 · Cạnh tranh (Kiểu David Hornik)</div>
+              <p style="margin-bottom: var(--space-xs); font-weight: 600;">Khi một đối tác tiềm năng đang phân vân giữa bạn và đối thủ, bạn sẽ làm gì?</p>
+              <div class="quiz-options" role="radiogroup" aria-label="Tình huống 1">
+                <button type="button" class="quiz-opt" data-q="0" data-type="taker" aria-checked="false" onclick="selectQuizOption(0, 'taker', this)">Đặt thời hạn chót gấp gáp để ép họ ký trước khi gặp đối thủ.</button>
+                <button type="button" class="quiz-opt" data-q="0" data-type="matcher" aria-checked="false" onclick="selectQuizOption(0, 'matcher', this)">Đưa ra nhượng bộ có điều kiện: họ ký sớm thì mình giảm phí tương ứng.</button>
+                <button type="button" class="quiz-opt" data-q="0" data-type="wise" aria-checked="false" onclick="selectQuizOption(0, 'wise', this)">Cho họ thời gian cân nhắc thấu đáo, gửi danh sách bảo chứng uy tín và sẵn sàng tư vấn giúp họ chọn phương án tốt nhất.</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="label-voice">Tình huống 02 · Quá tải đồng nghiệp (Kiểu Andy vs Perlow)</div>
+              <p style="margin-bottom: var(--space-xs); font-weight: 600;">Đồng nghiệp liên tục nhờ bạn sửa lỗi trong khi hạn chót dự án của riêng bạn sắp đến?</p>
+              <div class="quiz-options" role="radiogroup" aria-label="Tình huống 2">
+                <button type="button" class="quiz-opt" data-q="1" data-type="blind" aria-checked="false" onclick="selectQuizOption(1, 'blind', this)">Lập tức dừng việc của mình để giúp họ suốt cả ngày, tối ở lại làm bù.</button>
+                <button type="button" class="quiz-opt" data-q="1" data-type="wise" aria-checked="false" onclick="selectQuizOption(1, 'wise', this)">Giữ nguyên khung giờ làm việc độc lập cho nhiệm vụ chính, hẹn hỗ trợ đồng nghiệp vào khung giờ cố định cuối ngày.</button>
+                <button type="button" class="quiz-opt" data-q="1" data-type="taker" aria-checked="false" onclick="selectQuizOption(1, 'taker', this)">Từ chối thẳng trừ khi việc đó giúp tăng điểm thành tích trực tiếp của bạn.</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="label-voice">Tình huống 03 · Mạng lưới quan hệ (Kiểu Adam Rifkin)</div>
+              <p style="margin-bottom: var(--space-xs); font-weight: 600;">Một người quen xã giao đã 4 năm không liên lạc nhắn tin xin bạn giới thiệu chuyên gia?</p>
+              <div class="quiz-options" role="radiogroup" aria-label="Tình huống 3">
+                <button type="button" class="quiz-opt" data-q="2" data-type="wise" aria-checked="false" onclick="selectQuizOption(2, 'wise', this)">Dành 5 phút kết nối họ với người phù hợp, coi đó là dịp nối lại quan hệ ngủ đông mà không đòi hỏi gì.</button>
+                <button type="button" class="quiz-opt" data-q="2" data-type="matcher" aria-checked="false" onclick="selectQuizOption(2, 'matcher', this)">Giúp nếu trước đây họ từng giúp mình hoặc có thể giúp lại mình trong tương lai gần.</button>
+                <button type="button" class="quiz-opt" data-q="2" data-type="taker" aria-checked="false" onclick="selectQuizOption(2, 'taker', this)">Bỏ qua vì người này không nằm trong nhóm nhân vật quyền lực mang lại lợi ích ngay.</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="label-voice">Tình huống 04 · Khách hàng nhỏ (Kiểu Peter Audet)</div>
+              <p style="margin-bottom: var(--space-xs); font-weight: 600;">Một khách hàng có ngân sách rất nhỏ tìm đến xin tư vấn trong lúc bạn khá bận?</p>
+              <div class="quiz-options" role="radiogroup" aria-label="Tình huống 4">
+                <button type="button" class="quiz-opt" data-q="3" data-type="taker" aria-checked="false" onclick="selectQuizOption(3, 'taker', this)">Đẩy sang người khác hoặc thoái thác vì hoa hồng chẳng bõ công đi lại.</button>
+                <button type="button" class="quiz-opt" data-q="3" data-type="wise" aria-checked="false" onclick="selectQuizOption(3, 'wise', this)">Sắp xếp một buổi tư vấn tử tế và lắng nghe câu chuyện của họ trong khả năng thời gian cho phép.</button>
+                <button type="button" class="quiz-opt" data-q="3" data-type="blind" aria-checked="false" onclick="selectQuizOption(3, 'blind', this)">Tặng miễn phí toàn bộ dịch vụ cao cấp dù bản thân bị thâm hụt chi phí nặng.</button>
+              </div>
+            </div>
+
+            <div class="quiz-item" style="border-bottom: 0; margin-bottom: 0;">
+              <div class="label-voice">Tình huống 05 · Phản hồi &amp; Công trạng (Kiểu George Meyer)</div>
+              <p style="margin-bottom: var(--space-xs); font-weight: 600;">Dự án nhóm thành công vang dội nhờ một sáng kiến nòng cốt mà bạn đã gợi mở cho đồng đội?</p>
+              <div class="quiz-options" role="radiogroup" aria-label="Tình huống 5">
+                <button type="button" class="quiz-opt" data-q="4" data-type="taker" aria-checked="false" onclick="selectQuizOption(4, 'taker', this)">Nhấn mạnh vai trò cá nhân của mình (“Tôi đã nghĩ ra...”) để giành quyền thăng tiến.</button>
+                <button type="button" class="quiz-opt" data-q="4" data-type="wise" aria-checked="false" onclick="selectQuizOption(4, 'wise', this)">Ghi nhận đóng góp của cả nhóm trước ban lãnh đạo, đồng thời giữ hồ sơ thành tựu chung của bản thân rõ ràng.</button>
+                <button type="button" class="quiz-opt" data-q="4" data-type="blind" aria-checked="false" onclick="selectQuizOption(4, 'blind', this)">Nhận hết phần việc sửa lỗi lặt vặt và không bao giờ nhắc tới đóng góp của bản thân.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-result-box" aria-live="polite">
+            <span class="tag" id="quiz-result-tag">Chưa hoàn thành (0/5 câu)</span>
+            <h4 id="quiz-result-title" style="font-size: 1.35rem; margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Chọn phương án ở 5 tình huống để xem hồ sơ Cho – Nhận</h4>
+            <p id="quiz-result-desc" style="font-size: 0.95rem; color: var(--on-surface-variant);">
+              Kết quả sẽ phân tích xu hướng hiện tại của bạn giữa bốn nhóm: Người Cho Khôn Ngoan, Người Cho Mù Quáng, Người Dung Hòa và Người Nhận — kèm lời khuyên hành động rút ra trực tiếp từ sách.
+            </p>
+            <div id="quiz-breakdown" style="margin-top: var(--space-md); font-family: var(--font-label); font-size: var(--label-size);"></div>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-secondary btn-compact" onclick="resetQuiz(this)">
+                <i data-lucide="rotate-ccw" width="15" height="15"></i>
+                <span>Làm lại trắc nghiệm</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details class="editorial-details">
+        <summary>Ghi chú nguồn tư liệu &amp; Đối chiếu nội dung sách</summary>
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+          Toàn bộ số liệu, nhân vật và bài học được tóm lược trực tiếp từ bản dịch tiếng Việt cuốn <em>Cho Khế Nhận Vàng</em> (nguyên tác <em>Give and Take</em>) của tác giả Adam Grant, bao gồm các câu chuyện và công trình của David Hornik, Danny Shader, Abraham Lincoln, Peter Audet, Kenneth Lay, Adam Rifkin, George Meyer, Frank Lloyd Wright, Howard Heevner, Conrey Callahan, Shalom Schwartz, Daniel Kahneman, Mark Granovetter, Daniel Levin, Frank Flynn, Barbara Oakley, Netta Weinstein, Richard Ryan và Jack Dovidio.
+        </p>
+      </details>
+    </article>
+  </main>
+
+  <!-- FLOATING MINI PLAYER FOR SCROLLING / LOCK-SCREEN CONVENIENCE -->
+  <div class="mini-player" id="mini-player" hidden aria-label="Thanh điều khiển âm thanh thu gọn">
+    <div class="mini-player-meta" id="mini-player-text">Trang 1 · Aria (Nữ)</div>
+    <button type="button" class="mini-btn" id="mini-play-btn" onclick="togglePlay()" aria-label="Phát hoặc tạm dừng">
+      <span id="mini-play-label">Tạm dừng</span>
+    </button>
+    <button type="button" class="mini-btn mini-btn-ghost" onclick="nextPage()" aria-label="Trang tiếp">
+      <span>Trang +</span>
+    </button>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========================
+       1. NARRATION DATA (8 PAGES)
+       ======================== */
+    const PAGES_DATA = [
+      {
+        page: 1,
+        title: `Trang 1: Nghịch Lý Đáy–Đỉnh Và Sự Sụp Đổ Của Huyền Thoại Kẻ Ích Kỷ`,
+        voiceRole: `Nữ Aria`,
+        chunks: [
+          `Trang một. Nghịch lý Đáy Đỉnh và sự sụp đổ của huyền thoại kẻ ích kỷ.`,
+          `Câu chuyện mở đầu tại thung lũng Silicon với nhà đầu tư David Hornik và doanh nhân Danny Shader. Thay vì ép thời hạn chót để chốt kèo như thông lệ, Hornik để Shader tự do cân nhắc và gửi danh sách bốn mươi người bảo chứng.`,
+          `Ban đầu Hornik bị từ chối vì Shader lo anh quá hòa nhã. Nhưng sau đó, bị thuyết phục bởi sự tử tế và trách nhiệm của Hornik, Shader mời lại anh góp vốn vào PayNearMe và giới thiệu thêm nhiều thương vụ khác, giúp Hornik đạt tỷ lệ thành công tám mươi chín phần trăm.`,
+          `Adam Grant phân chia con người nơi công sở thành ba nhóm: Nhóm Nhận luôn giành phần hơn, Nhóm Dung Hòa sống theo nguyên tắc có qua có lại, và Nhóm Cho sẵn sàng chia sẻ kiến thức, thời gian và mối quan hệ mà không toan tính.`,
+          `Số liệu trên hàng trăm kỹ sư California, hơn sáu trăm sinh viên y khoa Bỉ và nhân viên bán hàng Bắc Carolina chứng minh nghịch lý: người Nhóm Cho chiếm cả vị trí thấp nhất lẫn vị trí xuất sắc nhất. Sự khác biệt không nằm ở trí tuệ, mà ở chiến lược cho đi.`
+        ]
+      },
+      {
+        page: 2,
+        title: `Trang 2: Chim Công Và Gấu Trúc — Mạng Lưới Quan Hệ`,
+        voiceRole: `Nam Helio`,
+        chunks: [
+          `Trang hai. Chim công và Gấu trúc: hai chiến lược xây dựng mạng lưới quan hệ.`,
+          `Kenneth Lay, cựu CEO tập đoàn Enron, là hình mẫu của kẻ ích kỷ khoác áo tử tế. Dù quyên góp triệu đô và thân thiết với các đời tổng thống, ông ta lại thượng đội hạ đạp với cấp dưới và bán tháo cổ phiếu trước khi công ty phá sản.`,
+          `Nghiên cứu trên hơn một trăm CEO công nghệ cho thấy kẻ vị kỷ lộ dấu vết qua việc dùng đại từ tôi và của tôi tới ba mươi chín phần trăm, đồng thời in ảnh mình choán trọn trang báo cáo. Trong kỷ nguyên mạng xã hội, Nhóm Dung Hòa sẽ trừng phạt sự bất công như thí nghiệm chia mười đô la của Daniel Kahneman.`,
+          `Trái ngược hoàn toàn là Adam Rifkin, Gấu trúc vĩ đại của thung lũng Silicon. Được Fortune vinh danh với sáu trăm bốn mươi liên kết quyền lực trên LinkedIn, bí quyết của Rifkin là Món quà năm phút: giúp đỡ và kết nối người khác không đòi hỏi.`,
+          `Nhờ đó, Rifkin khai thác được sức mạnh của các liên kết mỏng manh giúp hai mươi tám phần trăm người tìm được việc làm, và đánh thức kho báu các mối quan hệ ngủ đông từ ba năm trở lên.`
+        ]
+      },
+      {
+        page: 3,
+        title: `Trang 3: Hiệu Ứng Lan Tỏa Trong Hợp Tác Và Sáng Tạo`,
+        voiceRole: `Nữ Aria`,
+        chunks: [
+          `Trang ba. Hiệu ứng lan tỏa: tại sao người tạo nên thiên tài thắng thế trong hợp tác.`,
+          `Nhiều người lầm tưởng óc sáng tạo phải đi kèm cái tôi ích kỷ. Nhưng kiến trúc sư lừng danh Frank Lloyd Wright vì tách mình sống cô độc và chèn ép cộng sự đã rơi vào chín năm đen tối, hiệu suất sụt giảm ba mươi lăm lần.`,
+          `Ngược lại, George Meyer, linh hồn đằng sau mười sáu năm thành công của loạt phim The Simpsons với sáu giải Emmy, lại là người tạo nên các thiên tài. Từ việc phát miễn phí tạp chí Army Man cho đến phòng biên kịch, ông luôn nâng đỡ đồng đội và gạt cái tôi sang một bên.`,
+          `Trên bản đồ năng lượng tổ chức, người Nhóm Nhận giống như lỗ đen hút cạn sinh lực của những người xung quanh, còn người Nhóm Cho giống như mặt trời lan tỏa nhiệt huyết và mở rộng cơ hội cho cả tập thể cùng chiến thắng.`
+        ]
+      },
+      {
+        page: 4,
+        title: `Trang 4: Tìm Ngọc Trong Cát Và Quyền Năng Giao Tiếp Ôn Hòa`,
+        voiceRole: `Nam Helio`,
+        chunks: [
+          `Trang bốn. Tìm ngọc trong cát và quyền năng của phong cách giao tiếp ôn hòa.`,
+          `Trong đào tạo nhân tài, người ích kỷ dễ mắc bẫy leo thang cam kết vì sợ mất thể diện khi nhìn nhận sai lầm. Người Nhóm Cho lại kiên trì mài giũa tiềm năng chưa được phát hiện, nhưng đủ tỉnh táo để dừng lại kịp thời vì lợi ích chung của tổ chức.`,
+          `Trong bán hàng, chuyên viên tài chính Peter Audet không chê vị khách làm ở bãi phế liệu có quỹ hưu nhỏ bảy mươi nghìn đô la. Khi tới thăm nhà, ông bất ngờ phát hiện đó là ông chủ sở hữu xe đua và bất động sản trị giá một phẩy bốn triệu đô la, mở ra tình bạn và hợp tác lâu dài.`,
+          `Nghiên cứu trên hơn một nghìn nhân viên bảo hiểm xác nhận người ưu tiên lợi ích khách hàng đạt doanh số cao nhất. Hãy học cách giao tiếp thăm dò, nhún nhường và giữ thời lượng nói dưới hai mươi phần trăm cuộc họp như cựu CEO Jim Quigley.`
+        ]
+      },
+      {
+        page: 5,
+        title: `Trang 5: Mù Quáng Hay Khôn Ngoan? Nghệ Thuật Thiết Lập Ranh Giới`,
+        voiceRole: `Nữ Aria`,
+        chunks: [
+          `Trang năm. Mù quáng hay khôn ngoan? Nghệ thuật thiết lập ranh giới để không kiệt sức.`,
+          `Người vị tha mù quáng hy sinh vô điều kiện khiến thu nhập thấp hơn mười bốn phần trăm và dễ bị kiệt sức. Ngược lại, nghiên cứu Caring Canadians chỉ ra người tử tế thành đạt vừa giúp đỡ người khác gấp ba lần, vừa giữ tham vọng cá nhân cao gấp hai lần người bình thường.`,
+          `Để trở thành người cho đi khôn ngoan, trước hết hãy thiết lập ranh giới thời gian. Thay vì dừng việc liên tục như kỹ sư Andy, giải pháp của bà Perlow giữ ba ngày mỗi tuần làm việc độc lập giúp hai phần ba kỹ sư vượt ngưỡng hiệu suất trung bình.`,
+          `Bên cạnh đó, hãy tìm kiếm phản hồi trực tiếp từ người hưởng lợi như trung tâm gọi điện của Howard Heevner, và biết chuyển bối cảnh giúp đỡ sang cuối tuần lúc sung sức như cô giáo Conrey Callahan.`
+        ]
+      },
+      {
+        page: 6,
+        title: `Trang 6: Quy Tắc Tình Nguyện 100 Giờ Và Năng Lượng Cho Đi`,
+        voiceRole: `Nam Helio`,
+        chunks: [
+          `Trang sáu. Quy tắc tình nguyện một trăm giờ và nghệ thuật bảo toàn sinh lực.`,
+          `Các khảo sát tại Mỹ và trên hai nghìn người trưởng thành tại Úc xác lập ngưỡng vàng một trăm đến tám trăm giờ tình nguyện mỗi năm, giúp tối ưu hóa niềm vui sống và sức khỏe thể chất. Giúp đỡ quá ít không đủ tạo đà, còn quá tám trăm giờ dễ dẫn đến quá tải.`,
+          `Đặc biệt, nhà tâm lý Netta Weinstein và Richard Ryan khẳng định việc cho đi chỉ bơm thêm năng lượng khi xuất phát từ lựa chọn tự nguyện, hoàn toàn không phải cảm giác bị ép buộc hay nghĩa vụ.`,
+          `Hơn nữa, việc gộp năm việc tốt vào một ngày cố định trong tuần mang lại cảm giác hạnh phúc cao hơn hẳn so với việc phân tán rải rác mỗi ngày.`
+        ]
+      },
+      {
+        page: 7,
+        title: `Trang 7: Lan Truyền Sự Cho Đi Trong Hệ Thống Và Cộng Đồng`,
+        voiceRole: `Nữ Aria`,
+        chunks: [
+          `Trang bảy. Lan truyền sự cho đi trong hệ thống và biến chuẩn mực chung thành lá chắn.`,
+          `Khảo sát toàn cầu của Shalom Schwartz tại mười hai quốc gia khẳng định ở cả mười hai nước, giúp đỡ người khác là giá trị sống quan trọng nhất. Tuy nhiên tại công sở, chín mươi hai phần trăm lại ngại cho đi vô điều kiện vì sợ bị lợi dụng.`,
+          `Giải pháp nằm ở mô hình Vòng tròn Cho Nhận tại Freecycle, Wikipedia, hay ServiceSpace và Karma Kitchen, nơi món quà được truyền tiếp từ người A sang B rồi sang C thay vì đổi chác trực tiếp. Khi văn hóa cho đi trở thành chuẩn mực chung, cả người dung hòa và kẻ ích kỷ cũng tự điều chỉnh để đóng góp.`,
+          `Đồng thời, thí nghiệm trên cổ động viên Manchester United chứng minh khi nhận diện được điểm chung, tỷ lệ sẵn lòng giúp đỡ người gặp nạn tăng vọt từ ba mươi ba phần trăm lên tới chín mươi hai phần trăm.`
+        ]
+      },
+      {
+        page: 8,
+        title: `Trang 8: Kế Hoạch Hành Động 5 Phút Và Lời Kết`,
+        voiceRole: `Nam Helio`,
+        chunks: [
+          `Trang tám. Những hành động gây ảnh hưởng và lời kết cho hành trình cho khế nhận vàng.`,
+          `Bạn không cần đợi giàu có mới bắt đầu giúp đỡ, mà hãy áp dụng bốn thói quen khôn ngoan ngay hôm nay.`,
+          `Một là thực hành món quà năm phút mỗi tuần cho hai người mới. Hai là mỗi tháng hâm nóng một mối quan hệ ngủ đông với tâm thế trao đi. Ba là rèn kỹ năng lắng nghe tám mươi phần trăm trong cuộc họp. Bốn là xây dựng vòng tròn ghi nhận và lan tỏa như công cụ SendLove.`,
+          `Khi bạn cho đi một cách thông minh và có ranh giới, thành công của bạn sẽ trở thành nguồn cảm hứng để cả cộng đồng cùng ăn mừng và tiến bước. Cảm ơn bạn đã lắng nghe tóm tắt sách Cho Khế Nhận Vàng.`
+        ]
+      }
+    ];
+
+    /* ========================
+       2. APP STATE & PERSISTENCE
+       ======================== */
+    const appState = {
+      voiceMode: 'auto', // 'auto' | 'aria' | 'helio'
+      speechRate: 1.0,
+      manualSystemVoiceURI: 'auto',
+      currentPage: 1,
+      chartDataset: 'sales',
+      simHours: 120,
+      simSchedule: 'perlow',
+      simMotive: 'voluntary',
+      quizAnswers: [null, null, null, null, null]
+    };
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let isPaused = false;
+    let currentChunkIndex = 0;
+    let availableVoices = [];
+    let watchdogTimer = null;
+    let wakeLockSentinel = null;
+    let chartInstance = null;
+    let keepAliveBlobUrl = null;
+
+    async function persistState() {
+      if (typeof window.notebookAppApi !== 'undefined' && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            voiceMode: appState.voiceMode,
+            speechRate: appState.speechRate,
+            manualSystemVoiceURI: appState.manualSystemVoiceURI,
+            currentPage: appState.currentPage,
+            chartDataset: appState.chartDataset,
+            simHours: appState.simHours,
+            simSchedule: appState.simSchedule,
+            simMotive: appState.simMotive,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (e) {
+          // Non-fatal in preview environments
+        }
+      }
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.voiceMode === 'auto' || saved.voiceMode === 'aria' || saved.voiceMode === 'helio') {
+        appState.voiceMode = saved.voiceMode;
+      }
+      if (typeof saved.speechRate === 'number' && saved.speechRate >= 0.5 && saved.speechRate <= 2) {
+        appState.speechRate = saved.speechRate;
+      }
+      if (typeof saved.manualSystemVoiceURI === 'string') {
+        appState.manualSystemVoiceURI = saved.manualSystemVoiceURI;
+      }
+      if (typeof saved.currentPage === 'number' && saved.currentPage >= 1 && saved.currentPage <= 8) {
+        appState.currentPage = saved.currentPage;
+      }
+      if (saved.chartDataset === 'sales' || saved.chartDataset === 'med' || saved.chartDataset === 'ceo') {
+        appState.chartDataset = saved.chartDataset;
+      }
+      if (typeof saved.simHours === 'number') {
+        appState.simHours = Math.max(0, Math.min(1000, saved.simHours));
+      }
+      if (saved.simSchedule === 'perlow' || saved.simSchedule === 'scattered') {
+        appState.simSchedule = saved.simSchedule;
+      }
+      if (saved.simMotive === 'voluntary' || saved.simMotive === 'forced') {
+        appState.simMotive = saved.simMotive;
+      }
+      if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 5) {
+        appState.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    /* ========================
+       3. BACKGROUND KEEP-ALIVE & SYNTHETIC CHIME
+       ======================== */
+    function initSilentKeepAliveWav() {
+      const audioEl = document.getElementById('bg-keepalive');
+      if (!audioEl || keepAliveBlobUrl) return;
+      // Generate a minimal 1-second 8kHz 8-bit mono silent PCM WAV in memory
+      const sampleRate = 8000;
+      const numSamples = sampleRate;
+      const buffer = new ArrayBuffer(44 + numSamples);
+      const view = new DataView(buffer);
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate, true);
+      view.setUint16(32, 1, true);
+      view.setUint16(34, 8, true);
+      writeString(36, 'data');
+      view.setUint32(40, numSamples, true);
+      // 128 is silence center for unsigned 8-bit PCM
+      const data = new Uint8Array(buffer, 44);
+      data.fill(128);
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      keepAliveBlobUrl = URL.createObjectURL(blob);
+      audioEl.src = keepAliveBlobUrl;
+      audioEl.volume = 0.01;
+    }
+
+    function playTransitionChime(isAria) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isAria ? 523.25 : 392.0, now);
+        osc.frequency.exponentialRampToValueAtTime(isAria ? 659.25 : 493.88, now + 0.18);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.05, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch (e) {
+        // Ignore Web Audio blocks
+      }
+    }
+
+    function startBackgroundAudioSession() {
+      initSilentKeepAliveWav();
+      const audioEl = document.getElementById('bg-keepalive');
+      if (audioEl) {
+        audioEl.play().catch(function() {});
+      }
+      updateMediaSessionMetadata();
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.playbackState = 'playing';
+        } catch (e) {}
+      }
+    }
+
+    function pauseBackgroundAudioSession() {
+      const audioEl = document.getElementById('bg-keepalive');
+      if (audioEl) audioEl.pause();
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.playbackState = 'paused';
+        } catch (e) {}
+      }
+    }
+
+    function updateMediaSessionMetadata() {
+      if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+      const pageObj = PAGES_DATA[appState.currentPage - 1];
+      const activeVoiceLabel = getEffectiveVoiceLabel(appState.currentPage);
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: pageObj ? pageObj.title : `Cho Khế Nhận Vàng`,
+          artist: `Giọng tổng hợp: ${activeVoiceLabel}`,
+          album: `Cho Khế Nhận Vàng — Adam Grant`
+        });
+      } catch (e) {}
+    }
+
+    function registerMediaSessionHandlers() {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.setActionHandler('play', function() {
+          if (!isPlaying || isPaused) startSpeakingFromCurrent();
+        });
+        navigator.mediaSession.setActionHandler('pause', function() {
+          pauseSpeaking();
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', function() {
+          prevPage();
+        });
+        navigator.mediaSession.setActionHandler('nexttrack', function() {
+          nextPage();
+        });
+        navigator.mediaSession.setActionHandler('stop', function() {
+          stopAudio();
+        });
+      } catch (e) {}
+    }
+
+    async function toggleWakeLock() {
+      const btnLabel = document.getElementById('wakelock-label');
+      const notice = document.getElementById('audio-inline-notice');
+      if (!('wakeLock' in navigator)) {
+        if (notice) notice.textContent = `Trình duyệt này không hỗ trợ Wake Lock; chế độ phát nền âm thanh vẫn hoạt động bình thường khi tắt màn hình.`;
+        return;
+      }
+      if (wakeLockSentinel) {
+        try {
+          await wakeLockSentinel.release();
+        } catch (e) {}
+        wakeLockSentinel = null;
+        if (btnLabel) btnLabel.textContent = `Giữ sáng: Tắt`;
+        return;
+      }
+      try {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        if (btnLabel) btnLabel.textContent = `Giữ sáng: Bật`;
+        wakeLockSentinel.addEventListener('release', function() {
+          wakeLockSentinel = null;
+          if (btnLabel) btnLabel.textContent = `Giữ sáng: Tắt`;
+        });
+      } catch (e) {
+        if (notice) notice.textContent = `Không thể bật giữ sáng màn hình lúc này. Bạn vẫn có thể khóa màn hình và nghe phát nền.`;
+      }
+    }
+
+    /* ========================
+       4. VOICE ROUTING (ARIA / HELIO)
+       ======================== */
+    function getEffectiveVoiceKey(pageNum) {
+      if (appState.voiceMode === 'aria') return 'aria';
+      if (appState.voiceMode === 'helio') return 'helio';
+      return (pageNum % 2 === 1) ? 'aria' : 'helio';
+    }
+
+    function getEffectiveVoiceLabel(pageNum) {
+      return getEffectiveVoiceKey(pageNum) === 'aria' ? `Nữ Aria` : `Nam Helio`;
+    }
+
+    function loadSystemVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const sel = document.getElementById('system-voice-select');
+      if (!sel) return;
+
+      const currentVal = appState.manualSystemVoiceURI;
+      sel.innerHTML = `<option value="auto">Tự động chọn giọng Việt (Aria/Helio)</option>`;
+
+      const viVoices = availableVoices.filter(function(v) {
+        return v.lang && v.lang.toLowerCase().startsWith('vi');
+      });
+      const listToShow = viVoices.length > 0 ? viVoices : availableVoices.slice(0, 12);
+
+      listToShow.forEach(function(v) {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.voiceURI === currentVal) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function pickBestVoiceForProfile(profileKey) {
+      if (availableVoices.length === 0 && 'speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (appState.manualSystemVoiceURI !== 'auto') {
+        const manual = availableVoices.find(function(v) {
+          return v.voiceURI === appState.manualSystemVoiceURI;
+        });
+        if (manual) return manual;
+      }
+      const viVoices = availableVoices.filter(function(v) {
+        return v.lang && v.lang.toLowerCase().startsWith('vi');
+      });
+      if (viVoices.length === 0) return null;
+
+      if (profileKey === 'aria') {
+        const femaleMatch = viVoices.find(function(v) {
+          return /female|nữ|nu|hoaimy|linh|mai|lan|aria|my|an/i.test(v.name);
+        });
+        return femaleMatch || viVoices[0];
+      } else {
+        const maleMatch = viVoices.find(function(v) {
+          return /male|nam|minh|namminh|helio|hung|tuan|quoc/i.test(v.name);
+        });
+        return maleMatch || (viVoices.length > 1 ? viVoices[1] : viVoices[0]);
+      }
+    }
+
+    function speakCurrentChunk() {
+      const notice = document.getElementById('audio-inline-notice');
+      if (!('speechSynthesis' in window)) {
+        if (notice) notice.textContent = `Thiết bị/trình duyệt này chưa bật Web Speech Synthesis. Bạn có thể đọc tóm tắt trực quan bên dưới.`;
+        isPlaying = false;
+        updateAudioUI();
+        return;
+      }
+
+      const pageObj = PAGES_DATA[appState.currentPage - 1];
+      if (!pageObj) return;
+      if (currentChunkIndex >= pageObj.chunks.length) {
+        // Advance to next page smoothly
+        if (appState.currentPage < PAGES_DATA.length) {
+          appState.currentPage += 1;
+          currentChunkIndex = 0;
+          const nextProfile = getEffectiveVoiceKey(appState.currentPage);
+          playTransitionChime(nextProfile === 'aria');
+          highlightActivePageCard(appState.currentPage);
+          updateMediaSessionMetadata();
+          updateAudioUI();
+          persistState();
+          speakCurrentChunk();
+        } else {
+          // Finished all 8 pages
+          stopAudio();
+          if (notice) notice.textContent = `Đã phát hoàn tất toàn bộ 8 trang tóm tắt sách Cho Khế Nhận Vàng.`;
+        }
+        return;
+      }
+
+      const text = pageObj.chunks[currentChunkIndex];
+      const profileKey = getEffectiveVoiceKey(appState.currentPage);
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'vi-VN';
+
+      const chosenVoice = pickBestVoiceForProfile(profileKey);
+      if (chosenVoice) utt.voice = chosenVoice;
+
+      // Distinct Aria vs Helio synthesis timbre calibration
+      if (profileKey === 'aria') {
+        utt.pitch = 1.08;
+        utt.rate = appState.speechRate;
+      } else {
+        utt.pitch = 0.85;
+        utt.rate = Math.max(0.75, appState.speechRate * 0.96);
+      }
+
+      utt.onend = function() {
+        if (!isPlaying || isPaused) return;
+        currentChunkIndex += 1;
+        updateAudioUI();
+        speakCurrentChunk();
+      };
+
+      utt.onerror = function(ev) {
+        if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+        if (!isPlaying || isPaused) return;
+        currentChunkIndex += 1;
+        speakCurrentChunk();
+      };
+
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
+      } catch (e) {
+        if (notice) notice.textContent = `Không thể khởi chạy bộ đọc tổng hợp trên trình duyệt hiện tại.`;
+      }
+      updateAudioUI();
+    }
+
+    function startSpeakingFromCurrent() {
+      const notice = document.getElementById('audio-inline-notice');
+      if (notice) notice.textContent = ``;
+      isPlaying = true;
+      isPaused = false;
+      startBackgroundAudioSession();
+      highlightActivePageCard(appState.currentPage);
+
+      if (watchdogTimer) clearInterval(watchdogTimer);
+      watchdogTimer = setInterval(function() {
+        if (isPlaying && !isPaused && 'speechSynthesis' in window) {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+        }
+      }, 2500);
+
+      speakCurrentChunk();
+      updateAudioUI();
+    }
+
+    function pauseSpeaking() {
+      isPaused = true;
+      isPlaying = false;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      pauseBackgroundAudioSession();
+      if (watchdogTimer) {
+        clearInterval(watchdogTimer);
+        watchdogTimer = null;
+      }
+      updateAudioUI();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        pauseSpeaking();
+      } else {
+        startSpeakingFromCurrent();
+      }
+    }
+
+    function stopAudio() {
+      isPlaying = false;
+      isPaused = false;
+      currentChunkIndex = 0;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      pauseBackgroundAudioSession();
+      if (watchdogTimer) {
+        clearInterval(watchdogTimer);
+        watchdogTimer = null;
+      }
+      updateAudioUI();
+    }
+
+    function playSpecificPage(pageNum) {
+      appState.currentPage = pageNum;
+      currentChunkIndex = 0;
+      persistState();
+      playTransitionChime(getEffectiveVoiceKey(pageNum) === 'aria');
+      startSpeakingFromCurrent();
+    }
+
+    function prevPage() {
+      if (appState.currentPage > 1) {
+        appState.currentPage -= 1;
+        currentChunkIndex = 0;
+        persistState();
+        highlightActivePageCard(appState.currentPage);
+        updateMediaSessionMetadata();
+        if (isPlaying) {
+          playTransitionChime(getEffectiveVoiceKey(appState.currentPage) === 'aria');
+          speakCurrentChunk();
+        } else {
+          updateAudioUI();
+        }
+      }
+    }
+
+    function nextPage() {
+      if (appState.currentPage < PAGES_DATA.length) {
+        appState.currentPage += 1;
+        currentChunkIndex = 0;
+        persistState();
+        highlightActivePageCard(appState.currentPage);
+        updateMediaSessionMetadata();
+        if (isPlaying) {
+          playTransitionChime(getEffectiveVoiceKey(appState.currentPage) === 'aria');
+          speakCurrentChunk();
+        } else {
+          updateAudioUI();
+        }
+      }
+    }
+
+    function jumpToPage(pageNum) {
+      appState.currentPage = pageNum;
+      currentChunkIndex = 0;
+      persistState();
+      highlightActivePageCard(pageNum);
+      updateAudioUI();
+      const target = document.getElementById(`page-${pageNum}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (isPlaying) {
+        speakCurrentChunk();
+      }
+    }
+
+    function seekPageByClick(event) {
+      const track = document.getElementById('audio-progress-track');
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const targetPage = Math.max(1, Math.min(8, Math.ceil(ratio * 8)));
+      appState.currentPage = targetPage;
+      currentChunkIndex = 0;
+      persistState();
+      highlightActivePageCard(targetPage);
+      updateMediaSessionMetadata();
+      if (isPlaying) {
+        speakCurrentChunk();
+      } else {
+        updateAudioUI();
+      }
+    }
+
+    function setVoiceMode(mode) {
+      appState.voiceMode = mode;
+      persistState();
+      updateVoiceModeButtons();
+      updateVoiceBadgesOnPages();
+      updateMediaSessionMetadata();
+      updateAudioUI();
+      if (isPlaying) {
+        speakCurrentChunk();
+      }
+    }
+
+    function setSpeechRate(val) {
+      appState.speechRate = parseFloat(val) || 1.0;
+      persistState();
+      if (isPlaying) {
+        speakCurrentChunk();
+      }
+    }
+
+    function setManualSystemVoice(val) {
+      appState.manualSystemVoiceURI = val;
+      persistState();
+      if (isPlaying) {
+        speakCurrentChunk();
+      }
+    }
+
+    function updateVoiceModeButtons() {
+      const modes = ['auto', 'aria', 'helio'];
+      modes.forEach(function(m) {
+        const el = document.getElementById(`mode-${m}`);
+        if (el) el.setAttribute('aria-pressed', appState.voiceMode === m ? 'true' : 'false');
+      });
+    }
+
+    function updateVoiceBadgesOnPages() {
+      for (let p = 1; p <= 8; p++) {
+        const badge = document.querySelector(`[data-voice-badge="${p}"]`);
+        if (badge) {
+          badge.textContent = `Giọng đọc: ${getEffectiveVoiceLabel(p)}`;
+        }
+      }
+    }
+
+    function highlightActivePageCard(pageNum) {
+      for (let p = 1; p <= 8; p++) {
+        const card = document.getElementById(`page-${p}`);
+        if (card) {
+          if (p === pageNum) card.classList.add('is-reading');
+          else card.classList.remove('is-reading');
+        }
+      }
+      document.querySelectorAll('.toc-link').forEach(function(btn) {
+        const j = parseInt(btn.getAttribute('data-jump'), 10);
+        if (j === pageNum) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    }
+
+    function updateAudioUI() {
+      const pageObj = PAGES_DATA[appState.currentPage - 1];
+      const totalChunks = pageObj ? pageObj.chunks.length : 0;
+      const voiceLabel = getEffectiveVoiceLabel(appState.currentPage);
+      const parityLabel = appState.currentPage % 2 === 1 ? `Trang lẻ` : `Trang chẵn`;
+
+      const statusText = document.getElementById('audio-status-text');
+      if (statusText) {
+        const statePrefix = isPlaying ? `Đang phát nền` : (isPaused ? `Tạm dừng` : `Sẵn sàng`);
+        statusText.textContent = `${statePrefix} · Trang ${appState.currentPage} · ${voiceLabel}`;
+      }
+
+      const playLabel = document.getElementById('btn-play-label');
+      if (playLabel) {
+        playLabel.textContent = isPlaying ? `Tạm dừng` : (isPaused ? `Tiếp tục phát` : `Phát Sách Nói`);
+      }
+
+      const prevBtn = document.getElementById('btn-prev-page');
+      const nextBtn = document.getElementById('btn-next-page');
+      if (prevBtn) prevBtn.disabled = appState.currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = appState.currentPage >= 8;
+
+      const progressFill = document.getElementById('audio-progress-fill');
+      const progressTrack = document.getElementById('audio-progress-track');
+      if (progressFill) {
+        const pct = ((appState.currentPage - 1) + (totalChunks > 0 ? currentChunkIndex / totalChunks : 0)) / 8 * 100;
+        progressFill.style.width = `${Math.max(12.5, Math.min(100, pct))}%`;
+      }
+      if (progressTrack) {
+        progressTrack.setAttribute('aria-valuenow', String(appState.currentPage));
+      }
+
+      const pageLbl = document.getElementById('progress-page-label');
+      const chunkLbl = document.getElementById('progress-chunk-label');
+      if (pageLbl) pageLbl.textContent = `Đang chọn: Trang ${appState.currentPage} / 8 (${parityLabel} · ${voiceLabel})`;
+      if (chunkLbl) chunkLbl.textContent = `Đoạn ${Math.min(currentChunkIndex + 1, totalChunks)} / ${totalChunks}`;
+
+      const miniPlayer = document.getElementById('mini-player');
+      const miniText = document.getElementById('mini-player-text');
+      const miniPlayLbl = document.getElementById('mini-play-label');
+      if (miniPlayer) {
+        miniPlayer.hidden = !(isPlaying || isPaused);
+      }
+      if (miniText) {
+        miniText.textContent = `Trang ${appState.currentPage}/8 · ${voiceLabel}`;
+      }
+      if (miniPlayLbl) {
+        miniPlayLbl.textContent = isPlaying ? `Tạm dừng` : `Phát tiếp`;
+      }
+    }
+
+    /* ========================
+       5. EMPIRICAL CHART (CHART.JS)
+       ======================== */
+    const CHART_DATASETS = {
+      sales: {
+        labels: [`Nhóm Cho Mù Quáng (Đáy)`, `Nhóm Nhận & Dung Hòa (Chuẩn)`, `Nhóm Cho Khôn Ngoan (Đỉnh)`],
+        values: [40, 100, 150],
+        unit: `% chỉ số doanh số`,
+        note: `Nguồn: Nghiên cứu nhân viên kinh doanh Bắc Carolina (Adam Grant). Người cho mù quáng đạt doanh số thấp hơn 2,5 lần (40%), trong khi ngôi sao thuộc Nhóm Cho vượt trội +50% (150%).`
+      },
+      med: {
+        labels: [`Năm 1 (Học lý thuyết)`, `Năm 2–5 (Chuyển tiếp)`, `Năm 6–7 (Thực tập bệnh viện)`],
+        values: [32, 68, 94],
+        unit: `Điểm xếp hạng tương đối Nhóm Cho`,
+        note: `Nguồn: Nghiên cứu >600 sinh viên Y khoa tại Bỉ. Sinh viên Nhóm Cho xếp cuối năm nhất nhưng vượt lên mạnh mẽ từ năm thứ hai và dẫn đầu khi chăm sóc bệnh nhân.`
+      },
+      ceo: {
+        labels: [`Mức dùng từ "Tôi / Của tôi" (TB CEO)`, `Mức dùng từ "Tôi / Của tôi" (CEO Vị kỷ)`, `Ảnh CEO trên Báo cáo (Huntsman vs Lay)`],
+        values: [21, 39, 100],
+        unit: `% tỷ lệ sử dụng / diện tích trang`,
+        note: `Nguồn: Chatterjee & Hambrick (>100 CEO công nghệ). CEO vị kỷ dùng ngôi thứ nhất số ít 39% (vs 21% TB) và Ken Lay (Enron) chiếm 100% trang ảnh (vs <10% ở Jon Huntsman Sr.).`
+      }
+    };
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderEmpiricalChart(datasetKey) {
+      const canvas = document.getElementById('empirical-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const spec = CHART_DATASETS[datasetKey] || CHART_DATASETS.sales;
+
+      const cPrimary = getCssToken('--data-1');
+      const cSecondary = getCssToken('--data-2');
+      const cContext = getCssToken('--data-context');
+      const cInk = getCssToken('--on-surface');
+      const cVariant = getCssToken('--on-surface-variant');
+      const cGrid = getCssToken('--outline-variant');
+
+      const barColors = datasetKey === 'sales'
+        ? [cPrimary, cContext, cSecondary]
+        : (datasetKey === 'med' ? [cPrimary, cContext, cSecondary] : [cContext, cPrimary, cPrimary]);
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: spec.labels,
+          datasets: [{
+            label: spec.unit,
+            data: spec.values,
+            backgroundColor: barColors,
+            borderWidth: 0,
+            borderRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: cInk,
+              titleFont: { family: 'Source Sans 3', weight: '700' },
+              bodyFont: { family: 'Source Serif 4' },
+              cornerRadius: 0
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: cInk, width: 1 },
+              ticks: {
+                color: cInk,
+                font: { family: 'Source Sans 3', weight: '700', size: 12 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: cGrid, drawTicks: false },
+              border: { display: false },
+              ticks: {
+                color: cVariant,
+                font: { family: 'Source Sans 3', weight: '600', size: 12 }
+              }
+            }
+          }
+        }
+      });
+
+      const noteEl = document.getElementById('chart-source-note');
+      if (noteEl) noteEl.textContent = spec.note;
+    }
+
+    function switchChartDataset(datasetKey) {
+      appState.chartDataset = datasetKey;
+      persistState();
+      ['sales', 'med', 'ceo'].forEach(function(k) {
+        const btn = document.getElementById(`chart-btn-${k}`);
+        if (btn) {
+          if (k === datasetKey) btn.classList.add('btn-active');
+          else btn.classList.remove('btn-active');
+        }
+      });
+      renderEmpiricalChart(datasetKey);
+    }
+
+    /* ========================
+       6. SIMULATOR (100-HOUR RULE & BOUNDARIES)
+       ======================== */
+    function syncSimFromSlider(val) {
+      const num = Math.max(0, Math.min(1000, parseInt(val, 10) || 0));
+      appState.simHours = num;
+      const numInput = document.getElementById('sim-hours-number');
+      if (numInput) numInput.value = num;
+      updateSimulatorUI();
+      persistState();
+    }
+
+    function syncSimFromNumber(val) {
+      const num = Math.max(0, Math.min(1000, parseInt(val, 10) || 0));
+      appState.simHours = num;
+      const sliderInput = document.getElementById('sim-hours-slider');
+      if (sliderInput) sliderInput.value = num;
+      updateSimulatorUI();
+      persistState();
+    }
+
+    function setSimSchedule(sched) {
+      appState.simSchedule = sched;
+      updateSimulatorUI();
+      persistState();
+    }
+
+    function setSimMotive(motive) {
+      appState.simMotive = motive;
+      updateSimulatorUI();
+      persistState();
+    }
+
+    function updateSimulatorUI() {
+      const perlowBtn = document.getElementById('sim-block-perlow');
+      const scatBtn = document.getElementById('sim-block-scattered');
+      const volBtn = document.getElementById('sim-motive-voluntary');
+      const frcBtn = document.getElementById('sim-motive-forced');
+
+      if (perlowBtn) perlowBtn.setAttribute('aria-pressed', appState.simSchedule === 'perlow' ? 'true' : 'false');
+      if (scatBtn) scatBtn.setAttribute('aria-pressed', appState.simSchedule === 'scattered' ? 'true' : 'false');
+      if (volBtn) volBtn.setAttribute('aria-pressed', appState.simMotive === 'voluntary' ? 'true' : 'false');
+      if (frcBtn) frcBtn.setAttribute('aria-pressed', appState.simMotive === 'forced' ? 'true' : 'false');
+
+      const h = appState.simHours;
+      let energy = 65;
+      let impact = 45;
+
+      if (h === 0) {
+        energy = 58;
+        impact = 10;
+      } else if (h < 100) {
+        energy = 65 + Math.round((h / 100) * 15);
+        impact = 25 + Math.round((h / 100) * 35);
+      } else if (h <= 800) {
+        energy = 85;
+        impact = 72 + Math.round(((h - 100) / 700) * 20);
+      } else {
+        energy = Math.max(25, 80 - Math.round(((h - 800) / 200) * 45));
+        impact = 75;
+      }
+
+      if (appState.simSchedule === 'perlow') {
+        energy += 10;
+        impact += 6;
+      } else {
+        energy -= 28;
+        impact -= 10;
+      }
+
+      if (appState.simMotive === 'voluntary') {
+        energy += 8;
+        impact += 10;
+      } else {
+        energy -= 22;
+        impact -= 15;
+      }
+
+      energy = Math.max(8, Math.min(100, energy));
+      impact = Math.max(8, Math.min(100, impact));
+
+      const energyVal = document.getElementById('sim-energy-val');
+      const energyBar = document.getElementById('sim-energy-bar');
+      const impactVal = document.getElementById('sim-impact-val');
+      const impactBar = document.getElementById('sim-impact-bar');
+      const tag = document.getElementById('sim-status-tag');
+      const headline = document.getElementById('sim-headline');
+      const expl = document.getElementById('sim-explanation');
+
+      if (energyVal) energyVal.textContent = `${energy} / 100`;
+      if (impactVal) impactVal.textContent = `${impact} / 100`;
+      if (energyBar) {
+        energyBar.style.width = `${energy}%`;
+        energyBar.style.backgroundColor = energy >= 65 ? `var(--secondary)` : (energy >= 45 ? `var(--warning)` : `var(--primary)`);
+      }
+      if (impactBar) {
+        impactBar.style.width = `${impact}%`;
+      }
+
+      if (energy >= 70 && impact >= 70) {
+        if (tag) tag.textContent = `Trạng thái: Vị tha khôn ngoan`;
+        if (headline) headline.textContent = `Cân bằng sinh lực tối ưu và bền vững`;
+        if (expl) expl.textContent = `Ở mức ${h} giờ/năm (trong ngưỡng 100–800 giờ), kết hợp gộp khối thời gian và động lực tự nguyện giúp bạn miễn nhiễm trước kiệt sức và lan tỏa giá trị mạnh nhất.`;
+      } else if (energy < 50) {
+        if (tag) tag.textContent = `Cảnh báo: Nguy cơ kiệt sức (Vị tha mù quáng)`;
+        if (headline) headline.textContent = `Suy giảm năng lượng do thiếu ranh giới hoặc quá ngưỡng 800 giờ`;
+        if (expl) expl.textContent = `Giúp đỡ dàn trải mọi lúc (như kỹ sư Andy) hoặc vượt ngưỡng 800 giờ khiến bạn đánh mất hiệu suất cá nhân. Hãy dành 3 ngày làm việc độc lập và tìm kiếm phản hồi trực tiếp.`;
+      } else {
+        if (tag) tag.textContent = `Trạng thái: Tiềm năng cần tinh chỉnh`;
+        if (headline) headline.textContent = `Đã có thiện chí nhưng chưa tối ưu hóa phản hồi và ranh giới`;
+        if (expl) expl.textContent = `Hãy hướng tới mốc tối thiểu 100 giờ/năm theo lựa chọn tự nguyện, gộp các việc tốt vào một khung giờ cố định và kết nối với người thụ hưởng để nạp lại động lực.`;
+      }
+    }
+
+    /* ========================
+       7. SELF-ASSESSMENT QUIZ
+       ======================== */
+    function selectQuizOption(qIdx, type, btnEl) {
+      appState.quizAnswers[qIdx] = type;
+      const siblings = document.querySelectorAll(`.quiz-opt[data-q="${qIdx}"]`);
+      siblings.forEach(function(s) {
+        s.setAttribute('aria-checked', s === btnEl ? 'true' : 'false');
+      });
+      updateQuizResult();
+      persistState();
+    }
+
+    function updateQuizResult() {
+      const answeredCount = appState.quizAnswers.filter(function(a) { return a !== null; }).length;
+      const tag = document.getElementById('quiz-result-tag');
+      const title = document.getElementById('quiz-result-title');
+      const desc = document.getElementById('quiz-result-desc');
+      const breakdown = document.getElementById('quiz-breakdown');
+
+      const counts = { wise: 0, blind: 0, matcher: 0, taker: 0 };
+      appState.quizAnswers.forEach(function(a) {
+        if (a && counts.hasOwnProperty(a)) counts[a] += 1;
+      });
+
+      if (breakdown) {
+        breakdown.textContent = `Cho Khôn Ngoan: ${counts.wise} · Cho Mù Quáng: ${counts.blind} · Dung Hòa: ${counts.matcher} · Nhận: ${counts.taker}`;
+      }
+
+      if (answeredCount < 5) {
+        if (tag) tag.textContent = `Đang làm (${answeredCount}/5 câu)`;
+        if (title) title.textContent = `Hãy hoàn thành đủ 5 tình huống để xem kết luận`;
+        if (desc) desc.textContent = `Còn ${5 - answeredCount} tình huống nữa để xác định phong cách Cho – Nhận chủ đạo của bạn tại công sở.`;
+        return;
+      }
+
+      let topType = 'wise';
+      let maxVal = -1;
+      ['wise', 'blind', 'matcher', 'taker'].forEach(function(k) {
+        if (counts[k] > maxVal) {
+          maxVal = counts[k];
+          topType = k;
+        }
+      });
+
+      if (topType === 'wise') {
+        if (tag) tag.textContent = `Hồ sơ: Người Cho Khôn Ngoan (Đỉnh cao bền vững)`;
+        if (title) title.textContent = `Bạn biết kết hợp lòng tốt với ranh giới và mục tiêu rõ ràng`;
+        if (desc) desc.textContent = `Bạn mang tố chất của David Hornik và Adam Rifkin: sẵn sàng trao “Món quà 5 phút”, biết giữ khung giờ độc lập kiểu Perlow và đặt câu hỏi ôn hòa. Hãy tiếp tục nhân rộng Vòng tròn Cho – Nhận trong tổ chức.`;
+      } else if (topType === 'blind') {
+        if (tag) tag.textContent = `Hồ sơ: Người Cho Mù Quáng (Cần thiết lập ranh giới)`;
+        if (title) title.textContent = `Tấm lòng cao cả nhưng dễ bị quá tải và lợi dụng`;
+        if (desc) desc.textContent = `Bạn sẵn sàng giúp đỡ quên mình nhưng dễ rơi vào tình huống của kỹ sư Andy. Điều chỉnh ngay bằng cách gộp việc giúp đỡ vào cuối tuần và giữ 3 ngày tập trung cho nhiệm vụ cốt lõi.`;
+      } else if (topType === 'matcher') {
+        if (tag) tag.textContent = `Hồ sơ: Nhóm Dung Hòa (Cân bằng có qua có lại)`;
+        if (title) title.textContent = `Công bằng nhưng đôi khi bỏ lỡ cơ hội từ “liên kết mỏng manh”`;
+        if (desc) desc.textContent = `Bạn hành xử sòng phẳng như đa số nhân sự công sở. Hãy thử áp dụng “Món quà 5 phút” không điều kiện với 2 người mới mỗi tuần để mở khóa sức mạnh lan tỏa của Nhóm Cho.`;
+      } else {
+        if (tag) tag.textContent = `Hồ sơ: Nhóm Nhận (Rủi ro đánh mất tín nhiệm dài hạn)`;
+        if (title) title.textContent = `Tối ưu lợi ích ngắn hạn nhưng dễ bị hệ thống đào thải về lâu dài`;
+        if (desc) desc.textContent = `Trong kỷ nguyên minh bạch, Nhóm Dung Hòa sẽ trừng phạt lối hành xử vị kỷ. Hãy tập chuyển từ thắng–thua sang mở rộng chiếc bánh chung cho mọi người như Lincoln và Rifkin.`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Bấm lại để xác nhận xóa`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            const s = btn.querySelector('span');
+            if (s) s.textContent = `Làm lại trắc nghiệm`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Làm lại trắc nghiệm`;
+      }
+      appState.quizAnswers = [null, null, null, null, null];
+      document.querySelectorAll('.quiz-opt').forEach(function(opt) {
+        opt.setAttribute('aria-checked', 'false');
+      });
+      updateQuizResult();
+      persistState();
+    }
+
+    /* ========================
+       8. SCROLL REVEAL & BOOTSTRAP
+       ======================== */
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (typeof window.notebookAppApi !== 'undefined' && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        } catch (e) {}
+      }
+
+      // Sync UI from state
+      updateVoiceModeButtons();
+      updateVoiceBadgesOnPages();
+      highlightActivePageCard(appState.currentPage);
+
+      const rateSelect = document.getElementById('speech-rate');
+      if (rateSelect) rateSelect.value = String(appState.speechRate);
+
+      const simSlider = document.getElementById('sim-hours-slider');
+      const simNumber = document.getElementById('sim-hours-number');
+      if (simSlider) simSlider.value = appState.simHours;
+      if (simNumber) simNumber.value = appState.simHours;
+      updateSimulatorUI();
+
+      // Restore quiz buttons
+      appState.quizAnswers.forEach(function(ans, qIdx) {
+        if (ans) {
+          const btn = document.querySelector(`.quiz-opt[data-q="${qIdx}"][data-type="${ans}"]`);
+          if (btn) btn.setAttribute('aria-checked', 'true');
+        }
+      });
+      updateQuizResult();
+
+      // Load voices
+      loadSystemVoices();
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = loadSystemVoices;
+      }
+
+      registerMediaSessionHandlers();
+      updateAudioUI();
+      switchChartDataset(appState.chartDataset);
+      initScrollReveal();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      if (typeof window.notebookAppApi !== 'undefined' && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<div id="audio-dock" role="region" aria-label="Nghe sách nói">
+  <div class="row">
+    <button id="dock-play" type="button">▶ Nghe sách nói · 15 phút 13 giây</button>
+    <span class="t">Trang lẻ Aria · Trang chẵn Helio</span>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="pg" type="button" onclick="playSpecificPage(1)">Trang 1</button>
+    <button class="pg" type="button" onclick="playSpecificPage(2)">Trang 2</button>
+    <button class="pg" type="button" onclick="playSpecificPage(3)">Trang 3</button>
+    <button class="pg" type="button" onclick="playSpecificPage(4)">Trang 4</button>
+    <button class="pg" type="button" onclick="playSpecificPage(5)">Trang 5</button>
+    <button class="pg" type="button" onclick="playSpecificPage(6)">Trang 6</button>
+    <button class="pg" type="button" onclick="playSpecificPage(7)">Trang 7</button>
+    <button class="pg" type="button" onclick="playSpecificPage(8)">Trang 8</button>
+  </div>
+  <audio id="dock-player" controls preload="none"></audio>
+  <div class="n" id="dock-status">Giọng đọc thu sẵn trầm ấm, nhẹ nhàng. Tắt màn hình vẫn nghe tiếp, chỉ tắt khi chị bấm tạm dừng.</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('dock-play'),player=document.getElementById('dock-player'),status=document.getElementById('dock-status'),loaded=false,loading=null;
+  var starts=[0,201,344,418,516,638,722,822];
+  async function ensure(){
+    if(loaded)return;
+    if(loading)return loading;
+    btn.disabled=true;status.textContent='Đang tải giọng đọc, chờ vài giây nhé…';
+    loading=(async function(){
+      var url=null;
+      if(window.__AUDIO_B64__){
+        var t=window.__AUDIO_B64__.join('');
+        var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+        for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+        url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      }else if('serviceWorker' in navigator){
+        await navigator.serviceWorker.register('sw.js?v=v1');
+        await navigator.serviceWorker.ready;
+        url='audio.mp3?v=v1';
+      }else{
+        var t2='';
+        for(var i=0;i<5;i++){t2+=await (await fetch('audio-'+i+'.mp3.b64?v=v1')).text();}
+        var bin2=atob(t2.replace(/\s/g,'')),bytes2=new Uint8Array(bin2.length);
+        for(var k=0;k<bin2.length;k++)bytes2[k]=bin2.charCodeAt(k);
+        url=URL.createObjectURL(new Blob([bytes2],{type:'audio/mpeg'}));
+      }
+      player.src=url;player.style.display='block';loaded=true;btn.disabled=false;
+      status.innerHTML='Đang phát nền: tắt màn hình vẫn nghe, chỉ tắt khi chị bấm tạm dừng. <a href="'+url+'" download="Cho-Khe-Nhan-Vang-Adam-Grant.mp3">⬇ Tải MP3 về máy</a>';
+      if('mediaSession' in navigator){
+        navigator.mediaSession.metadata=new MediaMetadata({title:'Cho Khế Nhận Vàng — Adam Grant',artist:'Ngân Đỗ',album:'Phát triển bản thân'});
+        navigator.mediaSession.setActionHandler('play',function(){player.play();});
+        navigator.mediaSession.setActionHandler('pause',function(){player.pause();});
+        navigator.mediaSession.setActionHandler('seekbackward',function(){player.currentTime=Math.max(0,player.currentTime-15);});
+        navigator.mediaSession.setActionHandler('seekforward',function(){player.currentTime=Math.min(player.duration||0,player.currentTime+15);});
+        try{navigator.mediaSession.setActionHandler('seekto',function(d){if(d.seekTime!=null)player.currentTime=d.seekTime;});}catch(e){}
+      }
+    })();
+    try{await loading;}catch(e){loading=null;btn.disabled=false;status.textContent='Tải chưa được, chị bấm lại giúp em nhé.';throw e;}
+  }
+  btn.onclick=async function(){
+    try{await ensure();}catch(e){return;}
+    if(player.paused){await player.play();btn.textContent='⏸ Tạm dừng';}else{player.pause();btn.textContent='▶ Nghe tiếp';}
+  };
+  window.playSpecificPage=async function(n){
+    try{await ensure();}catch(e){return;}
+    player.currentTime=starts[n-1]||0;
+    await player.play();btn.textContent='⏸ Tạm dừng';
+    status.firstChild.textContent='Đang nghe Trang '+n+'. Tắt màn hình vẫn nghe tiếp. ';
+  };
+  player.onpause=function(){if(loaded)btn.textContent='▶ Nghe tiếp';};
+  player.onplay=function(){btn.textContent='⏸ Tạm dừng';};
+})();
+</script>
+</body>
+</html>
