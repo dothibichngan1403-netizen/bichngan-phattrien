@@ -2467,16 +2467,9 @@ body{padding-bottom:150px}
         var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
         for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
         url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-      }else if('serviceWorker' in navigator){
-        await navigator.serviceWorker.register('sw.js?v=v3');
-        await navigator.serviceWorker.ready;
-        url='audio.mp3?v=v3';
       }else{
-        var t2='';
-        for(var i=0;i<5;i++){ t2+=await (await fetch('audio-'+i+'.mp3.b64?v=v1')).text(); }
-        var bin2=atob(t2.replace(/\s/g,'')),bytes2=new Uint8Array(bin2.length);
-        for(var k=0;k<bin2.length;k++)bytes2[k]=bin2.charCodeAt(k);
-        url=URL.createObjectURL(new Blob([bytes2],{type:'audio/mpeg'}));
+        if('serviceWorker' in navigator){try{var regs=await navigator.serviceWorker.getRegistrations();for(var r=0;r<regs.length;r++)await regs[r].unregister();}catch(e){}}
+        url='audio.mp3';
       }
       player.src=url;player.style.display='block';loaded=true;btn.disabled=false;btn.textContent='⏸ Tạm dừng';
       status.innerHTML='Đang phát nền: tắt màn hình vẫn nghe, chỉ tắt khi chị bấm tạm dừng. <a href="'+url+'" download="5-Thoi-Quen-Truoc-Khi-Ngu-Jim-Rohn.mp3">⬇ Tải MP3 về máy</a>';
@@ -2492,7 +2485,8 @@ body{padding-bottom:150px}
     }catch(e){status.textContent='Tải chưa được, chị bấm lại giúp em nhé.';btn.disabled=false;}
   };
   player.onpause=function(){if(loaded)btn.textContent='▶ Nghe tiếp';};
-  player.onplay=function(){btn.textContent='⏸ Tạm dừng';};
+  player.onplay=function(){btn.textContent='⏸ Tạm dừng';if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';};
+  player.addEventListener('timeupdate',function(){if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&player.duration){try{navigator.mediaSession.setPositionState({duration:player.duration,playbackRate:player.playbackRate,position:player.currentTime});}catch(e){}}});
 })();
 </script>
 </body>
