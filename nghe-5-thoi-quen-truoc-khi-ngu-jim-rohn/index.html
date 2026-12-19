@@ -2452,7 +2452,7 @@ body{padding-bottom:150px}
     <span class="t">Giọng nam nữ trầm ấm, nhẹ nhàng</span>
   </div>
   <audio id="dock-player" controls preload="none"></audio>
-  <div class="n" id="dock-status">Bấm nghe ngay trên mọi thiết bị. Muốn tắt màn hình nghe tiếp: bấm nghe xong, chạm “Tải MP3 về máy” rồi mở bằng trình phát nhạc.</div>
+  <div class="n" id="dock-status">Bấm nghe ngay trên mọi thiết bị. Tắt màn hình vẫn nghe tiếp, chỉ tắt khi chị bấm tạm dừng.</div>
 </div>
 <script>
 (function(){
@@ -2461,15 +2461,33 @@ body{padding-bottom:150px}
     if(loaded){ if(player.paused){player.play();btn.textContent='⏸ Tạm dừng';}else{player.pause();btn.textContent='▶ Nghe tiếp';} return; }
     btn.disabled=true;status.textContent='Đang tải giọng đọc, chờ vài giây nhé…';
     try{
-      var t='';
-      if(window.__AUDIO_B64__){ t=window.__AUDIO_B64__.join(''); }
-      else{ for(var i=0;i<5;i++){ t+=await (await fetch('audio-'+i+'.mp3.b64?v=v1')).text(); } }
-      var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
-      for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
-      var url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      var url=null;
+      if(window.__AUDIO_B64__){
+        var t=window.__AUDIO_B64__.join('');
+        var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+        for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+        url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      }else if('serviceWorker' in navigator){
+        await navigator.serviceWorker.register('sw.js?v=v3');
+        await navigator.serviceWorker.ready;
+        url='audio.mp3?v=v3';
+      }else{
+        var t2='';
+        for(var i=0;i<5;i++){ t2+=await (await fetch('audio-'+i+'.mp3.b64?v=v1')).text(); }
+        var bin2=atob(t2.replace(/\s/g,'')),bytes2=new Uint8Array(bin2.length);
+        for(var k=0;k<bin2.length;k++)bytes2[k]=bin2.charCodeAt(k);
+        url=URL.createObjectURL(new Blob([bytes2],{type:'audio/mpeg'}));
+      }
       player.src=url;player.style.display='block';loaded=true;btn.disabled=false;btn.textContent='⏸ Tạm dừng';
-      status.innerHTML='<a href="'+url+'" download="5-Thoi-Quen-Truoc-Khi-Ngu-Jim-Rohn.mp3">⬇ Tải MP3 về máy để nghe khi tắt màn hình</a>';
-      if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'5 Thói Quen Trước Khi Ngủ — Jim Rohn',artist:'Ngân Đỗ'});}
+      status.innerHTML='Đang phát nền: tắt màn hình vẫn nghe, chỉ tắt khi chị bấm tạm dừng. <a href="'+url+'" download="5-Thoi-Quen-Truoc-Khi-Ngu-Jim-Rohn.mp3">⬇ Tải MP3 về máy</a>';
+      if('mediaSession' in navigator){
+        navigator.mediaSession.metadata=new MediaMetadata({title:'5 Thói Quen Trước Khi Ngủ — Jim Rohn',artist:'Ngân Đỗ',album:'Phát triển bản thân'});
+        navigator.mediaSession.setActionHandler('play',function(){player.play();});
+        navigator.mediaSession.setActionHandler('pause',function(){player.pause();});
+        navigator.mediaSession.setActionHandler('seekbackward',function(){player.currentTime=Math.max(0,player.currentTime-15);});
+        navigator.mediaSession.setActionHandler('seekforward',function(){player.currentTime=Math.min(player.duration||0,player.currentTime+15);});
+        try{navigator.mediaSession.setActionHandler('seekto',function(d){if(d.seekTime!=null)player.currentTime=d.seekTime;});}catch(e){}
+      }
       await player.play();
     }catch(e){status.textContent='Tải chưa được, chị bấm lại giúp em nhé.';btn.disabled=false;}
   };
