@@ -2872,5 +2872,22 @@ body{padding-bottom:170px}
   };
 })();
 </script>
+
+<script>
+/* wake-on-play */
+(function(){
+  var wake=null;
+  async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',function(){wake=null;});}}catch(e){}}
+  async function releaseWake(){try{if(wake)await wake.release();}catch(e){}wake=null;}
+  function bind(){
+    var p=document.getElementById('dock-player');if(!p){setTimeout(bind,500);return;}
+    p.addEventListener('play',keepAwake);
+    p.addEventListener('pause',releaseWake);
+    p.addEventListener('ended',releaseWake);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!p.paused)keepAwake();});
+  }
+  bind();
+})();
+</script>
 </body>
 </html>
