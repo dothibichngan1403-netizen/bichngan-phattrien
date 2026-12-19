@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Đi Tìm Lẽ Sống — Chuyên Đề Tóm Tắt Tác Phẩm Viktor E. Frankl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet newsprint palette - gentle on the eyes) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic */
+      --positive: #1f6f50;
+      --warning: #8f5608;
+      --focus: #990f3d;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape (Broadsheet square rules) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.18rem, 1.08rem + 0.45vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .label-muted {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .tabular-figure {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.08;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .columns {
+      display: flex;
+      gap: 0;
+    }
+
+    .columns > * {
+      flex: 1 1 0;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .figures-strip {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .figure-value {
+      font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.25rem);
+      color: var(--primary);
+      margin-block: var(--space-xs);
+    }
+
+    .figure-desc {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .masthead-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: var(--on-surface);
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover,
+    .masthead-nav a.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-size: 0.82rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Audio Studio Panel (Broadsheet Filled Object) */
+    .audio-desk {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .audio-desk-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-md);
+    }
+
+    .audio-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-group label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    select.bs-select,
+    input.bs-input,
+    textarea.bs-textarea {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.95rem;
+    }
+
+    select.bs-select {
+      padding-right: var(--space-xl);
+    }
+
+    textarea.bs-textarea {
+      min-height: 96px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .voice-mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .voice-option {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .voice-option:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .voice-option[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .ticker-box {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ticker-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .active-sentence-preview {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .audio-advanced {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    .audio-advanced summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .audio-advanced-body {
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+
+    .status-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Sections (5 Core Chapters / Pages) */
+    .story-page {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .story-page-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .story-kicker-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .story-aside-col {
+      border-left: var(--rule-column);
+      padding-left: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .run-in-head {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.48rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+
+    .pull-quote-cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Spoken highlighting */
+    .speakable-para {
+      padding: var(--space-xs) var(--space-sm);
+      margin-left: calc(var(--space-sm) * -1);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .speakable-para.is-speaking {
+      background-color: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+
+    /* Broadsheet Tables */
+    .bs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      margin-block: var(--space-sm);
+    }
+
+    .bs-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-xs);
+    }
+
+    .bs-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+
+    .bs-table tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    .bs-table .num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Interactive Switchers inside Aside Columns */
+    .widget-box {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .widget-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .widget-tab {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .widget-tab:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .widget-tab[aria-selected="true"] {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .widget-detail {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Chart styling (Broadsheet SVG) */
+    .chart-block {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chart-standfirst {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .svg-container {
+      width: 100%;
+      min-height: 220px;
+    }
+
+    /* Slider styling */
+    .slider-control {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-control input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Reflection Journal (Page 5) */
+    .journal-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .journal-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .journal-entry {
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .journal-entry-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .inline-msg {
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    .inline-msg.is-error {
+      color: var(--error);
+    }
+
+    /* Floating Compact Audio Bar (Bottom Dock when active) */
+    .mini-audio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-top: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      display: none;
+      z-index: 40;
+    }
+
+    .mini-audio-bar.is-visible {
+      display: block;
+    }
+
+    .mini-audio-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mini-audio-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .mini-audio-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-container);
+    }
+
+    .mini-audio-line {
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--background);
+    }
+
+    .mini-audio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-dark-bar {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background-color: transparent;
+      color: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-dark-bar:hover {
+      background-color: var(--outline);
+    }
+
+    .btn-dark-bar.is-accent {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Footer */
+    .broadsheet-footer {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-3xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 900px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-aside-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-lg);
+      }
+
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+
+      .columns > * {
+        border-left: 0;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .audio-desk {
+        padding: var(--space-md);
+      }
+
+      .mini-audio-bar {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>
+.audio-desk,#mini-audio-bar{display:none!important}
+#audio-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#141b2e;color:#f5efe2;border:2px solid #e8b34b;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Arial,sans-serif}
+#audio-dock .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#audio-dock button{background:#e8b34b;color:#141b2e;border:0;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:700;cursor:pointer}
+#audio-dock .pg{background:transparent;color:#e8b34b;border:1px solid #e8b34b;padding:7px 11px;font-size:14px}
+#audio-dock a{color:#e8b34b;font-weight:700}
+#audio-dock audio{width:100%;margin-top:8px;display:none}
+#audio-dock .t{font-weight:700;font-size:15px}
+#audio-dock .n{font-size:13px;color:#c9d2e6;margin-top:6px}
+body{padding-bottom:170px}
+</style>
+<style>
+#night-overlay{position:fixed;inset:0;background:#000;color:#8a7a4a;z-index:10000;display:none;align-items:center;justify-content:center;text-align:center;font-family:Arial,sans-serif;padding:24px}
+#night-overlay.on{display:flex}
+#night-overlay .big{font-size:20px;line-height:1.6}
+#night-overlay button{margin-top:22px;background:transparent;color:#e8b34b;border:1px solid #e8b34b;border-radius:999px;padding:12px 22px;font-size:16px}
+</style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span>Chuyên Đề Sách Kinh Điển · Tâm Lý Học &amp; Triết Lý Sống</span>
+        <span>Hồ Sơ Tù Nhân Số 119.104 · Viktor E. Frankl (1905–1997)</span>
+      </div>
+
+      <h1>Đi Tìm Lẽ Sống</h1>
+      <p class="lede">
+        Bản tổng thuật chi tiết năm trụ cột tư tưởng từ kiệt tác <em>Trotzdem Ja zum Leben sagen</em> của bác sĩ tâm thần học người Áo Viktor E. Frankl — hành trình từ ba năm qua bốn trại tập trung đến học thuyết Liệu pháp Ý nghĩa và quyền tự do cuối cùng của con người.
+      </p>
+
+      <div class="columns figures-strip" aria-label="Các cột mốc định lượng của tác phẩm">
+        <div>
+          <div class="label-muted">Sức lan tỏa toàn cầu</div>
+          <div class="tabular-figure figure-value">12 triệu+</div>
+          <div class="figure-desc">Bản sách được phát hành bằng 24 ngôn ngữ; thuộc top 10 sách ảnh hưởng nhất tại Mỹ.</div>
+        </div>
+        <div>
+          <div class="label-muted">Ba năm thử thách</div>
+          <div class="tabular-figure figure-value">4 trại giam</div>
+          <div class="figure-desc">Theresienstadt, Auschwitz-Birkenau, Kaufering và Türkheim (thuộc Dachau), 1942–1945.</div>
+        </div>
+        <div>
+          <div class="label-muted">Xác suất sinh tồn</div>
+          <div class="tabular-figure figure-value">1 / 28</div>
+          <div class="figure-desc">Tỷ lệ sống sót thống kê tại trại; Frankl từng ước tính cơ hội của riêng mình chỉ là 1/20.</div>
+        </div>
+        <div>
+          <div class="label-muted">Khảo sát ĐH Johns Hopkins</div>
+          <div class="tabular-figure figure-value">78%</div>
+          <div class="figure-desc">Sinh viên chọn tìm mục đích sống là ưu tiên số một (chỉ 16% chọn kiếm nhiều tiền).</div>
+        </div>
+      </div>
+
+      <nav class="masthead-nav" aria-label="Mục lục 5 trọng tâm">
+        <a href="#trang-1" data-nav-page="1">Trang 1 · Đi tìm lẽ sống</a>
+        <a href="#trang-2" data-nav-page="2">Trang 2 · Trại tập trung Auschwitz</a>
+        <a href="#trang-3" data-nav-page="3">Trang 3 · Liệu pháp ý nghĩa</a>
+        <a href="#trang-4" data-nav-page="4">Trang 4 · Ý nghĩa cuộc sống</a>
+        <a href="#trang-5" data-nav-page="5">Trang 5 · Tự do lựa chọn</a>
+      </nav>
+    </header>
+
+    <!-- AUDIO STUDIO & VOICE CUSTOMIZATION CONSOLE -->
+    <section class="audio-desk" aria-label="Trình phát sách nói và tùy chỉnh giọng đọc">
+      <div class="audio-desk-header">
+        <div>
+          <div class="section-label">Phòng Nghe Sách Nói &amp; Phát Nền Đa Thiết Bị</div>
+          <h3>Nghe Tóm Tắt Theo Giọng Đọc Chuẩn (Aria · Helio)</h3>
+          <p class="chart-standfirst">
+            Hỗ trợ duy trì phiên âm thanh nền và điều khiển ngoài màn hình khóa (MediaSession) ngay cả khi màn hình điện thoại tắt hoặc tối. Mặc định trang lẻ (1, 3, 5) đọc bằng giọng nữ <strong>Aria</strong>; trang chẵn (2, 4) đọc bằng giọng nam <strong>Helio</strong>.
+          </p>
+        </div>
+        <div class="status-strip">
+          <span class="status-item" id="audio-engine-badge">
+            <i data-lucide="radio" width="16" height="16" aria-hidden="true"></i>
+            <span id="audio-engine-status">Sẵn sàng phát</span>
+          </span>
+          <span class="status-item" id="bg-lock-badge">
+            <i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i>
+            <span id="bg-lock-status">Phát nền: Chờ kích hoạt</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="audio-controls-row">
+        <button type="button" class="btn btn-primary" id="btn-play-main" onclick="toggleMainPlayback()">
+          <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+          <span id="btn-play-label">Phát Từ Trang 1</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" onclick="prevPageAudio()" aria-label="Chuyển về trang trước">
+          <i data-lucide="skip-back" width="18" height="18" aria-hidden="true"></i>
+          <span>Trang Trước</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" onclick="nextPageAudio()" aria-label="Chuyển sang trang tiếp theo">
+          <span>Trang Sau</span>
+          <i data-lucide="skip-forward" width="18" height="18" aria-hidden="true"></i>
+        </button>
+
+        <div class="control-group">
+          <label for="select-speed">Tốc độ đọc</label>
+          <select id="select-speed" class="bs-select" onchange="setPlaybackRate(this.value)">
+            <option value="0.85">0.85× Chậm rãi</option>
+            <option value="1" selected>1.00× Chuẩn</option>
+            <option value="1.15">1.15× Vừa nhanh</option>
+            <option value="1.3">1.30× Nhanh</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-auto-next" checked onchange="setAutoAdvance(this.checked)">
+          <span>Tự động đọc nối tiếp 5 trang</span>
+        </label>
+      </div>
+
+      <!-- Custom Voice Box -->
+      <div class="control-group">
+        <label>Hộp Tùy Chỉnh Giọng Đọc (Tự động hoặc Cố định Nam / Nữ)</label>
+        <div class="voice-mode-group" role="group" aria-label="Chế độ chọn giọng đọc">
+          <button type="button" class="voice-option" id="mode-auto" aria-pressed="true" onclick="setVoiceMode('auto')">
+            <i data-lucide="repeat" width="16" height="16" aria-hidden="true"></i>
+            <span>Tự động (Trang lẻ: Aria Nữ · Trang chẵn: Helio Nam)</span>
+          </button>
+          <button type="button" class="voice-option" id="mode-aria" aria-pressed="false" onclick="setVoiceMode('aria')">
+            <i data-lucide="user" width="16" height="16" aria-hidden="true"></i>
+            <span>Cố định Giọng Nữ — Aria</span>
+          </button>
+          <button type="button" class="voice-option" id="mode-helio" aria-pressed="false" onclick="setVoiceMode('helio')">
+            <i data-lucide="user-check" width="16" height="16" aria-hidden="true"></i>
+            <span>Cố định Giọng Nam — Helio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Now-Playing Ticker -->
+      <div class="ticker-box" aria-live="polite">
+        <div class="ticker-meta">
+          <span class="section-label" id="ticker-page-label">Trang 1 / 5 · Đi Tìm Lẽ Sống</span>
+          <span class="label-muted" id="ticker-voice-label">Giọng đang chọn: Aria (Nữ)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="audio-progress-bar">
+          <div class="progress-fill" id="audio-progress-fill"></div>
+        </div>
+        <div class="active-sentence-preview" id="active-sentence-text">
+          Nhấn "Phát Từ Trang 1" hoặc chọn nút nghe ở từng trang để bắt đầu hành trình nghe sách nói.
+        </div>
+      </div>
+
+      <!-- Advanced Voice Binding & Background Wake Controls -->
+      <details class="audio-advanced">
+        <summary>
+          <i data-lucide="sliders-horizontal" width="16" height="16" aria-hidden="true"></i>
+          <span>Tùy chọn giọng thiết bị, nghe thử Aria / Helio &amp; cơ chế phát nền</span>
+        </summary>
+        <div class="audio-advanced-body">
+          <div class="audio-controls-row">
+            <div class="control-group">
+              <label for="select-aria-voice">Giọng hệ thống cho Aria (Nữ)</label>
+              <select id="select-aria-voice" class="bs-select" onchange="setCustomSystemVoice('aria', this.value)">
+                <option value="auto">Tự động chọn giọng Nữ tiếng Việt tốt nhất</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="select-helio-voice">Giọng hệ thống cho Helio (Nam)</label>
+              <select id="select-helio-voice" class="bs-select" onchange="setCustomSystemVoice('helio', this.value)">
+                <option value="auto">Tự động chọn giọng Nam tiếng Việt tốt nhất</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="testSampleVoice('aria')">
+              <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+              <span>Nghe thử Aria (Nữ)</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="testSampleVoice('helio')">
+              <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+              <span>Nghe thử Helio (Nam)</span>
+            </button>
+          </div>
+          <div class="audio-controls-row">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-wakelock" onchange="toggleScreenWakeLock(this.checked)">
+              <span>Tùy chọn giữ màn hình luôn sáng khi đọc (tắt nếu muốn khóa màn hình nghe nền tiết kiệm pin)</span>
+            </label>
+          </div>
+          <p class="chart-source">
+            Cơ chế phát nền: Khi bạn nhấn Phát, trang web đồng thời kích hoạt luồng âm thanh WAV giữ kết nối (silent keep-alive) và API MediaSession để trình duyệt iOS/Android không tạm dừng tiến trình khi tắt màn hình, đồng thời hiển thị nút Phát/Tạm dừng/Chuyển trang ngay trên màn hình khóa.
+          </p>
+        </div>
+      </details>
+
+      <!-- Keep-alive HTML5 audio element populated programmatically via Blob WAV -->
+      <audio id="bg-keepalive-audio" loop playsinline preload="auto"></audio>
+    </section>
+
+    <!-- MAIN 5-PART NARRATIVE -->
+    <main>
+
+      <!-- ==================== TRANG 1 (ODD - ARIA) ==================== -->
+      <article class="story-page reveal-section" id="trang-1" data-page="1">
+        <div class="story-page-top">
+          <div class="story-kicker-group">
+            <span class="section-label">Trang 1 · Giọng Mặc Định: Aria (Nữ)</span>
+            <span class="tag">Trọng tâm 01 · Nền tảng tư tưởng</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="playSpecificPage(1)">
+            <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+            <span>Nghe Trang 1</span>
+          </button>
+        </div>
+
+        <h2>Đi Tìm Lẽ Sống: Động lực tối hậu không phải khoái lạc hay quyền lực, mà là một lý do để sống</h2>
+
+        <div class="story-grid">
+          <div class="story-prose-col">
+            <p class="speakable-para" data-page="1" data-para="0">
+              <span class="run-in-head">Lời giải đáp trong một câu duy nhất.</span> Có lần, các sinh viên yêu cầu Viktor E. Frankl tóm gọn ý nghĩa cuộc đời ông vào một câu văn rồi tự đoán xem ông đã viết gì trên mảnh giấy. Sau khoảnh khắc im lặng, một sinh viên lên tiếng: “Ý nghĩa cuộc sống của thầy là giúp người khác tìm ra ý nghĩa cuộc sống của họ.” Frankl mỉm cười xác nhận đó chính xác là những chữ ông vừa đặt bút. Từ năm 16 tuổi, khi thuyết giảng về triết học tại Vienna, Frankl đã mang xác tín rằng chính cuộc đời chất vấn con người, và ta chỉ có thể trả lời bằng tinh thần trách nhiệm với sự tồn tại của mình.
+            </p>
+
+            <p class="speakable-para" data-page="1" data-para="1">
+              <span class="run-in-head">Chân lý sinh tồn từ triết gia Nietzsche.</span> Xuyên suốt tác phẩm, Frankl nhiều lần nhắc lại câu nói nổi tiếng của Friedrich Nietzsche: “Người nào có lý do để sống thì có thể tồn tại trong mọi nghịch cảnh.” Trong những trại tập trung khắc nghiệt của Đức Quốc xã, rất ít tù nhân chết đơn thuần vì thiếu thức ăn hay thuốc men; phần lớn gục ngã khi đánh mất hy vọng vào tương lai và không còn nhìn thấy lý do để tiếp tục sống. Chính niềm mong mỏi gặp lại người vợ yêu dấu và khát khao hoàn thành bản thảo khoa học về tâm lý học đã trở thành nguồn sinh lực nâng đỡ Frankl vượt qua lằn ranh sinh tử.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Đừng nhắm vào thành công — các em càng nhắm vào nó và biến nó thành mục tiêu, các em càng dễ trượt qua nó. Thành công cũng như hạnh phúc, không thể truy cầu trực tiếp; nó phải tự nảy sinh như hệ quả của việc cống hiến cho một lý tưởng lớn hơn bản thân mình.”
+              <span class="pull-quote-cite">Viktor E. Frankl — Lời giới thiệu ấn bản năm 1992</span>
+            </blockquote>
+
+            <p class="speakable-para" data-page="1" data-para="2">
+              <span class="run-in-head">Cuộc đối thoại với hai người khổng lồ thành Vienna.</span> Nếu phân tâm học của Sigmund Freud đặt trọng tâm vào <em>khát khao khoái lạc</em> và tâm lý học cá nhân của Alfred Adler nhấn mạnh <em>khát khao quyền lực</em> hay sự phấn đấu trở nên xuất chúng, thì học thuyết của Frankl — được giới chuyên môn gọi là Trường phái thứ ba của Áo về tâm lý trị liệu — khẳng định động lực sơ khởi và mạnh mẽ nhất của nhân loại là <em>khát khao lẽ sống</em>. Con người không sống chỉ để giải tỏa bản năng hay thỏa mãn các cơ chế phòng vệ; con người sẵn sàng sống, làm việc, thậm chí hy sinh vì những lý tưởng và giá trị đích thực.
+            </p>
+
+            <p class="speakable-para" data-page="1" data-para="3">
+              <span class="run-in-head">Bằng chứng thực nghiệm vượt ra ngoài phạm vi phòng khám.</span> Khát khao lẽ sống không phải là triết lý trừu tượng. Một cuộc khảo sát dư luận tại Pháp cho thấy 89 phần trăm số người được hỏi thừa nhận con người cần “một điều gì đó” để sống, và 61 phần trăm cho biết có một lý tưởng hoặc một con người mà họ sẵn sàng chết vì điều ấy; khi Frankl lặp lại khảo sát tại phòng khám ở Vienna, kết quả gần như trùng khớp với độ chênh lệch chỉ 2 phần trăm. Tương tự, nghiên cứu trên 7.948 sinh viên tại 48 trường đại học do Đại học Johns Hopkins thực hiện ghi nhận 78 phần trăm sinh viên xem việc tìm được mục đích và ý nghĩa cuộc sống là điều quan trọng nhất, trong khi chỉ 16 phần trăm đặt mục tiêu kiếm thật nhiều tiền lên hàng đầu.
+            </p>
+          </div>
+
+          <aside class="story-aside-col" aria-label="Tư liệu đối chiếu Trang 1">
+            <!-- Interactive 3 Vienna Schools Comparison -->
+            <div class="widget-box">
+              <div class="section-label">Đối chiếu tương tác · Ba trường phái Vienna</div>
+              <div class="widget-tabs" role="tablist" aria-label="Chọn trường phái tâm lý học">
+                <button type="button" class="widget-tab" role="tab" aria-selected="true" id="tab-school-frankl" onclick="selectSchool('frankl')">3. Frankl (Ý nghĩa)</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-school-freud" onclick="selectSchool('freud')">1. Freud (Khoái lạc)</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-school-adler" onclick="selectSchool('adler')">2. Adler (Quyền lực)</button>
+              </div>
+              <div class="widget-detail" id="school-detail-panel">
+                <div class="label-muted">Trường phái thứ ba của Áo · Liệu pháp Ý nghĩa</div>
+                <h4>Động lực cốt lõi: Khát khao lẽ sống (Will to Meaning)</h4>
+                <p>Thực hành “độ cao tâm lý”: hướng về tương lai, đối diện trách nhiệm và các giá trị cần hiện thực hóa bên ngoài cái tôi hạn hẹp.</p>
+                <p><strong>Ẩn dụ lâm sàng:</strong> Bệnh nhân ngồi thẳng, lắng nghe và đối diện với ý nghĩa cuộc đời mình.</p>
+              </div>
+            </div>
+
+            <!-- Broadsheet SVG Data Visualization -->
+            <div class="chart-block">
+              <div class="section-label">Khảo sát thực nghiệm về lẽ sống</div>
+              <h3>Mục tiêu ưu tiên của con người hiện đại</h3>
+              <p class="chart-standfirst">Tỷ lệ phản hồi trong hai khảo sát lớn được Frankl dẫn chứng ở Phần 2.</p>
+              <div class="svg-container" style="min-height: 230px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" width="100%" height="225" role="img" aria-label="Biểu đồ khảo sát về ý nghĩa cuộc sống tại Pháp và Đại học Johns Hopkins">
+                  <!-- Gridlines -->
+                  <line x1="20" y1="30" x2="400" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="20" y1="80" x2="400" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="20" y1="130" x2="400" y2="130" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="20" y1="180" x2="400" y2="180" stroke="var(--outline)" stroke-width="1"/>
+
+                  <!-- Bar 1: 89% France Need Meaning -->
+                  <rect x="35" y="46.5" width="56" height="133.5" fill="var(--data-1)"/>
+                  <text x="63" y="39" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="14" fill="var(--data-1)">89%</text>
+                  <text x="63" y="198" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">Cần điều</text>
+                  <text x="63" y="211" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">để sống</text>
+
+                  <!-- Bar 2: 61% Ready to die for -->
+                  <rect x="125" y="88.5" width="56" height="91.5" fill="var(--data-2)"/>
+                  <text x="153" y="81" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="14" fill="var(--data-2)">61%</text>
+                  <text x="153" y="198" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">Sẵn sàng</text>
+                  <text x="153" y="211" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">hy sinh vì</text>
+
+                  <!-- Bar 3: 78% Johns Hopkins Meaning -->
+                  <rect x="225" y="63" width="56" height="117" fill="var(--data-1)"/>
+                  <text x="253" y="55" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="14" fill="var(--data-1)">78%</text>
+                  <text x="253" y="198" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">SV tìm mục</text>
+                  <text x="253" y="211" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface)">đích sống</text>
+
+                  <!-- Bar 4: 16% Johns Hopkins Money -->
+                  <rect x="315" y="156" width="56" height="24" fill="var(--data-context)"/>
+                  <text x="343" y="149" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="14" fill="var(--on-surface-variant)">16%</text>
+                  <text x="343" y="198" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">SV chọn</text>
+                  <text x="343" y="211" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">kiếm tiền</text>
+                </svg>
+              </div>
+              <div class="chart-source">Nguồn: Khảo sát dư luận tại Pháp và nghiên cứu 7.948 sinh viên của ĐH Johns Hopkins (trích dẫn trong Đi Tìm Lẽ Sống).</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ==================== TRANG 2 (EVEN - HELIO) ==================== -->
+      <article class="story-page reveal-section" id="trang-2" data-page="2">
+        <div class="story-page-top">
+          <div class="story-kicker-group">
+            <span class="section-label">Trang 2 · Giọng Mặc Định: Helio (Nam)</span>
+            <span class="tag">Trọng tâm 02 · Trải nghiệm thực chứng</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="playSpecificPage(2)">
+            <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+            <span>Nghe Trang 2</span>
+          </button>
+        </div>
+
+        <h2>Trại Tập Trung Auschwitz: Ba giai đoạn tâm lý sinh tồn và ánh sáng giữa bóng tối</h2>
+
+        <div class="story-grid">
+          <div class="story-prose-col">
+            <p class="speakable-para" data-page="2" data-para="0">
+              <span class="run-in-head">Quyết định ở lại Vienna và cuộc trục xuất tháng 9 năm 1942.</span> Trước chiến tranh, Viktor Frankl là trưởng khoa thần kinh tại Bệnh viện Rothschild. Khi được Lãnh sự quán Mỹ cấp thị thực sang Hoa Kỳ — nơi ông có thể bình an xuất bản công trình tâm lý học của mình — Frankl lại do dự vì cha mẹ già có nguy cơ bị đưa vào trại giam. Nhìn thấy mẩu đá hoa cha nhặt về từ giáo đường Do Thái bị thiêu rụi có khắc chữ Hebrew của điều răn “Hãy tôn kính cha mẹ, để ngươi được sống lâu trên đất”, Frankl quyết định hủy thị thực để ở lại cùng gia đình. Không lâu sau, ông bị bắt và trải qua ba năm đày ải qua bốn trại tập trung, mang số hiệu tù nhân 119.104.
+            </p>
+
+            <p class="speakable-para" data-page="2" data-para="1">
+              <span class="run-in-head">Sự tước đoạt toàn diện và trang kinh thay thế bản thảo.</span> Ngay ngày đầu bước xuống ga tàu Auschwitz, lính SS thực hiện “trò chơi chỉ tay”: phần lớn bị đẩy sang bên trái thẳng đến lò thiêu, số ít khỏe mạnh đi về bên phải để lao động khổ sai. Toàn bộ giấy tờ, tài sản, đồng hồ, nhẫn cưới, thậm chí từng sợi lông tóc trên cơ thể đều bị tước sạch. Cuốn bản thảo khoa học cả đời Frankl giấu trong áo khoác bị tịch thu. Thế nhưng khi nhận bộ quần áo rách nát thay thế từ một người tù đã khuất, ông tìm thấy trong túi áo một tờ giấy xé ra từ sách kinh Do Thái ghi lời cầu nguyện <em>Shema Yisrael</em> — như một thông điệp buộc ông phải sống bằng chính tư tưởng của mình thay vì chỉ viết chúng trên giấy.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Tôi không biết vợ mình còn sống hay không, nhưng tình yêu không gắn liền với sự hiện hữu thể xác. Trong những buổi hành quân giữa giá rét bình minh Bavaria, cuộc trò chuyện trong tâm tưởng với nàng sáng hơn cả ánh mặt trời đang lên.”
+              <span class="pull-quote-cite">Viktor E. Frankl — Phần 1: Những trải nghiệm trong trại tập trung</span>
+            </blockquote>
+
+            <p class="speakable-para" data-page="2" data-para="2">
+              <span class="run-in-head">Những ngọn đèn nhỏ giữ linh hồn không tắt.</span> Dưới chế độ khẩu phần chỉ gồm 325 gam bánh mì và chưa tới một lít xúp loãng mỗi ngày trong cái rét âm 16 độ C, những tù nhân giữ được sức sống nội tâm phong phú lại có khả năng chống chọi bền bỉ hơn cả những người có thể chất lực lưỡng. Frankl nhận ra bốn nguồn ánh sáng giúp con người không rơi xuống hàng thú vật: thứ nhất là <em>tình yêu</em> sâu sắc dành cho người thân; thứ hai là khả năng rung động trước <em>vẻ đẹp thiên nhiên và nghệ thuật</em> như ráng chiều hồng phản chiếu trong vũng nước hay tiếng vĩ cầm trong đêm; thứ ba là <em>óc hài hước</em> — vũ khí tinh thần giúp đứng cao hơn nghịch cảnh dù chỉ trong khoảnh khắc; và thứ tư là <em>lòng trắc ẩn</em>, khi còn biết chia sẻ mẩu bánh mì cuối cùng hoặc tình nguyện chăm sóc bệnh nhân sốt phát ban.
+            </p>
+          </div>
+
+          <aside class="story-aside-col" aria-label="Phân tích tâm lý trại tập trung Trang 2">
+            <!-- Interactive 3 Phases of Inmate Psychology -->
+            <div class="widget-box">
+              <div class="section-label">Giải phẫu tâm lý tù nhân · 3 giai đoạn</div>
+              <div class="widget-tabs" role="tablist" aria-label="Chọn giai đoạn tâm lý tù nhân">
+                <button type="button" class="widget-tab" role="tab" aria-selected="true" id="tab-phase-1" onclick="selectCampPhase(1)">1. Cú sốc nhập trại</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-phase-2" onclick="selectCampPhase(2)">2. Vô cảm bảo vệ</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-phase-3" onclick="selectCampPhase(3)">3. Sau giải phóng</button>
+              </div>
+              <div class="widget-detail" id="camp-phase-panel">
+                <div class="label-muted">Giai đoạn I · Shock</div>
+                <h4>Ảo tưởng miễn tội &amp; Sự tò mò lạnh lẽo</h4>
+                <p>Khi đoàn tàu dừng lại trước bảng hiệu Auschwitz, tâm trí tự bảo vệ bằng “ảo tưởng miễn tội” (hy vọng được ân xá phút chót), tiếp nối bằng sự tò mò khách quan giúp tách mình khỏi nỗi kinh hoàng và lời thề không lao vào hàng rào điện.</p>
+                <p><strong>Quy tắc sống còn của Frankl:</strong> Trả lời thành thật mọi câu hỏi nhưng không nói thừa, tránh gây sự chú ý và giữ vẻ sạch sẽ để không bị xếp vào nhóm “Moslem” kiệt sức.</p>
+              </div>
+            </div>
+
+            <!-- Quantitative / Daily Reality Table -->
+            <div class="widget-box">
+              <div class="section-label">Thực tại khắc nghiệt &amp; Cơ chế thích nghi</div>
+              <table class="bs-table">
+                <thead>
+                  <tr>
+                    <th>Chỉ số / Hiện tượng</th>
+                    <th class="num">Ghi nhận thực tế</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Khẩu phần bánh mì mỗi ngày</td>
+                    <td class="num">~325 g</td>
+                  </tr>
+                  <tr>
+                    <td>Khẩu phần xúp lỏng mỗi ngày</td>
+                    <td class="num">&lt; 1 lít</td>
+                  </tr>
+                  <tr>
+                    <td>Độ dài tinh thần của thời gian</td>
+                    <td class="num">1 ngày &gt; 1 tuần</td>
+                  </tr>
+                  <tr>
+                    <td>Thuốc giảm đau khu 50 ca sốt</td>
+                    <td class="num">5–10 viên Aspirin</td>
+                  </tr>
+                  <tr>
+                    <td>Lựa chọn sau ngày tự do (1945)</td>
+                    <td class="num">Hòa giải, không trả thù</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="chart-source">Sau khi được giải phóng tại Türkheim và biết vợ Tilly cùng cha mẹ, em trai đều đã mất, Frankl chọn ở lại Vienna chữa trị cho bệnh nhân hậu chiến và phản đối khái niệm “tội lỗi tập thể”.</p>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ==================== TRANG 3 (ODD - ARIA) ==================== -->
+      <article class="story-page reveal-section" id="trang-3" data-page="3">
+        <div class="story-page-top">
+          <div class="story-kicker-group">
+            <span class="section-label">Trang 3 · Giọng Mặc Định: Aria (Nữ)</span>
+            <span class="tag">Trọng tâm 03 · Học thuyết trị liệu</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="playSpecificPage(3)">
+            <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+            <span>Nghe Trang 3</span>
+          </button>
+        </div>
+
+        <h2>Liệu Pháp Ý Nghĩa: Chữa lành “trạng thái tồn tại chân không” bằng động lực tinh thần</h2>
+
+        <div class="story-grid">
+          <div class="story-prose-col">
+            <p class="speakable-para" data-page="3" data-para="0">
+              <span class="run-in-head">Từ chữ Logos trong tiếng Hy Lạp đến phương pháp hướng tương lai.</span> Trong tiếng Hy Lạp, <em>Logos</em> nghĩa là “Ý nghĩa”. Liệu pháp ý nghĩa (Logotherapy) không khơi lại quá khứ vô tận như phân tâm học truyền thống, mà dẫn dắt người bệnh nhìn thẳng vào những nhiệm vụ và ý nghĩa còn đang chờ họ thực hiện trong tương lai. Frankl khẳng định không phải mọi xung đột nội tâm hay nỗi đau buồn đều là bệnh tâm thần. Nhiều người đến gặp bác sĩ chỉ vì họ đang trải qua <em>nỗi thất vọng về sự tồn tại</em> — cảm giác bế tắc khi chưa tìm thấy lẽ sống xứng đáng, tương tự trường hợp nhà ngoại giao Mỹ chán ghét công việc của mình mà các bác sĩ cũ lại quy kết vô cớ thành mặc cảm với người cha.
+            </p>
+
+            <p class="speakable-para" data-page="3" data-para="1">
+              <span class="run-in-head">Căn bệnh của thời đại: Trạng thái tồn tại chân không.</span> Frankl mô tả hội chứng phổ biến nhất của con người hiện đại là cảm giác trống rỗng, vô nghĩa ở tầng sâu nội tâm — được ông gọi là <em>trạng thái tồn tại chân không</em> (Existential Vacuum). Nguyên nhân bắt nguồn từ “sự mất mát nhân đôi”: con người vừa đánh mất hệ thống bản năng dẫn đường chắc chắn của loài vật, vừa chứng kiến các truyền thống văn hóa cổ truyền dần suy giảm. Không còn bản năng mách bảo phải làm gì và không còn truyền thống chỉ dẫn nên làm gì, nhiều người thậm chí không biết mình thực sự muốn gì, dẫn đến hai hệ quả: chạy theo đám đông (chủ nghĩa tuân thủ) hoặc phục tùng mệnh lệnh mù quáng (chế độ chuyên chế).
+            </p>
+
+            <blockquote class="pull-quote">
+              “Điều con người thực sự cần không phải là trạng thái bình tĩnh vô sự, mà là sự phấn đấu và đấu tranh cho một mục tiêu xứng đáng, một công việc được tự do lựa chọn.”
+              <span class="pull-quote-cite">Viktor E. Frankl — Phần 2: Sơ lược về Liệu pháp Ý nghĩa</span>
+            </blockquote>
+
+            <p class="speakable-para" data-page="3" data-para="2">
+              <span class="run-in-head">Bác bỏ trạng thái nội cân bằng để tôn vinh động lực tinh thần.</span> Trái với quan niệm cho rằng sức khỏe tâm thần là triệt tiêu mọi căng thẳng (homeostasis), Frankl chỉ ra sức khỏe tinh thần đích thực đòi hỏi một <em>trường căng thẳng lành mạnh</em> (noödynamics) giữa hai cực: con người hiện tại của ta và ý nghĩa ta cần thực thi trong tương lai. Giống như người kiến trúc sư muốn gia cố một mái vòm đá đang lung lay phải tăng thêm tải trọng nén lên đỉnh vòm để các phiến đá liên kết chặt chẽ với nhau, nhà trị liệu không nên né tránh việc khơi gợi những thử thách có ý nghĩa cho thân chủ. Chỉ khi biết <em>vượt lên cái tôi hạn hẹp</em> — quên mình để phụng sự một sự nghiệp hoặc yêu thương một ai đó — con người mới thực sự trưởng thành và toàn vẹn.
+            </p>
+          </div>
+
+          <aside class="story-aside-col" aria-label="Mô hình tương tác Liệu pháp Ý nghĩa Trang 3">
+            <!-- Interactive Architectural Arch Metaphor -->
+            <div class="widget-box">
+              <div class="section-label">Mô phỏng tương tác · Mái vòm của Frankl</div>
+              <h3>Trạng thái Nội cân bằng vs. Động lực Tinh thần</h3>
+              <p class="chart-standfirst">Kéo thanh trượt để kiểm chứng ẩn dụ kiến trúc của Frankl: tăng “tải trọng ý nghĩa” giúp các phiến đá tinh thần khít chặt và vững chãi.</p>
+
+              <div class="slider-control">
+                <label for="arch-load-slider" class="label-muted">Cường độ mục tiêu &amp; trách nhiệm sống: <span id="arch-load-val" class="tabular-figure" style="color: var(--primary);">75%</span></label>
+                <input type="range" id="arch-load-slider" min="0" max="100" value="75" oninput="updateArchModel(this.value)">
+              </div>
+
+              <div class="svg-container" style="min-height: 190px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 185" width="100%" height="185" role="img" aria-label="Sơ đồ mái vòm động lực tinh thần của Viktor Frankl">
+                  <!-- Base ground -->
+                  <line x1="20" y1="165" x2="360" y2="165" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Left Pillar: Con người hiện tại -->
+                  <rect x="45" y="95" width="38" height="70" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="64" y="179" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">HIỆN TẠI</text>
+                  <!-- Right Pillar: Ý nghĩa cần thực thi -->
+                  <rect x="297" y="95" width="38" height="70" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="316" y="179" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="10" fill="var(--on-surface)">MỤC TIÊU</text>
+
+                  <!-- Arch stones (dynamic gap via JS transform) -->
+                  <g id="arch-left-wing">
+                    <path d="M 55 95 Q 80 42 155 34 L 160 62 Q 105 68 85 95 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  </g>
+                  <g id="arch-right-wing">
+                    <path d="M 325 95 Q 300 42 225 34 L 220 62 Q 275 68 295 95 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                  </g>
+                  <!-- Keystone: Lẽ sống -->
+                  <g id="arch-keystone">
+                    <polygon points="158,32 222,32 214,64 166,64" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"/>
+                    <text x="190" y="52" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-primary)">LẼ SỐNG</text>
+                  </g>
+
+                  <!-- Load Arrow -->
+                  <g id="arch-load-arrow">
+                    <line x1="190" y1="6" x2="190" y2="27" stroke="var(--data-1)" stroke-width="3"/>
+                    <polygon points="184,22 196,22 190,30" fill="var(--data-1)"/>
+                  </g>
+
+                  <text id="arch-status-svg" x="190" y="128" text-anchor="middle" font-family="var(--font-headline)" font-weight="700" font-size="13" fill="var(--on-surface)">Mái vòm vững chãi · Động lực tối ưu</text>
+                </svg>
+              </div>
+              <div class="widget-detail" id="arch-explanation">
+                <div class="label-muted">Chẩn đoán Động lực Tinh thần</div>
+                <p id="arch-explanation-text">Ở mức tải ý nghĩa cao, khoảng cách giữa con người hiện tại và lý tưởng tương lai tạo ra lực nén tích cực giúp tinh thần kiên cố trước nghịch cảnh.</p>
+              </div>
+            </div>
+
+            <!-- Existential Vacuum Triad -->
+            <div class="widget-box">
+              <div class="section-label">Hệ quả của trạng thái chân không tồn tại</div>
+              <table class="bs-table">
+                <thead>
+                  <tr>
+                    <th>Biểu hiện lâm sàng</th>
+                    <th class="num">Dữ liệu nguồn</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Trầm cảm &amp; Tự sát</strong> — mất phương hướng sống</td>
+                    <td class="num">Giảm hẳn khi thấy mục tiêu</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nghiện rượu</strong> — nghiên cứu Forstmeyer</td>
+                    <td class="num">90% thấy cuộc đời vô nghĩa</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nghiện ma túy</strong> — điều tra Krippner</td>
+                    <td class="num">100% tin mọi thứ vô nghĩa</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ==================== TRANG 4 (EVEN - HELIO) ==================== -->
+      <article class="story-page reveal-section" id="trang-4" data-page="4">
+        <div class="story-page-top">
+          <div class="story-kicker-group">
+            <span class="section-label">Trang 4 · Giọng Mặc Định: Helio (Nam)</span>
+            <span class="tag">Trọng tâm 04 · Thực hành ý nghĩa</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="playSpecificPage(4)">
+            <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+            <span>Nghe Trang 4</span>
+          </button>
+        </div>
+
+        <h2>Ý Nghĩa Cuộc Sống: Ba con đường kiến tạo và phẩm giá trước đau khổ không thể tránh</h2>
+
+        <div class="story-grid">
+          <div class="story-prose-col">
+            <p class="speakable-para" data-page="4" data-para="0">
+              <span class="run-in-head">Không có một đáp án chung chung cho mọi đời người.</span> Hỏi “Ý nghĩa cuộc sống của tôi là gì?” cũng giống như hỏi nhà vô địch cờ vua: “Nước cờ nào là hay nhất trên thế giới?”. Chẳng có nước cờ hoàn hảo nào tách rời khỏi thế cờ cụ thể và đối thủ cụ thể trước mắt. Tương tự, ý nghĩa cuộc đời mang tính duy nhất với từng cá nhân và biến đổi theo từng giờ, từng hoàn cảnh. Thay vì tìm kiếm một công thức trừu tượng, mỗi người cần nhìn cuộc đời như một chuỗi câu hỏi cụ thể mà chỉ chính hành động và thái độ sống của người đó mới có thể trả lời.
+            </p>
+
+            <p class="speakable-para" data-page="4" data-para="1">
+              <span class="run-in-head">Ba con đường tìm thấy lẽ sống.</span> Theo Liệu pháp Ý nghĩa, con người có thể khám phá ý nghĩa cuộc đời qua ba kênh căn bản. Con đường thứ nhất là <em>sáng tạo</em> — hoàn thành một công việc, dựng xây một tác phẩm hoặc cống hiến năng lực cho cộng đồng. Con đường thứ hai là <em>trải nghiệm và yêu thương</em> — đón nhận lòng tốt, chân lý, vẻ đẹp thiên nhiên nghệ thuật, và đặc biệt là thấu hiểu trọn vẹn sự độc đáo của một con người khác bằng tình yêu thương, giúp họ nhận ra và hiện thực hóa tiềm năng của chính mình.
+            </p>
+
+            <p class="speakable-para" data-page="4" data-para="2">
+              <span class="run-in-head">Con đường thứ ba: Thái độ đối mặt với đau khổ bất khả kháng.</span> Khi bị tước đoạt cả khả năng lao động lẫn hưởng thụ — như lúc mắc bệnh nan y hoặc đối diện mất mát không thể đảo ngược — con người vẫn còn một cơ hội tối hậu: cách đón nhận số phận. Frankl nhấn mạnh rằng đau khổ <em>không phải là điều kiện bắt buộc</em> để sống có ý nghĩa; nếu có thể xóa bỏ nguyên nhân gây đau khổ, ta phải hành động để xóa bỏ nó, bởi chịu khổ vô ích là ngớ ngẩn chứ không phải anh hùng. Nhưng khi nghịch cảnh không thể thay đổi, thái độ can đảm sẽ biến bi kịch cá nhân thành chiến thắng tinh thần.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Đã từng sống là hình thức chắc chắn nhất của sự tồn tại. Quá khứ không bị mất đi; mọi thành tựu, niềm vui và cả nỗi đau đã vượt qua đều được cất giữ an toàn trong kho thóc đầy ắp của thời gian.”
+              <span class="pull-quote-cite">Viktor E. Frankl — Phần 2: Cuộc sống ngắn ngủi &amp; Kho thóc quá khứ</span>
+            </blockquote>
+
+            <p class="speakable-para" data-page="4" data-para="3">
+              <span class="run-in-head">Giá trị phẩm cách đối lập với giá trị hữu dụng.</span> Frankl kể lại câu chuyện một bác sĩ đa khoa góa vợ chìm trong trầm cảm suốt hai năm. Thay vì thuyết giảng, Frankl chỉ hỏi: “Điều gì sẽ xảy ra nếu ông mất trước và vợ ông là người ở lại?”. Người bác sĩ thốt lên rằng bà sẽ đau khổ khôn cùng. Ngay khoảnh khắc ấy, ông nhận ra nỗi đau hiện tại của mình mang ý nghĩa hy sinh để bảo vệ người vợ khỏi gánh chịu nỗi đau tương tự. Cũng với tinh thần đó, Frankl nhắc ta phân biệt rõ giá trị hữu dụng bề ngoài (vốn sùng bái tuổi trẻ và năng suất) với giá trị phẩm cách vĩnh cửu nằm ngay trong cách một con người sống hết mình đến hơi thở cuối cùng.
+            </p>
+          </div>
+
+          <aside class="story-aside-col" aria-label="La bàn 3 con đường Trang 4">
+            <!-- Interactive 3 Pathways Explorer -->
+            <div class="widget-box">
+              <div class="section-label">La bàn tương tác · 3 con đường tìm ý nghĩa</div>
+              <div class="widget-tabs" role="tablist" aria-label="Chọn một trong ba con đường">
+                <button type="button" class="widget-tab" role="tab" aria-selected="true" id="tab-path-1" onclick="selectPathway(1)">1. Sáng tạo</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-path-2" onclick="selectPathway(2)">2. Yêu thương</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-path-3" onclick="selectPathway(3)">3. Thái độ trước khổ đau</button>
+              </div>
+              <div class="widget-detail" id="pathway-detail-panel">
+                <div class="label-muted">Con đường I · Giá trị sáng tạo</div>
+                <h4>Làm một công việc, tạo ra một giá trị</h4>
+                <p>Thực hiện nhiệm vụ nghề nghiệp, phục vụ xã hội hoặc kiên trì hoàn thành một tác phẩm tinh thần vượt lên nghịch cảnh.</p>
+                <p><strong>Nhân chứng trong sách:</strong> Ngay cả khi sốt phát ban mê man tại trại Bavaria, Frankl vẫn ghi chép lại dàn ý bản thảo đã mất lên mẩu giấy vụn để giữ mạch sống.</p>
+              </div>
+            </div>
+
+            <!-- Calendar Metaphor Box -->
+            <div class="widget-box">
+              <div class="section-label">Ẩn dụ Tờ Lịch Mỗi Ngày</div>
+              <div class="columns" style="border-top: var(--rule-ink); border-bottom: var(--rule-ink); padding-block: var(--space-md);">
+                <div>
+                  <div class="label-muted">Người bi quan</div>
+                  <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Sợ hãi khi xé đi từng tờ lịch mỗi ngày, chỉ thấy cuốn lịch mỏng dần và thời gian trôi mất.</p>
+                </div>
+                <div>
+                  <div class="label-muted" style="color: var(--primary);">Người chủ động</div>
+                  <p style="font-size: 0.92rem; margin-top: var(--space-xs);">Xé tờ lịch, viết gọn ghẽ những điều đã sống và cất vào tập lưu giữ với lòng tự hào trọn vẹn.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ==================== TRANG 5 (ODD - ARIA) ==================== -->
+      <article class="story-page reveal-section" id="trang-5" data-page="5">
+        <div class="story-page-top">
+          <div class="story-kicker-group">
+            <span class="section-label">Trang 5 · Giọng Mặc Định: Aria (Nữ)</span>
+            <span class="tag">Trọng tâm 05 · Tự do tối hậu</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="playSpecificPage(5)">
+            <i data-lucide="headphones" width="16" height="16" aria-hidden="true"></i>
+            <span>Nghe Trang 5</span>
+          </button>
+        </div>
+
+        <h2>Tự Do Lựa Chọn: Phẩm giá không thể bị tước đoạt và sự lạc quan trong bi kịch</h2>
+
+        <div class="story-grid">
+          <div class="story-prose-col">
+            <p class="speakable-para" data-page="5" data-para="0">
+              <span class="run-in-head">Điều cuối cùng không một thế lực nào có thể chạm tới.</span> Frankl là giáo sư cả hai ngành thần kinh học và tâm thần học; ông hiểu rất rõ con người chịu sự quy định của yếu tố sinh học, tâm lý và xã hội. Nhưng với tư cách người sống sót qua bốn trại tập trung, ông khẳng định: các sự vật quy định lẫn nhau, còn <em>con người là sinh vật tự quyết</em>. Trong cùng một điều kiện tàn bạo tại Auschwitz, có những tù nhân đánh mất nhân tính, nhưng cũng có những người đi qua các dãy nhà để an ủi bạn tù và sẻ chia mẩu bánh mì cuối cùng. Chỉ cần một ví dụ như vậy cũng đủ chứng minh rằng người ta có thể lấy đi mọi thứ của con người, chỉ trừ một điều: <em>sự tự do lựa chọn thái độ sống trong bất kỳ hoàn cảnh nào</em>.
+            </p>
+
+            <p class="speakable-para" data-page="5" data-para="1">
+              <span class="run-in-head">Tự do phải song hành cùng Trách nhiệm.</span> Mỗi ngày, mỗi giờ đều đặt trước mặt ta những lựa chọn nhỏ bé hoặc quyết định bước ngoặt: khuất phục để bị nhào nặn thành nạn nhân thụ động của hoàn cảnh, hay ngẩng cao đầu giữ vững phẩm giá. Khi diễn thuyết tại Hoa Kỳ, Frankl từng đề xuất một ý tưởng nổi tiếng: bên cạnh tượng Nữ thần Tự do, cần dựng thêm một <em>tượng Thần Trách nhiệm</em>. Quyền tự do sẽ trở nên trống rỗng nếu thiếu tinh thần trách nhiệm trước lương tâm và trước cuộc đời. Ông gửi gắm mệnh lệnh luân lý của Liệu pháp Ý nghĩa: “Hãy sống như thể bạn đang được sống lần thứ hai và đang sắp phạm phải sai lầm như đã từng phạm phải lần đầu tiên.”
+            </p>
+
+            <p class="speakable-para" data-page="5" data-para="2">
+              <span class="run-in-head">Sự lạc quan trong bi kịch (Tragic Optimism).</span> Tên nguyên tác tiếng Đức của cuốn sách có nghĩa là “Hãy nói Có với cuộc sống, bất chấp mọi điều”. Frankl định nghĩa đó là năng lực giữ vững tinh thần lạc quan ngay cả khi phải đối diện với <em>Bộ ba bi kịch</em> của kiếp người: sự đau đớn, cảm giác tội lỗi và cái chết. Con người có thể chuyển hóa đau khổ thành thành tựu tinh thần; nhìn nhận tội lỗi như động lực sửa đổi bản thân thay vì đổ lỗi cho hoàn cảnh; và nhìn vào tính hữu hạn của đời người như lời thúc giục hành động có trách nhiệm ngay trong hôm nay.
+            </p>
+
+            <blockquote class="pull-quote">
+              “Rốt cuộc, con người là hữu thể đã tạo ra phòng hơi ngạt ở Auschwitz, nhưng cũng là hữu thể hiên ngang bước vào phòng hơi ngạt với kinh Lạy Cha hoặc câu kinh Shema Yisrael trên môi.”
+              <span class="pull-quote-cite">Viktor E. Frankl — Lời kết ấn bản kinh điển</span>
+            </blockquote>
+          </div>
+
+          <aside class="story-aside-col" aria-label="Thực hành Tự do Lựa chọn &amp; Nhật ký tờ lịch Trang 5">
+            <!-- Interactive Tragic Triad Switcher -->
+            <div class="widget-box">
+              <div class="section-label">Bộ Ba Bi Kịch · Chuyển hóa thành Lạc quan</div>
+              <div class="widget-tabs" role="tablist" aria-label="Chọn yếu tố trong Bộ ba bi kịch">
+                <button type="button" class="widget-tab" role="tab" aria-selected="true" id="tab-triad-pain" onclick="selectTragicTriad('pain')">1. Đau đớn</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-triad-guilt" onclick="selectTragicTriad('guilt')">2. Tội lỗi</button>
+                <button type="button" class="widget-tab" role="tab" aria-selected="false" id="tab-triad-death" onclick="selectTragicTriad('death')">3. Cái chết</button>
+              </div>
+              <div class="widget-detail" id="triad-detail-panel">
+                <div class="label-muted">Chuyển hóa I · Đau đớn bất khả kháng</div>
+                <h4>Biến bi kịch cá nhân thành chiến thắng tinh thần</h4>
+                <p>Thay vì buông xuôi hoặc cảm thấy xấu hổ vì nỗi bất hạnh của mình, con người chọn thái độ can đảm và tự trọng để vượt lên số phận, như cậu bé Jerry Long dù bị liệt tứ chi năm 17 tuổi vẫn khẳng định: “Cháu bị gãy cổ, nhưng cháu sẽ không suy sụp.”</p>
+              </div>
+            </div>
+
+            <!-- Interactive Persistent Reflection: Mặt Sau Tờ Lịch Hôm Nay -->
+            <div class="journal-box">
+              <div>
+                <div class="section-label">Thực hành bền vững · Mặt Sau Tờ Lịch Hôm Nay</div>
+                <h3>Chọn một câu trả lời của riêng bạn cho cuộc đời</h3>
+                <p class="chart-standfirst">Ghi lại một hành động sáng tạo, một người bạn trân quý hoặc một thái độ bạn chọn hôm nay. Dữ liệu được lưu giữ trong phiên làm việc của bạn.</p>
+              </div>
+
+              <div class="control-group">
+                <label for="journal-category">Con đường ý nghĩa bạn chọn</label>
+                <select id="journal-category" class="bs-select">
+                  <option value="Sáng tạo &amp; Công việc">Sáng tạo &amp; Hoàn thành nhiệm vụ</option>
+                  <option value="Trải nghiệm &amp; Yêu thương">Trải nghiệm cái đẹp &amp; Yêu thương</option>
+                  <option value="Thái độ trước thử thách">Thái độ can đảm trước nghịch cảnh</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="journal-input">Ghi chú mặt sau tờ lịch hôm nay</label>
+                <textarea id="journal-input" class="bs-textarea" placeholder="Ví dụ: Hôm nay tôi chọn lắng nghe trọn vẹn người thân và hoàn tất phần việc còn dang dở..."></textarea>
+              </div>
+
+              <div class="audio-controls-row">
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveJournalEntry()">
+                  <i data-lucide="bookmark-plus" width="16" height="16" aria-hidden="true"></i>
+                  <span>Lưu vào kho ký ức</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="exportJournalEntries()">
+                  <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+                  <span>Xuất ghi chú (.txt)</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-journal" onclick="resetJournalEntries(this)">
+                  <span>Xóa ghi chú</span>
+                </button>
+              </div>
+
+              <div class="inline-msg" id="journal-feedback" aria-live="polite"></div>
+
+              <ul class="journal-list" id="journal-list" aria-label="Danh sách ghi chú tờ lịch đã lưu"></ul>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="broadsheet-footer">
+      <div class="label-muted">Thông tin xuất xứ &amp; Ghi chú ấn bản</div>
+      <p>
+        Nội dung tóm tắt được biên soạn trung thực từ tác phẩm <em>Đi Tìm Lẽ Sống</em> (Viktor E. Frankl; bản dịch tiếng Việt của Đặng Ngọc Thảo, Giang Thủy, Ngọc Hân — NXB Trẻ &amp; First News - Trí Việt, ấn bản năm 2011; bản điện tử tham khảo từ tve-4u.org).
+      </p>
+      <p>
+        Tính năng đọc sách nói kết hợp bộ tổng hợp giọng nói đa thiết bị (Web Speech API phân biệt giọng nữ Aria cho trang lẻ và giọng nam Helio cho trang chẵn, hoặc chế độ cố định theo lựa chọn) cùng luồng giữ kết nối WAV nội bộ và MediaSession API hỗ trợ phát nền khi tắt màn hình.
+      </p>
+    </footer>
+  </div>
+
+  <!-- COMPACT BOTTOM AUDIO BAR (APPEARS WHEN AUDIO ACTIVE) -->
+  <div class="mini-audio-bar" id="mini-audio-bar" role="region" aria-label="Trình điều khiển phát nền thu gọn">
+    <div class="mini-audio-inner">
+      <div class="mini-audio-info">
+        <span class="mini-audio-title" id="mini-audio-meta">Trang 1 · Aria (Nữ)</span>
+        <span class="mini-audio-line" id="mini-audio-line">Đang chuẩn bị phát âm thanh...</span>
+      </div>
+      <div class="mini-audio-actions">
+        <button type="button" class="btn-dark-bar" onclick="prevPageAudio()" aria-label="Trang trước">
+          <i data-lucide="skip-back" width="16" height="16" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn-dark-bar is-accent" id="mini-play-btn" onclick="toggleMainPlayback()">
+          <i data-lucide="pause" width="16" height="16" aria-hidden="true"></i>
+          <span id="mini-play-label">Tạm dừng</span>
+        </button>
+        <button type="button" class="btn-dark-bar" onclick="nextPageAudio()" aria-label="Trang sau">
+          <i data-lucide="skip-forward" width="16" height="16" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn-dark-bar" id="mini-voice-cycle-btn" onclick="cycleVoiceMode()" title="Đổi chế độ giọng đọc">
+          <span id="mini-voice-mode-text">Tự động</span>
+        </button>
+        <button type="button" class="btn-dark-bar" onclick="stopPlayback()" aria-label="Dừng hẳn và ẩn thanh phát">
+          <i data-lucide="x" width="16" height="16" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. DATA & EDITORIAL STATE (All strings in backtick template literals)
+       ========================================================================= */
+    const PAGE_META = {
+      1: { title: `Trang 1 · Đi Tìm Lẽ Sống`, defaultVoice: `aria` },
+      2: { title: `Trang 2 · Trại Tập Trung Auschwitz`, defaultVoice: `helio` },
+      3: { title: `Trang 3 · Liệu Pháp Ý Nghĩa`, defaultVoice: `aria` },
+      4: { title: `Trang 4 · Ý Nghĩa Cuộc Sống`, defaultVoice: `helio` },
+      5: { title: `Trang 5 · Tự Do Lựa Chọn`, defaultVoice: `aria` }
+    };
+
+    const SCHOOLS_DATA = {
+      frankl: {
+        kicker: `Trường phái thứ ba của Áo · Liệu pháp Ý nghĩa`,
+        title: `Động lực cốt lõi: Khát khao lẽ sống (Will to Meaning)`,
+        body: `Thực hành "độ cao tâm lý": hướng về tương lai, đối diện trách nhiệm và các giá trị cần hiện thực hóa bên ngoài cái tôi hạn hẹp.`,
+        note: `Ẩn dụ lâm sàng: Bệnh nhân ngồi thẳng, lắng nghe và đối diện với ý nghĩa cuộc đời mình.`
+      },
+      freud: {
+        kicker: `Trường phái thứ nhất · Phân tâm học`,
+        title: `Động lực cốt lõi: Khát khao khoái lạc (Will to Pleasure)`,
+        body: `Tập trung đào sâu vào quá khứ, giải tỏa xung đột vô thức giữa xung năng bản năng, bản ngã và siêu ngã nhằm tìm trạng thái thỏa mãn.`,
+        note: `Ẩn dụ lâm sàng: Bệnh nhân nằm trên chiếc ghế dài và nói ra những điều họ vốn không muốn nói.`
+      },
+      adler: {
+        kicker: `Trường phái thứ hai · Tâm lý học cá nhân`,
+        title: `Động lực cốt lõi: Khát khao quyền lực (Will to Power)`,
+        body: `Nhấn mạnh động lực bù đắp mặc cảm tự ti thông qua sự phấn đấu trở nên xuất chúng, khẳng định vị thế cá nhân trong xã hội.`,
+        note: `Giới hạn theo Frankl: Quyền lực hay khoái lạc chỉ là mục tiêu thay thế khi con người thất vọng trong việc tìm kiếm lẽ sống.`
+      }
+    };
+
+    const CAMP_PHASES = {
+      1: {
+        kicker: `Giai đoạn I · Cú sốc nhập trại (Shock)`,
+        title: `Ảo tưởng miễn tội & Sự tò mò lạnh lẽo`,
+        body: `Khi đoàn tàu dừng lại trước bảng hiệu Auschwitz, tâm trí tự bảo vệ bằng "ảo tưởng miễn tội" (hy vọng được ân xá phút chót), tiếp nối bằng sự tò mò khách quan giúp tách mình khỏi nỗi kinh hoàng và lời thề không lao vào hàng rào điện.`,
+        note: `Quy tắc sống còn của Frankl: Trả lời thành thật mọi câu hỏi nhưng không nói thừa, tránh gây sự chú ý và giữ vẻ sạch sẽ để không bị xếp vào nhóm "Moslem" kiệt sức.`
+      },
+      2: {
+        kicker: `Giai đoạn II · Vô cảm tương đối (Apathy)`,
+        title: `Cái chết cảm xúc như lớp vỏ bảo vệ`,
+        body: `Trước đòn roi, cái đói, dịch sốt phát ban và cảnh chết chóc thường trực, người tù rơi vào trạng thái chai sạn cảm xúc, thoái bộ về giấc mơ bánh mì, nước nóng và cảm giác tồn tại tạm bợ vô hạn định.`,
+        note: `Điểm tựa vượt thoát: Chỉ những ai nuôi giữ đời sống nội tâm, hồi tưởng tình yêu thương và nhận ra lý do để tồn tại mới không bị suy đồi nhân cách.`
+      },
+      3: {
+        kicker: `Giai đoạn III · Sau khi được tự do (Liberation)`,
+        title: `Áp lực giải phóng & Lựa chọn hòa giải`,
+        body: `Người tù từng mất khả năng cảm nhận niềm vui tức thì khi bước ra đồng cỏ tự do, thậm chí dễ đối mặt với nỗi cay đắng khi thấy thế giới thờ ơ hoặc hay tin người thân đã mất.`,
+        note: `Bài học từ Frankl: Sau cái chết của vợ Tilly, cha mẹ và em trai, ông chọn hòa giải thay vì trả thù và bác bỏ quan điểm quy kết "tội lỗi tập thể".`
+      }
+    };
+
+    const PATHWAYS_DATA = {
+      1: {
+        kicker: `Con đường I · Giá trị sáng tạo`,
+        title: `Làm một công việc, tạo ra một giá trị`,
+        body: `Thực hiện nhiệm vụ nghề nghiệp, phục vụ xã hội hoặc kiên trì hoàn thành một tác phẩm tinh thần vượt lên nghịch cảnh.`,
+        note: `Nhân chứng trong sách: Ngay cả khi sốt phát ban mê man tại trại Bavaria, Frankl vẫn ghi chép lại dàn ý bản thảo đã mất lên mẩu giấy vụn để giữ mạch sống.`
+      },
+      2: {
+        kicker: `Con đường II · Giá trị trải nghiệm & Tình yêu`,
+        title: `Đón nhận cái đẹp và thấu hiểu con người qua yêu thương`,
+        body: `Rung động trước chân lý, thiên nhiên, nghệ thuật, hoặc cảm nhận sự độc đáo của một con người qua tình yêu chân thành giúp họ chạm tới tiềm năng tốt đẹp nhất.`,
+        note: `Nhân chứng trong sách: Cô gái trẻ sắp mất trong bệnh xá vẫn bình an trò chuyện cùng cành cây dẻ có hai đóa hoa ngoài cửa sổ: "Tôi là sự sống bất diệt."`
+      },
+      3: {
+        kicker: `Con đường III · Giá trị thái độ`,
+        title: `Đối mặt can đảm với đau khổ không thể tránh`,
+        body: `Khi không thể thay đổi hoàn cảnh (như bệnh nan y hay mất mát vĩnh viễn), ta được thử thách thay đổi chính thái độ của mình để biến nỗi đau thành phẩm giá.`,
+        note: `Giới hạn quan trọng: Chịu khổ vô ích khi vẫn còn cách chữa trị hay thay đổi là ngớ ngẩn, không phải anh hùng.`
+      }
+    };
+
+    const TRAGIC_TRIAD = {
+      pain: {
+        kicker: `Chuyển hóa I · Đau đớn bất khả kháng`,
+        title: `Biến bi kịch cá nhân thành chiến thắng tinh thần`,
+        body: `Thay vì buông xuôi hoặc cảm thấy xấu hổ vì nỗi bất hạnh của mình, con người chọn thái độ can đảm và tự trọng để vượt lên số phận, như cậu bé Jerry Long dù bị liệt tứ chi năm 17 tuổi vẫn khẳng định: "Cháu bị gãy cổ, nhưng cháu sẽ không suy sụp."`
+      },
+      guilt: {
+        kicker: `Chuyển hóa II · Cảm giác tội lỗi`,
+        title: `Nhận trách nhiệm thay vì đổ lỗi cho hoàn cảnh`,
+        body: `Truy nguyên tội lỗi thuần túy vào yếu tố sinh học hay xã hội là tước đi phẩm giá làm người của kẻ phạm lỗi. Người biết nhận trách nhiệm về sai lầm của mình có thể biến sự hối hận thành động lực tự sửa đổi tốt đẹp hơn.`
+      },
+      death: {
+        kicker: `Chuyển hóa III · Tính hữu hạn & Cái chết`,
+        title: `Lời nhắc hành động có trách nhiệm ngay hôm nay`,
+        body: `Cái chết không làm cuộc đời trở nên vô nghĩa; trái lại, chính thời gian hữu hạn khiến từng quyết định ngay trong hiện tại trở thành một "dấu ấn vĩnh viễn" được cất giữ vào kho thóc quá khứ.`
+      }
+    };
+
+    /* =========================================================================
+       2. APP STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      voiceMode: `auto`,
+      rate: 1,
+      autoNext: true,
+      currentPage: 1,
+      ariaSystemVoice: `auto`,
+      helioSystemVoice: `auto`,
+      journalEntries: []
+    };
+
+    async function loadPersistentState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.voiceMode === `auto` || saved.voiceMode === `aria` || saved.voiceMode === `helio`) {
+              appState.voiceMode = saved.voiceMode;
+            }
+            if (typeof saved.rate === `number` && saved.rate >= 0.7 && saved.rate <= 1.5) {
+              appState.rate = saved.rate;
+            }
+            if (typeof saved.autoNext === `boolean`) {
+              appState.autoNext = saved.autoNext;
+            }
+            if (typeof saved.currentPage === `number` && saved.currentPage >= 1 && saved.currentPage <= 5) {
+              appState.currentPage = saved.currentPage;
+            }
+            if (typeof saved.ariaSystemVoice === `string`) {
+              appState.ariaSystemVoice = saved.ariaSystemVoice;
+            }
+            if (typeof saved.helioSystemVoice === `string`) {
+              appState.helioSystemVoice = saved.helioSystemVoice;
+            }
+            if (Array.isArray(saved.journalEntries)) {
+              appState.journalEntries = saved.journalEntries.slice(0, 30);
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback silently if shim unavailable
+      }
+      applyStateToUI();
+    }
+
+    async function savePersistentState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            voiceMode: appState.voiceMode,
+            rate: appState.rate,
+            autoNext: appState.autoNext,
+            currentPage: appState.currentPage,
+            ariaSystemVoice: appState.ariaSystemVoice,
+            helioSystemVoice: appState.helioSystemVoice,
+            journalEntries: appState.journalEntries
+          });
+        }
+      } catch (e) {
+        // Ignore transient write errors
+      }
+    }
+
+    function applyStateToUI() {
+      updateVoiceModeButtons();
+      const speedSel = document.getElementById(`select-speed`);
+      if (speedSel) speedSel.value = String(appState.rate);
+      const chkAuto = document.getElementById(`chk-auto-next`);
+      if (chkAuto) chkAuto.checked = Boolean(appState.autoNext);
+      const ariaSel = document.getElementById(`select-aria-voice`);
+      if (ariaSel) ariaSel.value = appState.ariaSystemVoice;
+      const helioSel = document.getElementById(`select-helio-voice`);
+      if (helioSel) helioSel.value = appState.helioSystemVoice;
+
+      updateTickerHeader();
+      renderJournalList();
+    }
+
+    /* =========================================================================
+       3. BACKGROUND KEEP-ALIVE WAV GENERATOR & MEDIA SESSION API
+       ========================================================================= */
+    let keepAliveBlobUrl = null;
+    let wakeLockSentinel = null;
+    let audioCtx = null;
+
+    function buildSilentKeepAliveWavUrl() {
+      if (keepAliveBlobUrl) return keepAliveBlobUrl;
+      const sampleRate = 22050;
+      const durationSec = 4;
+      const numSamples = sampleRate * durationSec;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeStr(0, `RIFF`);
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, `WAVE`);
+      writeStr(12, `fmt `);
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, `data`);
+      view.setUint32(40, numSamples * 2, true);
+
+      // Ultra-quiet sub-audible sample floor (keeps OS media pipeline awake without audible hum)
+      for (let i = 0; i < numSamples; i++) {
+        const val = (i % 2 === 0) ? 1 : -1;
+        view.setInt16(44 + i * 2, val, true);
+      }
+
+      const blob = new Blob([buffer], { type: `audio/wav` });
+      keepAliveBlobUrl = URL.createObjectURL(blob);
+      return keepAliveBlobUrl;
+    }
+
+    function startBackgroundKeepAlive() {
+      const audioEl = document.getElementById(`bg-keepalive-audio`);
+      if (audioEl) {
+        if (!audioEl.src) {
+          audioEl.src = buildSilentKeepAliveWavUrl();
+        }
+        audioEl.volume = 0.02;
+        const p = audioEl.play();
+        if (p && typeof p.catch === `function`) {
+          p.catch(function() {});
+        }
+      }
+
+      const lockStatus = document.getElementById(`bg-lock-status`);
+      if (lockStatus) {
+        lockStatus.textContent = `Phát nền: Đang giữ kết nối khi tắt màn hình`;
+      }
+      updateMediaSessionMetadata();
+    }
+
+    function pauseBackgroundKeepAlive() {
+      const audioEl = document.getElementById(`bg-keepalive-audio`);
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+      if (`mediaSession` in navigator) {
+        try {
+          navigator.mediaSession.playbackState = `paused`;
+        } catch (e) {}
+      }
+      const lockStatus = document.getElementById(`bg-lock-status`);
+      if (lockStatus) {
+        lockStatus.textContent = `Phát nền: Đang tạm dừng`;
+      }
+    }
+
+    function updateMediaSessionMetadata() {
+      if (!(`mediaSession` in navigator)) return;
+      const pageNum = audioPlayback.page;
+      const meta = PAGE_META[pageNum] || PAGE_META[1];
+      const speaker = getEffectiveVoiceForPage(pageNum);
+      const speakerLabel = speaker === `aria` ? `Aria — Giọng Nữ` : `Helio — Giọng Nam`;
+
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: meta.title,
+          artist: `${speakerLabel} · Đi Tìm Lẽ Sống`,
+          album: `Viktor E. Frankl (Bản Tóm Tắt 5 Trọng Tâm)`
+        });
+        navigator.mediaSession.playbackState = audioPlayback.isPlaying ? `playing` : `paused`;
+      } catch (e) {}
+    }
+
+    function setupMediaSessionHandlers() {
+      if (!(`mediaSession` in navigator)) return;
+      const handlers = [
+        [`play`, function() { if (!audioPlayback.isPlaying) toggleMainPlayback(); }],
+        [`pause`, function() { if (audioPlayback.isPlaying) toggleMainPlayback(); }],
+        [`previoustrack`, function() { prevPageAudio(); }],
+        [`nexttrack`, function() { nextPageAudio(); }],
+        [`seekbackward`, function() { stepSentence(-1); }],
+        [`seekforward`, function() { stepSentence(1); }],
+        [`stop`, function() { stopPlayback(); }]
+      ];
+      handlers.forEach(function(pair) {
+        try {
+          navigator.mediaSession.setActionHandler(pair[0], pair[1]);
+        } catch (e) {}
+      });
+    }
+
+    function playAcousticCue(voiceType) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === `suspended`) {
+          audioCtx.resume().catch(function() {});
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(voiceType === `aria` ? 528 : 396, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.04, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } catch (e) {}
+    }
+
+    async function toggleScreenWakeLock(enable) {
+      try {
+        if (enable && `wakeLock` in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request(`screen`);
+        } else if (!enable && wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. SPEECH ENGINE (ARIA ODD PAGES · HELIO EVEN PAGES + OVERRIDES)
+       ========================================================================= */
+    let availableVoices = [];
+    window.__currentUtterance = null; // Prevents GC cutting off onend in mobile Chrome/Safari
+
+    const audioPlayback = {
+      isPlaying: false,
+      isPaused: false,
+      page: 1,
+      queue: [],
+      index: 0,
+      watchdogId: null,
+      fallbackTimerId: null
+    };
+
+    function getEffectiveVoiceForPage(pageNum) {
+      if (appState.voiceMode === `aria`) return `aria`;
+      if (appState.voiceMode === `helio`) return `helio`;
+      return (pageNum % 2 === 1) ? `aria` : `helio`;
+    }
+
+    function refreshSystemVoices() {
+      if (!(`speechSynthesis` in window)) return;
+      availableVoices = window.speechSynthesis.getVoices() || [];
+
+      const ariaSelect = document.getElementById(`select-aria-voice`);
+      const helioSelect = document.getElementById(`select-helio-voice`);
+      if (!ariaSelect || !helioSelect) return;
+
+      const prevAria = appState.ariaSystemVoice;
+      const prevHelio = appState.helioSystemVoice;
+
+      ariaSelect.innerHTML = `<option value="auto">Tự động chọn giọng Nữ tiếng Việt tốt nhất</option>`;
+      helioSelect.innerHTML = `<option value="auto">Tự động chọn giọng Nam tiếng Việt tốt nhất</option>`;
+
+      const viVoices = availableVoices.filter(function(v) {
+        return v.lang && v.lang.toLowerCase().indexOf(`vi`) === 0;
+      });
+      const listToShow = viVoices.length > 0 ? viVoices : availableVoices.slice(0, 15);
+
+      listToShow.forEach(function(v) {
+        const opt1 = document.createElement(`option`);
+        opt1.value = v.name;
+        opt1.textContent = `${v.name} (${v.lang})`;
+        ariaSelect.appendChild(opt1);
+
+        const opt2 = document.createElement(`option`);
+        opt2.value = v.name;
+        opt2.textContent = `${v.name} (${v.lang})`;
+        helioSelect.appendChild(opt2);
+      });
+
+      ariaSelect.value = prevAria;
+      helioSelect.value = prevHelio;
+    }
+
+    function pickBestVoice(speaker) {
+      if (!availableVoices.length && `speechSynthesis` in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if (!availableVoices.length) return null;
+
+      const forcedName = speaker === `aria` ? appState.ariaSystemVoice : appState.helioSystemVoice;
+      if (forcedName && forcedName !== `auto`) {
+        const exact = availableVoices.find(function(v) { return v.name === forcedName; });
+        if (exact) return exact;
+      }
+
+      const viVoices = availableVoices.filter(function(v) {
+        return v.lang && v.lang.toLowerCase().indexOf(`vi`) === 0;
+      });
+      const pool = viVoices.length > 0 ? viVoices : availableVoices;
+
+      const femaleHints = [`hoaimy`, `linh`, `mai`, `lan`, `chi`, `aria`, `female`, `nu`, `nữ`, `my`];
+      const maleHints = [`namminh`, `an`, `minh`, `hung`, `helio`, `male`, `nam`];
+      const hints = speaker === `aria` ? femaleHints : maleHints;
+
+      const matched = pool.find(function(v) {
+        const lower = v.name.toLowerCase();
+        return hints.some(function(h) { return lower.indexOf(h) !== -1; });
+      });
+
+      return matched || pool[0];
+    }
+
+    function buildPageQueue(pageNum) {
+      const paras = Array.from(document.querySelectorAll(`.speakable-para[data-page="${pageNum}"]`));
+      const meta = PAGE_META[pageNum];
+      const queue = [];
+
+      if (meta) {
+        queue.push({
+          text: `${meta.title}.`,
+          paraEl: null
+        });
+      }
+
+      const headingEl = document.querySelector(`#trang-${pageNum} h2`);
+      if (headingEl && headingEl.textContent) {
+        queue.push({
+          text: `${headingEl.textContent.trim()}.`,
+          paraEl: null
+        });
+      }
+
+      paras.forEach(function(p) {
+        const cleanText = (p.textContent || ``).replace(/\s+/g, ` `).trim();
+        if (!cleanText) return;
+        const sentences = splitIntoNaturalSentences(cleanText);
+        sentences.forEach(function(s) {
+          queue.push({ text: s, paraEl: p });
+        });
+      });
+
+      return queue;
+    }
+
+    function splitIntoNaturalSentences(text) {
+      const rawParts = text.match(/[^.!?;:]+[.!?;:]*\s*/g) || [text];
+      const chunks = [];
+      let current = ``;
+
+      rawParts.forEach(function(part) {
+        const trimmed = part.trim();
+        if (!trimmed) return;
+        if ((current + ` ` + trimmed).length > 165 && current.length > 0) {
+          chunks.push(current.trim());
+          current = trimmed;
+        } else {
+          current = current ? `${current} ${trimmed}` : trimmed;
+        }
+      });
+
+      if (current.trim()) {
+        chunks.push(current.trim());
+      }
+      return chunks;
+    }
+
+    function clearParagraphHighlights() {
+      document.querySelectorAll(`.speakable-para.is-speaking`).forEach(function(el) {
+        el.classList.remove(`is-speaking`);
+      });
+    }
+
+    function clearAudioTimers() {
+      if (audioPlayback.watchdogId) {
+        clearTimeout(audioPlayback.watchdogId);
+        audioPlayback.watchdogId = null;
+      }
+      if (audioPlayback.fallbackTimerId) {
+        clearTimeout(audioPlayback.fallbackTimerId);
+        audioPlayback.fallbackTimerId = null;
+      }
+    }
+
+    function updateTickerHeader() {
+      const pageNum = audioPlayback.page || appState.currentPage || 1;
+      const meta = PAGE_META[pageNum] || PAGE_META[1];
+      const speaker = getEffectiveVoiceForPage(pageNum);
+      const speakerText = speaker === `aria` ? `Aria (Giọng Nữ)` : `Helio (Giọng Nam)`;
+      const modeTag = appState.voiceMode === `auto`
+        ? (pageNum % 2 === 1 ? `Trang lẻ tự động` : `Trang chẵn tự động`)
+        : `Chế độ cố định`;
+
+      const pageLabel = document.getElementById(`ticker-page-label`);
+      if (pageLabel) pageLabel.textContent = `${meta.title} (${pageNum} / 5)`;
+
+      const voiceLabel = document.getElementById(`ticker-voice-label`);
+      if (voiceLabel) voiceLabel.textContent = `Giọng đọc: ${speakerText} · ${modeTag}`;
+
+      const miniMeta = document.getElementById(`mini-audio-meta`);
+      if (miniMeta) miniMeta.textContent = `${meta.title} · ${speakerText}`;
+
+      document.querySelectorAll(`.masthead-nav a`).forEach(function(link) {
+        const p = Number(link.getAttribute(`data-nav-page`));
+        if (p === pageNum) {
+          link.classList.add(`is-active`);
+        } else {
+          link.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function updatePlayButtonsUI() {
+      const mainLabel = document.getElementById(`btn-play-label`);
+      const miniLabel = document.getElementById(`mini-play-label`);
+      const engineStatus = document.getElementById(`audio-engine-status`);
+      const miniBar = document.getElementById(`mini-audio-bar`);
+
+      if (audioPlayback.isPlaying) {
+        if (mainLabel) mainLabel.textContent = `Tạm Dừng Đọc`;
+        if (miniLabel) miniLabel.textContent = `Tạm dừng`;
+        if (engineStatus) engineStatus.textContent = `Đang phát âm thanh`;
+        if (miniBar) miniBar.classList.add(`is-visible`);
+      } else if (audioPlayback.isPaused) {
+        if (mainLabel) mainLabel.textContent = `Tiếp Tục Trang ${audioPlayback.page}`;
+        if (miniLabel) miniLabel.textContent = `Tiếp tục`;
+        if (engineStatus) engineStatus.textContent = `Đã tạm dừng`;
+        if (miniBar) miniBar.classList.add(`is-visible`);
+      } else {
+        if (mainLabel) mainLabel.textContent = `Phát Từ Trang ${audioPlayback.page}`;
+        if (miniLabel) miniLabel.textContent = `Phát`;
+        if (engineStatus) engineStatus.textContent = `Sẵn sàng phát`;
+      }
+    }
+
+    function speakCurrentIndex() {
+      clearAudioTimers();
+      if (!audioPlayback.isPlaying) return;
+
+      if (audioPlayback.index >= audioPlayback.queue.length) {
+        if (appState.autoNext && audioPlayback.page < 5) {
+          const nextPage = audioPlayback.page + 1;
+          startPagePlayback(nextPage, true);
+          return;
+        } else {
+          stopPlayback();
+          const preview = document.getElementById(`active-sentence-text`);
+          if (preview) preview.textContent = `Đã hoàn tất đọc phần tóm tắt. Bạn có thể chọn bất kỳ trang nào để nghe lại.`;
+          return;
+        }
+      }
+
+      const item = audioPlayback.queue[audioPlayback.index];
+      const speaker = getEffectiveVoiceForPage(audioPlayback.page);
+
+      // Update UI progress and sentence highlight
+      clearParagraphHighlights();
+      if (item.paraEl) {
+        item.paraEl.classList.add(`is-speaking`);
+      }
+
+      const pct = Math.round(((audioPlayback.index + 1) / Math.max(1, audioPlayback.queue.length)) * 100);
+      const fillEl = document.getElementById(`audio-progress-fill`);
+      const barEl = document.getElementById(`audio-progress-bar`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const previewEl = document.getElementById(`active-sentence-text`);
+      if (previewEl) previewEl.textContent = item.text;
+      const miniLine = document.getElementById(`mini-audio-line`);
+      if (miniLine) miniLine.textContent = item.text;
+
+      updateTickerHeader();
+      updateMediaSessionMetadata();
+
+      const hasTTS = `speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`;
+      if (hasTTS) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(item.text);
+          utter.lang = `vi-VN`;
+          const chosenVoice = pickBestVoice(speaker);
+          if (chosenVoice) {
+            utter.voice = chosenVoice;
+            utter.lang = chosenVoice.lang || `vi-VN`;
+          }
+          // Acoustic voice shaping for Aria (female) vs Helio (male)
+          if (speaker === `aria`) {
+            utter.pitch = 1.14;
+            utter.rate = appState.rate;
+          } else {
+            utter.pitch = 0.82;
+            utter.rate = Math.max(0.75, appState.rate * 0.96);
+          }
+
+          let settled = false;
+          const expectedMs = Math.max(4500, Math.round((item.text.length / (11 * appState.rate)) * 1000) + 4000);
+
+          utter.onend = function() {
+            if (settled || !audioPlayback.isPlaying) return;
+            settled = true;
+            clearAudioTimers();
+            audioPlayback.index += 1;
+            speakCurrentIndex();
+          };
+
+          utter.onerror = function() {
+            if (settled || !audioPlayback.isPlaying) return;
+            settled = true;
+            clearAudioTimers();
+            // Fallback timed advance if device lacks TTS voice pack
+            const fallbackDelay = Math.max(2400, Math.round((item.text.length / (14 * appState.rate)) * 1000));
+            audioPlayback.fallbackTimerId = setTimeout(function() {
+              if (!audioPlayback.isPlaying) return;
+              audioPlayback.index += 1;
+              speakCurrentIndex();
+            }, fallbackDelay);
+          };
+
+          window.__currentUtterance = utter;
+          window.speechSynthesis.speak(utter);
+
+          // Anti-stall watchdog for background mobile tabs
+          audioPlayback.watchdogId = setTimeout(function() {
+            if (settled || !audioPlayback.isPlaying) return;
+            settled = true;
+            audioPlayback.index += 1;
+            speakCurrentIndex();
+          }, expectedMs);
+          return;
+        } catch (e) {}
+      }
+
+      // Pure fallback timed reader if SpeechSynthesis is unsupported
+      const durationMs = Math.max(2500, Math.round((item.text.length / (14 * appState.rate)) * 1000));
+      audioPlayback.fallbackTimerId = setTimeout(function() {
+        if (!audioPlayback.isPlaying) return;
+        audioPlayback.index += 1;
+        speakCurrentIndex();
+      }, durationMs);
+    }
+
+    function startPagePlayback(pageNum, scrollToPage) {
+      const targetPage = Math.max(1, Math.min(5, Number(pageNum) || 1));
+      audioPlayback.page = targetPage;
+      appState.currentPage = targetPage;
+      audioPlayback.queue = buildPageQueue(targetPage);
+      audioPlayback.index = 0;
+      audioPlayback.isPlaying = true;
+      audioPlayback.isPaused = false;
+
+      const speaker = getEffectiveVoiceForPage(targetPage);
+      playAcousticCue(speaker);
+      startBackgroundKeepAlive();
+      updatePlayButtonsUI();
+      savePersistentState();
+
+      if (scrollToPage) {
+        const pageEl = document.getElementById(`trang-${targetPage}`);
+        if (pageEl) {
+          pageEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+
+      speakCurrentIndex();
+    }
+
+    function playSpecificPage(pageNum) {
+      startPagePlayback(pageNum, true);
+    }
+
+    function toggleMainPlayback() {
+      if (audioPlayback.isPlaying) {
+        audioPlayback.isPlaying = false;
+        audioPlayback.isPaused = true;
+        clearAudioTimers();
+        if (`speechSynthesis` in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        pauseBackgroundKeepAlive();
+        updatePlayButtonsUI();
+      } else if (audioPlayback.isPaused && audioPlayback.queue.length > 0) {
+        audioPlayback.isPlaying = true;
+        audioPlayback.isPaused = false;
+        startBackgroundKeepAlive();
+        updatePlayButtonsUI();
+        speakCurrentIndex();
+      } else {
+        startPagePlayback(audioPlayback.page || 1, false);
+      }
+    }
+
+    function stopPlayback() {
+      audioPlayback.isPlaying = false;
+      audioPlayback.isPaused = false;
+      clearAudioTimers();
+      clearParagraphHighlights();
+      if (`speechSynthesis` in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      pauseBackgroundKeepAlive();
+      const miniBar = document.getElementById(`mini-audio-bar`);
+      if (miniBar) miniBar.classList.remove(`is-visible`);
+      const fillEl = document.getElementById(`audio-progress-fill`);
+      if (fillEl) fillEl.style.width = `0%`;
+      updatePlayButtonsUI();
+    }
+
+    function prevPageAudio() {
+      const target = audioPlayback.page > 1 ? audioPlayback.page - 1 : 5;
+      startPagePlayback(target, true);
+    }
+
+    function nextPageAudio() {
+      const target = audioPlayback.page < 5 ? audioPlayback.page + 1 : 1;
+      startPagePlayback(target, true);
+    }
+
+    function stepSentence(delta) {
+      if (!audioPlayback.queue.length) {
+        startPagePlayback(audioPlayback.page || 1, false);
+        return;
+      }
+      const nextIdx = Math.max(0, Math.min(audioPlayback.queue.length - 1, audioPlayback.index + delta));
+      audioPlayback.index = nextIdx;
+      if (audioPlayback.isPlaying) {
+        speakCurrentIndex();
+      }
+    }
+
+    function setVoiceMode(mode) {
+      if (mode !== `auto` && mode !== `aria` && mode !== `helio`) return;
+      appState.voiceMode = mode;
+      updateVoiceModeButtons();
+      updateTickerHeader();
+      updateMediaSessionMetadata();
+      savePersistentState();
+
+      if (audioPlayback.isPlaying) {
+        speakCurrentIndex();
+      }
+    }
+
+    function cycleVoiceMode() {
+      const order = [`auto`, `aria`, `helio`];
+      const idx = order.indexOf(appState.voiceMode);
+      const nextMode = order[(idx + 1) % order.length];
+      setVoiceMode(nextMode);
+    }
+
+    function updateVoiceModeButtons() {
+      const modes = [`auto`, `aria`, `helio`];
+      modes.forEach(function(m) {
+        const btn = document.getElementById(`mode-${m}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, appState.voiceMode === m ? `true` : `false`);
+        }
+      });
+
+      const miniBtnText = document.getElementById(`mini-voice-mode-text`);
+      if (miniBtnText) {
+        if (appState.voiceMode === `auto`) miniBtnText.textContent = `Tự động`;
+        else if (appState.voiceMode === `aria`) miniBtnText.textContent = `Cố định Aria`;
+        else miniBtnText.textContent = `Cố định Helio`;
+      }
+    }
+
+    function setPlaybackRate(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0.7 && num <= 1.5) {
+        appState.rate = num;
+        savePersistentState();
+        if (audioPlayback.isPlaying) {
+          speakCurrentIndex();
+        }
+      }
+    }
+
+    function setAutoAdvance(checked) {
+      appState.autoNext = Boolean(checked);
+      savePersistentState();
+    }
+
+    function setCustomSystemVoice(speaker, voiceName) {
+      if (speaker === `aria`) {
+        appState.ariaSystemVoice = voiceName;
+      } else {
+        appState.helioSystemVoice = voiceName;
+      }
+      savePersistentState();
+    }
+
+    function testSampleVoice(speaker) {
+      playAcousticCue(speaker);
+      const sampleText = speaker === `aria`
+        ? `Xin chào, tôi là Aria, giọng nữ phụ trách đọc các trang lẻ trong chuyên đề Đi Tìm Lẽ Sống.`
+        : `Xin chào, tôi là Helio, giọng nam phụ trách đọc các trang chẵn trong chuyên đề Đi Tìm Lẽ Sống.`;
+
+      const previewEl = document.getElementById(`active-sentence-text`);
+      if (previewEl) previewEl.textContent = sampleText;
+
+      if (`speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(sampleText);
+          utter.lang = `vi-VN`;
+          const chosenVoice = pickBestVoice(speaker);
+          if (chosenVoice) {
+            utter.voice = chosenVoice;
+            utter.lang = chosenVoice.lang || `vi-VN`;
+          }
+          utter.pitch = speaker === `aria` ? 1.14 : 0.82;
+          utter.rate = speaker === `aria` ? appState.rate : Math.max(0.75, appState.rate * 0.96);
+          window.__currentUtterance = utter;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+    }
+
+    /* =========================================================================
+       5. SECTION INTERACTIVE WIDGETS
+       ========================================================================= */
+    function selectSchool(key) {
+      const data = SCHOOLS_DATA[key];
+      if (!data) return;
+
+      [`frankl`, `freud`, `adler`].forEach(function(k) {
+        const tab = document.getElementById(`tab-school-${k}`);
+        if (tab) tab.setAttribute(`aria-selected`, k === key ? `true` : `false`);
+      });
+
+      const panel = document.getElementById(`school-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <div class="label-muted">${data.kicker}</div>
+          <h4>${data.title}</h4>
+          <p>${data.body}</p>
+          <p><strong>Điểm nhấn:</strong> ${data.note}</p>
+        `;
+      }
+    }
+
+    function selectCampPhase(num) {
+      const data = CAMP_PHASES[num];
+      if (!data) return;
+
+      [1, 2, 3].forEach(function(n) {
+        const tab = document.getElementById(`tab-phase-${n}`);
+        if (tab) tab.setAttribute(`aria-selected`, n === num ? `true` : `false`);
+      });
+
+      const panel = document.getElementById(`camp-phase-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <div class="label-muted">${data.kicker}</div>
+          <h4>${data.title}</h4>
+          <p>${data.body}</p>
+          <p><strong>Ghi chú thực tế:</strong> ${data.note}</p>
+        `;
+      }
+    }
+
+    function updateArchModel(val) {
+      const pct = Math.max(0, Math.min(100, Number(val) || 0));
+      const valEl = document.getElementById(`arch-load-val`);
+      if (valEl) valEl.textContent = `${pct}%`;
+
+      // Visual mechanics: low tension = stones drift apart & loosen; high tension = locks firm
+      const looseness = ((100 - pct) / 100) * 14;
+      const leftWing = document.getElementById(`arch-left-wing`);
+      const rightWing = document.getElementById(`arch-right-wing`);
+      const keystone = document.getElementById(`arch-keystone`);
+      const loadArrow = document.getElementById(`arch-load-arrow`);
+      const statusSvg = document.getElementById(`arch-status-svg`);
+      const explText = document.getElementById(`arch-explanation-text`);
+
+      if (leftWing) leftWing.setAttribute(`transform`, `translate(${-looseness}, ${looseness * 0.45})`);
+      if (rightWing) rightWing.setAttribute(`transform`, `translate(${looseness}, ${looseness * 0.45})`);
+      if (keystone) keystone.setAttribute(`transform`, `translate(0, ${-looseness * 0.6})`);
+      if (loadArrow) loadArrow.setAttribute(`opacity`, String(0.2 + (pct / 100) * 0.8));
+
+      if (pct < 30) {
+        if (statusSvg) statusSvg.textContent = `Thiếu mục tiêu · Mái vòm lỏng lẻo`;
+        if (explText) explText.textContent = `Trạng thái cân bằng thụ động (Homeostasis): khi không có mục tiêu xứng đáng, con người rơi vào "chân không tồn tại", dễ trống rỗng và mất sức đề kháng tinh thần.`;
+      } else if (pct < 65) {
+        if (statusSvg) statusSvg.textContent = `Đang hình thành lực nén ý nghĩa`;
+        if (explText) explText.textContent = `Áp lực tích cực đang kết nối con người hiện tại với nhiệm vụ tương lai, từng bước củng cố sức khỏe tinh thần.`;
+      } else {
+        if (statusSvg) statusSvg.textContent = `Mái vòm vững chãi · Động lực tối ưu`;
+        if (explText) explText.textContent = `Ở mức tải ý nghĩa cao, khoảng cách giữa con người hiện tại và lý tưởng tương lai tạo ra lực nén tích cực giúp tinh thần kiên cố trước nghịch cảnh.`;
+      }
+    }
+
+    function selectPathway(num) {
+      const data = PATHWAYS_DATA[num];
+      if (!data) return;
+
+      [1, 2, 3].forEach(function(n) {
+        const tab = document.getElementById(`tab-path-${n}`);
+        if (tab) tab.setAttribute(`aria-selected`, n === num ? `true` : `false`);
+      });
+
+      const panel = document.getElementById(`pathway-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <div class="label-muted">${data.kicker}</div>
+          <h4>${data.title}</h4>
+          <p>${data.body}</p>
+          <p><strong>Minh chứng:</strong> ${data.note}</p>
+        `;
+      }
+    }
+
+    function selectTragicTriad(key) {
+      const data = TRAGIC_TRIAD[key];
+      if (!data) return;
+
+      [`pain`, `guilt`, `death`].forEach(function(k) {
+        const tab = document.getElementById(`tab-triad-${k}`);
+        if (tab) tab.setAttribute(`aria-selected`, k === key ? `true` : `false`);
+      });
+
+      const panel = document.getElementById(`triad-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <div class="label-muted">${data.kicker}</div>
+          <h4>${data.title}</h4>
+          <p>${data.body}</p>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. PERSISTENT JOURNAL ("MẶT SAU TỜ LỊCH HÔM NAY")
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function showJournalMessage(text, isError) {
+      const el = document.getElementById(`journal-feedback`);
+      if (!el) return;
+      el.textContent = text;
+      if (isError) el.classList.add(`is-error`);
+      else el.classList.remove(`is-error`);
+    }
+
+    function renderJournalList() {
+      const listEl = document.getElementById(`journal-list`);
+      if (!listEl) return;
+
+      if (!appState.journalEntries.length) {
+        listEl.innerHTML = `
+          <li class="journal-entry">
+            <div class="journal-entry-meta"><span>Trạng thái trống</span><span>Tờ lịch hôm nay</span></div>
+            <div>Chưa có ghi chú nào. Hãy viết xuống một lựa chọn có ý nghĩa hôm nay để lưu vào "kho thóc quá khứ" của riêng bạn.</div>
+          </li>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.journalEntries.map(function(entry) {
+        return `
+          <li class="journal-entry">
+            <div class="journal-entry-meta">
+              <span>${escapeHtml(entry.category)}</span>
+              <span>${escapeHtml(entry.dateLabel)}</span>
+            </div>
+            <div>${escapeHtml(entry.text)}</div>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    function saveJournalEntry() {
+      const catEl = document.getElementById(`journal-category`);
+      const inputEl = document.getElementById(`journal-input`);
+      if (!catEl || !inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (text.length < 5) {
+        showJournalMessage(`Vui lòng viết ít nhất 5 ký tự cho ghi chú tờ lịch hôm nay.`, true);
+        return;
+      }
+
+      const now = new Date();
+      const dateLabel = `${String(now.getDate()).padStart(2, `0`)}/${String(now.getMonth() + 1).padStart(2, `0`)}/${now.getFullYear()}`;
+      appState.journalEntries.unshift({
+        category: catEl.value,
+        text: text,
+        dateLabel: dateLabel
+      });
+      if (appState.journalEntries.length > 30) {
+        appState.journalEntries = appState.journalEntries.slice(0, 30);
+      }
+
+      inputEl.value = ``;
+      renderJournalList();
+      savePersistentState();
+      showJournalMessage(`Đã lưu vào mặt sau tờ lịch hôm nay.`, false);
+    }
+
+    function resetJournalEntries(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để xác nhận xóa`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Xóa ghi chú`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Xóa ghi chú`;
+      appState.journalEntries = [];
+      renderJournalList();
+      savePersistentState();
+      showJournalMessage(`Đã xóa toàn bộ ghi chú tờ lịch.`, false);
+    }
+
+    function exportJournalEntries() {
+      if (!appState.journalEntries.length) {
+        showJournalMessage(`Chưa có ghi chú nào để xuất tệp.`, true);
+        return;
+      }
+      const lines = appState.journalEntries.map(function(e, i) {
+        return `${i + 1}. [${e.dateLabel}] (${e.category})\n   ${e.text}`;
+      });
+      const content = `NHẬT KÝ MẶT SAU TỜ LỊCH — ĐI TÌM LẼ SỐNG\n\n${lines.join(`\n\n`)}\n`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `mat-sau-to-lich-le-song.txt`
+        });
+        showJournalMessage(`Đã tải xuống tệp ghi chú (.txt).`, false);
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `mat-sau-to-lich-le-song.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showJournalMessage(`Đã tải xuống tệp ghi chú (.txt).`, false);
+      }
+    }
+
+    /* =========================================================================
+       7. INITIALIZATION
+       ========================================================================= */
+    function initScrollObserver() {
+      if (!(`IntersectionObserver` in window)) return;
+      const sections = document.querySelectorAll(`.story-page`);
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !audioPlayback.isPlaying) {
+            const p = Number(entry.target.getAttribute(`data-page`));
+            if (p >= 1 && p <= 5) {
+              document.querySelectorAll(`.masthead-nav a`).forEach(function(link) {
+                const lp = Number(link.getAttribute(`data-nav-page`));
+                if (lp === p) link.classList.add(`is-active`);
+                else link.classList.remove(`is-active`);
+              });
+            }
+          }
+        });
+      }, { threshold: 0.25 });
+
+      sections.forEach(function(sec) { observer.observe(sec); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      setupMediaSessionHandlers();
+      refreshSystemVoices();
+      if (`speechSynthesis` in window && typeof window.speechSynthesis.addEventListener === `function`) {
+        window.speechSynthesis.addEventListener(`voiceschanged`, refreshSystemVoices);
+      }
+
+      await loadPersistentState();
+      initScrollObserver();
+      updateArchModel(75);
+      updatePlayButtonsUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+<div id="audio-dock" role="region" aria-label="Nghe sách nói">
+  <div class="row">
+    <button id="dock-play" type="button">▶ Nghe sách nói · 12 phút 1 giây</button>
+    <button type="button" id="dock-night">🌙 Nghe đêm · màn hình đen</button>
+    <span class="t">Trang lẻ Aria · Trang chẵn Helio</span>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="pg" type="button" onclick="playSpecificPage(1)">Trang 1</button>
+    <button class="pg" type="button" onclick="playSpecificPage(2)">Trang 2</button>
+    <button class="pg" type="button" onclick="playSpecificPage(3)">Trang 3</button>
+    <button class="pg" type="button" onclick="playSpecificPage(4)">Trang 4</button>
+    <button class="pg" type="button" onclick="playSpecificPage(5)">Trang 5</button>
+  </div>
+  <audio id="dock-player" controls preload="none"></audio>
+  <div class="n" id="dock-status">Giọng đọc thu sẵn trầm ấm, nhẹ nhàng. Bấm “🌙 Nghe đêm · màn hình đen” để nghỉ mắt mà bài vẫn đọc tiếp, đừng bấm nút nguồn.</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('dock-play'),player=document.getElementById('dock-player'),status=document.getElementById('dock-status'),loaded=false,loading=null;
+  var starts=[0,155,304,433,582];
+  async function ensure(){
+    if(loaded)return;
+    if(loading)return loading;
+    btn.disabled=true;status.textContent='Đang tải giọng đọc, chờ vài giây nhé…';
+    loading=(async function(){
+      var url=null;
+      if(window.__AUDIO_B64__){
+        var t=window.__AUDIO_B64__.join('');
+        var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+        for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+        url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      }else{
+        if('serviceWorker' in navigator){try{var regs=await navigator.serviceWorker.getRegistrations();for(var r=0;r<regs.length;r++)await regs[r].unregister();}catch(e){}}
+        url='audio.mp3';
+      }
+      player.src=url;player.style.display='block';loaded=true;btn.disabled=false;
+      status.innerHTML='Đang phát nền. Nghe đêm bằng nút màn hình đen, đừng bấm nút nguồn. <a href="'+url+'" download="Di-Tim-Le-Song-Viktor-Frankl.mp3">⬇ Tải MP3 về máy</a>';
+      if('mediaSession' in navigator){
+        navigator.mediaSession.metadata=new MediaMetadata({title:'Đi Tìm Lẽ Sống — Viktor E. Frankl',artist:'Ngân Đỗ',album:'Phát triển bản thân'});
+        navigator.mediaSession.setActionHandler('play',function(){player.play();});
+        navigator.mediaSession.setActionHandler('pause',function(){player.pause();});
+        navigator.mediaSession.setActionHandler('seekbackward',function(){player.currentTime=Math.max(0,player.currentTime-15);});
+        navigator.mediaSession.setActionHandler('seekforward',function(){player.currentTime=Math.min(player.duration||0,player.currentTime+15);});
+        try{navigator.mediaSession.setActionHandler('seekto',function(d){if(d.seekTime!=null)player.currentTime=d.seekTime;});}catch(e){}
+      }
+    })();
+    try{await loading;}catch(e){loading=null;btn.disabled=false;status.textContent='Tải chưa được, chị bấm lại giúp em nhé.';throw e;}
+  }
+  btn.onclick=async function(){
+    try{await ensure();}catch(e){return;}
+    if(player.paused){await player.play();btn.textContent='⏸ Tạm dừng';}else{player.pause();btn.textContent='▶ Nghe tiếp';}
+  };
+  window.playSpecificPage=async function(n){
+    try{await ensure();}catch(e){return;}
+    player.currentTime=starts[n-1]||0;
+    await player.play();btn.textContent='⏸ Tạm dừng';
+    status.firstChild.textContent='Đang nghe Trang '+n+'. ';
+  };
+  var nightBtn=document.getElementById('dock-night');
+  if(nightBtn)nightBtn.onclick=async function(){try{await ensure();}catch(e){return;} if(player.paused)await player.play(); if(window.__nightMode)window.__nightMode();};
+  player.onpause=function(){if(loaded)btn.textContent='▶ Nghe tiếp';};
+  player.onplay=function(){btn.textContent='⏸ Tạm dừng';if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';};
+  player.addEventListener('timeupdate',function(){if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&player.duration){try{navigator.mediaSession.setPositionState({duration:player.duration,playbackRate:player.playbackRate,position:player.currentTime});}catch(e){}}});
+})();
+</script>
+
+<div id="night-overlay"><div><div class="big">🌙 Đang nghe trong đêm<br><span style="font-size:15px;color:#6b5f3f">Màn hình đã tối đen để chị nghỉ mắt, bài vẫn đọc tiếp.<br>Chạm nút dưới đây khi muốn dừng.</span></div><button type="button" id="night-stop">⏸ Dừng nghe</button></div></div>
+<script>
+(function(){
+  var overlay=document.getElementById('night-overlay'),wake=null;
+  async function keepAwake(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen');}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&overlay.classList.contains('on'))keepAwake();});
+  window.__nightMode=async function(){
+    overlay.classList.add('on');await keepAwake();
+    try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(e){}
+  };
+  document.getElementById('night-stop').onclick=async function(){
+    var p=document.getElementById('dock-player');if(p)p.pause();
+    overlay.classList.remove('on');
+    try{if(wake)await wake.release();}catch(e){}
+    try{if(document.fullscreenElement)await document.exitFullscreen();}catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
