@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett · Sách 4D 30 trang hình gốc</title>
+<meta name="description" content="Sách 4D tương tác 30 trang Phải Học Kế Toán bản PB2 — 5 Triết Lý Warren Buffett, hình gốc NotebookLM nguyên tấm, phụ đề phân tích sâu, tổng hợp Jenifer_DoNa.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050a1e;--page1:#0b1436;--page2:#081026;--card:#0d173c;--card2:#101c4a;
+  --line:#2a3a7a;--btn:#16225a;--input:#0a1230;--gold:#f5c542;--gold2:#ffd970;
+  --text:#f2f4ff;--muted:#aab6e8;--green:#1fbf75;--cyan:#22b8e6;--pink:#e6499b;--orange:#f08c1e;
+  --quote-bg:#0a2e2a;--quote-line:#17614f;--quote-text:#ffe9a8;--hl:#ffd970;--fs:16px;
+}
+body.light{
+  --bg:#f4efe4;--page1:#fffdf7;--page2:#faf3e3;--card:#ffffff;--card2:#fdf6e7;
+  --line:#d8c9a3;--btn:#f3e8cf;--input:#ffffff;--gold:#b8860b;--gold2:#9a6d05;
+  --text:#2b2417;--muted:#6f6350;--quote-bg:#eef7f1;--quote-line:#9fc9ae;--quote-text:#274d36;--hl:#b3540a;
+}
+/* ===== 6 giao diện nghệ thuật (v2) ===== */
+body{--dock:rgba(4,8,26,.94);--on-gold:#201a00}
+body.light{--dock:rgba(255,252,242,.96);--on-gold:#fff8e6}
+body[data-theme="dawn"]{
+  --bg:#fdf3e3;--page1:#fffaf0;--page2:#fdeeda;--card:#ffffff;--card2:#fff4e0;
+  --line:#e3c39a;--btn:#fbe8c8;--input:#ffffff;--gold:#b85c0e;--gold2:#9a4a08;
+  --text:#3a2410;--muted:#7a5a3a;--green:#1e9e57;--cyan:#0e7fa8;--pink:#d6336c;--orange:#e8590c;
+  --quote-bg:#fff1d6;--quote-line:#e0a458;--quote-text:#6b3a08;--hl:#c2410c;--dock:rgba(255,248,235,.97);--on-gold:#ffffff;
+}
+body[data-theme="forest"]{
+  --bg:#071a12;--page1:#0c2a1c;--page2:#081f15;--card:#0f3322;--card2:#123c28;
+  --line:#2a6b4a;--btn:#15452e;--input:#0a2418;--gold:#a7e8bd;--gold2:#c9f5d6;
+  --text:#eefaf1;--muted:#a9cbb4;--green:#2ecc71;--cyan:#4fd1c5;--pink:#f49ac1;--orange:#f5a623;
+  --quote-bg:#0a2e22;--quote-line:#2f8f5f;--quote-text:#ffe9a8;--hl:#ffd970;--dock:rgba(5,26,17,.95);--on-gold:#06240f;
+}
+body[data-theme="night"]{
+  --bg:#03040f;--page1:#0a0d2a;--page2:#05071a;--card:#10143a;--card2:#141a48;
+  --line:#343a7a;--btn:#171c4a;--input:#070a24;--gold:#c9d4ff;--gold2:#e3e9ff;
+  --text:#f4f6ff;--muted:#aab3e0;--green:#1fbf75;--cyan:#22b8e6;--pink:#e6499b;--orange:#f08c1e;
+  --quote-bg:#141038;--quote-line:#4a3f9e;--quote-text:#e6ddff;--hl:#ffd970;--dock:rgba(3,4,18,.96);--on-gold:#10143a;
+}
+body[data-theme="lotus"]{
+  --bg:#fdf0f3;--page1:#fff7f9;--page2:#fdeef2;--card:#ffffff;--card2:#fff0f4;
+  --line:#efc3d2;--btn:#fbe3ec;--input:#ffffff;--gold:#c2185b;--gold2:#a4134f;
+  --text:#3d1a26;--muted:#7d5563;--green:#1e9e57;--cyan:#0e7fa8;--pink:#d6336c;--orange:#e8590c;
+  --quote-bg:#eef7f1;--quote-line:#9fc9ae;--quote-text:#274d36;--hl:#c2185b;--dock:rgba(255,245,248,.97);--on-gold:#ffffff;
+}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.theme-btn{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;text-align:left;
+  background:var(--btn);border:1.5px solid var(--line);border-radius:12px;color:var(--text);
+  font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer}
+.theme-btn:hover{border-color:var(--gold)}
+.theme-btn.on{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.theme-btn .sw{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:2px solid #ffffff88;box-shadow:0 1px 4px #0005}
+@media (max-width:1100px){.theme-btn{min-height:56px;font-size:13px}}
+body{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+body[data-theme="fashion"]::before,body[data-theme="night"]::before,body[data-theme="forest"]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffaa 50%,transparent 51%),
+  radial-gradient(1px 1px at 78% 12%,#ffffff88 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 34% 68%,#ffffff77 50%,transparent 51%),
+  radial-gradient(1px 1px at 62% 44%,#ffffff99 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 90% 74%,#ffffff66 50%,transparent 51%),
+  radial-gradient(1px 1px at 5% 86%,#ffffff88 50%,transparent 51%)}
+body.dragging{user-select:none;cursor:col-resize}
+.wrap{display:flex;gap:14px;max-width:1440px;margin:0 auto;padding:14px;align-items:flex-start;position:relative;z-index:1}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== trang bài giảng ===== */
+.page{flex:1;min-width:0;background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);
+  border-radius:18px;padding:18px 20px 20px;box-shadow:0 10px 40px #0006;position:relative;overflow:hidden}
+.progress{position:absolute;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--orange));width:3.3%;transition:width .4s}
+.chip{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold2);
+  font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.milestone{display:block;margin-top:9px;border-left:2px solid var(--gold);color:var(--muted);
+  font-size:12px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;padding:2px 0 2px 12px;width:fit-content;max-width:100%}
+.title-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-top:12px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:calc(var(--fs)*2.45);line-height:1.12;font-weight:700;letter-spacing:.2px}
+.title-tools{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.mini-btn{background:var(--btn);border:1px solid var(--line);color:var(--gold2);border-radius:999px;
+  padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mini-btn:hover{border-color:var(--gold)}
+.cols{display:flex;gap:0;margin-top:14px;align-items:stretch}
+.col-img{flex:0 0 var(--imgw,42%);min-width:220px;order:1;display:flex;flex-direction:column}
+.col-text{flex:1;min-width:260px;order:3}
+.splitter{flex:0 0 16px;align-self:stretch;cursor:col-resize;position:relative;touch-action:none;order:2;min-height:300px}
+.cols.swapped .col-img{order:3}.cols.swapped .col-text{order:1}
+.splitter::before{content:"";position:absolute;top:0;bottom:0;left:7px;width:2px;background:var(--line);border-radius:2px}
+.splitter::after{content:"⠿";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--btn);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:6px 2px;font-size:13px;line-height:1}
+.splitter:hover::before,.splitter.dragging::before{background:var(--gold)}
+.media-box{border:1.5px solid #8a6d1a;border-radius:14px;overflow:hidden;background:#000}
+.stage{position:relative;aspect-ratio:16/9;background:#05070f;cursor:zoom-in}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .45s ease}
+.stage video{z-index:2}
+.stage img.show,.stage video.show{opacity:1}
+.stage img{-webkit-user-drag:none;user-select:none}
+.stage-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cdd7ff;
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;z-index:1;text-align:center;padding:12px}
+.media-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--input);font-size:12px;color:var(--muted)}
+.media-bar .play{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--on-gold);border:none;font-size:12px;cursor:pointer;flex-shrink:0;font-weight:700}
+.speeds{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.speeds .lbl{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.speeds button{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.speeds button.on{background:var(--gold);color:var(--on-gold);font-weight:700;border-color:var(--gold)}
+.caption{margin-top:10px;border:1.5px solid #8a6d1a;border-radius:14px;padding:12px 14px;
+  font-size:calc(var(--fs)*.95);line-height:1.55;background:var(--card);flex:1;display:flex;align-items:center}
+.caption b,.block b.hl,.quote b.hl{color:var(--hl)}
+.blocks{display:flex;flex-direction:column;gap:10px}
+.quote{background:var(--quote-bg);border:1px solid var(--quote-line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:calc(var(--fs)*1.32);line-height:1.45;font-style:italic;font-weight:600;color:var(--quote-text)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:var(--fs);line-height:1.6;flex:1;display:flex;align-items:center}
+.block .lead{font-weight:700;letter-spacing:.2px}
+.audio-bar{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--input);
+  border:1px solid var(--line);border-radius:16px;padding:9px 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.audio-bar .listen{background:var(--green);color:#04240f;border:none;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:13px}
+.audio-bar .stop{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 13px;font-weight:600;cursor:pointer;font-size:13px}
+.audio-bar .subtitle{flex:1 1 260px;line-height:1.5;color:var(--text);font-size:calc(var(--fs)*.92)}
+.audio-bar .subtitle b{color:var(--hl)}
+.audio-bar .meta{font-size:12px;white-space:nowrap}
+.cards-head{margin-top:18px;color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px}
+.cards-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8a6d1a,transparent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;align-items:stretch}
+.fcard{perspective:900px;min-height:198px;height:100%;cursor:pointer;background:none;border:none;padding:0;text-align:left;color:inherit}
+.fcard-inner{position:relative;width:100%;height:100%;min-height:198px;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.fcard.flipped .fcard-inner{transform:rotateY(180deg)}
+body.card-slide .fcard-inner{transition:transform .55s ease,opacity .55s ease;transform-style:flat}
+body.card-slide .fcard.flipped .fcard-inner{transform:translateX(-14px)}
+body.card-slide .face.back{transform:translateX(28px);opacity:0;pointer-events:none}
+body.card-slide .fcard.flipped .face.back{transform:none;opacity:1}
+body.card-slide .fcard.flipped .face.front{opacity:0}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  padding:14px 16px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));
+  display:flex;flex-direction:column;transition:opacity .45s ease,transform .55s ease}
+.face.back{transform:rotateY(180deg);border-color:#8a6d1a}
+.face h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:700;color:var(--gold2);
+  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+.face .tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.face p{font-size:calc(var(--fs)*.92);line-height:1.52}
+.face .hint{margin-top:auto;padding-top:10px;font-size:12px;color:var(--muted)}
+.voice-note{margin-top:16px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ===== hộp tuỳ chỉnh dọc phải ===== */
+.panel{width:202px;flex-shrink:0;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;
+  background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);border-radius:18px;
+  padding:10px;box-shadow:0 10px 40px #0006;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.panel-grip{position:absolute;left:-7px;top:0;bottom:0;width:14px;cursor:col-resize;touch-action:none;z-index:5}
+.panel-grip::after{content:"⠿";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:var(--btn);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 1px;font-size:12px;line-height:1}
+.panel-grip:hover::after{border-color:var(--gold);color:var(--gold2)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.panel-head b{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-weight:700;color:var(--gold2);letter-spacing:1.5px;white-space:nowrap}
+.collapse{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1}
+.group{margin-top:12px}
+.group h4{font-size:10px;letter-spacing:2px;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.group h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.pbtn{background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:999px;
+  padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.pbtn:hover{border-color:var(--gold)}
+.pbtn.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.pbtn.green.on{background:var(--green);border-color:var(--green);color:#04240f}
+.pbtn.cyan.on{background:var(--cyan);border-color:var(--cyan);color:#03222e}
+.pbtn.wide{flex:1;text-align:center}
+.pbtn.full{flex:1 1 100%;text-align:left}
+.pbtn:disabled{opacity:.45;cursor:default}
+select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:10px;
+  padding:6px 8px;font-size:12px;font-family:inherit;margin-bottom:6px}
+.seg{display:flex;background:var(--input);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{flex:1;background:none;border:none;color:var(--muted);padding:6px 0;font-size:11.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--orange);color:#fff}
+.font-ctl{display:flex;align-items:center;gap:6px}
+.font-ctl button{flex:1}
+.font-ctl .pct{min-width:52px;text-align:center;font-weight:700;color:var(--gold2);font-size:13px}
+.row-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:7px 0 5px;line-height:1.35}
+.switch{position:relative;width:42px;height:23px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:#26336e;border-radius:999px;cursor:pointer;transition:.2s}
+body.light .switch span{background:#cbbd97}
+.switch span::before{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked + span{background:var(--green)}
+.switch input:checked + span::before{transform:translateX(19px)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.reopen{display:none;position:sticky;top:14px;flex-shrink:0}
+.reopen button{writing-mode:vertical-rl;background:linear-gradient(180deg,var(--btn),var(--input));
+  border:1.5px solid var(--gold);color:var(--gold2);border-radius:12px;padding:16px 8px;
+  font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px}
+body.panel-closed .panel{display:none}
+body.panel-closed .reopen{display:block}
+.fab{display:none}.scrim{display:none}
+.settings-top{display:none}
+.collapse-x{display:none}
+
+/* modal / lightbox / toast / pháo */
+.modal{position:fixed;inset:0;background:#000a;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:linear-gradient(180deg,var(--page1),var(--page2));border:1.5px solid var(--line);border-radius:18px;
+  max-width:860px;width:100%;max-height:88dvh;overflow-y:auto;padding:18px;color:var(--text)}
+.modal-box h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold2);letter-spacing:1px;margin-bottom:12px}
+.modal-close{float:right;background:var(--btn);border:1px solid var(--line);color:var(--text);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.toc-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:var(--text)}
+.toc-item:hover,.toc-item.current{border-color:var(--gold)}
+.toc-item img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px;display:block}
+.toc-item span{display:block;margin-top:7px;font-size:12px;line-height:1.4}
+textarea{width:100%;min-height:180px;background:var(--input);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:12px;font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}
+.journal-status{font-size:12px;color:var(--muted);margin-top:8px}
+.lightbox{position:fixed;inset:0;background:#000d;z-index:90;display:none;align-items:center;justify-content:center;overflow:auto}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:94dvh;object-fit:contain;cursor:zoom-in;transition:transform .3s}
+.lightbox img.zoomed{transform:scale(2);cursor:zoom-out}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#101c4a;color:#fff;
+  border:1px solid var(--gold);border-radius:999px;padding:9px 20px;font-size:13.5px;z-index:100;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:70}
+
+@media (max-width:1100px){
+  body.panel-open{overflow:hidden;overscroll-behavior:none}
+  .wrap{padding:10px;z-index:auto} /* ngăn kéo phải nổi trên nền mờ, không bị nền mờ chặn chạm */
+  .page{padding:14px 14px 16px}
+  h1{font-size:calc(var(--fs)*2.05)}
+  .title-tools{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}
+  .mini-btn{min-height:44px;padding:9px 14px;font-size:13px}
+  .settings-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+    background:var(--gold);color:var(--on-gold);border:2px solid #201a00;border-radius:999px;padding:10px 18px;
+    font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px #0008}
+  .audio-bar .listen,.audio-bar .stop{min-height:44px;padding:10px 16px}
+  .speeds button{min-height:44px;padding:8px 13px}
+  .panel{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;max-height:none;
+    width:min(320px,88vw) !important;z-index:70;border-radius:18px 0 0 18px;
+    transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+    padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px))
+      calc(20px + env(safe-area-inset-bottom,0px)) 14px}
+  body.panel-closed .panel{display:block}
+  body.panel-open .panel{transform:none;visibility:visible;transition:transform .3s ease}
+  .panel-head{position:sticky;top:calc(-14px - env(safe-area-inset-top,0px));z-index:2;
+    background:linear-gradient(180deg,var(--page1),var(--page2));padding:10px 0 8px;margin-bottom:2px}
+  .panel-head b{font-size:20px}
+  .collapse{width:48px;height:48px;min-width:48px;border-radius:12px;font-size:20px;font-weight:800}
+  .collapse-arrow{display:none}.collapse-x{display:inline}
+  .group{margin-top:16px}
+  .group h4{font-size:11px;margin-bottom:9px}
+  .btns{gap:8px}
+  .panel .pbtn{min-height:44px;padding:10px 14px;font-size:13.5px}
+  .panel select{min-height:48px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+  .seg button{min-height:44px;padding:10px 6px;font-size:13px}
+  .row-label{min-height:44px;font-size:13.5px;margin:8px 0 4px}
+  .switch{width:54px;height:32px}
+  .switch span::before{width:24px;height:24px;top:4px;left:4px}
+  .switch input:checked + span::before{transform:translateX(22px)}
+  .panel input[type=range]{height:44px;margin:0}
+  .font-ctl .pct{font-size:15px}
+  .panel-grip{display:none}
+  .reopen{display:none !important}
+  .fab{display:flex;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:66;align-items:center;justify-content:center;gap:7px;
+    min-width:148px;min-height:56px;background:var(--gold);color:var(--on-gold);border:2px solid #201a00;
+    border-radius:999px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;
+    box-shadow:0 10px 28px #000c;touch-action:manipulation}
+  body.panel-open .fab{opacity:0;visibility:hidden;pointer-events:none}
+  .scrim{display:block;position:fixed;inset:0;background:#000a;z-index:65;opacity:0;visibility:hidden;
+    pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;touch-action:manipulation}
+  body.panel-open .scrim{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease}
+}
+@media (max-width:760px){
+  .title-row{flex-direction:column}
+  .title-tools{justify-content:flex-start}
+  .cols{flex-direction:column}
+  .col-img,.col-text{flex:none;width:100%;min-width:0;order:initial}
+  .splitter{display:none}
+  .cards{grid-template-columns:1fr}
+  .fcard,.fcard-inner{min-height:168px}
+  .caption,.block{flex:none;display:block}
+}
+
+/* ===== dock phụ đề (v5) ===== */
+body{padding-bottom:150px}
+.sub-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(1060px,calc(100vw - 24px));z-index:64;background:var(--dock);border:2px solid var(--gold);
+  border-radius:16px;padding:10px 18px 12px;box-shadow:0 14px 40px #000c;text-align:center}
+.sub-dock .sub-head{display:flex;justify-content:center;gap:8px;align-items:center;font-size:10.5px;white-space:nowrap;padding:0 36px;font-weight:800;
+  letter-spacing:2.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.sub-dock .sub-text{font-size:clamp(19px,2.6vw,25px);line-height:1.42;font-weight:600;color:var(--text);min-height:1.42em}
+.sub-dock .sub-text b{color:var(--hl)}
+.sub-dock .sub-close{position:absolute;top:6px;right:8px;background:transparent;border:1px solid var(--line);
+  color:var(--muted);border-radius:8px;width:34px;height:34px;font-size:15px;cursor:pointer}
+body.sub-off .sub-dock{display:none}
+body.sub-off{padding-bottom:0}
+.audio-bar .cc{background:var(--gold);color:var(--on-gold);border:none;border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer;font-size:13px}
+.audio-bar .cc.off{background:transparent;border:1px solid var(--line);color:var(--muted)}
+@media (max-width:1100px){
+  body{padding-bottom:190px}
+  .sub-dock{bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:9px 14px 11px}
+  .sub-dock .sub-text{font-size:20px}
+  .audio-bar .cc{min-height:44px;padding:10px 16px}
+}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="wrap">
+  <main class="page" id="pageMain">
+    <div class="progress" id="progressBar"></div>
+    <span class="chip" id="pageChip"></span>
+    <span class="milestone" id="pageMilestone"></span>
+    <div class="title-row">
+      <h1 id="pageTitle"></h1>
+      <div class="title-tools">
+        <button class="mini-btn" id="btnCopyTop">⧉ Copy Chữ</button>
+        <button class="mini-btn" id="btnJournalTop">📓 Nhật Ký</button>
+        <button class="mini-btn" id="btnTocTop">☰ 30 Trang</button>
+        <button class="settings-top" id="btnSettingsTop" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
+      </div>
+    </div>
+
+    <div class="cols" id="cols">
+      <div class="col-img">
+        <div class="media-box">
+          <div class="stage" id="stage" title="Chạm để phóng to hình">
+            <div class="stage-loading" id="stageLoading">Đang tải tranh…</div>
+            <img id="pageImg" alt="">
+            <video id="pageVideo" muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="media-bar">
+            <button class="play" id="btnMediaPlay" title="Phát / dừng hình động">▶</button>
+            <span id="mediaTime">Hình gốc</span>
+            <span style="margin-left:auto" id="mediaKind"></span>
+          </div>
+        </div>
+        <div class="speeds" id="speeds">
+          <span class="lbl">Tốc độ</span>
+          <button data-speed="0.75">0.75x</button><button data-speed="0.95">0.95x</button><button data-speed="1">1.0x</button>
+          <button data-speed="1.25">1.25x</button><button data-speed="1.5">1.5x</button>
+        </div>
+        <div class="caption" id="pageCaption"></div>
+      </div>
+
+      <div class="splitter" id="splitter" title="Kéo qua kéo lại để chỉnh rộng cột hình / cột bài giảng"></div>
+
+      <div class="col-text blocks">
+        <div class="quote" id="pageQuote"></div>
+        <div id="pageBlocks" style="display:contents"></div>
+      </div>
+    </div>
+
+    <div class="audio-bar">
+      <button class="listen" id="btnListen">▶ Nghe Thuyết Minh</button>
+      <button class="stop" id="btnStop">■ Dừng</button>
+      <button class="cc" id="btnCC" title="Bật / tắt phụ đề">CC Phụ đề</button>
+      <div class="subtitle" id="pageSubtitle"></div>
+      <span class="meta"><span id="voiceNow"></span> · <span id="audioTime">00:00</span></span>
+    </div>
+
+    <div class="cards-head">✨ 3 Thẻ Chuyển Hoá — chạm để lật</div>
+    <div class="cards" id="pageCards"></div>
+
+    <div class="voice-note" id="voiceNote"></div>
+  </main>
+
+  <aside class="panel" id="panel">
+    <div class="panel-grip" id="panelGrip" title="Kéo để chỉnh rộng hộp tuỳ chỉnh"></div>
+    <div class="panel-head"><b>⚙ TUỲ CHỈNH</b>
+      <button class="collapse" id="collapseBtn" title="Đóng hộp tuỳ chỉnh" aria-label="Đóng hộp tuỳ chỉnh"><span class="collapse-arrow">›</span><span class="collapse-x">✕</span></button></div>
+
+    <div class="group"><h4>📖 Trang bài giảng</h4>
+      <select id="pageSelect" aria-label="Chọn trang"></select>
+      <div class="btns">
+        <button class="pbtn wide" id="btnPrev">‹ Trước</button>
+        <button class="pbtn wide" id="btnNext">Sau ›</button>
+        <button class="pbtn on" id="btnToc" style="flex:1 1 100%;text-align:center">☰ 30 Trang — Mục lục</button>
+      </div>
+    </div>
+
+    <div class="group"><h4>🎙 Giọng đọc</h4>
+      <div class="btns" style="flex-direction:column">
+        <button class="pbtn green full" id="btnRead">▶ Thuyết Minh trang này</button>
+        <button class="pbtn green full" id="btnAuto">▶ Đọc Hết 30 Trang</button>
+        <button class="pbtn full" id="btnStopPanel">■ Dừng đọc</button>
+      </div>
+      <div class="row-label"><span>Giọng đọc</span></div>
+      <div class="seg" id="voiceSeg">
+        <button data-voice="alternate">Xen kẽ</button><button data-voice="male">Nam</button><button data-voice="female">Nữ</button>
+      </div>
+      <div class="row-label"><span>Tự đọc khi chuyển trang</span>
+        <label class="switch"><input type="checkbox" id="autoRead"><span></span></label></div>
+      <div class="row-label"><span>Phụ đề chạy theo giọng đọc</span>
+        <label class="switch"><input type="checkbox" id="subToggle"><span></span></label></div>
+      <div class="row-label"><span>Tiếng kèm theo (nhạc nước chảy nhẹ)</span>
+        <label class="switch"><input type="checkbox" id="waterToggle"><span></span></label></div>
+      <div class="row-label"><span>Âm lượng nước chảy</span><b id="waterVal">40%</b></div>
+      <input type="range" id="waterRange" min="0" max="100" step="1" value="40" aria-label="Âm lượng nhạc nước">
+    </div>
+
+    <div class="group"><h4>🔤 Chữ &amp; hiển thị</h4>
+      <div class="font-ctl">
+        <button class="pbtn" id="fontDown">A−</button>
+        <span class="pct" id="fontPct">100%</span>
+        <button class="pbtn" id="fontUp">A+</button>
+      </div>
+      <div class="btns" style="margin-top:7px">
+        <button class="pbtn wide" id="btnSwap">⇄ Đảo cột hình / chữ</button>
+      </div>
+      <div class="row-label"><span>🎨 Giao diện nghệ thuật</span></div>
+      <div class="theme-grid" id="themeGrid" role="group" aria-label="Chọn giao diện">
+        <button class="theme-btn" data-theme="fashion"><span class="sw" style="background:linear-gradient(135deg,#0b1436 55%,#f5c542)"></span>Thời trang &amp; Nghệ thuật</button>
+        <button class="theme-btn" data-theme="dawn"><span class="sw" style="background:linear-gradient(135deg,#fff3d6 55%,#f08c1e)"></span>Bình minh ấm áp</button>
+        <button class="theme-btn" data-theme="forest"><span class="sw" style="background:linear-gradient(135deg,#0c2a1c 55%,#2ecc71)"></span>Rừng xanh bình an</button>
+        <button class="theme-btn" data-theme="night"><span class="sw" style="background:linear-gradient(135deg,#05071a 55%,#c9d4ff)"></span>Đêm sao trầm lắng</button>
+        <button class="theme-btn" data-theme="lotus"><span class="sw" style="background:linear-gradient(135deg,#fff0f4 55%,#e6499b)"></span>Sen hồng dịu dàng</button>
+        <button class="theme-btn" data-theme="light"><span class="sw" style="background:linear-gradient(135deg,#fffdf7 55%,#b8860b)"></span>Sáng kem nghệ thuật</button>
+      </div>
+    </div>
+
+    <div class="group"><h4>🃏 Thẻ &amp; hiệu ứng</h4>
+      <div class="row-label"><span>Kiểu lật thẻ</span></div>
+      <select id="cardStyle">
+        <option value="flip">Thẻ: Lật 3D</option>
+        <option value="slide">Thẻ: Trượt ngang</option>
+      </select>
+      <div class="row-label"><span>Pháo hoa</span></div>
+      <select id="fireMode">
+        <option value="auto">Pháo: Tự động theo trang</option>
+        <option value="off">Pháo: Tắt</option>
+      </select>
+      <div class="btns"><button class="pbtn wide" id="btnFire">🎆 Bắn Pháo</button></div>
+    </div>
+
+    <div class="group"><h4>🛠 Công cụ</h4>
+      <div class="btns">
+        <button class="pbtn" id="btnZoom">🔍 Kính Lúp</button>
+        <button class="pbtn" id="btnJournal">📓 Nhật Ký</button>
+        <button class="pbtn" id="btnCopy">⧉ Copy Chữ</button>
+        <button class="pbtn" id="btnToc2">☰ Mục Lục</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="reopen"><button id="reopenBtn">⚙ TUỲ CHỈNH</button></div>
+</div>
+
+<div class="sub-dock" id="subDock" role="status" aria-live="polite">
+  <div class="sub-head"><span>💬 Phụ đề</span><span id="subMeta"></span></div>
+  <div class="sub-text" id="subText"></div>
+  <button class="sub-close" id="subClose" aria-label="Tắt phụ đề">✕</button>
+</div>
+<div class="scrim" id="scrim"></div>
+<button class="fab" id="fab" aria-label="Mở hộp tuỳ chỉnh">⚙ Tuỳ chỉnh</button>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="tocModal" role="dialog" aria-label="Mục lục 30 trang">
+  <div class="modal-box">
+    <button class="modal-close" data-close="tocModal">✕</button>
+    <h2>Mục Lục — 30 Trang</h2>
+    <div class="toc-grid" id="tocGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="journalModal" role="dialog" aria-label="Nhật ký">
+  <div class="modal-box" style="max-width:640px">
+    <button class="modal-close" data-close="journalModal">✕</button>
+    <h2 id="journalTitle">Nhật Ký</h2>
+    <textarea id="journalText" placeholder="Viết điều bạn tâm đắc ở trang này… Ghi chú được lưu ngay trên máy của bạn."></textarea>
+    <div class="journal-status" id="journalStatus"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Hình phóng to"></div>
+
+<script>
+"use strict";
+const PAGES = [{"n": 1, "title": "HIỆU ỨNG CÁNH BƯỚM & 5 TRIẾT LÝ WARREN BUFFETT", "subtitle": "Những quyết định nhỏ định hình một cuộc đời vĩ đại: năm triết lý của Buffett là năm lần vỗ cánh, cộng hưởng thành di sản Berkshire.", "section": "Khai Mở", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 1/30", "quote": "Những quyết định nhỏ định hình một cuộc đời vĩ đại.", "caption": "Hình gốc NotebookLM trang 1/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Cuộc đời Buffett không được quyết định bởi một thương vụ khổng lồ, mà bởi hàng nghìn quyết định nhỏ đúng nguyên tắc, lặp lại suốt hơn bảy mươi năm."}, {"lead": "Vì sao quan trọng:", "text": "Mỗi triết lý trong năm triết lý đều bắt đầu như một lựa chọn rất nhỏ: học một môn, giữ một lời hứa, từ chối một cơ hội. Nhỏ đến mức người ngoài không để ý, nhưng lãi kép của thói quen biến chúng thành khoảng cách không thể đuổi kịp."}, {"lead": "Ứng dụng Việt Nam:", "text": "Đừng chờ vốn lớn hay thời điểm hoàn hảo mới bắt đầu. Một giờ học kế toán mỗi tuần, một lần giữ chữ tín với khách hàng, đều là cú vỗ cánh của chính bạn."}], "cards": [{"title": "Chờ bước ngoặt lớn", "front": "Cũ: đợi một cơ hội đổi đời rồi mới thay đổi.", "back": "Mới: vỗ cánh nhỏ mỗi ngày, để lãi kép thói quen làm phần còn lại."}, {"title": "Xem nhẹ quyết định nhỏ", "front": "Cũ: việc nhỏ thì sao cũng được.", "back": "Mới: việc nhỏ lặp lại chính là số phận được viết từng dòng."}, {"title": "So sánh với người khổng lồ", "front": "Cũ: nhìn Berkshire rồi thấy mình quá bé.", "back": "Mới: Berkshire cũng bắt đầu từ những lựa chọn bé như của bạn hôm nay."}], "sentences": ["Trang một.", "Hiệu ứng cánh bướm và năm triết lý của Warren Buffett.", "Những quyết định nhỏ định hình một cuộc đời vĩ đại.", "Cuộc đời Buffett không được quyết định bởi một thương vụ khổng lồ, mà bởi hàng nghìn quyết định nhỏ đúng nguyên tắc, lặp lại suốt hơn bảy mươi năm.", "Mỗi triết lý đều bắt đầu như một lựa chọn rất nhỏ: học một môn, giữ một lời hứa, từ chối một cơ hội.", "Nhỏ đến mức người ngoài không để ý, nhưng lãi kép của thói quen biến chúng thành khoảng cách không thể đuổi kịp.", "Ở Việt Nam cũng vậy, đừng chờ vốn lớn hay thời điểm hoàn hảo.", "Một giờ học kế toán mỗi tuần, một lần giữ chữ tín với khách hàng, đều là cú vỗ cánh của chính bạn."]}, {"n": 2, "title": "EDWARD LORENZ & SỰ PHỤ THUỘC NHẠY CẢM", "subtitle": "Năm 1963, nhà khí tượng Edward Lorenz phát hiện sai số làm tròn rất nhỏ cũng đổi hẳn dự báo thời tiết: hệ thống nhạy cảm với điều kiện ban đầu.", "section": "Khai Mở", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 2/30", "quote": "Một sai lệch rất nhỏ ở điểm bắt đầu có thể đổi hẳn kết cục.", "caption": "Hình gốc NotebookLM trang 2/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Lorenz chứng minh các hệ phức tạp phụ thuộc nhạy cảm vào điều kiện ban đầu. Con bướm vỗ cánh không tạo bão một mình, nhưng nó nhắc ta: không quyết định nào thật sự vô hại."}, {"lead": "Hệ quả:", "text": "Trong đầu tư và quản trị, sai số nhỏ ở giả định ban đầu — doanh thu, chi phí, tính cách đối tác — sau mười năm thành hai kết quả trái ngược. Kiểm chứng đầu vào rẻ hơn sửa hậu quả rất nhiều."}, {"lead": "Ứng dụng Việt Nam:", "text": "Trước khi ký hợp đồng, mở chi nhánh hay nhận một nhân sự chủ chốt, hãy rà lại những con số và cam kết nhỏ nhất. Đó là nơi cơn bão bắt đầu."}], "cards": [{"title": "Làm tròn cho nhanh", "front": "Cũ: số lẻ bỏ qua, ước lượng là đủ.", "back": "Mới: sai số nhỏ hôm nay là dự báo sai của mười năm sau."}, {"title": "Tin vào kết quả cuối", "front": "Cũ: chỉ nhìn đích đến, mặc kệ điểm xuất phát.", "back": "Mới: chăm điều kiện ban đầu, kết cục sẽ tự đi đúng hướng."}, {"title": "Sửa hậu quả", "front": "Cũ: sai rồi tính sau, sửa sau cũng được.", "back": "Mới: kiểm chứng đầu vào rẻ hơn sửa hậu quả rất nhiều."}], "sentences": ["Trang hai.", "Edward Lorenz và sự phụ thuộc nhạy cảm.", "Năm một nghìn chín trăm sáu mươi ba, nhà khí tượng Edward Lorenz phát hiện một sai số làm tròn rất nhỏ cũng làm đổi hẳn dự báo thời tiết.", "Các hệ phức tạp phụ thuộc nhạy cảm vào điều kiện ban đầu.", "Con bướm vỗ cánh không tạo bão một mình, nhưng nó nhắc chúng ta rằng không quyết định nào thật sự vô hại.", "Trong đầu tư và quản trị, sai số nhỏ ở giả định ban đầu, sau mười năm, thành hai kết quả trái ngược.", "Kiểm chứng đầu vào luôn rẻ hơn sửa hậu quả.", "Trước khi ký hợp đồng hay mở chi nhánh, hãy rà lại những con số và cam kết nhỏ nhất, vì đó là nơi cơn bão bắt đầu."]}, {"n": 3, "title": "5 HẠT GIỐNG TRÍ TUỆ", "subtitle": "Kế toán, Đạo đức, Vòng tròn hiểu biết, Lãnh đạo, Từ thiện: năm hạt giống, một cái cây. Thiếu hạt nào, cây cũng lệch tán.", "section": "Khai Mở", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 3/30", "quote": "Năm hạt giống, một cái cây: thiếu hạt nào, cây cũng lệch tán.", "caption": "Hình gốc NotebookLM trang 3/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Năm triết lý không đứng riêng lẻ. Kế toán cho ta nhìn sự thật, đạo đức giữ ta không phản bội sự thật, vòng tròn hiểu biết giới hạn nơi ta hành động, lãnh đạo nhân sức mạnh qua người khác, từ thiện trả lại cho đời."}, {"lead": "Vì sao theo thứ tự này:", "text": "Hiểu trước, rồi mới giữ mình; giữ mình rồi mới biết giới hạn; biết giới hạn rồi mới trao quyền; có thành quả rồi mới cho đi. Đảo thứ tự là gieo hạt trên đất chưa cày."}, {"lead": "Ứng dụng Việt Nam:", "text": "Người làm kinh doanh nhỏ cũng cần đủ năm hạt: đọc được sổ sách, giữ uy tín, biết nghề của mình, biết giao việc, và biết chia sẻ khi có lãi."}], "cards": [{"title": "Chỉ học kiếm tiền", "front": "Cũ: giỏi chuyên môn là đủ, đạo đức tính sau.", "back": "Mới: năm hạt giống phải gieo đủ, thiếu một hạt cây lệch tán."}, {"title": "Cho đi khi thật giàu", "front": "Cũ: đợi thành công lớn rồi mới chia sẻ.", "back": "Mới: chia sẻ là hạt giống, không phải phần thưởng cuối cùng."}, {"title": "Tách rời từng kỹ năng", "front": "Cũ: học mỗi thứ một ít, không liên quan nhau.", "back": "Mới: năm triết lý nâng đỡ nhau thành một hệ thống sống."}], "sentences": ["Trang ba.", "Năm hạt giống trí tuệ.", "Kế toán, đạo đức, vòng tròn hiểu biết, lãnh đạo và từ thiện: năm hạt giống, một cái cây.", "Kế toán cho ta nhìn sự thật, đạo đức giữ ta không phản bội sự thật, vòng tròn hiểu biết giới hạn nơi ta hành động.", "Lãnh đạo nhân sức mạnh qua người khác, còn từ thiện trả lại cho đời.", "Thứ tự này có lý do: hiểu trước, rồi giữ mình, biết giới hạn, trao quyền, và cuối cùng mới cho đi.", "Đảo thứ tự là gieo hạt trên đất chưa cày.", "Người kinh doanh nhỏ ở Việt Nam cũng cần đủ năm hạt giống ấy để cây đời mình không lệch tán."]}, {"n": 4, "title": "TRỤ CỘT 1 · KẾ TOÁN LÀ NGÔN NGỮ", "subtitle": "Buffett học kế toán từ thầy Ray Dein ở Nebraska và gọi nó là ngôn ngữ của kinh doanh: không đọc được, bạn nghe người khác kể lại sự thật.", "section": "Trụ Cột 1 · Kế Toán", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 4/30", "quote": "Kế toán là ngôn ngữ của kinh doanh; không đọc được, bạn nghe kể lại sự thật.", "caption": "Hình gốc NotebookLM trang 4/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Mọi doanh nghiệp đều nói cùng một ngôn ngữ: tài sản, nợ, vốn, doanh thu, dòng tiền. Ai không hiểu ngôn ngữ ấy phải nhờ người dịch, và người dịch luôn có lợi ích riêng."}, {"lead": "Vì sao Buffett nhấn mạnh:", "text": "Ông học kế toán trước khi học đầu tư, vì giá cổ phiếu là ý kiến, còn báo cáo tài chính là bằng chứng. Phân biệt được hai thứ ấy là ranh giới giữa nhà đầu tư và người đánh bạc."}, {"lead": "Ứng dụng Việt Nam:", "text": "Chủ doanh nghiệp Việt thường giao sổ sách cho kế toán rồi không đọc lại. Hãy học đủ để tự hỏi: tiền đang ở đâu, nợ ai, lãi thật hay lãi trên giấy?"}], "cards": [{"title": "Giao hết cho kế toán", "front": "Cũ: sổ sách là việc của phòng kế toán.", "back": "Mới: người chủ phải đọc được ngôn ngữ của chính doanh nghiệp mình."}, {"title": "Nghe kể lại sự thật", "front": "Cũ: tin báo cáo miệng và cảm giác thị trường.", "back": "Mới: tự đọc bằng chứng, không qua người dịch có lợi ích riêng."}, {"title": "Học đầu tư trước", "front": "Cũ: học chọn cổ phiếu rồi mới học số liệu.", "back": "Mới: học ngôn ngữ trước, đầu tư sau, đúng thứ tự của Buffett."}], "sentences": ["Trang bốn.", "Trụ cột một: kế toán là ngôn ngữ.", "Buffett học kế toán từ thầy Ray Dein ở Nebraska, và gọi nó là ngôn ngữ của kinh doanh.", "Mọi doanh nghiệp đều nói cùng một ngôn ngữ: tài sản, nợ, vốn, doanh thu và dòng tiền.", "Ai không hiểu ngôn ngữ ấy phải nhờ người dịch, mà người dịch luôn có lợi ích riêng.", "Buffett học kế toán trước khi học đầu tư, vì giá cổ phiếu là ý kiến, còn báo cáo tài chính là bằng chứng.", "Phân biệt được hai thứ ấy là ranh giới giữa nhà đầu tư và người đánh bạc.", "Chủ doanh nghiệp Việt Nam hãy học đủ để tự hỏi: tiền đang ở đâu, nợ ai, lãi thật hay chỉ lãi trên giấy."]}, {"n": 5, "title": "THƯƠNG VỤ CLAYTON HOMES 1,7 TỶ USD", "subtitle": "Buffett mua Clayton Homes với giá 1,7 tỷ đô la gần như qua điện thoại, vì ông đã đọc kỹ báo cáo 10-K và 10-Q từ trước.", "section": "Trụ Cột 1 · Kế Toán", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 5/30", "quote": "Quyết định nhanh không phải liều lĩnh, nếu đã đọc kỹ từ trước.", "caption": "Hình gốc NotebookLM trang 5/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Tốc độ của Buffett không đến từ cảm hứng, mà từ hàng chục năm đọc báo cáo thường niên mỗi ngày. Khi cơ hội đến, phần kiểm chứng đã xong từ lâu."}, {"lead": "Hệ quả:", "text": "Người ngoài thấy một cuộc điện thoại; người trong nghề thấy một thư viện số liệu trong đầu. Chuẩn bị âm thầm mới là thứ tạo ra quyết định chớp nhoáng mà vẫn an toàn."}, {"lead": "Ứng dụng Việt Nam:", "text": "Muốn chốt nhanh một mặt bằng, một lô hàng hay một đối tác, hãy đọc số liệu của ngành đó từ trước khi cơ hội xuất hiện. Nhanh mà không chuẩn bị chỉ là vội."}], "cards": [{"title": "Quyết nhanh là giỏi", "front": "Cũ: chốt nhanh chứng tỏ bản lĩnh.", "back": "Mới: chốt nhanh chỉ an toàn khi đã kiểm chứng từ lâu."}, {"title": "Đợi cơ hội rồi học", "front": "Cũ: có thương vụ mới bắt đầu tìm hiểu.", "back": "Mới: học trước mỗi ngày, cơ hội đến là quyết được ngay."}, {"title": "Tin lời giới thiệu", "front": "Cũ: người quen nói tốt là đủ tin.", "back": "Mới: đọc báo cáo gốc, để con số tự giới thiệu."}], "sentences": ["Trang năm.", "Thương vụ Clayton Homes, một phẩy bảy tỷ đô la.", "Buffett mua Clayton Homes gần như qua một cuộc điện thoại, vì ông đã đọc kỹ báo cáo mười K và mười Q từ trước.", "Tốc độ của ông không đến từ cảm hứng, mà từ hàng chục năm đọc báo cáo thường niên mỗi ngày.", "Khi cơ hội đến, phần kiểm chứng đã xong từ lâu.", "Người ngoài thấy một cuộc điện thoại, người trong nghề thấy cả một thư viện số liệu trong đầu.", "Chuẩn bị âm thầm mới tạo ra quyết định chớp nhoáng mà vẫn an toàn.", "Muốn chốt nhanh một mặt bằng hay một đối tác ở Việt Nam, hãy đọc số liệu từ trước khi cơ hội xuất hiện."]}, {"n": 6, "title": "THẤU KÍNH TÀI CHÍNH", "subtitle": "Ba câu hỏi qua thấu kính kế toán: tài sản có thật không, nguồn vốn từ đâu, dòng tiền có chảy về không.", "section": "Trụ Cột 1 · Kế Toán", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 6/30", "quote": "Tài sản có thật không, vốn từ đâu, tiền có chảy về không?", "caption": "Hình gốc NotebookLM trang 6/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Lợi nhuận là một ý kiến được tính toán, còn dòng tiền là sự thật đếm được. Thấu kính tài chính buộc ta nhìn cả ba lớp: cái doanh nghiệp sở hữu, cái nó nợ, và tiền thật ra vào."}, {"lead": "Vì sao dễ bị lừa:", "text": "Doanh thu có thể ghi trước khi thu tiền, chi phí có thể dời sang kỳ sau, tài sản có thể định giá lại. Chỉ dòng tiền hoạt động mới khó trang điểm nhất."}, {"lead": "Ứng dụng Việt Nam:", "text": "Khi xem một công ty hay chính cửa hàng của mình, hãy hỏi ba câu ấy trước khi hỏi lãi bao nhiêu. Lãi mà tiền không về là lãi vay mượn niềm tin."}], "cards": [{"title": "Chỉ nhìn lợi nhuận", "front": "Cũ: lãi cao là doanh nghiệp khỏe.", "back": "Mới: nhìn tài sản, nguồn vốn và dòng tiền cùng lúc."}, {"title": "Tin định giá lại", "front": "Cũ: tài sản tăng giá trên giấy là giàu thêm.", "back": "Mới: tiền thật chảy về mới là giàu có đếm được."}, {"title": "Bỏ qua nguồn vốn", "front": "Cũ: có tiền đầu tư là tốt, bất kể từ đâu.", "back": "Mới: vốn vay ngắn hạn nuôi tài sản dài hạn là mầm nguy hiểm."}], "sentences": ["Trang sáu.", "Thấu kính tài chính.", "Ba câu hỏi qua thấu kính kế toán: tài sản có thật không, nguồn vốn từ đâu, và dòng tiền có chảy về không.", "Lợi nhuận là một ý kiến được tính toán, còn dòng tiền là sự thật đếm được.", "Doanh thu có thể ghi trước khi thu tiền, chi phí có thể dời sang kỳ sau, tài sản có thể định giá lại.", "Chỉ dòng tiền từ hoạt động kinh doanh mới khó trang điểm nhất.", "Vì vậy, trước khi hỏi lãi bao nhiêu, hãy hỏi tiền thật đang ở đâu.", "Lãi mà tiền không về, chỉ là lãi vay mượn niềm tin."]}, {"n": 7, "title": "CÁI GIÁ CỦA GIẢ VỜ HIỂU BIẾT", "subtitle": "Nhiều CEO sợ bảng cân đối kế toán, giả vờ hiểu và lệ thuộc chuyên gia: cái giá là quyết định trên nền tảng mình không kiểm chứng được.", "section": "Trụ Cột 1 · Kế Toán", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 7/30", "quote": "Giả vờ hiểu đắt hơn thừa nhận chưa hiểu rất nhiều.", "caption": "Hình gốc NotebookLM trang 7/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Sợ số liệu không đáng xấu hổ; giả vờ hiểu mới nguy hiểm. Khi người đứng đầu gật đầu trước thuật ngữ mình không nắm, cả tổ chức học cách giấu con số xấu."}, {"lead": "Hệ quả:", "text": "Lệ thuộc chuyên gia biến cố vấn thành người quyết định thật, còn lãnh đạo chỉ ký tên. Sai lầm khi ấy không ai chịu trách nhiệm, vì ai cũng tưởng người kia đã hiểu."}, {"lead": "Ứng dụng Việt Nam:", "text": "Trong phòng họp, câu hỏi dũng cảm nhất là: giải thích lại bằng lời đơn giản giúp tôi. Ai không giải thích đơn giản được, có thể chính họ chưa hiểu."}], "cards": [{"title": "Gật đầu cho qua", "front": "Cũ: không hiểu cũng gật đầu kẻo mất mặt.", "back": "Mới: hỏi đến khi hiểu, mất mặt một phút hơn mất tiền nhiều năm."}, {"title": "Thuê người hiểu thay", "front": "Cũ: có chuyên gia rồi, mình khỏi học.", "back": "Mới: chuyên gia tư vấn, người chủ vẫn phải hiểu để quyết."}, {"title": "Giấu con số xấu", "front": "Cũ: số xấu để sau, báo cáo đẹp trước.", "back": "Mới: số xấu nói sớm còn sửa được, giấu lâu thành khủng hoảng."}], "sentences": ["Trang bảy.", "Cái giá của giả vờ hiểu biết.", "Nhiều giám đốc điều hành sợ bảng cân đối kế toán, giả vờ hiểu, và lệ thuộc vào chuyên gia.", "Sợ số liệu không đáng xấu hổ; giả vờ hiểu mới thật sự nguy hiểm.", "Khi người đứng đầu gật đầu trước thuật ngữ mình không nắm, cả tổ chức sẽ học cách giấu con số xấu.", "Lệ thuộc chuyên gia biến cố vấn thành người quyết định thật, còn lãnh đạo chỉ còn ký tên.", "Sai lầm khi ấy không ai chịu trách nhiệm, vì ai cũng tưởng người kia đã hiểu.", "Câu hỏi dũng cảm nhất trong phòng họp là: hãy giải thích lại bằng lời đơn giản giúp tôi."]}, {"n": 8, "title": "KẾ TOÁN CUỘC ĐỜI: TÀI SẢN & TIÊU SẢN", "subtitle": "Áp dụng vào đời mình: tài sản đưa tiền và năng lực về, tiêu sản rút tiền và thời gian đi. Bảng cân đối cá nhân nói thật hơn cảm xúc.", "section": "Trụ Cột 1 · Kế Toán", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 8/30", "quote": "Tài sản đưa về, tiêu sản rút đi: đời bạn đang nghiêng về phía nào?", "caption": "Hình gốc NotebookLM trang 8/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Cùng một món đồ có thể là tài sản với người này, tiêu sản với người kia. Khác biệt nằm ở dòng tiền và năng lực nó tạo ra, không nằm ở giá mua hay lời khen của người ngoài."}, {"lead": "Hệ quả:", "text": "Kỹ năng, sức khỏe, uy tín và quan hệ tốt là tài sản sinh lãi kép. Nợ tiêu dùng, thói quen khoe mẽ và thời gian chìm trong màn hình là tiêu sản âm thầm."}, {"lead": "Ứng dụng Việt Nam:", "text": "Mỗi quý, hãy lập bảng cân đối đời mình trên một trang giấy: mình sở hữu gì sinh ra tiền, mình nợ gì, tháng này dòng tiền ròng dương hay âm."}], "cards": [{"title": "Mua để được khen", "front": "Cũ: đồ đắt tiền là tài sản.", "back": "Mới: chỉ thứ đưa tiền và năng lực về mới là tài sản."}, {"title": "Không đếm thời gian", "front": "Cũ: thời gian miễn phí, tiêu sao cũng được.", "back": "Mới: thời gian là vốn quý nhất, tiêu sản thời gian đắt nhất."}, {"title": "Sống theo cảm xúc", "front": "Cũ: thấy mình ổn là ổn.", "back": "Mới: bảng cân đối cá nhân nói thật hơn cảm xúc."}], "sentences": ["Trang tám.", "Kế toán cuộc đời: tài sản và tiêu sản.", "Tài sản đưa tiền và năng lực về, tiêu sản rút tiền và thời gian đi.", "Cùng một món đồ có thể là tài sản với người này, tiêu sản với người kia.", "Khác biệt nằm ở dòng tiền và năng lực nó tạo ra, không nằm ở giá mua hay lời khen của người ngoài.", "Kỹ năng, sức khỏe, uy tín và quan hệ tốt là tài sản sinh lãi kép.", "Nợ tiêu dùng và thói quen khoe mẽ là tiêu sản âm thầm.", "Mỗi quý, hãy lập bảng cân đối đời mình trên một trang giấy, để con số nói thật thay cảm xúc."]}, {"n": 9, "title": "TRỤ CỘT 2 · ĐẠO ĐỨC & CHÍNH TRỰC", "subtitle": "Mất tiền, Buffett không giận; mất danh tiếng, ông không tha thứ. Tiền kiếm lại được, niềm tin thì không có thị trường mua bán.", "section": "Trụ Cột 2 · Đạo Đức", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 9/30", "quote": "Mất tiền còn kiếm lại được; mất danh tiếng thì không.", "caption": "Hình gốc NotebookLM trang 9/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Danh tiếng là tài sản duy nhất không ghi trên bảng cân đối nhưng quyết định mọi dòng còn lại: khách hàng, đối tác, nhân tài đều đến vì nó và rời đi khi nó mất."}, {"lead": "Vì sao không khoan nhượng:", "text": "Một lần gian dối thành công sẽ dạy cả tổ chức rằng gian dối được thưởng. Văn hóa ấy lan nhanh hơn bất kỳ quy trình kiểm soát nào có thể chặn."}, {"lead": "Ứng dụng Việt Nam:", "text": "Thị trường Việt Nam nhỏ và trí nhớ cộng đồng dài. Một lần thất tín với nhà cung cấp hay khách hàng có thể đóng cửa nhiều năm cơ hội sau đó."}], "cards": [{"title": "Lãi trước, tín sau", "front": "Cũ: có lãi rồi tính chuyện uy tín.", "back": "Mới: uy tín là điều kiện để còn được kiếm lãi lâu dài."}, {"title": "Gian dối nhỏ thôi", "front": "Cũ: sai một chút không ai biết.", "back": "Mới: tổ chức học rất nhanh từ lần gian dối đầu tiên."}, {"title": "Tiền là tất cả", "front": "Cũ: mất tiền là mất tất cả.", "back": "Mới: mất tiền còn kiếm lại, mất danh tiếng mới là mất thật."}], "sentences": ["Trang chín.", "Trụ cột hai: đạo đức và chính trực.", "Mất tiền, Buffett không giận; mất danh tiếng, ông không tha thứ.", "Tiền kiếm lại được, còn niềm tin thì không có thị trường nào mua bán.", "Danh tiếng là tài sản không ghi trên bảng cân đối, nhưng quyết định mọi dòng còn lại.", "Khách hàng, đối tác và nhân tài đều đến vì nó, và rời đi khi nó mất.", "Một lần gian dối thành công sẽ dạy cả tổ chức rằng gian dối được thưởng.", "Thị trường Việt Nam nhỏ và trí nhớ cộng đồng dài, một lần thất tín có thể đóng cửa nhiều năm cơ hội."]}, {"n": 10, "title": "QUY TẮC 37 PHÚT", "subtitle": "Uy tín xây 37 năm có thể mất trong 37 phút, thậm chí 5 phút: bất đối xứng ấy là lý do phải chậm lại trước quyết định nhạy cảm.", "section": "Trụ Cột 2 · Đạo Đức", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 10/30", "quote": "Ba mươi bảy năm xây, ba mươi bảy phút mất.", "caption": "Hình gốc NotebookLM trang 10/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Niềm tin tích lũy tuyến tính theo năm tháng nhưng sụp đổ theo cấp số nhân trong khoảnh khắc. Người khôn ngoan vì thế đặt câu hỏi đạo đức trước câu hỏi lợi nhuận."}, {"lead": "Hệ quả:", "text": "Càng thành công, cái giá của một phút buông thả càng lớn, vì tài sản danh tiếng đã tích lũy càng nhiều. Kỷ luật phải tăng theo thành công, không giảm đi."}, {"lead": "Ứng dụng Việt Nam:", "text": "Trước một quyết định có mùi tiền nhanh, hãy tự hỏi: nếu việc này lộ ra sau năm năm, mình còn dám nhìn mặt đối tác và gia đình không?"}], "cards": [{"title": "Thành công rồi thả lỏng", "front": "Cũ: đã có tên tuổi, sai một lần không sao.", "back": "Mới: tên tuổi càng lớn, một phút sai càng đắt."}, {"title": "Chỉ tính lợi nhuận", "front": "Cũ: lời bao nhiêu là câu hỏi đầu tiên.", "back": "Mới: có đúng không là câu hỏi đầu tiên."}, {"title": "Nhanh là thắng", "front": "Cũ: quyết nhanh mới nắm được cơ hội.", "back": "Mới: quyết định nhạy cảm phải chậm lại để bảo vệ 37 năm."}], "sentences": ["Trang mười.", "Quy tắc ba mươi bảy phút.", "Uy tín xây ba mươi bảy năm có thể mất trong ba mươi bảy phút, thậm chí chỉ năm phút.", "Niềm tin tích lũy chậm theo năm tháng, nhưng sụp đổ rất nhanh trong khoảnh khắc.", "Vì thế, người khôn ngoan đặt câu hỏi đạo đức trước câu hỏi lợi nhuận.", "Càng thành công, cái giá của một phút buông thả càng lớn, vì danh tiếng tích lũy càng nhiều.", "Kỷ luật phải tăng theo thành công, không được giảm đi.", "Trước một khoản tiền nhanh, hãy hỏi: nếu việc này lộ ra sau năm năm, mình còn dám nhìn mặt mọi người không."]}, {"n": 11, "title": "SALOMON BROTHERS: CHẬM BÁO CÁO", "subtitle": "John Gutfreund chậm báo cáo sai phạm của Paul Mozer, biến lỗi của một người thành khủng hoảng đe dọa cả Salomon Brothers.", "section": "Trụ Cột 2 · Đạo Đức", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 11/30", "quote": "Lỗi nhỏ giấu lâu thành khủng hoảng lớn.", "caption": "Hình gốc NotebookLM trang 11/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Sai phạm ban đầu thuộc về một cá nhân, nhưng sự im lặng của lãnh đạo biến nó thành tội của cả tổ chức. Trong khủng hoảng, chậm trung thực còn đắt hơn chính sai lầm."}, {"lead": "Hệ quả:", "text": "Buffett phải đứng ra nhận trách nhiệm, hợp tác với cơ quan quản lý và sửa hệ thống kiểm soát. Bài học: báo cáo sớm là cách rẻ nhất để cứu một thương hiệu."}, {"lead": "Ứng dụng Việt Nam:", "text": "Khi nhân viên báo tin xấu, hãy cảm ơn trước rồi xử lý sau. Nếu báo tin xấu bị phạt, lần sau bạn sẽ chỉ nghe tin tốt cho đến ngày sụp đổ."}], "cards": [{"title": "Giấu để giữ hình ảnh", "front": "Cũ: im lặng cho qua, tránh ồn ào.", "back": "Mới: báo cáo sớm, sửa sớm, hình ảnh mới giữ được."}, {"title": "Phạt người báo tin xấu", "front": "Cũ: ai báo lỗi là người gây rắc rối.", "back": "Mới: cảm ơn người báo tin, xử lý vấn đề sau."}, {"title": "Lỗi của cấp dưới", "front": "Cũ: nhân viên sai, lãnh đạo vô can.", "back": "Mới: im lặng của lãnh đạo biến lỗi cá nhân thành lỗi tổ chức."}], "sentences": ["Trang mười một.", "Salomon Brothers: chậm báo cáo.", "John Gutfreund chậm báo cáo sai phạm của Paul Mozer, biến lỗi của một người thành khủng hoảng của cả Salomon Brothers.", "Sai phạm ban đầu thuộc về một cá nhân, nhưng sự im lặng của lãnh đạo biến nó thành tội của cả tổ chức.", "Trong khủng hoảng, chậm trung thực còn đắt hơn chính sai lầm.", "Buffett phải đứng ra nhận trách nhiệm, hợp tác với cơ quan quản lý và sửa hệ thống kiểm soát.", "Báo cáo sớm là cách rẻ nhất để cứu một thương hiệu.", "Khi nhân viên báo tin xấu, hãy cảm ơn trước rồi xử lý sau, nếu không lần sau bạn chỉ nghe tin tốt đến ngày sụp đổ."]}, {"n": 12, "title": "BÀI KIỂM TRA TRANG NHẤT", "subtitle": "Hãy tưởng tượng quyết định của bạn lên trang nhất báo ngày mai, gia đình và đồng nghiệp cùng đọc: còn dám làm không?", "section": "Trụ Cột 2 · Đạo Đức", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 12/30", "quote": "Nếu lên trang nhất mà xấu hổ, đừng làm.", "caption": "Hình gốc NotebookLM trang 12/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Bài kiểm tra trang nhất biến đạo đức trừu tượng thành hình ảnh cụ thể: người thân đọc, đồng nghiệp đọc, cộng đồng đọc. Sự xấu hổ dự cảm là hàng rào rẻ và hiệu quả nhất."}, {"lead": "Vì sao hiệu quả:", "text": "Ta thường tự tha thứ cho mình bằng lý do hoàn cảnh, nhưng không thể tự tha thứ trước ánh mắt của những người mình kính trọng. Minh bạch tưởng tượng tạo kỷ luật thật."}, {"lead": "Ứng dụng Việt Nam:", "text": "Trước khi ký một thỏa thuận mập mờ, hãy viết thử tiêu đề báo về nó. Nếu tiêu đề nghe như một bản án, hãy dừng lại và làm lại cho sạch."}], "cards": [{"title": "Không ai biết đâu", "front": "Cũ: việc kín, không ai kiểm chứng.", "back": "Mới: tưởng tượng trang nhất, tự mình kiểm chứng trước."}, {"title": "Đạo đức là khẩu hiệu", "front": "Cũ: treo giá trị lên tường là đủ.", "back": "Mới: biến giá trị thành bài kiểm tra cụ thể mỗi ngày."}, {"title": "Lý do hoàn cảnh", "front": "Cũ: hoàn cảnh ép nên phải làm vậy.", "back": "Mới: ánh mắt người thân không chấp nhận lý do ấy."}], "sentences": ["Trang mười hai.", "Bài kiểm tra trang nhất.", "Hãy tưởng tượng quyết định của bạn lên trang nhất báo ngày mai, gia đình và đồng nghiệp cùng đọc.", "Bạn còn dám làm không?", "Bài kiểm tra này biến đạo đức trừu tượng thành hình ảnh cụ thể: người thân đọc, đồng nghiệp đọc, cộng đồng đọc.", "Ta thường tự tha thứ cho mình bằng lý do hoàn cảnh, nhưng không thể tự tha thứ trước ánh mắt người mình kính trọng.", "Minh bạch tưởng tượng tạo ra kỷ luật thật.", "Trước một thỏa thuận mập mờ, hãy viết thử tiêu đề báo về nó; nếu nghe như bản án, hãy dừng lại."]}, {"n": 13, "title": "TAM GIÁC PHẨM CHẤT", "subtitle": "Thông minh, nghị lực, chính trực: thiếu chính trực, hai phẩm chất còn lại càng nguy hiểm cho tổ chức.", "section": "Trụ Cột 2 · Đạo Đức", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 13/30", "quote": "Thiếu chính trực, thông minh và nghị lực càng nguy hiểm.", "caption": "Hình gốc NotebookLM trang 13/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Khi tuyển người, Buffett tìm ba phẩm chất, và cảnh báo nếu thiếu chính trực thì thà người đó vừa lười vừa kém, vì thông minh và chăm chỉ sẽ khuếch đại cái xấu."}, {"lead": "Hệ quả:", "text": "Năng lực là bộ khuếch đại, không phải la bàn. Đặt người giỏi mà lệch chuẩn vào vị trí quyền lực là trao tốc độ cho một chiếc xe không phanh."}, {"lead": "Ứng dụng Việt Nam:", "text": "Tuyển dụng ở Việt Nam hay nặng bằng cấp và quan hệ. Hãy kiểm chứng chính trực bằng việc nhỏ: giữ giờ, giữ lời, minh bạch tiền bạc khi không ai nhìn."}], "cards": [{"title": "Giỏi là đủ", "front": "Cũ: tuyển người giỏi nhất, phẩm chất tính sau.", "back": "Mới: chính trực là điều kiện tiên quyết, giỏi là điều kiện cộng thêm."}, {"title": "Bằng cấp nói hết", "front": "Cũ: hồ sơ đẹp là người tốt.", "back": "Mới: việc nhỏ không ai nhìn mới nói thật về con người."}, {"title": "Kiểm soát thay tin tưởng", "front": "Cũ: quy trình chặt sẽ chặn mọi gian dối.", "back": "Mới: chọn đúng người ngay từ đầu rẻ hơn kiểm soát mãi mãi."}], "sentences": ["Trang mười ba.", "Tam giác phẩm chất.", "Thông minh, nghị lực và chính trực là ba phẩm chất Buffett tìm kiếm khi tuyển người.", "Ông cảnh báo: thiếu chính trực, hai phẩm chất còn lại càng nguy hiểm.", "Nếu không chính trực, thà người đó vừa lười vừa kém, vì thông minh và chăm chỉ sẽ khuếch đại cái xấu.", "Năng lực là bộ khuếch đại, không phải la bàn.", "Đặt người giỏi mà lệch chuẩn vào vị trí quyền lực là trao tốc độ cho chiếc xe không phanh.", "Hãy kiểm chứng chính trực bằng việc nhỏ: giữ giờ, giữ lời, minh bạch tiền bạc khi không ai nhìn."]}, {"n": 14, "title": "TRỤ CỘT 3 · VÒNG TRÒN HIỂU BIẾT", "subtitle": "Buffett từ chối Microsoft, Oracle và nhiều cơ hội công nghệ vì ngoài vòng tròn hiểu biết của mình: biết giới hạn là một năng lực.", "section": "Trụ Cột 3 · Vòng Tròn Hiểu Biết", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 14/30", "quote": "Biết mình không biết gì cũng là một năng lực.", "caption": "Hình gốc NotebookLM trang 14/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Vòng tròn hiểu biết không đo bằng độ lớn, mà bằng độ rõ của đường biên. Người nguy hiểm nhất là người không biết vòng tròn của mình kết thúc ở đâu."}, {"lead": "Vì sao từ chối là sức mạnh:", "text": "Mỗi lần nói không với thứ mình không hiểu, ta bảo vệ vốn, thời gian và sự tập trung cho thứ mình hiểu sâu. Bỏ lỡ cơ hội của người khác không làm ta nghèo đi."}, {"lead": "Ứng dụng Việt Nam:", "text": "Thấy bạn bè lãi từ đất, chứng khoán hay tiền số, đừng nhảy vào chỉ vì sợ bỏ lỡ. Hãy hỏi: mình có giải thích được vì sao nó sinh tiền không?"}], "cards": [{"title": "Sợ bỏ lỡ", "front": "Cũ: người ta lãi, mình phải vào ngay.", "back": "Mới: cơ hội ngoài vòng tròn không phải cơ hội của mình."}, {"title": "Vòng tròn càng lớn càng giỏi", "front": "Cũ: biết mọi thứ mới là chuyên gia.", "back": "Mới: biết rõ đường biên mới là chuyên gia thật."}, {"title": "Từ chối là yếu", "front": "Cũ: nói không là mất cơ hội.", "back": "Mới: nói không bảo vệ vốn cho cơ hội đúng."}], "sentences": ["Trang mười bốn.", "Trụ cột ba: vòng tròn hiểu biết.", "Buffett từ chối Microsoft, Oracle và nhiều cơ hội công nghệ vì chúng nằm ngoài vòng tròn hiểu biết của ông.", "Vòng tròn hiểu biết không đo bằng độ lớn, mà bằng độ rõ của đường biên.", "Người nguy hiểm nhất là người không biết vòng tròn của mình kết thúc ở đâu.", "Mỗi lần nói không với thứ mình không hiểu, ta bảo vệ vốn và sự tập trung cho thứ mình hiểu sâu.", "Bỏ lỡ cơ hội của người khác không làm ta nghèo đi.", "Đừng nhảy vào đất, chứng khoán hay tiền số chỉ vì sợ bỏ lỡ; hãy hỏi mình có giải thích được vì sao nó sinh tiền không."]}, {"n": 15, "title": "ĐỊNH GIÁ SỰ ĐƠN GIẢN", "subtitle": "Snickers, Wrigley's: sản phẩm đơn giản, nhu cầu bền, dễ dự đoán mười năm sau. Đơn giản không phải tầm thường, đơn giản là dễ kiểm chứng.", "section": "Trụ Cột 3 · Vòng Tròn Hiểu Biết", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 15/30", "quote": "Đơn giản là dễ kiểm chứng, không phải tầm thường.", "caption": "Hình gốc NotebookLM trang 15/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett thích doanh nghiệp mà một người bình thường cũng hiểu cách nó kiếm tiền. Khi mô hình đơn giản, sai số dự báo nhỏ và lợi thế cạnh tranh nhìn thấy được."}, {"lead": "Hệ quả:", "text": "Phức tạp thường che giấu rủi ro hoặc sự không hiểu của chính người bán. Nếu phải dùng mười lớp giả định mới thấy lãi, có lẽ lãi chỉ nằm trong giả định."}, {"lead": "Ứng dụng Việt Nam:", "text": "Khi đánh giá một mô hình kinh doanh ở Việt Nam, hãy bắt nó trả lời một câu: ai trả tiền, vì điều gì, và vì sao họ quay lại? Không trả lời gọn được là chưa hiểu."}], "cards": [{"title": "Phức tạp là cao siêu", "front": "Cũ: mô hình càng rối càng chứng tỏ đẳng cấp.", "back": "Mới: đơn giản mà sinh tiền bền mới là đẳng cấp thật."}, {"title": "Xu hướng mới nhất", "front": "Cũ: chạy theo ngành nóng nhất thị trường.", "back": "Mới: nhu cầu bền mười năm đáng giá hơn cơn sốt mười tháng."}, {"title": "Giả định chồng giả định", "front": "Cũ: bảng tính đẹp là dự án tốt.", "back": "Mới: lãi nằm trong giả định thì chưa phải lãi thật."}], "sentences": ["Trang mười lăm.", "Định giá sự đơn giản.", "Snickers và Wrigley's là những sản phẩm đơn giản, nhu cầu bền, dễ dự đoán mười năm sau.", "Buffett thích doanh nghiệp mà người bình thường cũng hiểu cách nó kiếm tiền.", "Khi mô hình đơn giản, sai số dự báo nhỏ và lợi thế cạnh tranh nhìn thấy được.", "Phức tạp thường che giấu rủi ro, hoặc che giấu chính sự không hiểu của người bán.", "Nếu phải dùng mười lớp giả định mới thấy lãi, có lẽ lãi chỉ nằm trong giả định.", "Hãy bắt mọi mô hình trả lời một câu: ai trả tiền, vì điều gì, và vì sao họ quay lại."]}, {"n": 16, "title": "PHÉP THỬ KẺ NGỐC TỶ ĐÔ", "subtitle": "Cho một kẻ ngốc một tỷ đô la để cạnh tranh, doanh nghiệp của bạn có còn đứng vững không? Đó là phép thử con hào.", "section": "Trụ Cột 3 · Vòng Tròn Hiểu Biết", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 16/30", "quote": "Một tỷ đô của đối thủ có phá được doanh nghiệp của bạn không?", "caption": "Hình gốc NotebookLM trang 16/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett muốn doanh nghiệp tốt đến mức cả kẻ ngốc điều hành cũng không phá nổi, và đối thủ giàu có cũng không sao chép nổi lợi thế của nó."}, {"lead": "Hệ quả:", "text": "Lợi thế thật nằm ở thương hiệu, chi phí, mạng lưới phân phối và thói quen khách hàng, không nằm ở tài năng của một cá nhân hay một mùa may mắn."}, {"lead": "Ứng dụng Việt Nam:", "text": "Hãy tự hỏi về cửa hàng hay công ty của mình: nếu đối thủ mở ngay bên cạnh với vốn gấp mười, khách còn ở lại vì điều gì? Câu trả lời là con hào của bạn."}], "cards": [{"title": "Giỏi nhờ người đứng đầu", "front": "Cũ: doanh nghiệp mạnh vì sếp giỏi.", "back": "Mới: doanh nghiệp mạnh khi hệ thống tự đứng vững."}, {"title": "Vốn lớn là thắng", "front": "Cũ: ai nhiều tiền hơn người đó thắng.", "back": "Mới: con hào thật khiến tiền lớn cũng không sao chép được."}, {"title": "May mắn một mùa", "front": "Cũ: một năm lãi lớn chứng tỏ mô hình tốt.", "back": "Mới: lợi thế phải bền qua nhiều chu kỳ mới là thật."}], "sentences": ["Trang mười sáu.", "Phép thử kẻ ngốc tỷ đô.", "Cho một kẻ ngốc một tỷ đô la để cạnh tranh, doanh nghiệp của bạn có còn đứng vững không?", "Buffett muốn doanh nghiệp tốt đến mức cả kẻ ngốc điều hành cũng không phá nổi.", "Và đối thủ giàu có cũng không sao chép nổi lợi thế của nó.", "Lợi thế thật nằm ở thương hiệu, chi phí, mạng lưới phân phối và thói quen khách hàng.", "Nó không nằm ở tài năng của một cá nhân hay một mùa may mắn.", "Nếu đối thủ mở ngay bên cạnh với vốn gấp mười, khách còn ở lại vì điều gì? Đó là con hào của bạn."]}, {"n": 17, "title": "QUYỀN LỰC CỦA ĐAM MÊ", "subtitle": "Rose Blumkin khởi nghiệp với 500 đô la thành Nebraska Furniture Mart; Doris Christopher với 3.000 đô la thành Pampered Chef: đam mê hiểu nghề tạo kỳ tích.", "section": "Trụ Cột 3 · Vòng Tròn Hiểu Biết", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 17/30", "quote": "Năm trăm đô la và một đời hiểu nghề có thể thành đế chế.", "caption": "Hình gốc NotebookLM trang 17/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Hai người phụ nữ bắt đầu với số vốn rất nhỏ nhưng hiểu khách hàng của mình đến từng chi tiết. Vòng tròn hiểu biết của họ nhỏ mà sâu, và họ không rời khỏi nó."}, {"lead": "Hệ quả:", "text": "Vốn ban đầu ít quan trọng hơn vốn hiểu biết tích lũy. Khi đam mê gặp kỷ luật, doanh nghiệp nhỏ có thể lớn lên thành biểu tượng của cả một ngành."}, {"lead": "Ứng dụng Việt Nam:", "text": "Đừng tự ti vì vốn khởi nghiệp nhỏ. Hãy hỏi mình hiểu khách hàng nào sâu nhất, phục vụ họ tốt hơn ai, rồi lớn lên từ chính vòng tròn ấy."}], "cards": [{"title": "Thiếu vốn nên thôi", "front": "Cũ: không có tiền lớn thì không khởi nghiệp được.", "back": "Mới: hiểu khách hàng sâu là vốn đầu tiên quý nhất."}, {"title": "Mở rộng mọi ngành", "front": "Cũ: có lãi rồi nhảy sang ngành khác cho nhanh giàu.", "back": "Mới: đào sâu vòng tròn của mình trước khi mở rộng."}, {"title": "Đam mê là cảm xúc", "front": "Cũ: đam mê chỉ là hứng thú nhất thời.", "back": "Mới: đam mê cộng kỷ luật hiểu nghề mới tạo kỳ tích."}], "sentences": ["Trang mười bảy.", "Quyền lực của đam mê.", "Rose Blumkin khởi nghiệp với năm trăm đô la và xây nên Nebraska Furniture Mart.", "Doris Christopher bắt đầu với ba nghìn đô la và tạo nên Pampered Chef.", "Hai người phụ nữ ấy hiểu khách hàng của mình đến từng chi tiết.", "Vòng tròn hiểu biết của họ nhỏ mà sâu, và họ không rời khỏi nó.", "Vốn ban đầu ít quan trọng hơn vốn hiểu biết tích lũy.", "Đừng tự ti vì vốn nhỏ; hãy lớn lên từ vòng tròn khách hàng mà bạn hiểu sâu nhất."]}, {"n": 18, "title": "ĐỢI CÚ NÉM VỪA TẦM", "subtitle": "Đầu tư như bóng chày không trọng tài: không ai bắt bạn vung gậy, cứ đợi cú ném đúng vùng sở trường của mình.", "section": "Trụ Cột 3 · Vòng Tròn Hiểu Biết", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 18/30", "quote": "Không trọng tài, không ai bắt bạn phải vung gậy.", "caption": "Hình gốc NotebookLM trang 18/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Trong bóng chày, không vung gậy ba lần là bị loại; trong đầu tư, không ai loại bạn vì chờ đợi. Kiên nhẫn vì thế là lợi thế miễn phí mà ít người chịu dùng."}, {"lead": "Hệ quả:", "text": "Phần lớn thiệt hại đến từ những cú vung gậy vì buồn chán, vì sợ bỏ lỡ, vì phải làm gì đó. Ngồi yên đúng lúc khó hơn hành động, nhưng thường sinh lời hơn."}, {"lead": "Ứng dụng Việt Nam:", "text": "Giữ tiền mặt chờ cơ hội trong vòng tròn của mình không phải lười biếng. Đó là kỷ luật của người biết cú ném nào thuộc về mình."}], "cards": [{"title": "Phải làm gì đó", "front": "Cũ: ngồi yên là mất cơ hội.", "back": "Mới: chờ đúng cú ném là một hành động kỷ luật."}, {"title": "Vung mọi cú ném", "front": "Cũ: cơ hội nào cũng thử một chút.", "back": "Mới: chỉ vung khi bóng vào vùng sở trường."}, {"title": "Buồn chán thì giao dịch", "front": "Cũ: thị trường sôi động, mình phải tham gia.", "back": "Mới: cảm xúc của đám đông không phải tín hiệu của bạn."}], "sentences": ["Trang mười tám.", "Đợi cú ném vừa tầm.", "Đầu tư giống bóng chày nhưng không có trọng tài: không ai bắt bạn phải vung gậy.", "Trong bóng chày, không vung gậy là bị loại; trong đầu tư, không ai loại bạn vì chờ đợi.", "Kiên nhẫn vì thế là lợi thế miễn phí mà ít người chịu dùng.", "Phần lớn thiệt hại đến từ những cú vung gậy vì buồn chán, vì sợ bỏ lỡ, vì phải làm gì đó.", "Ngồi yên đúng lúc khó hơn hành động, nhưng thường sinh lời hơn.", "Giữ tiền chờ cơ hội trong vòng tròn của mình không phải lười biếng, đó là kỷ luật."]}, {"n": 19, "title": "TRỤ CỘT 4 · NGHỆ THUẬT LÃNH ĐẠO", "subtitle": "Lãnh đạo kiểu Buffett là trao gậy cho người giỏi rồi để họ tự đánh: chọn đúng người, tin tưởng và không can thiệp vụn vặt.", "section": "Trụ Cột 4 · Lãnh Đạo", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 19/30", "quote": "Chọn đúng người, trao gậy, rồi để họ tự đánh.", "caption": "Hình gốc NotebookLM trang 19/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Berkshire vận hành bằng niềm tin có kiểm chứng: chọn nhà quản lý chính trực và đam mê, đặt mục tiêu rõ, rồi tôn trọng quyền tự chủ của họ."}, {"lead": "Hệ quả:", "text": "Người giỏi ở lại nơi họ được tôn trọng. Can thiệp vụn vặt dạy nhân tài rằng niềm tin chỉ là khẩu hiệu, và họ sẽ mang tài năng đi nơi khác."}, {"lead": "Ứng dụng Việt Nam:", "text": "Chủ doanh nghiệp Việt hay ôm mọi việc vì sợ nhân viên làm sai. Hãy trao quyền theo nấc: việc nhỏ trước, kết quả tốt thì trao việc lớn hơn."}], "cards": [{"title": "Ôm hết mọi việc", "front": "Cũ: tự làm mới yên tâm.", "back": "Mới: trao gậy cho người giỏi, mình giữ vai trò chọn người."}, {"title": "Kiểm soát từng chi tiết", "front": "Cũ: duyệt mọi việc nhỏ mới là quản lý tốt.", "back": "Mới: đặt mục tiêu rõ, tôn trọng cách làm của người được trao quyền."}, {"title": "Tin tưởng mù quáng", "front": "Cũ: đã tin là không kiểm chứng nữa.", "back": "Mới: niềm tin có kiểm chứng bằng kết quả và đạo đức."}], "sentences": ["Trang mười chín.", "Trụ cột bốn: nghệ thuật lãnh đạo.", "Lãnh đạo kiểu Buffett là trao gậy cho người giỏi, rồi để họ tự đánh.", "Ông chọn nhà quản lý chính trực và đam mê, đặt mục tiêu rõ, rồi tôn trọng quyền tự chủ của họ.", "Người giỏi ở lại nơi họ được tôn trọng.", "Can thiệp vụn vặt dạy nhân tài rằng niềm tin chỉ là khẩu hiệu, và họ sẽ mang tài năng đi nơi khác.", "Chủ doanh nghiệp Việt Nam thường ôm mọi việc vì sợ nhân viên làm sai.", "Hãy trao quyền theo nấc: việc nhỏ trước, kết quả tốt thì trao việc lớn hơn."]}, {"n": 20, "title": "ẨN DỤ MICHELANGELO", "subtitle": "Người quản lý giỏi như Michelangelo: cho họ khung toan đủ lớn và tự do sáng tạo, họ sẽ vẽ nên kiệt tác của chính mình.", "section": "Trụ Cột 4 · Lãnh Đạo", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 20/30", "quote": "Cho khung toan đủ lớn, nghệ nhân sẽ vẽ kiệt tác.", "caption": "Hình gốc NotebookLM trang 20/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett nói ông không bảo Michelangelo phải vẽ thế nào; ông chỉ đưa khung toan và sơn. Lãnh đạo là tạo điều kiện, không phải cầm tay người tài."}, {"lead": "Hệ quả:", "text": "Tự do sáng tạo đi cùng trách nhiệm kết quả tạo ra động lực bền hơn lương thưởng. Người ta bảo vệ tác phẩm mang tên mình hơn bất kỳ chỉ tiêu nào."}, {"lead": "Ứng dụng Việt Nam:", "text": "Hãy để trưởng nhóm của bạn ký tên lên dự án của họ, công khai ghi nhận khi thành công. Danh dự nghề nghiệp là phần thưởng tiền khó mua."}], "cards": [{"title": "Cầm tay chỉ việc", "front": "Cũ: lãnh đạo phải chỉ từng nét vẽ.", "back": "Mới: đưa khung toan và sơn, để nghệ nhân tự vẽ."}, {"title": "Chỉ thưởng bằng tiền", "front": "Cũ: tăng lương là đủ giữ người giỏi.", "back": "Mới: danh dự và quyền sáng tạo giữ người bền hơn tiền."}, {"title": "Khung toan quá nhỏ", "front": "Cũ: giao việc vụn, không giao sứ mệnh.", "back": "Mới: giao bức tranh lớn để người tài thấy ý nghĩa."}], "sentences": ["Trang hai mươi.", "Ẩn dụ Michelangelo.", "Người quản lý giỏi giống như Michelangelo: cho họ khung toan đủ lớn và tự do sáng tạo, họ sẽ vẽ nên kiệt tác.", "Buffett nói ông không bảo Michelangelo phải vẽ thế nào; ông chỉ đưa khung toan và sơn.", "Lãnh đạo là tạo điều kiện, không phải cầm tay người tài.", "Tự do sáng tạo đi cùng trách nhiệm kết quả tạo động lực bền hơn lương thưởng.", "Người ta bảo vệ tác phẩm mang tên mình hơn bất kỳ chỉ tiêu nào.", "Hãy để trưởng nhóm ký tên lên dự án của họ, và ghi nhận công khai khi thành công."]}, {"n": 21, "title": "NGHỊCH LÝ BERKSHIRE", "subtitle": "150.000 nhân viên nhưng trụ sở chỉ khoảng 15,8 người, bản ghi nhớ 1,5 trang mỗi hai năm: quản trị tối giản vì văn hóa tối đa.", "section": "Trụ Cột 4 · Lãnh Đạo", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 21/30", "quote": "Một trăm năm mươi nghìn người, trụ sở chưa tới mười sáu người.", "caption": "Hình gốc NotebookLM trang 21/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Berkshire chứng minh bộ máy hành chính không tạo ra kiểm soát; văn hóa và chọn người mới tạo ra kiểm soát. Ít tầng lớp nghĩa là ít nơi để trách nhiệm trốn tránh."}, {"lead": "Hệ quả:", "text": "Bản ghi nhớ ngắn mỗi hai năm buộc lãnh đạo nghĩ về nguyên tắc thay vì thủ tục. Khi nguyên tắc rõ, hàng nghìn quyết định hằng ngày tự đi đúng hướng."}, {"lead": "Ứng dụng Việt Nam:", "text": "Doanh nghiệp nhỏ đừng bắt chước bộ máy lớn. Một trang nguyên tắc rõ ràng, đọc lại mỗi quý, giá trị hơn một tủ quy trình không ai mở."}], "cards": [{"title": "Bộ máy càng lớn càng chặt", "front": "Cũ: thêm tầng quản lý để kiểm soát tốt hơn.", "back": "Mới: văn hóa và chọn người mới là kiểm soát thật."}, {"title": "Quy trình dày là chuyên nghiệp", "front": "Cũ: tài liệu càng dày càng yên tâm.", "back": "Mới: nguyên tắc ngắn, rõ, sống được mới là chuyên nghiệp."}, {"title": "Báo cáo liên tục", "front": "Cũ: họp và báo cáo mỗi tuần mới nắm được tình hình.", "back": "Mới: tin người đúng, kiểm chứng bằng kết quả dài hạn."}], "sentences": ["Trang hai mươi mốt.", "Nghịch lý Berkshire.", "Một trăm năm mươi nghìn nhân viên, nhưng trụ sở chỉ khoảng mười lăm phẩy tám người.", "Bản ghi nhớ cho các nhà quản lý chỉ dài một phẩy năm trang, mỗi hai năm một lần.", "Bộ máy hành chính không tạo ra kiểm soát; văn hóa và chọn người mới tạo ra kiểm soát.", "Ít tầng lớp nghĩa là ít nơi để trách nhiệm trốn tránh.", "Bản ghi nhớ ngắn buộc lãnh đạo nghĩ về nguyên tắc thay vì thủ tục.", "Một trang nguyên tắc rõ ràng, đọc lại mỗi quý, giá trị hơn một tủ quy trình không ai mở."]}, {"n": 22, "title": "ĐỘNG LỰC CỦA NGƯỜI SIÊU GIÀU", "subtitle": "Nhiều nhà quản lý Berkshire đã siêu giàu vẫn cuồng việc: họ làm vì yêu nghề và danh dự, không phải vì tiền.", "section": "Trụ Cột 4 · Lãnh Đạo", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 22/30", "quote": "Khi tiền không còn là lý do, đam mê mới lộ rõ.", "caption": "Hình gốc NotebookLM trang 22/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett chọn người mà ông gọi là cuồng việc theo nghĩa đẹp: họ yêu công việc đến mức tiền không mua nổi sự nghỉ ngơi của họ."}, {"lead": "Hệ quả:", "text": "Động lực nội tại bền hơn động lực tiền bạc, vì tiền có điểm bão hòa còn ý nghĩa thì không. Tổ chức xây trên ý nghĩa sẽ giữ người qua cả chu kỳ khó khăn."}, {"lead": "Ứng dụng Việt Nam:", "text": "Khi tuyển người chủ chốt, hãy hỏi họ sẽ làm gì nếu không cần tiền nữa. Câu trả lời cho biết họ có ở lại khi công ty gặp sóng gió hay không."}], "cards": [{"title": "Tiền là động lực duy nhất", "front": "Cũ: trả cao hơn là giữ được người.", "back": "Mới: ý nghĩa và danh dự giữ người bền hơn tiền."}, {"title": "Giàu rồi sẽ lười", "front": "Cũ: có tiền là hết động lực.", "back": "Mới: người yêu nghề càng giàu càng muốn làm tốt hơn."}, {"title": "Tuyển vì hồ sơ", "front": "Cũ: kinh nghiệm đẹp là đủ.", "back": "Mới: hỏi động lực thật đằng sau kinh nghiệm."}], "sentences": ["Trang hai mươi hai.", "Động lực của người siêu giàu.", "Nhiều nhà quản lý của Berkshire đã siêu giàu, nhưng vẫn say mê công việc mỗi ngày.", "Họ làm vì yêu nghề và danh dự, không phải vì tiền.", "Buffett chọn người cuồng việc theo nghĩa đẹp: yêu công việc đến mức tiền không mua nổi sự nghỉ ngơi của họ.", "Động lực nội tại bền hơn động lực tiền bạc, vì tiền có điểm bão hòa, còn ý nghĩa thì không.", "Tổ chức xây trên ý nghĩa sẽ giữ được người qua cả chu kỳ khó khăn.", "Hãy hỏi người chủ chốt: nếu không cần tiền nữa, bạn sẽ làm gì? Câu trả lời nói lên tất cả."]}, {"n": 23, "title": "GIAO QUYỀN & TÔN TRỌNG", "subtitle": "Giao quyền thật sự gồm ba phần: quyền quyết định, nguồn lực và sự tôn trọng công khai. Thiếu một phần, giao quyền chỉ là giao việc.", "section": "Trụ Cột 4 · Lãnh Đạo", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 23/30", "quote": "Giao quyền thiếu tôn trọng chỉ là giao việc.", "caption": "Hình gốc NotebookLM trang 23/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Nhiều lãnh đạo nói giao quyền nhưng giữ lại quyền quyết định cuối cùng trong mọi việc nhỏ. Nhân viên học rất nhanh rằng trách nhiệm là của họ, quyền lực là của sếp."}, {"lead": "Hệ quả:", "text": "Tôn trọng công khai, như tiếng vỗ tay cho người xứng đáng, biến thành quả cá nhân thành văn hóa tập thể. Người được ghi nhận sẽ tự nâng chuẩn cho chính mình."}, {"lead": "Ứng dụng Việt Nam:", "text": "Hãy công khai cảm ơn và nêu tên người làm tốt trước tập thể. Một lời ghi nhận đúng lúc có sức nặng hơn nhiều khoản thưởng âm thầm."}], "cards": [{"title": "Giao việc, giữ quyền", "front": "Cũ: giao trách nhiệm nhưng giữ mọi quyết định.", "back": "Mới: giao cả quyền quyết định, nguồn lực và tôn trọng."}, {"title": "Thưởng âm thầm", "front": "Cũ: thưởng kín cho đỡ so bì.", "back": "Mới: ghi nhận công khai để văn hóa tốt lan tỏa."}, {"title": "Sợ nhân viên vượt mặt", "front": "Cũ: người giỏi làm sếp mất vị thế.", "back": "Mới: đội ngũ giỏi là vị thế lớn nhất của người lãnh đạo."}], "sentences": ["Trang hai mươi ba.", "Giao quyền và tôn trọng.", "Giao quyền thật sự gồm ba phần: quyền quyết định, nguồn lực và sự tôn trọng công khai.", "Thiếu một phần, giao quyền chỉ còn là giao việc.", "Nhiều lãnh đạo nói giao quyền, nhưng giữ lại quyền quyết định trong mọi việc nhỏ.", "Nhân viên học rất nhanh rằng trách nhiệm là của họ, còn quyền lực là của sếp.", "Tôn trọng công khai biến thành quả cá nhân thành văn hóa tập thể.", "Hãy nêu tên và cảm ơn người làm tốt trước tập thể; ghi nhận đúng lúc nặng hơn thưởng âm thầm."]}, {"n": 24, "title": "TRỤ CỘT 5 · TỪ THIỆN", "subtitle": "Trong từ thiện, Buffett khuyên vung gậy mạnh vào vấn đề cốt lõi, nơi thị trường và chính phủ chưa giải quyết được.", "section": "Trụ Cột 5 · Từ Thiện", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 24/30", "quote": "Vung gậy mạnh vào vấn đề cốt lõi nhất.", "caption": "Hình gốc NotebookLM trang 24/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Tiền từ thiện quý giá nhất khi dám đi vào nơi khó: bệnh tật bị lãng quên, giáo dục cho người nghèo nhất, những vấn đề không ai muốn tài trợ."}, {"lead": "Hệ quả:", "text": "Cho đi dễ dãi tạo cảm giác tốt nhưng ít thay đổi. Cho đi có chiến lược chấp nhận rủi ro thất bại để đổi lấy khả năng thay đổi cả một hệ thống."}, {"lead": "Ứng dụng Việt Nam:", "text": "Doanh nghiệp Việt làm thiện nguyện hãy chọn một vấn đề cốt lõi của địa phương mình và theo đuổi nhiều năm, thay vì rải quà khắp nơi mỗi dịp lễ."}], "cards": [{"title": "Cho đi cho có hình ảnh", "front": "Cũ: thiện nguyện để chụp ảnh truyền thông.", "back": "Mới: vung gậy vào vấn đề cốt lõi, dù không ai chụp ảnh."}, {"title": "Rải đều khắp nơi", "front": "Cũ: mỗi nơi một ít cho công bằng.", "back": "Mới: tập trung đủ mạnh mới thay đổi được hệ thống."}, {"title": "Chỉ làm việc dễ", "front": "Cũ: chọn việc chắc chắn thành công để báo cáo đẹp.", "back": "Mới: dám rủi ro ở nơi khó, nơi thay đổi thật sự cần."}], "sentences": ["Trang hai mươi bốn.", "Trụ cột năm: từ thiện.", "Trong từ thiện, Buffett khuyên vung gậy mạnh vào vấn đề cốt lõi, nơi thị trường và chính phủ chưa giải quyết được.", "Tiền từ thiện quý giá nhất khi dám đi vào nơi khó nhất.", "Đó là bệnh tật bị lãng quên, giáo dục cho người nghèo nhất, những vấn đề không ai muốn tài trợ.", "Cho đi dễ dãi tạo cảm giác tốt, nhưng ít thay đổi thật.", "Cho đi có chiến lược chấp nhận rủi ro, để đổi lấy khả năng thay đổi cả một hệ thống.", "Hãy chọn một vấn đề cốt lõi của địa phương và theo đuổi nhiều năm, thay vì rải quà mỗi dịp lễ."]}, {"n": 25, "title": "MA TRẬN KINH DOANH VS TỪ THIỆN", "subtitle": "Kinh doanh tối ưu hiệu quả trong vòng tròn hiểu biết; từ thiện phải dám ra ngoài vùng an toàn, nơi kết quả không đo bằng lợi nhuận.", "section": "Trụ Cột 5 · Từ Thiện", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 25/30", "quote": "Kinh doanh cần chắc chắn, từ thiện cần can đảm.", "caption": "Hình gốc NotebookLM trang 25/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Hai sân chơi, hai luật khác nhau. Kinh doanh thất bại vì liều lĩnh ngoài vòng tròn; từ thiện thất bại vì quá thận trọng, chỉ làm điều chắc chắn không cần mình."}, {"lead": "Hệ quả:", "text": "Người giỏi kiếm tiền chưa chắc giỏi cho đi, và ngược lại. Cần khiêm tốn học lại từ đầu khi bước sang sân từ thiện, với thước đo là tác động xã hội."}, {"lead": "Ứng dụng Việt Nam:", "text": "Đừng dùng tư duy quảng cáo để làm thiện nguyện. Hãy đo bằng số phận được thay đổi, không đo bằng lượt chia sẻ của bài đăng."}], "cards": [{"title": "Một luật cho mọi sân", "front": "Cũ: giỏi kinh doanh là giỏi mọi việc.", "back": "Mới: mỗi sân chơi có luật và thước đo riêng."}, {"title": "Thận trọng tuyệt đối", "front": "Cũ: từ thiện cũng phải chắc chắn trăm phần trăm.", "back": "Mới: nơi chắc chắn thường không cần đến mình."}, {"title": "Đo bằng truyền thông", "front": "Cũ: bài đăng nhiều lượt chia sẻ là thành công.", "back": "Mới: tác động thật lên con người mới là thành công."}], "sentences": ["Trang hai mươi lăm.", "Ma trận kinh doanh và từ thiện.", "Kinh doanh tối ưu hiệu quả trong vòng tròn hiểu biết.", "Từ thiện thì phải dám ra ngoài vùng an toàn, nơi kết quả không đo bằng lợi nhuận.", "Hai sân chơi, hai luật khác nhau.", "Kinh doanh thất bại vì liều lĩnh ngoài vòng tròn; từ thiện thất bại vì quá thận trọng.", "Người giỏi kiếm tiền chưa chắc giỏi cho đi, cần khiêm tốn học lại từ đầu.", "Hãy đo thiện nguyện bằng số phận được thay đổi, không đo bằng lượt chia sẻ."]}, {"n": 26, "title": "TÀI TRỢ ĐIỀU KHÔNG AI ỦNG HỘ", "subtitle": "Rockefeller, Gates với vắc-xin, Sam Nunn với hạt nhân: những đóng góp lớn nhất thường bắt đầu khi chưa ai vỗ tay.", "section": "Trụ Cột 5 · Từ Thiện", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 26/30", "quote": "Việc lớn nhất thường bắt đầu khi chưa ai vỗ tay.", "caption": "Hình gốc NotebookLM trang 26/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett ngưỡng mộ những người tài trợ cho vấn đề bị xã hội né tránh. Giá trị của đồng tiền từ thiện cao nhất ở nơi nó là đồng tiền duy nhất dám đến."}, {"lead": "Hệ quả:", "text": "Khi vấn đề đã nổi tiếng, tiền tài trợ thừa thãi và hiệu quả biên giảm. Người đi trước chịu cô đơn, nhưng tạo ra bước ngoặt mà người đi sau chỉ việc nhân rộng."}, {"lead": "Ứng dụng Việt Nam:", "text": "Hãy nhìn quanh địa phương mình: vấn đề nào ai cũng biết nhưng không ai nhận? Đó có thể là nơi đóng góp của bạn có giá trị nhất."}], "cards": [{"title": "Đợi đám đông ủng hộ", "front": "Cũ: việc gì nhiều người làm mới an toàn.", "back": "Mới: việc không ai nhận mới cần người đi trước."}, {"title": "Cho nơi đã đủ tiền", "front": "Cũ: tài trợ nơi nổi tiếng cho yên tâm.", "back": "Mới: đồng tiền duy nhất dám đến có giá trị cao nhất."}, {"title": "Sợ cô đơn", "front": "Cũ: làm một mình thì thôi.", "back": "Mới: bước ngoặt luôn bắt đầu trong cô đơn."}], "sentences": ["Trang hai mươi sáu.", "Tài trợ điều không ai ủng hộ.", "Rockefeller, Gates với vắc-xin, Sam Nunn với vấn đề hạt nhân: những đóng góp lớn nhất thường bắt đầu khi chưa ai vỗ tay.", "Buffett ngưỡng mộ những người tài trợ cho vấn đề bị xã hội né tránh.", "Giá trị của đồng tiền từ thiện cao nhất ở nơi nó là đồng tiền duy nhất dám đến.", "Khi vấn đề đã nổi tiếng, tiền tài trợ thừa thãi và hiệu quả giảm dần.", "Người đi trước chịu cô đơn, nhưng tạo bước ngoặt để người đi sau nhân rộng.", "Vấn đề nào quanh bạn ai cũng biết nhưng không ai nhận? Đó là nơi đóng góp của bạn quý nhất."]}, {"n": 27, "title": "THƯỚC ĐO TỐI THƯỢNG: TÌNH YÊU", "subtitle": "Thành công cuối cùng đo bằng tình yêu của những người gần nhất; bài test che giấu thời Auschwitz hỏi ai sẵn lòng giấu bạn khi nguy hiểm đến.", "section": "Trụ Cột 5 · Từ Thiện", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 27/30", "quote": "Ai sẵn lòng che giấu bạn khi nguy hiểm ập đến?", "caption": "Hình gốc NotebookLM trang 27/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett nói thước đo thành công là có bao nhiêu người bạn muốn yêu thương mình thật sự yêu thương mình. Tiền mua được sự phục vụ, không mua được tình yêu."}, {"lead": "Hệ quả:", "text": "Bài test che giấu phơi bày sự thật phũ phàng: địa vị và tài sản biến mất trong hoạn nạn, chỉ còn nhân cách đã gieo trong lòng người khác ở lại."}, {"lead": "Ứng dụng Việt Nam:", "text": "Hãy đầu tư vào gia đình và bạn bè như đầu tư vào tài sản dài hạn nhất: thời gian, sự hiện diện và lòng tốt không điều kiện."}], "cards": [{"title": "Giàu là thành công", "front": "Cũ: tài sản đo hết một cuộc đời.", "back": "Mới: tình yêu của người gần nhất mới là thước đo cuối."}, {"title": "Mua sự quý mến", "front": "Cũ: quà cáp và tiền bạc tạo được tình cảm.", "back": "Mới: tình yêu thật không có giá bán."}, {"title": "Để dành thời gian cho người thân sau", "front": "Cũ: bận kiếm tiền, gia đình tính sau.", "back": "Mới: hiện diện hôm nay là khoản đầu tư không chờ được."}], "sentences": ["Trang hai mươi bảy.", "Thước đo tối thượng: tình yêu.", "Thành công cuối cùng đo bằng tình yêu của những người gần nhất.", "Bài kiểm tra che giấu thời Auschwitz hỏi: ai sẵn lòng giấu bạn khi nguy hiểm ập đến?", "Buffett nói, thước đo là bao nhiêu người bạn muốn yêu thương mình, thật sự yêu thương mình.", "Tiền mua được sự phục vụ, nhưng không mua được tình yêu.", "Trong hoạn nạn, địa vị và tài sản biến mất, chỉ còn nhân cách đã gieo trong lòng người khác.", "Hãy đầu tư vào gia đình và bạn bè như tài sản dài hạn nhất của đời mình."]}, {"n": 28, "title": "TRỞ NÊN ĐÁNG YÊU", "subtitle": "Muốn được yêu, hãy trở nên đáng yêu: sống tử tế, giữ lời, biết ơn. Tình yêu là kết quả, không phải mục tiêu săn đuổi.", "section": "Trụ Cột 5 · Từ Thiện", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 28/30", "quote": "Muốn được yêu, trước hết hãy trở nên đáng yêu.", "caption": "Hình gốc NotebookLM trang 28/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Buffett khuyên đừng cố gắng được yêu bằng mọi giá; hãy sống sao cho xứng đáng được yêu, rồi tình yêu tự tìm đến như lãi kép của nhân cách."}, {"lead": "Hệ quả:", "text": "Người đáng yêu tạo ra vòng tròn tin cậy quanh mình: gia đình yên ấm, đồng nghiệp trung thành, đối tác muốn làm ăn lâu dài. Đó là tài sản vô hình sinh lời mọi mặt."}, {"lead": "Ứng dụng Việt Nam:", "text": "Mỗi ngày một việc tử tế nhỏ: cảm ơn thật lòng, giữ đúng hẹn, lắng nghe không cắt lời. Đáng yêu là thói quen, không phải chiến dịch."}], "cards": [{"title": "Săn đuổi tình cảm", "front": "Cũ: cố làm mọi người thích mình.", "back": "Mới: sống xứng đáng, tình yêu tự tìm đến."}, {"title": "Tử tế khi cần", "front": "Cũ: tốt với người có lợi cho mình.", "back": "Mới: tử tế là nhân cách, không phải chiến thuật."}, {"title": "Chiến dịch hình ảnh", "front": "Cũ: xây hình ảnh đáng yêu trên mạng xã hội.", "back": "Mới: đáng yêu thật trong đời sống hằng ngày."}], "sentences": ["Trang hai mươi tám.", "Trở nên đáng yêu.", "Muốn được yêu, hãy trở nên đáng yêu.", "Buffett khuyên đừng cố gắng được yêu bằng mọi giá.", "Hãy sống sao cho xứng đáng được yêu, rồi tình yêu tự tìm đến như lãi kép của nhân cách.", "Sống tử tế, giữ lời và biết ơn là cách gieo hạt mỗi ngày.", "Người đáng yêu tạo vòng tròn tin cậy: gia đình yên ấm, đồng nghiệp trung thành, đối tác muốn gắn bó lâu dài.", "Đáng yêu là thói quen hằng ngày, không phải một chiến dịch ngắn hạn."]}, {"n": 29, "title": "CỘNG HƯỞNG: HARVARD 10 PHÚT → COLUMBIA", "subtitle": "Harvard từ chối sau 10 phút, Columbia đưa Buffett gặp Benjamin Graham: một cánh cửa đóng mở ra cả một đời cộng hưởng.", "section": "Cộng Hưởng & Lựa Chọn", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 29/30", "quote": "Cánh cửa đóng lại mở ra con đường đúng nhất.", "caption": "Hình gốc NotebookLM trang 29/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Nếu Harvard nhận, có lẽ không có Graham, không có đầu tư giá trị, không có Berkshire như ta biết. Thất bại lớn nhất đời Buffett hóa ra là món quà lớn nhất."}, {"lead": "Hệ quả:", "text": "Ta không kiểm soát được biến cố, nhưng kiểm soát được phản ứng và môi trường mình chọn sau biến cố. Cộng hưởng bắt đầu khi ta đặt mình cạnh đúng người thầy."}, {"lead": "Ứng dụng Việt Nam:", "text": "Khi một cánh cửa đóng ở Việt Nam, đừng chỉ tiếc nuối. Hãy hỏi: cánh cửa nào đang mở, và ai là người thầy mình cần tìm ở phía bên kia?"}], "cards": [{"title": "Thất bại là dấu chấm hết", "front": "Cũ: bị từ chối là hết đường.", "back": "Mới: từ chối có thể là chuyển hướng định mệnh."}, {"title": "Chỉ tiếc cánh cửa đóng", "front": "Cũ: đứng mãi trước nơi đã khép lại.", "back": "Mới: tìm cánh cửa mở và người thầy phía sau nó."}, {"title": "Tự học một mình", "front": "Cũ: không cần thầy, tự bơi là đủ.", "back": "Mới: đúng người thầy rút ngắn cả một đời đường vòng."}], "sentences": ["Trang hai mươi chín.", "Cộng hưởng: Harvard mười phút, rồi Columbia.", "Harvard từ chối Buffett sau mười phút phỏng vấn, và Columbia đưa ông đến gặp Benjamin Graham.", "Nếu Harvard nhận, có lẽ không có Graham, không có đầu tư giá trị, không có Berkshire như ta biết.", "Thất bại lớn nhất đời ông hóa ra là món quà lớn nhất.", "Ta không kiểm soát được biến cố, nhưng kiểm soát được phản ứng của mình.", "Cộng hưởng bắt đầu khi ta đặt mình cạnh đúng người thầy.", "Khi một cánh cửa đóng, hãy hỏi cánh cửa nào đang mở, và ai là người thầy ở phía bên kia."]}, {"n": 30, "title": "LỰA CHỌN CỦA BẠN", "subtitle": "Andy Andrews: hành động của bạn có giá trị lớn hơn vàng bạc. Hôm nay, bạn sẽ vỗ cánh bay về hướng nào?", "section": "Cộng Hưởng & Lựa Chọn", "milestone": "Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett • Trang 30/30", "quote": "Hành động của bạn quý hơn vàng bạc.", "caption": "Hình gốc NotebookLM trang 30/30 — 5 Triết Lý Warren Buffett (PB2), nguyên tấm không cắt.", "blocks": [{"lead": "Luận điểm:", "text": "Năm triết lý khép lại thành một lựa chọn: học kế toán để thấy sự thật, giữ đạo đức để bảo vệ danh tiếng, ở trong vòng tròn hiểu biết, lãnh đạo bằng niềm tin, cho đi vào vấn đề cốt lõi."}, {"lead": "Hệ quả:", "text": "Không ai vỗ cánh thay bạn được. Mỗi quyết định nhỏ hôm nay đang viết điều kiện ban đầu cho cuộc đời mười năm sau, đúng như Lorenz đã cảnh báo."}, {"lead": "Ứng dụng Việt Nam:", "text": "Hãy chọn một cú vỗ cánh ngay hôm nay: đọc một báo cáo tài chính, giữ một lời hứa khó, từ chối một cơ hội ngoài vòng tròn, trao quyền cho một người, giúp một người không ai giúp."}], "cards": [{"title": "Để mai tính", "front": "Cũ: hiểu rồi, khi nào rảnh sẽ làm.", "back": "Mới: một cú vỗ cánh ngay hôm nay hơn trăm kế hoạch ngày mai."}, {"title": "Chờ điều kiện hoàn hảo", "front": "Cũ: đủ vốn, đủ thời gian rồi bắt đầu.", "back": "Mới: bắt đầu nhỏ, điều kiện sẽ lớn theo hành động."}, {"title": "Học để biết", "front": "Cũ: nghe xong là xong.", "back": "Mới: học để làm, hành động mới quý hơn vàng bạc."}], "sentences": ["Trang ba mươi.", "Lựa chọn của bạn.", "Andy Andrews nói: hành động của bạn có giá trị lớn hơn nhiều so với vàng bạc.", "Năm triết lý khép lại thành một lựa chọn cho chính bạn.", "Học kế toán để thấy sự thật, giữ đạo đức để bảo vệ danh tiếng, ở trong vòng tròn hiểu biết.", "Lãnh đạo bằng niềm tin, và cho đi vào vấn đề cốt lõi.", "Không ai vỗ cánh thay bạn được; mỗi quyết định nhỏ hôm nay viết điều kiện ban đầu cho mười năm sau.", "Hôm nay, bạn sẽ vỗ cánh bay về hướng nào?"]}];
+const MEDIA = {"img1": "media/img/p01-v1.jpg.b64", "a1_female": "media/audio/s01_female-v1.mp3.b64", "a1_male": "media/audio/s01_male-v1.mp3.b64", "img2": "media/img/p02-v1.jpg.b64", "a2_female": "media/audio/s02_female-v1.mp3.b64", "a2_male": "media/audio/s02_male-v1.mp3.b64", "img3": "media/img/p03-v1.jpg.b64", "a3_female": "media/audio/s03_female-v1.mp3.b64", "a3_male": "media/audio/s03_male-v1.mp3.b64", "img4": "media/img/p04-v1.jpg.b64", "a4_female": "media/audio/s04_female-v1.mp3.b64", "a4_male": "media/audio/s04_male-v1.mp3.b64", "img5": "media/img/p05-v1.jpg.b64", "a5_female": "media/audio/s05_female-v1.mp3.b64", "a5_male": "media/audio/s05_male-v1.mp3.b64", "img6": "media/img/p06-v1.jpg.b64", "a6_female": "media/audio/s06_female-v1.mp3.b64", "a6_male": "media/audio/s06_male-v1.mp3.b64", "img7": "media/img/p07-v1.jpg.b64", "a7_female": "media/audio/s07_female-v1.mp3.b64", "a7_male": "media/audio/s07_male-v1.mp3.b64", "img8": "media/img/p08-v1.jpg.b64", "a8_female": "media/audio/s08_female-v1.mp3.b64", "a8_male": "media/audio/s08_male-v1.mp3.b64", "img9": "media/img/p09-v1.jpg.b64", "a9_female": "media/audio/s09_female-v1.mp3.b64", "a9_male": "media/audio/s09_male-v1.mp3.b64", "img10": "media/img/p10-v1.jpg.b64", "a10_female": "media/audio/s10_female-v1.mp3.b64", "a10_male": "media/audio/s10_male-v1.mp3.b64", "img11": "media/img/p11-v1.jpg.b64", "a11_female": "media/audio/s11_female-v1.mp3.b64", "a11_male": "media/audio/s11_male-v1.mp3.b64", "img12": "media/img/p12-v1.jpg.b64", "a12_female": "media/audio/s12_female-v1.mp3.b64", "a12_male": "media/audio/s12_male-v1.mp3.b64", "img13": "media/img/p13-v1.jpg.b64", "a13_female": "media/audio/s13_female-v1.mp3.b64", "a13_male": "media/audio/s13_male-v1.mp3.b64", "img14": "media/img/p14-v1.jpg.b64", "a14_female": "media/audio/s14_female-v1.mp3.b64", "a14_male": "media/audio/s14_male-v1.mp3.b64", "img15": "media/img/p15-v1.jpg.b64", "a15_female": "media/audio/s15_female-v1.mp3.b64", "a15_male": "media/audio/s15_male-v1.mp3.b64", "img16": "media/img/p16-v1.jpg.b64", "a16_female": "media/audio/s16_female-v1.mp3.b64", "a16_male": "media/audio/s16_male-v1.mp3.b64", "img17": "media/img/p17-v1.jpg.b64", "a17_female": "media/audio/s17_female-v1.mp3.b64", "a17_male": "media/audio/s17_male-v1.mp3.b64", "img18": "media/img/p18-v1.jpg.b64", "a18_female": "media/audio/s18_female-v1.mp3.b64", "a18_male": "media/audio/s18_male-v1.mp3.b64", "img19": "media/img/p19-v1.jpg.b64", "a19_female": "media/audio/s19_female-v1.mp3.b64", "a19_male": "media/audio/s19_male-v1.mp3.b64", "img20": "media/img/p20-v1.jpg.b64", "a20_female": "media/audio/s20_female-v1.mp3.b64", "a20_male": "media/audio/s20_male-v1.mp3.b64", "img21": "media/img/p21-v1.jpg.b64", "a21_female": "media/audio/s21_female-v1.mp3.b64", "a21_male": "media/audio/s21_male-v1.mp3.b64", "img22": "media/img/p22-v1.jpg.b64", "a22_female": "media/audio/s22_female-v1.mp3.b64", "a22_male": "media/audio/s22_male-v1.mp3.b64", "img23": "media/img/p23-v1.jpg.b64", "a23_female": "media/audio/s23_female-v1.mp3.b64", "a23_male": "media/audio/s23_male-v1.mp3.b64", "img24": "media/img/p24-v1.jpg.b64", "a24_female": "media/audio/s24_female-v1.mp3.b64", "a24_male": "media/audio/s24_male-v1.mp3.b64", "img25": "media/img/p25-v1.jpg.b64", "a25_female": "media/audio/s25_female-v1.mp3.b64", "a25_male": "media/audio/s25_male-v1.mp3.b64", "img26": "media/img/p26-v1.jpg.b64", "a26_female": "media/audio/s26_female-v1.mp3.b64", "a26_male": "media/audio/s26_male-v1.mp3.b64", "img27": "media/img/p27-v1.jpg.b64", "a27_female": "media/audio/s27_female-v1.mp3.b64", "a27_male": "media/audio/s27_male-v1.mp3.b64", "img28": "media/img/p28-v1.jpg.b64", "a28_female": "media/audio/s28_female-v1.mp3.b64", "a28_male": "media/audio/s28_male-v1.mp3.b64", "img29": "media/img/p29-v1.jpg.b64", "a29_female": "media/audio/s29_female-v1.mp3.b64", "a29_male": "media/audio/s29_male-v1.mp3.b64", "img30": "media/img/p30-v1.jpg.b64", "a30_female": "media/audio/s30_female-v1.mp3.b64", "a30_male": "media/audio/s30_male-v1.mp3.b64", "water": "media/water/water-loop-v1.mp3.b64"};
+const AUDIO_DUR = {"1_female": 40.6, "1_male": 40.28, "2_female": 38.8, "2_male": 40.44, "3_female": 34.68, "3_male": 35.6, "4_female": 42.12, "4_male": 40.28, "5_female": 34.48, "5_male": 36.32, "6_female": 33.52, "6_male": 32.4, "7_female": 35.44, "7_male": 35.08, "8_female": 34.96, "8_male": 34.88, "9_female": 32.76, "9_male": 33.56, "10_female": 32.84, "10_male": 33.56, "11_female": 36.6, "11_male": 37.4, "12_female": 32.44, "12_male": 32.72, "13_female": 32.2, "13_male": 33.48, "14_female": 35.08, "14_male": 35.12, "15_female": 34.12, "15_male": 36.56, "16_female": 33.96, "16_male": 33.84, "17_female": 29.32, "17_male": 30.36, "18_female": 33.8, "18_male": 33.72, "19_female": 32.68, "19_male": 32.12, "20_female": 32.48, "20_male": 33.76, "21_female": 33.56, "21_male": 31.92, "22_female": 34.64, "22_male": 35.88, "23_female": 32.84, "23_male": 32.6, "24_female": 36.72, "24_male": 34.92, "25_female": 29.56, "25_male": 28.92, "26_female": 37.36, "26_male": 36.0, "27_female": 33.12, "27_male": 34.04, "28_female": 29.76, "28_male": 31.28, "29_female": 33.96, "29_male": 34.0, "30_female": 30.2, "30_male": 31.48};
+const MODE = "web";
+const VIDEO_PAGES = new Set([]); // hình gốc tĩnh từng trang
+const TOTAL = PAGES.length;
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k,d){ try{ const v=localStorage.getItem('phktpb2hg_'+k); return v===null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem('phktpb2hg_'+k,String(v)); }catch(e){} }
+};
+const state = {
+  page:1, narrating:false, auto:false, token:0,
+  voiceMode: LS.get('voice','alternate'),
+  speed: parseFloat(LS.get('speed_v1','0.95')),
+  waterOn: LS.get('water_on','1') !== '0',
+  waterVol: parseInt(LS.get('water_vol','40'),10),
+  autoRead: LS.get('auto_read','0') === '1',
+  fontPct: parseInt(LS.get('font_pct','100'),10),
+  theme: LS.get('theme','dark'),
+  cardStyle: LS.get('card_style','flip'),
+  fireMode: LS.get('fire_mode','auto'),
+  swapped: LS.get('swapped','0') === '1',
+  subOn: LS.get('sub_on','1') !== '0'
+};
+if(!['alternate','female','male'].includes(state.voiceMode)) state.voiceMode='alternate';
+if(!(state.speed>=0.5&&state.speed<=2)) state.speed=0.95;
+if(!(state.waterVol>=0&&state.waterVol<=100)) state.waterVol=40;
+if(!(state.fontPct>=70&&state.fontPct<=200)) state.fontPct=100;
+
+/* ---------- media -> Blob URL ---------- */
+const blobCache=new Map(), blobPending=new Map();
+function mimeOf(key){
+  if(key.startsWith('img')) return 'image/jpeg';
+  if(key.startsWith('vid')) return 'video/mp4';
+  return 'audio/mpeg';
+}
+function b64ToBlob(b64,mime){
+  const bin=atob(b64), bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:mime});
+}
+function loadBlobURL(key){
+  if(blobCache.has(key)) return Promise.resolve(blobCache.get(key));
+  if(blobPending.has(key)) return blobPending.get(key);
+  const p=(async()=>{
+    let url;
+    if(MODE==='embedded'){
+      const d=MEDIA[key];
+      url=URL.createObjectURL(b64ToBlob(d.slice(d.indexOf(',')+1),mimeOf(key)));
+    }else{
+      const paths=Array.isArray(MEDIA[key])?MEDIA[key]:[MEDIA[key]];
+      let b64='';
+      for(const pth of paths){
+        const res=await fetch(pth);
+        if(!res.ok) throw new Error('fetch '+key+' '+res.status);
+        b64+=(await res.text()).trim();
+      }
+      url=URL.createObjectURL(b64ToBlob(b64,mimeOf(key)));
+    }
+    blobCache.set(key,url); blobPending.delete(key);
+    return url;
+  })();
+  blobPending.set(key,p);
+  p.catch(()=>blobPending.delete(key));
+  return p;
+}
+const imgKey=n=>'img'+n;
+const audioKey=(n,v)=>'a'+n+'_'+v;
+function voiceFor(n){
+  if(state.voiceMode==='female') return 'female';
+  if(state.voiceMode==='male') return 'male';
+  return n%2===1?'female':'male';
+}
+function prefetch(n){
+  if(n<1||n>TOTAL) return;
+  Promise.allSettled([loadBlobURL(imgKey(n)),loadBlobURL(audioKey(n,voiceFor(n)))])
+    .then(()=>{ if(n+1<=TOTAL){
+      loadBlobURL(imgKey(n+1)).catch(()=>{});
+      loadBlobURL(audioKey(n+1,voiceFor(n+1))).catch(()=>{});
+    }});
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function showToast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ---------- chữ ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>'); }
+function plain(s){ return String(s).replace(/\*\*/g,''); }
+function highlightSubtitle(text){
+  return esc(text).replace(/(Thân - Tâm - Trí|AI|Tình Thương|tử tế|phục hồi|bình an)/g,'<b>$1</b>');
+}
+const pad=n=>String(n).padStart(2,'0');
+function fmtTime(sec){
+  if(!isFinite(sec)||sec<0) sec=0;
+  return pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60));
+}
+
+/* ---------- hình / video ---------- */
+let imgRetry=0;
+function setPageImage(n){
+  const img=$('pageImg'); imgRetry=0;
+  const apply=url=>{
+    img.onerror=()=>{
+      if(state.page!==n) return;
+      if(imgRetry<3){ imgRetry++; setTimeout(()=>{ if(state.page===n) img.src=url; },600*imgRetry); }
+    };
+    img.onload=()=>{ if(state.page===n){ img.classList.add('show'); $('stageLoading').style.display='none'; } };
+    img.src=url;
+    if(img.complete&&img.naturalWidth>0){ img.classList.add('show'); $('stageLoading').style.display='none'; }
+  };
+  if(blobCache.has(imgKey(n))) apply(blobCache.get(imgKey(n)));
+  else{
+    img.classList.remove('show');
+    $('stageLoading').style.display='flex';
+    $('stageLoading').textContent='Đang tải tranh trang '+n+'…';
+    loadBlobURL(imgKey(n)).then(url=>{ if(state.page===n) apply(url); })
+      .catch(()=>{ if(state.page===n) $('stageLoading').textContent='Chưa tải được tranh trang '+n+'. Bạn chuyển trang rồi quay lại nhé.'; });
+  }
+}
+let videoRetryTimer=null;
+function stopPageVideo(){
+  const v=$('pageVideo');
+  if(videoRetryTimer){ clearInterval(videoRetryTimer); videoRetryTimer=null; }
+  v.pause(); v.classList.remove('show');
+}
+function showPageVideo(n){
+  const v=$('pageVideo');
+  $('mediaKind').textContent=VIDEO_PAGES.has(n)?'Hình động · vòng lặp 48 giây':'Hình gốc nguyên tấm';
+  $('btnMediaPlay').textContent=VIDEO_PAGES.has(n)?'❚❚':'🔍';
+  $('mediaTime').textContent=VIDEO_PAGES.has(n)?'Đang tải hình động…':'Hình gốc · chạm để phóng to';
+  if(!VIDEO_PAGES.has(n)){ stopPageVideo(); v.removeAttribute('src'); v.dataset.page=''; return; }
+  const key='vid'+n;
+  const start=url=>{
+    if(state.page!==n) return;
+    if(blobCache.has(imgKey(n))) v.poster=blobCache.get(imgKey(n));
+    if(v.dataset.page!==String(n)){ v.dataset.page=String(n); v.src=url; v.load(); }
+    v.playbackRate=state.speed;
+    v.classList.add('show');
+    $('stageLoading').style.display='none';
+    const tryPlay=()=>{ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); };
+    tryPlay();
+    if(videoRetryTimer) clearInterval(videoRetryTimer);
+    let tries=0;
+    videoRetryTimer=setInterval(()=>{
+      tries++;
+      if(state.page!==n||tries>15){ clearInterval(videoRetryTimer); videoRetryTimer=null; return; }
+      if(v.paused||v.readyState<2) tryPlay();
+    },2000);
+  };
+  if(blobCache.has(key)) start(blobCache.get(key));
+  else loadBlobURL(key).then(start).catch(()=>{ if(state.page===n) $('mediaTime').textContent='Chưa tải được hình động'; });
+}
+$('pageVideo').addEventListener('timeupdate',e=>{
+  const v=e.target;
+  if(VIDEO_PAGES.has(state.page)) $('mediaTime').textContent=fmtTime(v.currentTime)+' / '+fmtTime(v.duration||48);
+});
+$('btnMediaPlay').onclick=()=>{
+  if(!VIDEO_PAGES.has(state.page)){ openLightbox(); return; }
+  const v=$('pageVideo');
+  if(v.paused){ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); $('btnMediaPlay').textContent='❚❚'; }
+  else{ v.pause(); $('btnMediaPlay').textContent='▶'; }
+};
+
+
+/* ---------- dock phụ đề đồng bộ từng câu (v5) ---------- */
+let subIdx=-1;
+function subSentences(n){ const p=PAGES[n-1]; return (p.sentences&&p.sentences.length)?p.sentences:[p.subtitle]; }
+function setSubtitle(n,frac){
+  const sents=subSentences(n);
+  let idx=0;
+  if(frac>0){
+    const weights=sents.map(t=>Math.max(8,t.length));
+    const total=weights.reduce((a,b)=>a+b,0);
+    let acc=0; idx=sents.length-1;
+    for(let i=0;i<sents.length;i++){ acc+=weights[i]/total; if(frac<acc){ idx=i; break; } }
+  }
+  if(idx===subIdx&&setSubtitle._page===n) return;
+  subIdx=idx; setSubtitle._page=n;
+  $('subText').innerHTML=highlightSubtitle(sents[idx]);
+  $('subMeta').textContent='Trang '+n+'/'+TOTAL+' · '+(voiceFor(n)==='female'?'Giọng nữ':'Giọng nam')+' · Câu '+(idx+1)+'/'+sents.length;
+}
+function resetSubtitle(n){ subIdx=-1; setSubtitle._page=0; setSubtitle(n,0); }
+function syncSubUI(){
+  document.body.classList.toggle('sub-off',!state.subOn);
+  $('btnCC').classList.toggle('off',!state.subOn);
+  $('btnCC').textContent=state.subOn?'CC Phụ đề: Bật':'CC Phụ đề: Tắt';
+  $('subToggle').checked=state.subOn;
+}
+function setSubOn(on,announce){
+  state.subOn=on; LS.set('sub_on',on?'1':'0'); syncSubUI();
+  if(on) resetSubtitle(state.page);
+  if(announce) showToast(on?'Đã bật phụ đề chạy theo giọng đọc.':'Đã tắt phụ đề. Bấm nút CC Phụ đề để bật lại.');
+}
+/* ---------- hiển thị trang ---------- */
+function renderPage(n,opts){
+  opts=opts||{};
+  state.page=n;
+  const p=PAGES[n-1];
+  $('progressBar').style.width=(n/TOTAL*100)+'%';
+  $('pageChip').textContent='Phải Học Kế Toán · PB2 • Trang '+pad(n)+' / '+TOTAL+' • '+p.section;
+  $('pageMilestone').textContent=p.milestone;
+  $('pageTitle').textContent=p.title;
+  $('pageCaption').innerHTML='<div>📍 '+rich(p.caption)+'</div>';
+  $('pageQuote').innerHTML='<div>💬 '+rich(p.quote)+'</div>';
+  $('pageBlocks').innerHTML=p.blocks.map(b=>
+    '<div class="block"><div><span class="lead">'+esc(b.lead)+'</span> '+rich(b.text)+'</div></div>').join('');
+  $('pageSubtitle').innerHTML='<b>Phụ đề:</b> '+highlightSubtitle(p.subtitle);
+  resetSubtitle(n);
+  $('voiceNow').textContent=voiceFor(n)==='female'?'Giọng nữ Aria':'Giọng nam Helio';
+  $('audioTime').textContent='00:00 / '+fmtTime(AUDIO_DUR[n+'_'+voiceFor(n)]||0);
+  $('pageSelect').value=String(n);
+  $('btnPrev').disabled=n<=1;
+  $('btnNext').disabled=n>=TOTAL;
+  $('pageImg').alt='Tranh trang '+n+': '+p.title;
+  document.title='Trang '+n+'/'+TOTAL+' — '+p.title;
+  $('pageCards').innerHTML=p.cards.map((c,i)=>
+    '<button class="fcard" aria-label="Thẻ '+(i+1)+': '+esc(c.title)+'. Chạm để lật."><div class="fcard-inner">'+
+    '<div class="face front"><div class="tag">Thói quen cũ</div><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>'+rich(c.front)+'</p><div class="hint">✦ Chạm để lật xem hướng mới</div></div>'+
+    '<div class="face back"><div class="tag">Hướng chuyển hoá</div><h3>'+(i+1)+'. '+esc(c.title)+'</h3><p>'+rich(c.back)+'</p><div class="hint">✦ Chạm để lật lại</div></div>'+
+    '</div></button>').join('');
+  document.querySelectorAll('.fcard').forEach(card=>{
+    card.onclick=()=>card.classList.toggle('flipped');
+  });
+  document.querySelectorAll('.toc-item').forEach((el,i)=>el.classList.toggle('current',i===n-1));
+  setPageImage(n);
+  showPageVideo(n);
+  prefetch(n);
+  if(opts.fire&&state.fireMode==='auto') fireworkBurst(2);
+}
+function gotoPage(n,opts){
+  opts=opts||{};
+  n=Math.max(1,Math.min(TOTAL,n));
+  const wasAuto=state.auto;
+  if(!opts.keepReading) stopNarration(true);
+  renderPage(n,{fire:!opts.noFire});
+  if(opts.keepReading&&wasAuto) speakPage(n,true);
+  else if(state.autoRead&&!opts.silent){ getNarrationAudio(); speakPage(n,false); }
+  if(opts.scroll!==false) window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- nhạc nước chảy ---------- */
+let waterAudio=null;
+function ensureWater(){
+  if(!waterAudio){ waterAudio=new Audio(); waterAudio.loop=true; waterAudio.preload='auto'; }
+  waterAudio.volume=state.waterVol/100*0.85;
+  return waterAudio;
+}
+function startWater(){
+  if(!state.waterOn) return;
+  const w=ensureWater();
+  const play=url=>{
+    if(!w.src){ w.src=url; w.load(); }
+    const pr=w.play(); if(pr&&pr.catch) pr.catch(()=>{});
+  };
+  if(blobCache.has('water')) play(blobCache.get('water'));
+  else loadBlobURL('water').then(play).catch(()=>{});
+}
+function stopWater(){ if(waterAudio) waterAudio.pause(); }
+function syncWaterUI(){
+  $('waterToggle').checked=state.waterOn;
+  $('waterRange').value=state.waterVol;
+  $('waterVal').textContent=state.waterVol+'%';
+  if(waterAudio) waterAudio.volume=state.waterVol/100*0.85;
+}
+
+/* ---------- chuỗi đọc FIX9 ---------- */
+let narrationAudio=null, deadlineTimer=null, progressTimer=null;
+function getNarrationAudio(){
+  if(!narrationAudio){ narrationAudio=new Audio(); narrationAudio.preload='auto'; }
+  return narrationAudio;
+}
+function clearDeadline(){ if(deadlineTimer){ clearTimeout(deadlineTimer); deadlineTimer=null; } }
+function syncPlayUI(){
+  $('btnAuto').textContent=state.auto?'⏸ Đang đọc hết 30 trang… bấm để dừng':'▶ Đọc Hết 30 Trang';
+  $('btnAuto').classList.toggle('on',state.auto);
+  $('btnListen').textContent=state.narrating&&!state.auto?'🎙 Đang đọc trang này…':'▶ Nghe Thuyết Minh';
+}
+function startProgress(n,token){
+  if(progressTimer) clearInterval(progressTimer);
+  const dur=AUDIO_DUR[n+'_'+voiceFor(n)]||0;
+  progressTimer=setInterval(()=>{
+    if(token!==state.token||!state.narrating){ clearInterval(progressTimer); progressTimer=null; return; }
+    const a=narrationAudio;
+    const cur=a&&isFinite(a.currentTime)?a.currentTime:0;
+    $('audioTime').textContent=fmtTime(cur)+' / '+fmtTime(dur);
+    if(dur>0) setSubtitle(n,Math.min(0.999,cur/dur));
+  },400);
+}
+function finishNarration(token){
+  if(token!==state.token) return;
+  setSubtitle(state.page,0.999);
+  clearDeadline();
+  const wasAuto=state.auto, next=state.page+1;
+  if(wasAuto&&next<=TOTAL){
+    renderPage(next);
+    showToast('Đang đọc trang '+next+' / '+TOTAL+'…');
+    speakPage(next,true);
+  }else{
+    state.narrating=false; state.auto=false; syncPlayUI();
+    if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+    if(wasAuto){ showToast('Đã đọc xong cả bài. Chúc bạn một ngày an lành.'); if(state.fireMode==='auto') fireworkBurst(5); }
+  }
+}
+function startClip(n,url,token){
+  const audio=getNarrationAudio(), v=voiceFor(n);
+  audio.pause();
+  audio.src=url;
+  audio.load();
+  const rate=Math.max(0.25,Math.min(4,state.speed));
+  try{ audio.playbackRate=rate; }catch(e){}
+  audio.onended=()=>finishNarration(token);
+  audio.onerror=()=>{};
+  const dur=AUDIO_DUR[n+'_'+v]||30;
+  clearDeadline();
+  deadlineTimer=setTimeout(()=>finishNarration(token),dur/rate*1000+5000);
+  startProgress(n,token);
+  const pr=audio.play();
+  if(pr&&pr.catch) pr.catch(()=>{});
+  prefetch(n+1);
+}
+function speakPage(n,auto){
+  state.auto=!!auto; state.narrating=true; syncPlayUI();
+  const token=++state.token;
+  const key=audioKey(n,voiceFor(n));
+  startWater();
+  setTimeout(()=>{ if(state.narrating&&state.waterOn) startWater(); },1500);
+  if(blobCache.has(key)){
+    startClip(n,blobCache.get(key),token);
+  }else{
+    loadBlobURL(key).then(url=>{ if(token===state.token) startClip(n,url,token); })
+      .catch(()=>{
+        if(token!==state.token) return;
+        showToast('Chưa tải được giọng trang '+n+', đang tự chuyển tiếp…');
+        const dur=AUDIO_DUR[n+'_'+voiceFor(n)]||15;
+        clearDeadline();
+        deadlineTimer=setTimeout(()=>finishNarration(token),Math.min(dur,15)*1000);
+      });
+  }
+}
+function stopNarration(silent){
+  state.token++;
+  state.narrating=false; state.auto=false;
+  clearDeadline();
+  if(progressTimer){ clearInterval(progressTimer); progressTimer=null; }
+  if(narrationAudio) narrationAudio.pause();
+  syncPlayUI();
+  if(!silent) showToast('Đã dừng đọc. Nhạc nước vẫn chạy, bạn tắt ở hộp tuỳ chỉnh nếu muốn.');
+}
+/* ---------- điều khiển chính ---------- */
+$('btnPrev').onclick=()=>gotoPage(state.page-1,{keepReading:state.auto});
+$('btnNext').onclick=()=>gotoPage(state.page+1,{keepReading:state.auto});
+$('pageSelect').onchange=e=>gotoPage(parseInt(e.target.value,10),{keepReading:state.auto});
+function readCurrent(){ getNarrationAudio(); speakPage(state.page,false); }
+$('btnRead').onclick=readCurrent;
+$('btnListen').onclick=readCurrent;
+$('btnAuto').onclick=()=>{
+  getNarrationAudio();
+  if(state.auto){ stopNarration(); return; }
+  showToast('Đang đọc liên tục từ trang '+state.page+'…');
+  speakPage(state.page,true);
+};
+$('btnStop').onclick=()=>stopNarration();
+$('btnStopPanel').onclick=()=>stopNarration();
+$('btnCC').onclick=()=>setSubOn(!state.subOn,true);
+$('subClose').onclick=()=>setSubOn(false,true);
+$('subToggle').onchange=e=>setSubOn(e.target.checked,true);
+
+function setVoiceMode(mode,announce){
+  state.voiceMode=mode; LS.set('voice',mode);
+  document.querySelectorAll('#voiceSeg button').forEach(b=>b.classList.toggle('on',b.dataset.voice===mode));
+  $('voiceNow').textContent=voiceFor(state.page)==='female'?'Giọng nữ Aria':'Giọng nam Helio';
+  $('audioTime').textContent='00:00 / '+fmtTime(AUDIO_DUR[state.page+'_'+voiceFor(state.page)]||0);
+  prefetch(state.page); prefetch(state.page+1);
+  if(announce) showToast(mode==='alternate'?'Giọng xen kẽ: nữ Aria trang lẻ, nam Helio trang chẵn.':(mode==='female'?'Đọc cố định giọng nữ Aria.':'Đọc cố định giọng nam Helio.'));
+  if(state.narrating) speakPage(state.page,state.auto);
+}
+document.querySelectorAll('#voiceSeg button').forEach(b=>{ b.onclick=()=>setVoiceMode(b.dataset.voice,true); });
+
+$('autoRead').checked=state.autoRead;
+$('autoRead').onchange=e=>{
+  state.autoRead=e.target.checked; LS.set('auto_read',state.autoRead?'1':'0');
+  showToast(state.autoRead?'Đã bật tự đọc khi chuyển trang.':'Đã tắt tự đọc khi chuyển trang.');
+  if(state.autoRead){ getNarrationAudio(); speakPage(state.page,false); }
+};
+$('waterToggle').onchange=e=>{
+  state.waterOn=e.target.checked; LS.set('water_on',state.waterOn?'1':'0'); syncWaterUI();
+  if(state.waterOn){ startWater(); showToast('Đã bật nhạc nước chảy kèm theo.'); }
+  else{ stopWater(); showToast('Đã tắt nhạc nước chảy.'); }
+};
+$('waterRange').oninput=e=>{
+  state.waterVol=parseInt(e.target.value,10); LS.set('water_vol',state.waterVol); syncWaterUI();
+  if(state.waterOn) startWater();
+};
+
+/* tốc độ đọc + hình động */
+function syncSpeedUI(){
+  document.querySelectorAll('#speeds button').forEach(b=>
+    b.classList.toggle('on',Math.abs(parseFloat(b.dataset.speed)-state.speed)<0.01));
+}
+document.querySelectorAll('#speeds button').forEach(b=>{
+  b.onclick=()=>{
+    state.speed=parseFloat(b.dataset.speed); LS.set('speed_v1',state.speed); syncSpeedUI();
+    if(narrationAudio&&state.narrating){
+      narrationAudio.playbackRate=state.speed;
+      const token=state.token, n=state.page, dur=AUDIO_DUR[n+'_'+voiceFor(n)]||30;
+      const remain=Math.max(0,dur-(narrationAudio.currentTime||0));
+      clearDeadline();
+      deadlineTimer=setTimeout(()=>finishNarration(token),remain/state.speed*1000+5000);
+    }
+    const v=$('pageVideo'); if(v) v.playbackRate=state.speed;
+    showToast('Tốc độ '+state.speed.toFixed(2).replace(/0$/,'')+'x');
+  };
+});
+
+/* cỡ chữ */
+function applyFont(){
+  document.documentElement.style.setProperty('--fs',(16*state.fontPct/100)+'px');
+  $('fontPct').textContent=state.fontPct+'%';
+}
+$('fontUp').onclick=()=>{ state.fontPct=Math.min(200,state.fontPct+10); LS.set('font_pct',state.fontPct); applyFont(); };
+$('fontDown').onclick=()=>{ state.fontPct=Math.max(70,state.fontPct-10); LS.set('font_pct',state.fontPct); applyFont(); };
+
+/* đảo cột */
+function syncSwap(){
+  $('cols').classList.toggle('swapped',state.swapped);
+  $('btnSwap').classList.toggle('on',state.swapped);
+}
+$('btnSwap').onclick=()=>{
+  state.swapped=!state.swapped; LS.set('swapped',state.swapped?'1':'0'); syncSwap();
+  showToast(state.swapped?'Đã đưa cột bài giảng sang trái, cột hình sang phải.':'Đã đưa cột hình sang trái, cột bài giảng sang phải.');
+};
+
+/* giao diện + kiểu thẻ + pháo */
+const THEMES={fashion:'Thời trang & Nghệ thuật',dawn:'Bình minh ấm áp',forest:'Rừng xanh bình an',
+  night:'Đêm sao trầm lắng',lotus:'Sen hồng dịu dàng',light:'Sáng kem nghệ thuật'};
+function applyTheme(){
+  if(state.theme==='dark') state.theme='fashion';
+  if(!THEMES[state.theme]) state.theme='fashion';
+  document.body.dataset.theme=state.theme;
+  document.body.classList.toggle('light',['dawn','lotus','light'].includes(state.theme));
+  document.querySelectorAll('.theme-btn').forEach(b=>{
+    const on=b.dataset.theme===state.theme;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+document.querySelectorAll('.theme-btn').forEach(b=>b.onclick=()=>{
+  state.theme=b.dataset.theme; LS.set('theme',state.theme); applyTheme();
+  showToast('Giao diện '+THEMES[state.theme]+'.');
+});
+function applyCardStyle(){
+  document.body.classList.toggle('card-slide',state.cardStyle==='slide');
+  $('cardStyle').value=state.cardStyle;
+}
+$('cardStyle').onchange=e=>{
+  state.cardStyle=e.target.value; LS.set('card_style',state.cardStyle); applyCardStyle();
+  document.querySelectorAll('.fcard').forEach(c=>c.classList.remove('flipped'));
+  showToast(state.cardStyle==='slide'?'Thẻ trượt ngang. Chạm vào một thẻ để thử.':'Thẻ lật 3D. Chạm vào một thẻ để thử.');
+};
+$('fireMode').value=state.fireMode;
+$('fireMode').onchange=e=>{
+  state.fireMode=e.target.value; LS.set('fire_mode',state.fireMode);
+  showToast(state.fireMode==='auto'?'Pháo tự động khi chuyển trang.':'Đã tắt pháo tự động.');
+};
+$('btnFire').onclick=()=>fireworkBurst(5);
+
+/* pháo hoa canvas */
+const fw=$('fireworks'), fctx=fw.getContext('2d');
+let particles=[], fwRunning=false;
+function sizeFireworks(){ fw.width=innerWidth; fw.height=innerHeight; }
+addEventListener('resize',sizeFireworks); sizeFireworks();
+function fireworkBurst(count){
+  const colors=['#ffd970','#f5c542','#22b8e6','#e6499b','#1fbf75','#ffffff'];
+  for(let b=0;b<count;b++){
+    const cx=innerWidth*(0.18+Math.random()*0.64), cy=innerHeight*(0.16+Math.random()*0.4);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    for(let i=0;i<70;i++){
+      const a=Math.random()*Math.PI*2, sp=1.4+Math.random()*4.6;
+      particles.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,color,r:1.4+Math.random()*2});
+    }
+  }
+  if(!fwRunning){ fwRunning=true; requestAnimationFrame(fwTick); }
+}
+function fwTick(){
+  fctx.clearRect(0,0,fw.width,fw.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.045; p.vx*=0.99; p.life-=p.decay;
+    fctx.globalAlpha=Math.max(0,p.life);
+    fctx.fillStyle=p.color;
+    fctx.beginPath(); fctx.arc(p.x,p.y,p.r,0,Math.PI*2); fctx.fill();
+  }
+  fctx.globalAlpha=1;
+  if(particles.length) requestAnimationFrame(fwTick);
+  else{ fwRunning=false; fctx.clearRect(0,0,fw.width,fw.height); }
+}
+
+/* mục lục */
+let tocBuilt=false;
+function buildToc(){
+  if(tocBuilt) return; tocBuilt=true;
+  const grid=$('tocGrid');
+  PAGES.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='toc-item'+(p.n===state.page?' current':'');
+    b.innerHTML='<img alt="Tranh trang '+p.n+'"><span><b>'+p.n+'.</b> '+esc(p.title)+'</span>';
+    b.onclick=()=>{
+      $('tocModal').classList.remove('open');
+      closePanel();
+      gotoPage(p.n,{keepReading:state.auto});
+    };
+    grid.appendChild(b);
+    loadBlobURL(imgKey(p.n)).then(url=>{ b.querySelector('img').src=url; }).catch(()=>{});
+  });
+}
+function openToc(){ buildToc(); $('tocModal').classList.add('open'); }
+$('btnToc').onclick=openToc;
+$('btnToc2').onclick=openToc;
+$('btnTocTop').onclick=openToc;
+
+/* nhật ký */
+function journalKey(){ return 'journal_'+state.page; }
+function openJournal(){
+  const p=PAGES[state.page-1];
+  $('journalTitle').textContent='Nhật Ký — Trang '+state.page+': '+p.title;
+  $('journalText').value=LS.get(journalKey(),'');
+  $('journalStatus').textContent='Ghi chú riêng cho trang '+state.page+', lưu tự động trên máy này.';
+  $('journalModal').classList.add('open');
+  setTimeout(()=>$('journalText').focus(),60);
+}
+$('btnJournal').onclick=openJournal;
+$('btnJournalTop').onclick=openJournal;
+$('journalText').addEventListener('input',e=>{
+  LS.set(journalKey(),e.target.value);
+  $('journalStatus').textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN')+' · trang '+state.page+'.';
+});
+
+/* copy chữ */
+async function copyPageText(){
+  const p=PAGES[state.page-1];
+  const text=[
+    'PHẢI HỌC KẾ TOÁN · PB2 — 5 TRIẾT LÝ WARREN BUFFETT',
+    'Warren Buffett — tổng hợp: Jenifer_DoNa · Hình gốc từng trang',
+    '',
+    'Trang '+p.n+'/30 — '+p.title,
+    '',
+    '“'+plain(p.quote)+'”',
+    '',
+    ...p.blocks.map(b=>b.lead+' '+plain(b.text)),
+    '',
+    'Phụ đề thuyết minh: '+p.subtitle,
+    '',
+    '3 thẻ chuyển hoá:',
+    ...p.cards.map((c,i)=>(i+1)+'. '+c.title+'\n   Thói quen cũ: '+plain(c.front)+'\n   Hướng mới: '+plain(c.back))
+  ].join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    showToast('Đã sao chép chữ trang '+p.n+'. Bạn dán vào nơi cần dùng nhé.');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false;
+    try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove();
+    showToast(ok?'Đã sao chép chữ trang '+p.n+'.':'Chưa sao chép được trên trình duyệt này.');
+  }
+}
+$('btnCopy').onclick=copyPageText;
+$('btnCopyTop').onclick=copyPageText;
+
+/* kính lúp */
+function openLightbox(){
+  const img=$('pageImg');
+  const show=url=>{
+    $('lightboxImg').src=url;
+    $('lightboxImg').classList.remove('zoomed');
+    $('lightbox').classList.add('open');
+  };
+  if(blobCache.has(imgKey(state.page))) show(blobCache.get(imgKey(state.page)));
+  else loadBlobURL(imgKey(state.page)).then(show).catch(()=>showToast('Tranh đang tải, bạn thử lại sau ít giây nhé.'));
+}
+$('btnZoom').onclick=openLightbox;
+$('stage').onclick=openLightbox;
+$('lightboxImg').onclick=e=>{ e.stopPropagation(); e.target.classList.toggle('zoomed'); };
+$('lightbox').onclick=()=>$('lightbox').classList.remove('open');
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick=()=>$(b.dataset.close).classList.remove('open');
+});
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+/* hộp tuỳ chỉnh: thu gọn / ngăn kéo điện thoại (kể cả xoay ngang, chế độ máy tính) */
+const phonePanelQuery=window.matchMedia('(max-width:1100px)');
+function setPanelOpen(open){
+  if(open&&phonePanelQuery.matches){
+    document.body.classList.remove('panel-closed');
+    document.body.classList.add('panel-open');
+    document.documentElement.style.overflow='hidden';
+    document.body.style.overflow='hidden';
+  }else{
+    document.body.classList.remove('panel-open');
+    document.documentElement.style.overflow='';
+    document.body.style.overflow='';
+  }
+}
+function closePanel(){ setPanelOpen(false); }
+$('collapseBtn').onclick=()=>{
+  if(phonePanelQuery.matches) closePanel();
+  else document.body.classList.add('panel-closed');
+};
+$('reopenBtn').onclick=()=>document.body.classList.remove('panel-closed');
+$('fab').onclick=()=>setPanelOpen(!document.body.classList.contains('panel-open'));
+$('btnSettingsTop').onclick=()=>setPanelOpen(true);
+$('scrim').onclick=closePanel;
+if(phonePanelQuery.addEventListener) phonePanelQuery.addEventListener('change',e=>{
+  if(!e.matches) closePanel();
+  else document.body.classList.remove('panel-closed');
+});
+if(phonePanelQuery.matches) document.body.classList.remove('panel-closed');
+
+/* kéo cột hình / cột bài giảng */
+const cols=$('cols'), splitter=$('splitter');
+const savedImgW=LS.get('imgw','');
+if(savedImgW) cols.style.setProperty('--imgw',savedImgW);
+splitter.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.body.classList.add('dragging');
+  splitter.classList.add('dragging');
+  const rect=cols.getBoundingClientRect();
+  const move=ev=>{
+    let pct=(ev.clientX-rect.left)/rect.width*100;
+    if(state.swapped) pct=100-pct;
+    pct=Math.max(22,Math.min(72,pct));
+    cols.style.setProperty('--imgw',pct+'%');
+    LS.set('imgw',pct+'%');
+  };
+  const up=()=>{
+    document.body.classList.remove('dragging');
+    splitter.classList.remove('dragging');
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+});
+
+/* kéo mép hộp tuỳ chỉnh */
+const panel=$('panel'), grip=$('panelGrip');
+const savedPanelW=LS.get('panelw','');
+if(savedPanelW&&innerWidth>1100) panel.style.width=savedPanelW;
+grip.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  document.body.classList.add('dragging');
+  const startX=e.clientX, startW=panel.offsetWidth;
+  const move=ev=>{
+    const w=Math.max(168,Math.min(340,startW+(startX-ev.clientX)));
+    panel.style.width=w+'px';
+    LS.set('panelw',w+'px');
+  };
+  const up=()=>{
+    document.body.classList.remove('dragging');
+    removeEventListener('pointermove',move);
+    removeEventListener('pointerup',up);
+  };
+  addEventListener('pointermove',move);
+  addEventListener('pointerup',up);
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    $('lightbox').classList.remove('open');
+    document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));
+    closePanel();
+    return;
+  }
+  if(e.target.matches('textarea,input,select')) return;
+  if(e.key==='ArrowRight') gotoPage(state.page+1,{keepReading:state.auto});
+  else if(e.key==='ArrowLeft') gotoPage(state.page-1,{keepReading:state.auto});
+});
+
+/* ---------- khởi động ---------- */
+$('pageSelect').innerHTML=PAGES.map(p=>'<option value="'+p.n+'">Trang '+pad(p.n)+': '+esc(p.title)+'</option>').join('');
+$('voiceNote').innerHTML=
+  '🎙 <b>Giọng đọc:</b> giọng nữ Aria (trang lẻ) và giọng nam Helio (trang chẵn), chuẩn giọng bài Hành Trình Tìm Lẽ Sống 28.11.2026 chị Ngân đã chốt cho tất cả các bài; giọng tổng hợp, chưa phải giọng miền Nam chuẩn FPT.AI. '+
+  'Bạn có thể chọn đọc cố định Nam hoặc Nữ trong hộp tuỳ chỉnh.<br>'+
+  '💧 <b>Nhạc nền nước chảy:</b> “Het kabbelen van water”, Nederlands Instituut voor Beeld en Geluid, '+
+  'CC-BY-SA 3.0, via Wikimedia Commons. Nhạc chỉ dừng khi bạn tắt trong hộp tuỳ chỉnh.<br>'+
+  '📖 Phải Học Kế Toán · PB2 · 5 Triết Lý Warren Buffett · Sách 4D 30 trang hình gốc · Phụ đề phân tích sâu · Giọng tổng hợp Aria/Helio chưa phải miền Nam chuẩn FPT.AI · Dock phụ đề + 6 giao diện.';
+applyFont(); applyTheme(); applyCardStyle(); syncSwap(); syncSpeedUI(); syncWaterUI(); syncSubUI();
+setVoiceMode(state.voiceMode,false);
+renderPage(1);
+prefetch(1);
+window.__book={state,PAGES,AUDIO_DUR,blobCache,speakPage,renderPage,gotoPage,stopNarration,
+  finishNarration,fireworkBurst,voiceFor,audio:()=>narrationAudio,water:()=>waterAudio};
+
+</script>
+</body>
+</html>
