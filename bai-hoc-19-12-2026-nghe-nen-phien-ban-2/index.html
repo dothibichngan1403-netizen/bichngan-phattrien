@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài học 19.12.2026 · Phiên bản 2 tương tác · Thầy Tuấn</title>
+<meta name="description" content="Đứng trên vai người khổng lồ — phiên bản 2 tương tác, đào sâu, nghe nền.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;800&display=swap');
+:root{--bg:#faf6ec;--ink:#1d1a14;--card:#fff;--accent:#b03a2e;--gold:#e8b34b;--dark:#141b2e;--mut:#6b5f3f;--line:#e3d7ba}
+body[data-theme=night]{--bg:#101527;--ink:#f5efe2;--card:#1b2340;--mut:#c9d2e6;--line:#39466e}
+body[data-theme=lotus]{--bg:#fdf1f3;--accent:#c2185b;--gold:#f2a7bb;--dark:#3d1226}
+body[data-theme=forest]{--bg:#eef6ee;--accent:#1e7a4f;--gold:#9ccc65;--dark:#10281c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',Arial,sans-serif;line-height:1.75;padding-bottom:210px;transition:.3s}
+.wrap{max-width:920px;margin:auto;padding:26px 20px}
+.masthead{border-bottom:3px double var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:26px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,54px);line-height:1.15}
+h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);border-left:6px solid var(--accent);padding-left:14px;line-height:1.3}
+.dek{font-size:19px}.meta{font-size:14px;color:var(--mut);border-block:1px solid var(--line);padding:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+.stat{background:var(--dark);color:#f5efe2;border-radius:16px;padding:18px}.stat b{display:block;font-size:30px;color:var(--gold);font-family:'Playfair Display',serif}
+section{margin:40px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card b{color:var(--accent)}.quote{background:var(--card);border-left:6px solid var(--gold);border-radius:12px;padding:18px;font-style:italic}
+.deep{border-left:6px solid var(--accent)}.ask{background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:14px 18px}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.flip{perspective:800px;min-height:170px;cursor:pointer}.flip-in{position:relative;transition:transform .6s;transform-style:preserve-3d;min-height:170px}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.front{background:var(--dark);color:#f5efe2}.front b{color:var(--gold);font-size:20px}.back{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.bar{margin:10px 0}.bar span{display:inline-block;width:110px;font-weight:600}
+.track{display:inline-block;vertical-align:middle;width:min(58%,420px);height:18px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width 1.2s}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.cell{border-radius:16px;padding:18px;cursor:pointer;border:2px solid transparent;background:var(--card);min-height:120px}
+.cell.sel{border-color:var(--accent);box-shadow:0 8px 24px #0003}.cell b{font-size:18px}
+.q2{background:#fff3cd;color:#1d1a14}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;min-height:48px}
+.quiz button.right{border-color:#1e7a4f;background:#e6f4ea;color:#14532d}.quiz button.wrong{border-color:var(--accent);background:#fdecea;color:#7a1f16}
+label.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);cursor:pointer}
+label.check input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+.cols{display:grid;grid-template-columns:var(--split,50%) 1fr;gap:16px}@media(max-width:700px){.cols{grid-template-columns:1fr}}
+input[type=range]{width:100%}
+#custom{position:fixed;right:0;top:110px;z-index:9998;background:var(--dark);color:#f5efe2;border-radius:14px 0 0 14px;padding:12px;width:150px}
+#custom b{color:var(--gold);font-size:13px}#custom button{display:block;width:100%;margin:7px 0;padding:9px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:#f5efe2;cursor:pointer;min-height:40px}
+@media(max-width:700px){#custom{top:auto;bottom:215px;width:118px;padding:8px}}
+#audio-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#141b2e;color:#f5efe2;border:2px solid #e8b34b;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px #0006}
+#audio-dock .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#audio-dock button{background:#e8b34b;color:#141b2e;border:0;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+#audio-dock .pg{background:transparent;color:#e8b34b;border:1px solid #e8b34b;padding:7px 11px}
+#audio-dock a{color:#e8b34b;font-weight:700}#audio-dock .n{font-size:13px;color:#c9d2e6;margin-top:6px}
+#night-overlay{position:fixed;inset:0;background:#000;color:#8a7a4a;z-index:10000;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#night-overlay.on{display:flex}#night-overlay button{margin-top:22px;background:transparent;color:#e8b34b;border:1px solid #e8b34b;border-radius:999px;padding:12px 22px;font-size:16px;min-height:44px}
+.sources{background:var(--card);border-radius:12px;padding:16px 20px;font-size:14px}a{color:var(--accent)}
+</style></head><body>
+<div id="custom"><b>⚙ Giao diện</b>
+<button onclick="setTheme('')">Sáng kem</button><button onclick="setTheme('night')">Đêm sao</button>
+<button onclick="setTheme('lotus')">Sen hồng</button><button onclick="setTheme('forest')">Rừng xanh</button></div>
+<div class="wrap">
+<header class="masthead"><span>Bài giảng Thầy Tuấn · Kỷ nguyên ứng dụng AI</span><span>19/12/2026 · Phiên bản 2</span></header>
+<p class="kicker">Bài học ngày 19.12.2026 · Chuẩn bị Diamond 2027 · Tương tác &amp; đào sâu</p>
+<h1>Đứng trên vai người khổng lồ: từ lệ thuộc công cụ đến tự hành mở 2027</h1>
+<p class="dek">Phiên bản 2 đi sâu từng trang: ý nghĩa, ví dụ đời thường, câu hỏi tự vấn, thẻ lật, trắc nghiệm tự chấm, ma trận bốn ô chạm được và checklist hành động tick được. Bấm nghe ở thanh cuối màn hình, vừa nghe vừa chạm vào bài.</p>
+<p class="meta">Nguồn: sổ NotebookLM “Kỷ Nguyên Ứng Dụng AI” · Giọng Aria/Helio luân phiên, phát 0,95x · Giọng tổng hợp đọc tiếng Việt, chưa phải miền Nam chuẩn FPT.AI.</p>
+<div class="stats">
+<div class="stat"><b>10×</b>Tốc độ AI 2027 dự báo gấp 10 lần 2026 (Anthropic)</div>
+<div class="stat"><b>68</b>Viên kim cương Diamond xAI 2027</div>
+<div class="stat"><b>3 ngăn</b>Lõi cứng · Tùy biến · Bảo mật</div>
+<div class="stat"><b>23.000đ</b>Mỗi ngày cho cả năm đồng hành</div></div>
+
+<section><h2>01 · Bối cảnh 2027 — Siêu thị mã nguồn mở</h2>
+<p>Năm 2027 không còn là cuộc đua ai biết nhiều công cụ hơn, mà là ai sở hữu một hệ thống ứng dụng của riêng mình. Thay vì mỗi nhu cầu cài một ứng dụng rời, hãy xây “siêu thị” 3 ngăn như khối Lego.</p>
+<div class="flipgrid">
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Ngăn 1 · Lõi cứng</b><span>Chạm để lật</span></div><div class="face back">Xương sống bất biến: cấu trúc dữ liệu, quy trình chuẩn. Chỉ thêm vào, không đập đi xây lại. Như bếp và tủ lạnh trong nhà.</div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Ngăn 2 · Tùy biến</b><span>Chạm để lật</span></div><div class="face back">Phần linh hoạt theo dự án, khách hàng, giai đoạn: giao diện, nội dung, tính năng. Như món ăn thay đổi mỗi ngày.</div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Ngăn 3 · Bảo mật</b><span>Chạm để lật</span></div><div class="face back">Lớp khóa dữ liệu, tài khoản, tài sản số; tách rõ công khai và riêng tư. Như két sắt khóa riêng trong nhà.</div></div></div></div>
+<div class="card deep"><b>Đào sâu:</b> chi phí biên của gian hàng mới gần như bằng không, giá trị cộng dồn theo thời gian. Công nghệ mã nguồn mở thành tài sản sở hữu, thay vì mãi đi thuê từng công cụ.</div>
+<div class="ask"><b>Tự vấn:</b> việc nào của bạn lặp lại mỗi tuần mà vẫn làm thủ công từng bước?</div></section>
+
+<section><h2>02 · Hệ sinh thái công cụ</h2>
+<p>Gemini điều phối, Helium kết nối, OpenRouter mở cửa nhiều mô hình, GitHub là kho nguyên liệu. Chạm nút để xem biểu đồ ưu tiên chạy.</p>
+<button onclick="runChart()" style="padding:12px 20px;border-radius:99px;border:0;background:var(--accent);color:#fff;font-weight:700;min-height:48px;cursor:pointer">▶ Chạy biểu đồ công cụ</button>
+<div id="chart" style="margin-top:14px">
+<div class="bar"><span>Gemini</span><div class="track"><div class="fill" data-w="94"></div></div> 94</div>
+<div class="bar"><span>OpenRouter</span><div class="track"><div class="fill" data-w="88"></div></div> 88</div>
+<div class="bar"><span>Claude</span><div class="track"><div class="fill" data-w="82"></div></div> 82</div>
+<div class="bar"><span>ChatGPT</span><div class="track"><div class="fill" data-w="76"></div></div> 76</div>
+<div class="bar"><span>Grok</span><div class="track"><div class="fill" data-w="68"></div></div> 68</div></div>
+<div class="cols" id="cols"><div class="card"><b>Đám mây thay cài đặt</b><p>Mở trình duyệt là dùng, chia sẻ bằng link, lưu mọi phiên bản. Người không chuyên kỹ thuật vẫn vận hành được cả siêu thị.</p></div>
+<div class="card"><b>Ví dụ đời thường</b><p>Thay vì mua cả xưởng in để in một tờ rơi, thuê đúng gian hàng in, xong việc trả mặt bằng.</p></div></div>
+<label>Kéo chỉnh độ rộng hai cột <input type="range" min="25" max="75" value="50" oninput="document.getElementById('cols').style.setProperty('--split',this.value+'%')"></label>
+<div class="ask"><b>Tự vấn:</b> trong 5 công cụ trên, bạn thật sự dùng được mấy công cụ, hay mới chỉ nghe tên?</div></section>
+
+<section><h2>03 · Copy – Paste – Chạy</h2>
+<div class="card"><b>Bước 1</b> Xác định nhu cầu thật: việc gì, cho ai, đầu ra là gì.</div>
+<div class="card"><b>Bước 2</b> Tìm “gian hàng” có sẵn trên GitHub, ưu tiên nhiều người dùng, tài liệu rõ.</div>
+<div class="card"><b>Bước 3</b> Copy nguyên văn câu lệnh/mã mẫu, chạy bản gốc trước, chưa tự sửa khi chưa hiểu.</div>
+<div class="card"><b>Bước 4</b> Paste vào môi trường mây, bấm chạy, nhìn kết quả đầu tiên dù còn thô.</div>
+<div class="card"><b>Bước 5</b> Tùy biến ở ngăn biến đổi, giữ lõi cứng, ghi lại thay đổi để tái sử dụng.</div>
+<div class="card deep"><b>Đào sâu:</b> bước khó nhất là bước 1. Nhu cầu càng cụ thể, câu lệnh càng chính xác, kết quả càng đỡ sửa. Ví dụ gần nhà: xử lý PDF, tài chính gia đình, video tự động, trang đào tạo đội nhóm.</div>
+<div class="ask"><b>Tự vấn:</b> tuần này bạn chọn đúng một nhu cầu nhỏ nào để chạy trọn vòng đầu tiên?</div></section>
+
+<section><h2>04 · Mục tiêu SMART &amp; ma trận bốn ô</h2>
+<p><b>68 viên kim cương Diamond xAI 2027</b> — mục tiêu cụ thể, đo được, khả thi, thực tế, có thời hạn theo quý/tháng. Chạm từng ô để xem cách xử lý.</p>
+<div class="matrix">
+<div class="cell" onclick="pickCell(this,'Q1 · Làm ngay: xử lý dứt điểm, nhưng thu hẹp ô này bằng chuẩn bị tốt ở Q2.')"><b>Q1 Khẩn + Quan trọng</b><p>Làm ngay</p></div>
+<div class="cell q2" onclick="pickCell(this,'Q2 · Ô vàng: xây hệ thống, học kỹ năng, chăm gia đình. Đầu tư vào đây tạo Diamond 2027.')"><b>Q2 Quan trọng, chưa khẩn</b><p>Ô vàng · Lên lịch</p></div>
+<div class="cell" onclick="pickCell(this,'Q3 · Ủy quyền / tự động hóa: giao cho ứng dụng trong siêu thị hoặc người khác. AI sinh ra để gánh ô này.')"><b>Q3 Khẩn, ít quan trọng</b><p>Ủy quyền / tự động hóa</p></div>
+<div class="cell" onclick="pickCell(this,'Q4 · Loại bỏ: cắt không thương tiếc, trả thời gian về cho Q2.')"><b>Q4 Không khẩn, không quan trọng</b><p>Loại bỏ</p></div></div>
+<div class="quote" id="cell-note">Chạm một ô ở trên để xem gợi ý.</div>
+<div class="ask"><b>Tự vấn:</b> tuần rồi bạn dành bao nhiêu giờ cho ô vàng Q2, bao nhiêu giờ trôi vào Q4?</div></section>
+
+<section><h2>05 · Nội lực &amp; hành động</h2>
+<div class="quote">“Công cụ có thể copy được. Nội lực thì không. Hãy xây siêu thị bằng đôi tay, và giữ nó bằng trái tim.”</div>
+<div class="card"><b>Gia đình là gốc</b><p>Thời gian chất lượng cho người thân là khoản đầu tư Q2 sinh lời cao nhất.</p></div>
+<div class="card"><b>Chia nhỏ để bền bỉ</b><p>23.000đ mỗi ngày: khoản nhỏ đều đặn thắng cú hích lớn đứt quãng, cho cả tiền bạc lẫn học tập.</p></div>
+<div class="card"><b>Cộng đồng cùng tiến</b><p>Chia sẻ câu lệnh, gian hàng, kinh nghiệm để cả hệ cùng đứng trên vai nhau.</p></div>
+<h3>Checklist hành động tuần này — tick khi làm xong</h3>
+<div id="checks">
+<label class="check"><input type="checkbox" onchange="countCheck()"> Viết mục tiêu SMART 2027 gắn con số cụ thể</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Vẽ sơ đồ siêu thị 3 ngăn trên một trang giấy</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Hoàn thành vòng Copy – Paste – Chạy đầu tiên</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Xếp việc tuần vào ma trận 4 ô, bảo vệ ít nhất 3 khung giờ Q2</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Dành một buổi trọn vẹn cho gia đình, không thiết bị</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Chia sẻ một điều học được với cộng đồng Kim Cương</label></div>
+<p id="check-count"><b>Đã làm 0/6 việc.</b></p></section>
+
+<section class="quiz"><h2>Trắc nghiệm tự chấm</h2>
+<p><b>Câu 1.</b> Kiến trúc siêu thị ứng dụng gồm mấy ngăn?</p>
+<button onclick="ans(this,false)">2 ngăn</button><button onclick="ans(this,true)">3 ngăn: lõi cứng, tùy biến, bảo mật</button><button onclick="ans(this,false)">5 ngăn</button>
+<p><b>Câu 2.</b> Ô vàng trong ma trận bốn ô là ô nào?</p>
+<button onclick="ans(this,false)">Q1 khẩn + quan trọng</button><button onclick="ans(this,true)">Q2 quan trọng, chưa khẩn</button><button onclick="ans(this,false)">Q4 loại bỏ</button>
+<p><b>Câu 3.</b> Bước khó nhất của Copy – Paste – Chạy?</p>
+<button onclick="ans(this,true)">Bước 1: xác định nhu cầu thật rõ</button><button onclick="ans(this,false)">Bước 3: copy nguyên văn</button><button onclick="ans(this,false)">Bước 4: bấm chạy</button>
+<p id="score"><b>Điểm của bạn: 0/3</b></p></section>
+
+<div class="sources"><b>Nguồn:</b> sổ NotebookLM “Kỷ Nguyên Ứng Dụng AI”, tóm tắt bài học 19.12.2026 của Thầy Tuấn. <a href="https://notebooklm.link.google/hawndVnksn3g">Mở sổ gốc</a> · <a href="https://dothibichngan1403-netizen.github.io/bichngan-phattrien/bai-hoc-19-12-2026-nghe-nen/?v=v1">Bản 1</a><br>
+Nghe nền: để máy tự tắt theo thời gian chờ thì trang giữ màn hình sáng khi đang phát; muốn màn hình đen nghỉ mắt bấm 🌙 Nghe đêm, đừng bấm nút nguồn; tắt hẳn màn hình bằng nút nguồn thì nghe MP3 bằng ứng dụng nhạc.</div>
+</div>
+
+<div id="audio-dock"><div class="row">
+<button id="play-btn" onclick="togglePlay()">▶ Nghe bài · 4 phút 36 giây</button>
+<button onclick="toggleNight()">🌙 Nghe đêm · màn hình đen</button>
+<a href="audio.mp3" download>⬇ Tải MP3</a></div>
+<div class="row" style="margin-top:8px">
+<button class="pg" onclick="jump(0)">Bìa</button><button class="pg" onclick="jump(42.64)">01</button><button class="pg" onclick="jump(92.48)">02</button><button class="pg" onclick="jump(140.84)">03</button><button class="pg" onclick="jump(186.68)">04</button><button class="pg" onclick="jump(230.68)">05</button>
+<span id="time" style="font-size:14px">0:00 / 4:36</span></div>
+<div class="n">Giọng Aria/Helio 0,95x · giọng tổng hợp, chưa phải miền Nam chuẩn · đang phát trang giữ màn hình không tự tắt</div>
+<audio id="player" src="audio.mp3" preload="metadata"></audio></div>
+<div id="night-overlay"><div><p style="font-size:20px">🌙 Đang nghe đêm</p><p>Bài vẫn phát, màn hình đen nghỉ mắt.<br>Đừng bấm nút nguồn.</p>
+<button onclick="toggleNight()">Hiện lại trang</button><br><button onclick="stopAll()">⏹ Dừng nghe</button></div></div>
+<script>
+var player=document.getElementById('player'),btn=document.getElementById('play-btn'),wake=null,score=0,done={};
+player.playbackRate=0.95;
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+player.addEventListener('timeupdate',function(){document.getElementById('time').textContent=fmt(player.currentTime)+' / '+fmt(player.duration||276)});
+async function lock(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function unlock(){if(wake){wake.release();wake=null}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!player.paused)lock()});
+player.addEventListener('play',function(){btn.textContent='⏸ Tạm dừng';lock();
+ if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Bài học 19.12.2026 · Phiên bản 2',artist:'Thầy Tuấn'});
+ navigator.mediaSession.setActionHandler('play',function(){player.play()});
+ navigator.mediaSession.setActionHandler('pause',function(){player.pause()});}});
+player.addEventListener('pause',function(){btn.textContent='▶ Nghe tiếp';unlock()});
+player.addEventListener('ended',function(){btn.textContent='▶ Nghe lại từ đầu';unlock()});
+function togglePlay(){if(player.paused)player.play();else player.pause()}
+function jump(t){player.currentTime=t;player.play()}
+function toggleNight(){document.getElementById('night-overlay').classList.toggle('on')}
+function stopAll(){player.pause();player.currentTime=0;document.getElementById('night-overlay').classList.remove('on')}
+function setTheme(t){document.body.dataset.theme=t}
+function runChart(){document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'})}
+function pickCell(el,txt){document.querySelectorAll('.cell').forEach(function(c){c.classList.remove('sel')});el.classList.add('sel');document.getElementById('cell-note').textContent=txt}
+function ans(el,ok){var q=el.parentNode;var key=el.textContent;if(done[key])return;
+ el.classList.add(ok?'right':'wrong');if(ok&&!done['q'+el.previousElementSibling]){score++}
+ done[key]=1;document.getElementById('score').innerHTML='<b>Điểm của bạn: '+Math.min(score,3)+'/3</b>'+(ok?' · Đúng rồi!':' · Chưa đúng, thử lại câu khác nhé.')}
+function countCheck(){var n=document.querySelectorAll('#checks input:checked').length;
+ document.getElementById('check-count').innerHTML='<b>Đã làm '+n+'/6 việc.</b>'+(n===6?' Tuyệt vời, trọn một tuần hành động!':'')}
+</script></body></html>
