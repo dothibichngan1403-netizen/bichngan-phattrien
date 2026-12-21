@@ -12,16 +12,16 @@ body[data-theme=lotus]{--bg:#2b1220;--panel:#401a2e;--ink:#ffeef5;--mut:#eec3d4;
 body[data-theme=cream]{--bg:#f7f0e1;--panel:#fffaf0;--ink:#33261a;--mut:#7a6752;--acc:#b3541e;--acc2:#6d4c9f}
 header{padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--acc)}
 header b{font-family:'Cormorant Garamond',serif;font-size:26px}header span{color:var(--mut);font-size:13px}
-main{max-width:1280px;margin:auto;padding:16px 16px 190px}
+main{max-width:1440px;margin:auto;padding:14px 22px 210px}
 .chip{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:20px;padding:5px 12px;font-size:12px;letter-spacing:.08em}
 .mile{text-transform:uppercase;letter-spacing:.22em;color:var(--acc2);font-size:12px;margin:14px 0 4px}
 h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,56px);line-height:1.05;margin:4px 0 16px}
-.cols{display:flex;gap:0;align-items:flex-start}.colimg{flex:0 0 var(--iw,52%)}.coltxt{flex:1;padding:0 6px 0 20px;min-width:260px}
+.cols{display:flex;gap:0;align-items:stretch;height:min(58vh,620px);min-height:440px}.colimg{flex:0 0 var(--iw,58%);display:flex;flex-direction:column}.coltxt{flex:1;padding:2px 8px 2px 20px;min-width:300px;overflow-y:auto;scrollbar-width:thin}
 .drag{flex:0 0 12px;cursor:col-resize;align-self:stretch;background:linear-gradient(var(--acc),transparent);border-radius:6px;touch-action:none}
-.colimg img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--acc)}
+.colimg img{width:100%;flex:1;min-height:0;object-fit:contain;background:rgba(0,0,0,.25);display:block;border-radius:14px;border:1px solid var(--acc)}
 .cap{color:var(--mut);font-size:12px;margin-top:6px}
-.quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;line-height:1.35;border-left:3px solid var(--acc);padding-left:14px;margin:0 0 16px}
-.blk{background:var(--panel);border-radius:12px;padding:14px 16px;margin-bottom:12px}.blk h3{margin:0 0 6px;color:var(--acc);font-size:15px}.blk p{margin:0;line-height:1.65;font-size:15px}
+.quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;border-left:3px solid var(--acc);padding-left:14px;margin:0 0 12px}
+.blk{background:var(--panel);border-radius:12px;padding:12px 15px;margin-bottom:10px}.blk h3{margin:0 0 5px;color:var(--acc);font-size:14px}.blk p{margin:0;line-height:1.55;font-size:14.5px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 button{min-height:44px;border:1px solid var(--acc);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 15px;font-family:inherit;cursor:pointer;font-size:14px}
 button:hover,button.on{background:var(--acc);color:#1c1206;font-weight:700}
@@ -30,12 +30,12 @@ button:hover,button.on{background:var(--acc);color:#1c1206;font-weight:700}
 .card.flip .inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;line-height:1.55;font-size:14px}
 .face small{display:block;letter-spacing:.15em;margin-bottom:8px}.old{background:var(--panel);border:1px dashed var(--mut)}.new{background:var(--acc);color:#1c1206;transform:rotateY(180deg);font-weight:600}
 #dock{position:fixed;left:0;right:0;bottom:0;background:rgba(10,8,18,.96);color:#fff;border-top:2px solid #e8b54d;padding:10px 16px 14px;z-index:50}
-#dock .lab{font-size:12px;color:#e8b54d;letter-spacing:.1em}#sub{font-size:clamp(18px,2.6vw,25px);line-height:1.45;margin-top:4px;max-height:32vh;overflow:auto}
+#dock .lab{font-size:12px;color:#e8b54d;letter-spacing:.1em}#sub{font-size:clamp(17px,2vw,23px);line-height:1.4;margin-top:4px;max-height:22vh;overflow:auto}
 #custom{position:fixed;right:10px;top:90px;z-index:60;display:flex;flex-direction:column;gap:6px}
 #panel{position:fixed;right:10px;top:150px;z-index:60;background:var(--panel);border:1px solid var(--acc);border-radius:14px;padding:14px;width:min(320px,88vw);display:none}
 #panel.open{display:block}#panel button{display:block;width:100%;margin:5px 0;text-align:left}
 footer{color:var(--mut);font-size:13px;line-height:1.6;margin-top:26px}
-@media(max-width:1100px){.cols{flex-direction:column}.colimg{flex:none;width:100%}.drag{display:none}.coltxt{padding:16px 0 0}.cards{grid-template-columns:1fr}}
+@media(max-width:1100px){.cols{flex-direction:column;height:auto;min-height:0}.colimg{flex:none;width:100%}.colimg img{flex:none;height:auto}.drag{display:none}.coltxt{padding:16px 0 0;overflow:visible;min-width:0}.cards{grid-template-columns:1fr}main{padding:14px 14px 210px}}
 </style></head><body>
 <header><b>Kiến Tạo Kỷ Nguyên 2027</b><span>Bài học ngày 19.12.2026 · Thầy Tuấn · Sách lật 4D 30 trang</span></header>
 <div id="custom"><button id="gear" aria-label="Tuỳ chỉnh">⚙ Tuỳ chỉnh</button></div>
