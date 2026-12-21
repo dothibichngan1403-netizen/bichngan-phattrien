@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài học 21.12.2026 · Nghe nền tương tác · Thầy Tuấn</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;800&display=swap');
+:root{--bg:#faf6ec;--ink:#1d1a14;--card:#fff;--accent:#b03a2e;--gold:#e8b34b;--dark:#141b2e;--mut:#6b5f3f;--line:#e3d7ba}
+body[data-theme=night]{--bg:#101527;--ink:#f5efe2;--card:#1b2340;--mut:#c9d2e6;--line:#39466e}
+body[data-theme=lotus]{--bg:#fdf1f3;--accent:#c2185b;--gold:#f2a7bb;--dark:#3d1226}
+body[data-theme=forest]{--bg:#eef6ee;--accent:#1e7a4f;--gold:#9ccc65;--dark:#10281c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',Arial,sans-serif;line-height:1.75;padding-bottom:210px;transition:.3s}
+.wrap{max-width:920px;margin:auto;padding:26px 20px}
+.masthead{border-bottom:3px double var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:26px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,54px);line-height:1.15}
+h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);border-left:6px solid var(--accent);padding-left:14px;line-height:1.3}
+.dek{font-size:19px}.meta{font-size:14px;color:var(--mut);border-block:1px solid var(--line);padding:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+.stat{background:var(--dark);color:#f5efe2;border-radius:16px;padding:18px}.stat b{display:block;font-size:30px;color:var(--gold);font-family:'Playfair Display',serif}
+section{margin:40px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card b{color:var(--accent)}.quote{background:var(--card);border-left:6px solid var(--gold);border-radius:12px;padding:18px;font-style:italic}
+.deep{border-left:6px solid var(--accent)}.ask{background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:14px 18px}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.flip{perspective:800px;min-height:170px;cursor:pointer}.flip-in{position:relative;transition:transform .6s;transform-style:preserve-3d;min-height:170px}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.front{background:var(--dark);color:#f5efe2}.front b{color:var(--gold);font-size:20px}.back{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg)}
+.bar{margin:10px 0}.bar span{display:inline-block;width:110px;font-weight:600}
+.track{display:inline-block;vertical-align:middle;width:min(58%,420px);height:18px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width 1.2s}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.cell{border-radius:16px;padding:18px;cursor:pointer;border:2px solid transparent;background:var(--card);min-height:120px}
+.cell.sel{border-color:var(--accent);box-shadow:0 8px 24px #0003}.cell b{font-size:18px}
+.q2{background:#fff3cd;color:#1d1a14}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;min-height:48px}
+.quiz button.right{border-color:#1e7a4f;background:#e6f4ea;color:#14532d}.quiz button.wrong{border-color:var(--accent);background:#fdecea;color:#7a1f16}
+label.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card);cursor:pointer}
+label.check input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+.cols{display:grid;grid-template-columns:var(--split,50%) 1fr;gap:16px}@media(max-width:700px){.cols{grid-template-columns:1fr}}
+input[type=range]{width:100%}
+#custom{position:fixed;right:0;top:110px;z-index:9998;background:var(--dark);color:#f5efe2;border-radius:14px 0 0 14px;padding:12px;width:150px}
+#custom b{color:var(--gold);font-size:13px}#custom button{display:block;width:100%;margin:7px 0;padding:9px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:#f5efe2;cursor:pointer;min-height:40px}
+@media(max-width:700px){#custom{top:auto;bottom:215px;width:118px;padding:8px}}
+#audio-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#141b2e;color:#f5efe2;border:2px solid #e8b34b;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px #0006}
+#audio-dock .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#audio-dock button{background:#e8b34b;color:#141b2e;border:0;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+#audio-dock .pg{background:transparent;color:#e8b34b;border:1px solid #e8b34b;padding:7px 11px}
+#audio-dock a{color:#e8b34b;font-weight:700}#audio-dock .n{font-size:13px;color:#c9d2e6;margin-top:6px}
+#night-overlay{position:fixed;inset:0;background:#000;color:#8a7a4a;z-index:10000;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#night-overlay.on{display:flex}#night-overlay button{margin-top:22px;background:transparent;color:#e8b34b;border:1px solid #e8b34b;border-radius:999px;padding:12px 22px;font-size:16px;min-height:44px}
+.sources{background:var(--card);border-radius:12px;padding:16px 20px;font-size:14px}a{color:var(--accent)}
+</style></head><body>
+<div id="custom"><b>⚙ Giao diện</b><button onclick="setTheme('')">Sáng kem</button><button onclick="setTheme('night')">Đêm sao</button><button onclick="setTheme('lotus')">Sen hồng</button><button onclick="setTheme('forest')">Rừng xanh</button></div>
+<div class="wrap">
+<header class="masthead"><span>Bài giảng Thầy Tuấn</span><span>21/12/2026 · Nghe nền tương tác</span></header>
+<p class="kicker">Bài học ngày 21.12.2026 · Tương tác & đào sâu</p>
+<h1>Từ quân cờ chạy theo AI đến Người Chơi Cờ kiến tạo di sản 2027</h1>
+<p class="dek">Tám trang, mỗi trang một nước cờ: ý nghĩa sâu, ví dụ đời thường, câu hỏi tự vấn. Chạm thẻ lật, ma trận, checklist, bộ tính giờ vàng và trắc nghiệm trong lúc nghe.</p>
+<p class="meta">Nguồn: sổ NotebookLM bài giảng 21.12.2026 của Thầy Tuấn · Giọng Aria/Helio luân phiên phát 0,95x · Giọng tổng hợp đọc tiếng Việt, chưa phải miền Nam chuẩn FPT.AI.</p>
+<div class="stats"><div class="stat"><b>9 cổng</b>Chrome đa cổng, 22/23 trang đạt 95,7%</div><div class="stat"><b>~100</b>Video/ngày xưởng phim tự động</div><div class="stat"><b>260 giờ</b>Vàng mỗi năm ở Ô 2 mài rìu</div><div class="stat"><b>68</b>Diamond 2027 · 23.000đ/ngày</div></div>
+
+<section><h2>01 · Người Chơi Cờ và nỗi sợ FOMO</h2>
+<p>Daniela Amodei (Anthropic) cảnh báo AI 2027 có thể nhanh gấp 10 lần. Quân cờ chạy theo từng công cụ mới sẽ kiệt sức; người chơi cờ nhìn toàn bàn, chọn nước đi tạo di sản.</p>
+<div class="flipgrid">
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Quân cờ</b><span>Chạm để lật</span></div><div class="face back">Bị đẩy theo trào lưu, học công cụ vì sợ thua người khác, cuối ngày mệt mà không có tài sản nào ở lại.</div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Người chơi cờ</b><span>Chạm để lật</span></div><div class="face back">Nhìn toàn bàn 2027, chọn ít nước đi nhưng mỗi nước cộng dồn thành hệ thống, thương hiệu, di sản.</div></div></div></div>
+<div class="ask"><b>Tự vấn:</b> tuần này bạn đang chạy theo điều gì, và nước cờ nào thật sự là của bạn?</div></section>
+
+<section><h2>02 · Đa cổng Chrome — một người, nhiều dòng việc</h2>
+<p>9 cổng Chrome chạy song song, 22/23 trang đạt (95,7%), xưởng phim khoảng 100 video mỗi ngày. Giá trị không ở con số, mà ở tư duy hệ thống: điều phối thay vì xếp hàng.</p>
+<div class="card deep"><b>Ví dụ đời thường:</b> quán ăn một quầy thì khách xếp hàng dài; mở nhiều quầy cùng lúc, chủ quán chỉ điều phối. AI là đội ngũ quầy hàng không mệt.</div>
+<div class="ask"><b>Tự vấn:</b> việc nào của bạn đang xếp hàng chờ vô ích, trong khi có thể chạy song song?</div></section>
+
+<section><h2>03 · GitHub — kiến trúc Lego 3 ngăn</h2>
+<div class="flipgrid">
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Ngăn 1 · Lõi cứng</b><span>Chạm để lật</span></div><div class="face back">Xương sống bất biến: cấu trúc, quy trình chuẩn. Chỉ thêm vào, không đập đi xây lại.</div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Ngăn 2 · Tùy biến</b><span>Chạm để lật</span></div><div class="face back">Giao diện, nội dung, tính năng theo từng dự án và khách hàng.</div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-in"><div class="face front"><b>Ngăn 3 · Bảo mật</b><span>Chạm để lật</span></div><div class="face back">Khóa dữ liệu, tài khoản, tài sản số; tách công khai và riêng tư.</div></div></div></div>
+<div class="ask"><b>Tự vấn:</b> hệ thống của bạn đã tách 3 ngăn rõ chưa, hay mọi thứ trộn một chỗ?</div></section>
+
+<section><h2>04 · 5 chốt Windows — bảo mật 3 lớp</h2>
+<p>Sức mạnh càng lớn, cửa khóa càng phải chắc. Tick từng chốt bạn đã làm:</p>
+<div id="checks">
+<label class="check"><input type="checkbox" onchange="countCheck()"> Chốt 1: mật khẩu mạnh, riêng cho từng tài khoản quan trọng</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Chốt 2: xác thực hai lớp cho email và tài khoản chính</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Chốt 3: cập nhật Windows và trình duyệt thường xuyên</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Chốt 4: sao lưu dữ liệu quan trọng ở nơi thứ hai</label>
+<label class="check"><input type="checkbox" onchange="countCheck()"> Chốt 5: tách tài khoản công khai và riêng tư, khóa màn hình khi rời máy</label></div>
+<p id="check-count"><b>Đã khóa 0/5 chốt.</b></p>
+<div class="ask"><b>Tự vấn:</b> chốt nào bạn đang bỏ ngỏ lâu nhất?</div></section>
+
+<section><h2>05 · Ma trận 4 ô — Ô 2 mài rìu, 260 giờ vàng</h2>
+<p>Chạm từng ô để xem cách xử lý. 260 giờ vàng mỗi năm nằm ở Ô 2.</p>
+<div class="matrix">
+<div class="cell" onclick="pickCell(this,'Ô 1 · Làm ngay việc khẩn và quan trọng, nhưng thu hẹp ô này bằng chuẩn bị tốt ở Ô 2.')"><b>Ô 1 Khẩn + Quan trọng</b><p>Làm ngay</p></div>
+<div class="cell q2" onclick="pickCell(this,'Ô 2 · Ô vàng mài rìu: xây hệ thống AI, học kỹ năng, chăm gia đình. 260 giờ vàng sinh ra ở đây.')"><b>Ô 2 Quan trọng, chưa khẩn</b><p>Mài rìu · Lên lịch</p></div>
+<div class="cell" onclick="pickCell(this,'Ô 3 · Ủy quyền hoặc tự động hóa bằng ứng dụng trong hệ thống của bạn.')"><b>Ô 3 Khẩn, ít quan trọng</b><p>Ủy quyền / tự động hóa</p></div>
+<div class="cell" onclick="pickCell(this,'Ô 4 · Loại bỏ không thương tiếc, trả thời gian về Ô 2.')"><b>Ô 4 Không khẩn, không quan trọng</b><p>Loại bỏ</p></div></div>
+<div class="quote" id="cell-note">Chạm một ô ở trên để xem gợi ý.</div>
+<div class="card"><b>Bộ tính giờ vàng:</b> mỗi ngày dành <b id="mins">30</b> phút cho Ô 2 → một năm được <b id="hours">182</b> giờ.
+<input type="range" min="5" max="120" value="30" step="5" oninput="calcHours(this.value)"></div>
+<div class="card"><b>Câu lệnh mẫu sao chép dùng ngay:</b>
+<p id="prompt-text" style="background:var(--bg);padding:12px;border-radius:10px">Hãy đóng vai người chơi cờ năm 2027. Phân tích công việc lặp lại hằng tuần của tôi, đề xuất hệ thống 3 ngăn lõi cứng, tùy biến, bảo mật, và kế hoạch 30 phút mỗi ngày cho Ô 2 mài rìu trong 4 tuần.</p>
+<button onclick="copyPrompt(this)" style="padding:12px 20px;border-radius:99px;border:0;background:var(--accent);color:#fff;font-weight:700;min-height:48px;cursor:pointer">📋 Sao chép câu lệnh</button></div>
+<div class="ask"><b>Tự vấn:</b> hôm nay bạn dành bao nhiêu phút cho Ô 2?</div></section>
+
+<section><h2>06 · 10 kỹ năng — cá hồi Viễn Đông</h2>
+<p>Cá hồi bơi ngược dòng về nguồn, không bơi theo đàn vô định. Mười kỹ năng không phải để sưu tầm, mà chọn đúng kỹ năng đưa bạn về đích 2027.</p>
+<div class="card deep"><b>Đào sâu:</b> kỹ năng là dòng sông của riêng bạn. Người khác bơi giỏi ở sông của họ không có nghĩa bạn phải đổi sông; hãy nhớ đường về nhà của mình.</div>
+<div class="ask"><b>Tự vấn:</b> kỹ năng nào là dòng sông của riêng bạn trong năm 2027?</div></section>
+
+<section><h2>07 · Tĩnh lặng 3 phút — Từ Tâm</h2>
+<div class="quote">Sông Nin chảy hiền hòa nuôi cả vùng đất vì nó cho đi. Biển Chết chỉ nhận mà không cho, nên mặn chát không sự sống.</div>
+<p>Ba phút lặng mỗi ngày mở dòng chảy: biết ơn, tha thứ, yêu thương. Công cụ cho bạn tốc độ, tĩnh lặng cho bạn phương hướng.</p>
+<div class="ask"><b>Tự vấn:</b> hôm nay bạn đã cho đi điều gì, hay chỉ nhận vào?</div></section>
+
+<section><h2>08 · Tượng Phật vàng Wat Traimit — di sản 2027</h2>
+<p>Tượng Phật vàng 5,5 tấn ở Wat Traimit từng bị phủ vữa che giấu nhiều thế kỷ; khi lớp vữa nứt ra, vàng ròng lộ diện. Mỗi người đều có tượng vàng bên trong.</p>
+<div class="stats"><div class="stat"><b>5,5 tấn</b>Vàng ròng dưới lớp vữa</div><div class="stat"><b>68</b>Diamond 2027</div><div class="stat"><b>23.000đ</b>Mỗi ngày, đều đặn</div><div class="stat"><b>23 · 26 · 30/12</b>Ba mốc hành động cuối năm</div></div>
+<div class="ask"><b>Tự vấn:</b> lớp vữa nào — sợ hãi, trì hoãn, tự ti — đang che tượng vàng của bạn?</div></section>
+
+<section class="quiz"><h2>Trắc nghiệm tự chấm</h2>
+<p><b>Câu 1.</b> 260 giờ vàng mỗi năm nằm ở ô nào?</p>
+<button onclick="ans(this,false)">Ô 1 khẩn + quan trọng</button><button onclick="ans(this,true)">Ô 2 quan trọng, chưa khẩn — mài rìu</button><button onclick="ans(this,false)">Ô 4 loại bỏ</button>
+<p><b>Câu 2.</b> Kiến trúc Lego gồm mấy ngăn?</p>
+<button onclick="ans(this,false)">2 ngăn</button><button onclick="ans(this,true)">3 ngăn: lõi cứng, tùy biến, bảo mật</button><button onclick="ans(this,false)">5 ngăn</button>
+<p><b>Câu 3.</b> Bài học sông Nin và Biển Chết là gì?</p>
+<button onclick="ans(this,true)">Cho đi thì dòng chảy nuôi sống; chỉ nhận thì mặn chát</button><button onclick="ans(this,false)">Nhận càng nhiều càng tốt</button><button onclick="ans(this,false)">Đứng yên là an toàn</button>
+<p id="score"><b>Điểm của bạn: 0/3</b></p></section>
+
+<div class="sources"><b>Nguồn:</b> sổ NotebookLM bài giảng ngày 21.12.2026 của Thầy Tuấn. <a href="https://notebooklm.link.google/EctC8rNuwyeP">Mở sổ gốc</a><br>
+Nghe nền: để máy tự tắt theo thời gian chờ thì trang giữ màn hình sáng khi đang phát; muốn màn hình đen nghỉ mắt bấm 🌙 Nghe đêm, đừng bấm nút nguồn; tắt hẳn màn hình bằng nút nguồn thì nghe MP3 bằng ứng dụng nhạc.</div>
+</div>
+<div id="audio-dock"><div class="row">
+<button id="play-btn" onclick="togglePlay()">▶ Nghe bài · 2 phút 47 giây</button>
+<button onclick="toggleNight()">🌙 Nghe đêm · màn hình đen</button>
+<a href="audio.mp3" download>⬇ Tải MP3</a></div>
+<div class="row" style="margin-top:8px"><button class="pg" onclick="jump(0)">01</button><button class="pg" onclick="jump(23.0)">02</button><button class="pg" onclick="jump(47.8)">03</button><button class="pg" onclick="jump(67.68)">04</button><button class="pg" onclick="jump(84.52)">05</button><button class="pg" onclick="jump(105.12)">06</button><button class="pg" onclick="jump(123.6)">07</button><button class="pg" onclick="jump(142.12)">08</button><span id="time" style="font-size:14px">0:00 / 2:47</span></div>
+<div class="n">Giọng Aria/Helio 0,95x · giọng tổng hợp, chưa phải miền Nam chuẩn · đang phát trang giữ màn hình không tự tắt</div>
+<audio id="player" src="audio.mp3" preload="metadata"></audio></div>
+<div id="night-overlay"><div><p style="font-size:20px">🌙 Đang nghe đêm</p><p>Bài vẫn phát, màn hình đen nghỉ mắt.<br>Đừng bấm nút nguồn.</p>
+<button onclick="toggleNight()">Hiện lại trang</button><br><button onclick="stopAll()">⏹ Dừng nghe</button></div></div>
+<script>
+var player=document.getElementById('player'),btn=document.getElementById('play-btn'),wake=null,score=0,done={};
+player.playbackRate=0.95;
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+player.addEventListener('timeupdate',function(){document.getElementById('time').textContent=fmt(player.currentTime)+' / '+fmt(player.duration||167)});
+async function lock(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function unlock(){if(wake){wake.release();wake=null}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!player.paused)lock()});
+player.addEventListener('play',function(){btn.textContent='⏸ Tạm dừng';lock();
+ if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Bài học 21.12.2026 · Thầy Tuấn',artist:'Thầy Tuấn'});
+ navigator.mediaSession.setActionHandler('play',function(){player.play()});
+ navigator.mediaSession.setActionHandler('pause',function(){player.pause()});}});
+player.addEventListener('pause',function(){btn.textContent='▶ Nghe tiếp';unlock()});
+player.addEventListener('ended',function(){btn.textContent='▶ Nghe lại từ đầu';unlock()});
+function togglePlay(){if(player.paused)player.play();else player.pause()}
+function jump(t){player.currentTime=t;player.play()}
+function toggleNight(){document.getElementById('night-overlay').classList.toggle('on')}
+function stopAll(){player.pause();player.currentTime=0;document.getElementById('night-overlay').classList.remove('on')}
+function setTheme(t){document.body.dataset.theme=t}
+function pickCell(el,txt){document.querySelectorAll('.cell').forEach(function(c){c.classList.remove('sel')});el.classList.add('sel');document.getElementById('cell-note').textContent=txt}
+function calcHours(m){document.getElementById('mins').textContent=m;document.getElementById('hours').textContent=Math.round(m*365/60)}
+function copyPrompt(b){navigator.clipboard.writeText(document.getElementById('prompt-text').textContent).then(function(){b.textContent='✓ Đã sao chép'})}
+function ans(el,ok){var key=el.textContent;if(done[key])return;done[key]=1;
+ el.classList.add(ok?'right':'wrong');if(ok)score++;
+ document.getElementById('score').innerHTML='<b>Điểm của bạn: '+Math.min(score,3)+'/3</b>'+(ok?' · Đúng rồi!':' · Chưa đúng nhé.')}
+function countCheck(){var n=document.querySelectorAll('#checks input:checked').length;
+ document.getElementById('check-count').innerHTML='<b>Đã khóa '+n+'/5 chốt.</b>'+(n===5?' Tuyệt vời, cửa đã chắc!':'')}
+</script></body></html>
