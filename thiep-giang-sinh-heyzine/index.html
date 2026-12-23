@@ -24,23 +24,19 @@ footer{color:#cdb87e;text-align:center;padding:2px 10px 12px;font-size:14px}
 </header>
 <main><iframe class="book" src="https://heyzine.com/flip-book/8bcdd6d605.html" allowfullscreen title="Thiệp Giáng sinh lật trang"></iframe></main>
 <footer>Lật từng trang thiệp bên trên · Nhạc: Mary's Boy Child — Boney M. (bản chính thức trên YouTube) · Ngân Đỗ</footer>
-<div id="playerWrap"><div id="player"></div></div>
-<script src="https://www.youtube.com/iframe_api"></script>
+<div id="playerWrap"></div>
 <script>
-let player,ready=false,playing=false;
+let playing=false;
 const btn=document.getElementById('musicBtn'),wrap=document.getElementById('playerWrap');
-function onYouTubeIframeAPIReady(){
- player=new YT.Player('player',{videoId:'cmm1gt_2SkQ',playerVars:{playsinline:1,rel:0,loop:1,playlist:'cmm1gt_2SkQ'},
- events:{onReady:()=>{ready=true;},onStateChange:e=>{
-   playing=(e.data===YT.PlayerState.PLAYING);
-   btn.classList.toggle('playing',playing);
-   btn.textContent=playing?'🎵 Đang phát “Mary\'s Boy Child” — chạm để dừng':'🎵 Chạm để nghe “Mary\'s Boy Child”';
- }}});
-}
 btn.addEventListener('click',()=>{
- wrap.classList.add('show');
- if(!ready){btn.textContent='🎵 Đang mở nhạc, chị chạm lại sau vài giây nhé…';return;}
- if(playing)player.pauseVideo();else player.playVideo();
+ if(!playing){
+  wrap.innerHTML='<iframe width="100%" height="100%" src="https://www.youtube.com/embed/cmm1gt_2SkQ?autoplay=1&playsinline=1&rel=0&loop=1&playlist=cmm1gt_2SkQ" title="Mary\'s Boy Child - Boney M." frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  wrap.classList.add('show');playing=true;btn.classList.add('playing');
+  btn.textContent='🎵 Đang phát “Mary\'s Boy Child” — chạm để dừng';
+ }else{
+  wrap.innerHTML='';wrap.classList.remove('show');playing=false;btn.classList.remove('playing');
+  btn.textContent='🎵 Chạm để nghe “Mary\'s Boy Child”';
+ }
 });
 for(let i=0;i<30;i++){const s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*13)+'px';s.style.animationDuration=(6+Math.random()*7)+'s';s.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(s);}
 </script></body></html>
