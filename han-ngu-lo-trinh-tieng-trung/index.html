@@ -539,89 +539,92 @@
 
     // Âm thanh thu sẵn MP3 thật: giọng nữ phổ thông Trung Quốc đại lục
     // zh-CN-XiaoxiaoNeural — không phụ thuộc giọng có sẵn trên máy người đọc.
+    // Mot file tieng duy nhat audio-zh.mp3 (sprite 81 doan, lang 0,4s giua cac doan);
+    // AUDIO_MAP[text] = [moc bat dau, moc ket thuc] tinh bang giay trong file sprite.
+    const AUDIO_SPRITE_SRC = 'audio-zh.mp3';
     const AUDIO_MAP = {
-      "爸": "audio/zh001.mp3",
-      "怕": "audio/zh002.mp3",
-      "妈": "audio/zh003.mp3",
-      "发": "audio/zh004.mp3",
-      "大": "audio/zh005.mp3",
-      "他": "audio/zh006.mp3",
-      "你": "audio/zh007.mp3",
-      "来": "audio/zh008.mp3",
-      "哥": "audio/zh009.mp3",
-      "看": "audio/zh010.mp3",
-      "好": "audio/zh011.mp3",
-      "家": "audio/zh012.mp3",
-      "七": "audio/zh013.mp3",
-      "下": "audio/zh014.mp3",
-      "这": "audio/zh015.mp3",
-      "吃": "audio/zh016.mp3",
-      "是": "audio/zh017.mp3",
-      "人": "audio/zh018.mp3",
-      "在": "audio/zh019.mp3",
-      "擦": "audio/zh020.mp3",
-      "三": "audio/zh021.mp3",
-      "麻": "audio/zh022.mp3",
-      "马": "audio/zh023.mp3",
-      "骂": "audio/zh024.mp3",
-      "吗": "audio/zh025.mp3",
-      "a": "audio/zh026.mp3",
-      "o": "audio/zh027.mp3",
-      "e": "audio/zh028.mp3",
-      "i": "audio/zh029.mp3",
-      "u": "audio/zh030.mp3",
-      "ü": "audio/zh031.mp3",
-      "ai": "audio/zh032.mp3",
-      "ei": "audio/zh033.mp3",
-      "ao": "audio/zh034.mp3",
-      "ou": "audio/zh035.mp3",
-      "an": "audio/zh036.mp3",
-      "en": "audio/zh037.mp3",
-      "ang": "audio/zh038.mp3",
-      "eng": "audio/zh039.mp3",
-      "ong": "audio/zh040.mp3",
-      "er": "audio/zh041.mp3",
-      "你好": "audio/zh042.mp3",
-      "谢谢": "audio/zh043.mp3",
-      "不客气": "audio/zh044.mp3",
-      "对不起": "audio/zh045.mp3",
-      "没关系": "audio/zh046.mp3",
-      "再见": "audio/zh047.mp3",
-      "我叫小兰。": "audio/zh048.mp3",
-      "我爱你": "audio/zh049.mp3",
-      "一，十，百": "audio/zh050.mp3",
-      "今天，明天": "audio/zh051.mp3",
-      "多少钱？": "audio/zh052.mp3",
-      "太贵了": "audio/zh053.mp3",
-      "便宜一点儿": "audio/zh054.mp3",
-      "菜单": "audio/zh055.mp3",
-      "好吃": "audio/zh056.mp3",
-      "买单": "audio/zh057.mp3",
-      "爸爸，妈妈": "audio/zh058.mp3",
-      "工作": "audio/zh059.mp3",
-      "地铁": "audio/zh060.mp3",
-      "往左走": "audio/zh061.mp3",
-      "已经": "audio/zh062.mp3",
-      "打算": "audio/zh063.mp3",
-      "会议": "audio/zh064.mp3",
-      "经理": "audio/zh065.mp3",
-      "你好！请问你叫什么名字？": "audio/zh066.mp3",
-      "你好！我叫小兰，我是越南人。": "audio/zh067.mp3",
-      "很高兴认识你！你喜欢吃中国菜吗？": "audio/zh068.mp3",
-      "很喜欢！这个菜非常好吃。": "audio/zh069.mp3",
-      "谢谢！我们明天一起去喝茶吧。": "audio/zh070.mp3",
-      "一举两得": "audio/zh071.mp3",
-      "半途而废": "audio/zh072.mp3",
-      "马马虎虎": "audio/zh073.mp3",
-      "画蛇添足": "audio/zh074.mp3",
-      "入乡随俗": "audio/zh075.mp3",
-      "谢谢你的帮助！": "audio/zh076.mp3",
-      "多少钱": "audio/zh077.mp3",
-      "这个多少钱？": "audio/zh078.mp3",
-      "这个菜非常好吃。": "audio/zh079.mp3",
-      "老板，买单！": "audio/zh080.mp3",
-      "真是一举两得！": "audio/zh081.mp3"
-};
+      "爸": [0.000, 0.543],
+      "怕": [0.943, 1.475],
+      "妈": [1.875, 2.374],
+      "发": [2.774, 3.273],
+      "大": [3.673, 4.201],
+      "他": [4.601, 5.105],
+      "你": [5.505, 6.018],
+      "来": [6.418, 6.939],
+      "哥": [7.339, 7.855],
+      "看": [8.255, 8.805],
+      "好": [9.205, 9.707],
+      "家": [10.107, 10.642],
+      "七": [11.042, 11.620],
+      "下": [12.020, 12.601],
+      "这": [13.001, 13.538],
+      "吃": [13.938, 14.495],
+      "是": [14.895, 15.476],
+      "人": [15.876, 16.402],
+      "在": [16.802, 17.322],
+      "擦": [17.722, 18.260],
+      "三": [18.660, 19.244],
+      "麻": [19.644, 20.158],
+      "马": [20.558, 21.072],
+      "骂": [21.472, 22.006],
+      "吗": [22.406, 22.927],
+      "a": [23.327, 23.891],
+      "o": [24.291, 24.776],
+      "e": [25.176, 25.693],
+      "i": [26.093, 26.600],
+      "u": [27.000, 27.521],
+      "ü": [27.921, 28.420],
+      "ai": [28.820, 29.374],
+      "ei": [29.774, 30.328],
+      "ao": [30.728, 31.271],
+      "ou": [31.671, 32.168],
+      "an": [32.568, 33.087],
+      "en": [33.487, 33.977],
+      "ang": [34.377, 34.914],
+      "eng": [35.314, 35.818],
+      "ong": [36.218, 36.732],
+      "er": [37.132, 37.631],
+      "你好": [38.031, 38.722],
+      "谢谢": [39.122, 39.866],
+      "不客气": [40.266, 41.162],
+      "对不起": [41.562, 42.405],
+      "没关系": [42.805, 43.750],
+      "再见": [44.150, 44.866],
+      "我叫小兰。": [45.266, 46.308],
+      "我爱你": [46.708, 47.582],
+      "一，十，百": [47.982, 49.522],
+      "今天，明天": [49.922, 51.427],
+      "多少钱？": [51.827, 52.760],
+      "太贵了": [53.160, 54.039],
+      "便宜一点儿": [54.439, 55.441],
+      "菜单": [55.841, 56.562],
+      "好吃": [56.962, 57.719],
+      "买单": [58.119, 58.816],
+      "爸爸，妈妈": [59.216, 60.561],
+      "工作": [60.961, 61.679],
+      "地铁": [62.079, 62.858],
+      "往左走": [63.258, 64.182],
+      "已经": [64.582, 65.264],
+      "打算": [65.664, 66.396],
+      "会议": [66.796, 67.516],
+      "经理": [67.916, 68.659],
+      "你好！请问你叫什么名字？": [69.059, 71.931],
+      "你好！我叫小兰，我是越南人。": [72.331, 75.587],
+      "很高兴认识你！你喜欢吃中国菜吗？": [75.987, 79.460],
+      "很喜欢！这个菜非常好吃。": [79.860, 82.796],
+      "谢谢！我们明天一起去喝茶吧。": [83.196, 86.337],
+      "一举两得": [86.737, 87.871],
+      "半途而废": [88.271, 89.362],
+      "马马虎虎": [89.762, 90.851],
+      "画蛇添足": [91.251, 92.470],
+      "入乡随俗": [92.870, 94.113],
+      "谢谢你的帮助！": [94.513, 95.772],
+      "多少钱": [96.172, 97.117],
+      "这个多少钱？": [97.517, 98.760],
+      "这个菜非常好吃。": [99.160, 100.811],
+      "老板，买单！": [101.211, 102.572],
+      "真是一举两得！": [102.972, 104.396]
+    };
     let currentAudio = null;
     let currentResolve = null;
 
@@ -643,11 +646,29 @@
       document.querySelectorAll('.reading-active').forEach(el => el.classList.remove('reading-active'));
     }
 
+    // Mot phan tu audio dung chung cho ca sach: bam nut la seek toi dung doan
+    // trong audio-zh.mp3 roi phat, dung o moc cuoi doan. Tai truoc (preload)
+    // de cham nut tren iPhone Safari la nghe ngay, khong cho tai file.
+    let spriteAudio = null;
+    let spriteTimer = null;
+    let spriteFallback = null;
+    function getSpriteAudio() {
+      if (!spriteAudio) {
+        spriteAudio = new Audio(AUDIO_SPRITE_SRC);
+        spriteAudio.preload = 'auto';
+      }
+      return spriteAudio;
+    }
+    try { getSpriteAudio(); } catch (e) {}
+
     function stopAllAudio() {
       speechSeqId++;
       clearTimeout(shadowTimer);
+      clearInterval(spriteTimer); spriteTimer = null;
+      clearTimeout(spriteFallback); spriteFallback = null;
       clearReadingHighlights();
-      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+      if (spriteAudio) { try { spriteAudio.pause(); } catch (e) {} }
+      currentAudio = null;
       if (currentResolve) { const r = currentResolve; currentResolve = null; r(); }
       document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
       setAudioStatus('Đã dừng phát âm', 'Bấm 🔊 hoặc 🗣️ 3x để tiếp tục luyện nói', 'idle');
@@ -655,35 +676,54 @@
 
     function speakPromise(text, rate, btnEl = null) {
       return new Promise((resolve) => {
-        const src = AUDIO_MAP[text];
-        if (!src) {
-          setAudioStatus('Chưa có file tiếng cho mục này', text, 'idle');
+        const seg = AUDIO_MAP[text];
+        if (!seg) {
+          setAudioStatus('Chưa có tiếng cho mục này', text, 'idle');
           return resolve();
         }
-        const audio = new Audio(src);
-        audio.preload = 'auto';
+        const start = seg[0], end = seg[1];
+        const audio = getSpriteAudio();
         audio.playbackRate = rate;
         if ('preservesPitch' in audio) audio.preservesPitch = true;
         currentAudio = audio;
         let settled = false;
         const finish = () => {
           if (settled) return; settled = true;
+          clearInterval(spriteTimer); spriteTimer = null;
+          clearTimeout(spriteFallback); spriteFallback = null;
+          audio.removeEventListener('timeupdate', onTime);
+          try { audio.pause(); } catch (e) {}
           if (btnEl) btnEl.classList.remove('speaking');
           if (currentAudio === audio) currentAudio = null;
           if (currentResolve === finish) currentResolve = null;
           resolve();
         };
+        // Dung khi qua moc cuoi doan (+0,12s bu do tre ma hoa MP3, van trong khoang lang 0,4s)
+        const onTime = () => { if (audio.currentTime >= end + 0.12) finish(); };
         currentResolve = finish;
+        audio.addEventListener('timeupdate', onTime);
+        spriteTimer = setInterval(onTime, 25);
+        spriteFallback = setTimeout(finish, ((end - start) / rate) * 1000 + 4000);
         audio.onended = finish;
         audio.onerror = () => {
           setAudioStatus('Không tải được file tiếng, kiểm tra mạng rồi bấm lại', text, 'idle');
           finish();
         };
         if (btnEl) btnEl.classList.add('speaking');
-        audio.play().catch(() => {
-          setAudioStatus('Trình duyệt chưa cho phát tiếng, bấm lại nút nghe nhé', text, 'idle');
-          finish();
-        });
+        const begin = () => {
+          if (settled) return;
+          try { audio.currentTime = Math.max(0, start - 0.02); } catch (e) {}
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => {
+            setAudioStatus('Trình duyệt chưa cho phát tiếng, bấm lại nút nghe nhé', text, 'idle');
+            finish();
+          });
+        };
+        if (audio.readyState >= 1) begin();
+        else {
+          audio.addEventListener('loadedmetadata', begin, { once: true });
+          try { audio.load(); } catch (e) {}
+        }
       });
     }
 
