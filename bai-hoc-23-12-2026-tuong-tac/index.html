@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bí quyết Làm chủ AI Tự hành — Bài giảng 23.12.2026 Thầy Tuấn</title>
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2118;--acc:#b8860b;--mut:#7a6a55}
+body.dark{--bg:#141a2e;--card:#1e2745;--ink:#f2ead8;--acc:#e8c268;--mut:#b8c0d8}
+body.rose{--bg:#fdf0f3;--card:#fff;--ink:#40222c;--acc:#c2517a;--mut:#8a6472}
+body.forest{--bg:#eef6ee;--card:#fff;--ink:#1e3324;--acc:#2e7d4f;--mut:#5f7a68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;padding-bottom:120px}
+header{text-align:center;padding:48px 20px 10px}h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,6vw,52px);margin:8px 0}
+.sub{color:var(--mut);letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+main{max-width:860px;margin:auto;padding:16px}.part{background:var(--card);border-radius:18px;padding:26px;margin:22px 0;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.chip{color:var(--acc);font-weight:700;letter-spacing:.12em;font-size:12px}h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;margin:8px 0}
+.quote{font-style:italic;color:var(--acc);font-size:18px}p{line-height:1.75}
+.flip{border:2px dashed var(--acc);border-radius:14px;padding:18px;cursor:pointer;margin:16px 0;text-align:center}
+.flip .back{display:none;font-weight:600}.flip.open .back{display:block}.flip.open .front{display:none}
+button{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:44px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--acc);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:9}
+#bar button{padding:10px 14px}#panel{display:none;position:fixed;right:12px;bottom:84px;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:18px;z-index:10;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#panel.open{display:block}#panel button{margin:4px}label{display:block;margin:10px 0;line-height:1.6}
+#night{display:none;position:fixed;inset:0;background:#000;color:#888;z-index:20;text-align:center;padding-top:40vh}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:13px;line-height:1.7}
+.quiz button{margin:4px;background:transparent;color:var(--ink);border:2px solid var(--acc)}
+</style></head><body>
+<header><div class="sub">Bài giảng Thầy Tuấn · 23.12.2026 · HTML tương tác nghe nền</div>
+<h1>Bí quyết Làm chủ AI Tự hành<br>& Chinh phục Giá trị Thật Cốt lõi</h1>
+<p>6 phần đầy đủ ý trọng tâm · giọng nam nữ trầm ấm · thẻ lật · checklist · trắc nghiệm</p></header>
+<main><section class="part" id="p1"><div class="chip">PHẦN 01 · Giới thiệu · Giọng nữ Aria</div><h2>AI tự hành & giá trị thật</h2><p class="quote">“Khi công cụ đổi từng tuần, điều còn lại là phán đoán, đạo đức và trách nhiệm của con người.”</p><p>AI tự hành nhận mục tiêu, lập kế hoạch, gọi công cụ, kiểm tra kết quả. Người làm chủ giữ đích đến và tiêu chuẩn; hệ thống lo thực thi. Chạy theo mọi công cụ mới là làm quân cờ — giữ hướng đi mới là người cầm lái.</p><div class="flip" onclick="this.classList.toggle('open')"><div class="front">🃏 Thẻ tự vấn — chạm để lật</div><div class="back">Hôm nay bạn đang chạy theo công cụ nào mà chưa rõ nó phục vụ mục tiêu gì?</div></div><button class="jump" onclick="seek(0)">▶ Nghe phần 1</button></section><section class="part" id="p2"><div class="chip">PHẦN 02 · Nhạc trưởng AI · Giọng nam Helio</div><h2>Đứng trên vai người khổng lồ GitHub</h2><p class="quote">“Nhạc trưởng không chơi mọi nhạc cụ — giữ nhịp, nghe tổng thể, ra hiệu đúng lúc.”</p><p>Ba bước: 1) Gọi tên nỗi đau lặp lại và kết quả mong muốn. 2) Tìm giải pháp mã nguồn mở đã được kiểm chứng, đọc giấy phép. 3) Giao AI tải về, Việt hóa, đóng gói, kiểm tra. Sao chép thông minh là kế thừa có ghi nguồn.</p><div class="flip" onclick="this.classList.toggle('open')"><div class="front">🃏 Thẻ tự vấn — chạm để lật</div><div class="back">Việc lặp lại nào trong tuần của bạn xứng đáng được tự động hóa đầu tiên?</div></div><button class="jump" onclick="seek(58.76)">▶ Nghe phần 2</button></section><section class="part" id="p3"><div class="chip">PHẦN 03 · Hệ thống cục bộ · Giọng nữ Aria</div><h2>Localhost, đường ống nước & 3 ngăn</h2><p class="quote">“Ứng dụng chạy ngay trên máy của bạn — dữ liệu riêng không phải đi xa.”</p><p>Như đường ống nước trong nhà: nguồn sạch là dữ liệu, ống là quy trình, van là quyền truy cập. Ngăn 1 Lõi chuẩn chỉ đọc; Ngăn 2 Tùy biến tự do sáng tạo; Ngăn 3 Dữ liệu & bí mật tuyệt đối không đưa lên kho chung.</p><div class="flip" onclick="this.classList.toggle('open')"><div class="front">🃏 Thẻ tự vấn — chạm để lật</div><div class="back">Khóa API và tài liệu riêng của bạn hiện đang nằm ở ngăn nào?</div></div><button class="jump" onclick="seek(116.52)">▶ Nghe phần 3</button></section><section class="part" id="p4"><div class="chip">PHẦN 04 · Kiên tâm Grit · Giọng nam Helio</div><h2>Marathon 42km & tốc độ gấp 10 của 2027</h2><p class="quote">“Angela Duckworth: đam mê bền bỉ + nỗ lực không bỏ cuộc quyết định đường dài.”</p><p>Không ai chạy 42km Hải Phòng bằng cảm hứng một buổi sáng — chuẩn bị từng tuần, giữ nhịp, tôn trọng cơ thể. AI 2027 nhanh gấp 10 càng cần nhịp bền: mỗi ngày một việc quan trọng, mỗi tuần một hệ thống tốt hơn.</p><div class="flip" onclick="this.classList.toggle('open')"><div class="front">🃏 Thẻ tự vấn — chạm để lật</div><div class="back">Nhịp bền nhỏ nhất bạn giữ được mỗi ngày trong 90 ngày tới là gì?</div></div><button class="jump" onclick="seek(168.32)">▶ Nghe phần 4</button></section><section class="part" id="p5"><div class="chip">PHẦN 05 · Nội tâm · Giọng nữ Aria</div><h2>Giá cả khác giá trị — đồng hồ, túi, ngôi nhà</h2><p class="quote">“Đồng hồ đắt hay thường đều chỉ một giờ; tổ ấm nằm ở người chờ ta về.”</p><p>Steve Jobs: thời gian hữu hạn, đừng sống đời người khác. Sáu bác sĩ nền tảng: nắng, vận động, ngủ, dinh dưỡng, nước, hơi thở — bên cạnh y học khi cần. Nghiên cứu Harvard 88 năm: quan hệ ấm áp là nền hạnh phúc lâu dài.</p><div class="flip" onclick="this.classList.toggle('open')"><div class="front">🃏 Thẻ tự vấn — chạm để lật</div><div class="back">Thời gian công nghệ tiết kiệm được, bạn sẽ dành trọn cho ai?</div></div><button class="jump" onclick="seek(224.52)">▶ Nghe phần 5</button></section><section class="part" id="p6"><div class="chip">PHẦN 06 · Tổng kết · Giọng nam Helio</div><h2>5 takeaways — Hãy kiên định mục tiêu</h2><p class="quote">“Không cần biết mọi công cụ, chỉ cần biết mình đi đâu và bước hôm nay là gì.”</p><p>1 Nhạc trưởng giữ đích. 2 GitHub 3 bước có ghi nguồn. 3 Cục bộ 3 ngăn an toàn. 4 Kiên tâm marathon. 5 Nội tâm phân biệt giá cả/giá trị. Bóc lớp đất sét sợ hãi, kim cương bên trong tự tỏa sáng.</p><div class="flip" onclick="this.classList.toggle('open')"><div class="front">🃏 Thẻ tự vấn — chạm để lật</div><div class="back">Bước nhỏ nhất bạn làm ngay tối nay là gì?</div></div><button class="jump" onclick="seek(285.2)">▶ Nghe phần 6</button></section>
+<section class="part"><div class="chip">THỰC HÀNH</div><h2>Checklist kiên định tuần này</h2>
+<label><input type="checkbox" class="ck"> Gọi tên 1 việc lặp lại giao cho AI</label>
+<label><input type="checkbox" class="ck"> Tìm 1 giải pháp GitHub, đọc giấy phép</label>
+<label><input type="checkbox" class="ck"> Tách dữ liệu bí mật khỏi thư mục chia sẻ</label>
+<label><input type="checkbox" class="ck"> Giữ nhịp bền 30 phút Ô 2 mỗi sáng</label>
+<label><input type="checkbox" class="ck"> Dành thời gian tiết kiệm được cho người thân</label>
+<p id="ckout">Đã tick 0/5</p></section>
+<section class="part quiz"><div class="chip">TRẮC NGHIỆM TỰ CHẤM</div><h2>Kiểm tra nhanh</h2>
+<p>1. Ngăn nào tuyệt đối không đưa lên kho chung?</p>
+<button onclick="ans(this,0)">Lõi chuẩn</button><button onclick="ans(this,1)">Dữ liệu & bí mật</button><button onclick="ans(this,0)">Tùy biến</button>
+<p>2. Grit của Angela Duckworth là gì?</p>
+<button onclick="ans(this,1)">Đam mê bền bỉ + nỗ lực</button><button onclick="ans(this,0)">Tài năng bẩm sinh</button>
+<p>3. Giá trị thật của công nghệ là?</p>
+<button onclick="ans(this,0)">Giá đắt nhất</button><button onclick="ans(this,1)">Thời gian cho điều quan trọng</button>
+<p id="score">Điểm: 0/3</p></section>
+<section class="part"><h2>Ba trường hợp màn hình</h2>
+<p>1) Để máy tự tắt theo thời gian chờ: trang giữ màn hình sáng khi đang phát. 2) Muốn màn hình đen nghỉ mắt: bấm 🌙 Nghe đêm trong trang, đừng bấm nút nguồn. 3) Muốn tắt hẳn màn hình bằng nút nguồn: nghe file MP3 kèm theo bằng ứng dụng nhạc — trang web không hứa giữ phát khi bấm nút nguồn trên nhiều trình duyệt điện thoại.</p></section>
+</main>
+<footer>Giọng Aria phần lẻ / Helio phần chẵn, phát 0,95x — giọng tổng hợp quốc tế đọc tiếng Việt, chưa phải miền Nam chuẩn FPT.AI.<br>Nguồn: bài giảng Thầy Tuấn 23.12.2026 qua NotebookLM.</footer>
+<div id="panel"><b>⚙ Tuỳ chỉnh</b><br>
+<button onclick="document.body.className=''">Sáng kem</button><button onclick="document.body.className='dark'">Đêm sao</button>
+<button onclick="document.body.className='rose'">Sen hồng</button><button onclick="document.body.className='forest'">Rừng xanh</button><br>
+<button onclick="night()">🌙 Nghe đêm · màn hình đen</button><br>
+<a href="audio.mp3" download><button>⬇ Tải MP3</button></a>
+<p>Tốc độ cố định 0,95x · Aria lẻ / Helio chẵn</p></div>
+<div id="bar"><button onclick="toggle()" id="play">▶ Nghe bài</button>
+<button onclick="seek(0)">1</button><button onclick="seek(58.76)">2</button><button onclick="seek(116.52)">3</button><button onclick="seek(168.32)">4</button><button onclick="seek(224.52)">5</button><button onclick="seek(285.2)">6</button>
+<button onclick="document.getElementById('panel').classList.toggle('open')">⚙ Tuỳ chỉnh</button></div>
+<div id="night"><p>🌙 Đang nghe đêm…</p><button onclick="stopNight()">⏹ Dừng & sáng màn hình</button></div>
+<audio id="au" src="audio.mp3" preload="metadata"></audio>
+<script>
+const au=document.getElementById('au');au.playbackRate=0.95;let wl=null,score=0,done=new Set();
+async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function toggle(){au.paused?au.play():au.pause()}
+function seek(s){au.currentTime=s;au.play()}
+function night(){document.getElementById('night').style.display='block';if(au.paused)au.play()}
+function stopNight(){au.pause();document.getElementById('night').style.display='none'}
+au.onplay=()=>{document.getElementById('play').textContent='⏸ Tạm dừng';lock()};
+au.onpause=au.onended=()=>{document.getElementById('play').textContent='▶ Nghe bài';if(wl)wl.release()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!au.paused)lock()});
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Bài giảng 23.12.2026 Thầy Tuấn',artist:'Ngân Đỗ'});
+navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause())}
+document.querySelectorAll('.ck').forEach(c=>c.onchange=()=>{let n=document.querySelectorAll('.ck:checked').length;document.getElementById('ckout').textContent='Đã tick '+n+'/5'});
+function ans(b,ok){let q=b.parentElement;if(done.has(q))return;done.add(q);if(ok)score++;b.style.background=ok?'#2e7d4f':'#c0392b';b.style.color='#fff';document.getElementById('score').textContent='Điểm: '+score+'/3'}
+</script></body></html>
