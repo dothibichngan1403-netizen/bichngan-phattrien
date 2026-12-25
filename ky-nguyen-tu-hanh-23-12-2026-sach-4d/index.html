@@ -33,12 +33,12 @@ button:hover,button.on{background:var(--acc);color:#1c1206;font-weight:700}
 #dock .lab{font-size:12px;color:#e8b54d;letter-spacing:.1em}#sub{font-size:clamp(17px,2vw,23px);line-height:1.4;margin-top:4px;max-height:22vh;overflow:auto}
 #custom{position:fixed;right:10px;top:90px;z-index:60;display:flex;flex-direction:column;gap:6px}
 #panel{position:fixed;right:10px;top:150px;z-index:60;background:var(--panel);border:1px solid var(--acc);border-radius:14px;padding:14px;width:min(320px,88vw);display:none}
-#panel.open{display:block}#panel button{display:block;width:100%;margin:5px 0;text-align:left}
+#panel.open{display:block}#panel button{display:block;width:100%;margin:5px 0;text-align:left}#panel .x{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:44px;border-radius:50%;font-size:20px;font-weight:700;text-align:center;padding:0}#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;display:none}
 footer{color:var(--mut);font-size:13px;line-height:1.6;margin-top:26px}
 @media(max-width:1100px){.cols{flex-direction:column;height:auto;min-height:0}.colimg{flex:none;width:100%}.colimg img,.colimg video{flex:none;height:auto;width:100%}.drag{display:none}.coltxt{padding:16px 0 0;overflow:visible;min-width:0}.cards{grid-template-columns:1fr}main{padding:14px 14px 210px}}
 </style></head><body>
 <header><b>Kỷ Nguyên Tự Hành & Sự Tĩnh Lặng Của Tâm Trí</b><span>Bài học ngày 23.12.2026 · Thầy Tuấn · Sách lật 4D 30 trang</span></header>
-<div id="panel"><b>Nghe</b><button id="auto">▶▶ Tự đọc cả bài</button><b>6 giao diện</b><div id="themes"></div>
+<canvas id="fw"></canvas><div id="panel"><button class="x" id="panelX" aria-label="Đóng hộp tuỳ chỉnh">✕</button><b>Nghe</b><button id="fwBtn">🎆 Pháo hoa tung toé</button><button id="auto">▶▶ Tự đọc cả bài</button><b>6 giao diện</b><div id="themes"></div>
 <b>Tiếng nước róc rách</b><button id="fluteBtn">💧 Nước róc rách: đang bật khi nghe</button>
 <label>Âm lượng nhạc <input type="range" id="vol" min="0" max="100" value="55"></label>
 <b>Giọng đọc</b><p style="font-size:13px;line-height:1.5">Nữ Aria trang lẻ · Nam Helio trang chẵn · phát 0,95x. Giọng tổng hợp đọc tiếng Việt, chưa phải miền Nam chuẩn.</p></div>
@@ -93,7 +93,14 @@ $('stop').onclick=stopAll;
 $('prev').onclick=()=>{stopAll();cur=Math.max(0,cur-1);render()};
 $('next').onclick=()=>{stopAll();cur=Math.min(29,cur+1);render()};
 $('cc').onclick=e=>{cc=!cc;e.target.classList.toggle('on',cc);$('sub').style.display=cc?'block':'none'};
-$('gear').onclick=()=>$('panel').classList.toggle('open');
+$('gear').onclick=e=>{e.stopPropagation();$('panel').classList.toggle('open')};
+$('panelX').onclick=()=>$('panel').classList.remove('open');
+document.addEventListener('click',e=>{const pn=$('panel');if(pn.classList.contains('open')&&!pn.contains(e.target)&&e.target.id!='gear')pn.classList.remove('open')});
+let fwOn=false,fwRaf=null,fwParts=[],fwEnd=0;
+function fwBurst(){const c=$('fw'),x=c.getContext('2d');const bx=Math.random()*c.width,by=c.height*(.15+Math.random()*.45),hue=Math.random()*360;for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*6;fwParts.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1,life:50+Math.random()*50,hue:hue+Math.random()*60})}}
+function fwLoop(){const c=$('fw'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(Date.now()<fwEnd&&Math.random()<.25)fwBurst();fwParts=fwParts.filter(q=>q.life>0);fwParts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.05;q.vx*=.99;q.life--;x.beginPath();x.arc(q.x,q.y,2.4,0,7);x.fillStyle=`hsla(${q.hue},100%,65%,${Math.min(1,q.life/40)})`;x.fill()});if(fwOn&&(Date.now()<fwEnd||fwParts.length)){fwRaf=requestAnimationFrame(fwLoop)}else{fwStop()}}
+function fwStop(){fwOn=false;cancelAnimationFrame(fwRaf);fwParts=[];const c=$('fw');c.style.display='none';$('fwBtn').textContent='🎆 Pháo hoa tung toé';$('fwBtn').classList.remove('on')}
+$('fwBtn').onclick=()=>{if(fwOn){fwStop();return}fwOn=true;const c=$('fw');c.width=innerWidth;c.height=innerHeight;c.style.display='block';fwEnd=Date.now()+6000;$('fwBtn').textContent='🎆 Tắt pháo hoa';$('fwBtn').classList.add('on');for(let i=0;i<5;i++)fwBurst();fwLoop()};
 THEMES.forEach(([v,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>document.body.dataset.theme=v;$('themes').appendChild(b)});
 async function startFlute(){if(!fluteOn)return;if(!flute.src)flute.src=await media('media/water/nuoc-roc-rach-v1.mp3.b64','audio/mpeg');flute.volume=$('vol').value/100;flute.play().catch(()=>{})}
 function syncFlute(){$('fluteBtn').textContent=fluteOn?'💧 Nước róc rách: đang bật khi nghe':'💧 Nước róc rách: đang tắt';$('fluteBtn').classList.toggle('on',fluteOn)}
