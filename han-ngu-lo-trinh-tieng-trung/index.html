@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hán Ngữ Lộ Trình — Sách Lật 3D Học Tiếng Trung</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Editorial luxury headings), Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              50: '#FFFDF8',
+              100: '#FFFBF2',
+              200: '#FAF5E8',
+              300: '#F1E8D2',
+              400: '#E5D5B5'
+            },
+            gold: {
+              300: '#E6CA7A',
+              400: '#D4AF37',
+              500: '#C89B3C',
+              600: '#A67C23'
+            },
+            cinnabar: {
+              50: '#FDF2F2',
+              100: '#FDE8E8',
+              500: '#C83E37',
+              600: '#B02E27',
+              700: '#8F241F'
+            },
+            jade: {
+              50: '#EFFAF7',
+              100: '#D5F0E9',
+              500: '#1B6B5A',
+              600: '#155749',
+              700: '#0F4136'
+            },
+            ink: {
+              600: '#4B5563',
+              700: '#374151',
+              800: '#1F2937',
+              900: '#111827'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            zh: ['"Noto Sans SC"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Luxury bright editorial ambient desk background */
+    body {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(27, 107, 90, 0.10), transparent 45%),
+        linear-gradient(135deg, #F7F1E3 0%, #EDE3CD 50%, #F5EFE0 100%);
+      color: #1F2937;
+      min-height: 100vh;
+    }
+
+    /* Subtle custom scrollbar inside book pages */
+    .page-scroll::-webkit-scrollbar { width: 5px; }
+    .page-scroll::-webkit-scrollbar-track { background: transparent; }
+    .page-scroll::-webkit-scrollbar-thumb { background: rgba(200, 155, 60, 0.4); border-radius: 9999px; }
+    .page-scroll::-webkit-scrollbar-thumb:hover { background: #C89B3C; }
+
+    /* 3D Book Stage */
+    .book-stage {
+      perspective: 2200px;
+    }
+
+    .book-shell {
+      position: relative;
+      border-radius: 18px;
+      background: #FFFBF2;
+      box-shadow:
+        0 28px 60px rgba(31, 41, 55, 0.18),
+        0 10px 20px rgba(200, 155, 60, 0.14),
+        0 0 0 1px rgba(200, 155, 60, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    /* Center spine realistic shadow for 2-page desktop spread */
+    .spine-shadow {
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(31, 41, 55, 0.04) 40%,
+        rgba(31, 41, 55, 0.14) 50%,
+        rgba(31, 41, 55, 0.04) 60%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Subtle left/right page paper curvature */
+    .page-left {
+      background: linear-gradient(90deg, #FAF5E8 0%, #FFFBF2 14%, #FFFBF2 90%, #F3EAD5 100%);
+    }
+    .page-right {
+      background: linear-gradient(90deg, #F3EAD5 0%, #FFFBF2 10%, #FFFBF2 86%, #FAF5E8 100%);
+    }
+    .page-single {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FFFBF2 60%, #FAF5E8 100%);
+    }
+
+    /* 3D Page Flip Animation classes */
+    .flip-out-next {
+      animation: flipOutNext 0.42s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+      transform-origin: left center;
+    }
+    .flip-in-next {
+      animation: flipInNext 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      transform-origin: left center;
+    }
+    .flip-out-prev {
+      animation: flipOutPrev 0.42s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+      transform-origin: right center;
+    }
+    .flip-in-prev {
+      animation: flipInPrev 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      transform-origin: right center;
+    }
+
+    @keyframes flipOutNext {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      100% { transform: rotateY(-18deg) scale(0.985); opacity: 0.25; }
+    }
+    @keyframes flipInNext {
+      0% { transform: rotateY(18deg) scale(0.985); opacity: 0.25; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes flipOutPrev {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      100% { transform: rotateY(18deg) scale(0.985); opacity: 0.25; }
+    }
+    @keyframes flipInPrev {
+      0% { transform: rotateY(-18deg) scale(0.985); opacity: 0.25; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    /* Gold Ornamental Corner Brackets */
+    .gold-frame {
+      position: relative;
+      border: 1.5px solid rgba(200, 155, 60, 0.55);
+    }
+    .gold-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* 3D Flashcard Flip inside the book */
+    .fc-perspective { perspective: 1200px; }
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .fc-inner.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .fc-back { transform: rotateY(180deg); }
+
+    /* Active speaking pulse */
+    .speaking { animation: speakPulse 0.85s infinite; }
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* Active highlighted reading sentence */
+    .reading-active {
+      border-color: #1B6B5A !important;
+      background-color: #EFFAF7 !important;
+      box-shadow: 0 0 0 3px rgba(27, 107, 90, 0.16);
+    }
+  
+    /* Tương thích mọi thiết bị: Android/iPhone/iPad/Windows/MacBook */
+    button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(200,155,60,.25); }
+    @media (max-width: 640px) {
+      #bookViewport button { min-height: 38px; }
+      #bookViewport button[title="Nghe"], #bookViewport button[title="Đọc theo 3 lần"] { min-width: 40px; min-height: 40px; }
+      #stickyAudioBar button { min-height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex flex-col min-h-screen pb-28">
+
+  <!-- Slim Top Editorial Header -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <button onclick="goToPage(0)" class="flex items-center gap-2.5 group">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cinnabar-500 to-cinnabar-700 text-white flex items-center justify-center font-zh font-bold text-lg shadow border border-gold-300/60 group-hover:scale-105 transition">汉</div>
+      <div class="text-left">
+        <h1 class="font-serif font-bold text-base sm:text-lg text-ink-900 leading-none">Hán Ngữ Lộ Trình</h1>
+        <p class="text-[11px] text-gold-600 font-semibold tracking-wide mt-0.5">Phiên bản Sách Lật 3D</p>
+      </div>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <button onclick="goToPage(1)" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-gold-400/50 text-xs font-bold text-ink-800 shadow-sm transition flex items-center gap-1.5">
+        <span>📑</span> <span class="hidden sm:inline">Mục lục</span>
+      </button>
+      <button onclick="toggleSoundFx()" id="sfxBtn" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-gold-400/50 text-xs font-bold text-ink-800 shadow-sm transition" title="Bật/tắt tiếng lật giấy">
+        📄🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3D Flipbook Container -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 flex flex-col justify-center items-center py-2">
+    <div class="book-stage w-full">
+      <div id="bookShell" class="book-shell w-full overflow-hidden">
+        <!-- Book content rendered dynamically here -->
+        <div id="bookViewport" class="w-full"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Book Navigation Controls -->
+    <div class="w-full max-w-4xl mt-4 bg-white/85 backdrop-blur rounded-2xl border border-gold-400/50 shadow-md px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <button id="prevPageBtn" onclick="prevPage()" class="px-3.5 sm:px-5 py-2 rounded-xl bg-paper-200 hover:bg-paper-300 border border-gold-400/40 text-xs sm:text-sm font-bold text-ink-800 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+          ← <span class="hidden sm:inline">Trang trước</span>
+        </button>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="pageIndicator" class="text-xs sm:text-sm font-bold text-ink-900">Bìa sách</span>
+          <span class="text-gold-500">•</span>
+          <button onclick="goToPage(1)" class="text-xs font-semibold text-jade-600 hover:underline">Mục lục nhanh</button>
+        </div>
+
+        <button id="nextPageBtn" onclick="nextPage()" class="px-3.5 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-cinnabar-500 to-cinnabar-600 hover:from-cinnabar-600 hover:to-cinnabar-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition flex items-center gap-1.5">
+          <span class="hidden sm:inline">Trang sau</span> →
+        </button>
+      </div>
+
+      <!-- Reading Progress Bar -->
+      <div class="w-full h-1.5 bg-paper-300 rounded-full overflow-hidden">
+        <div id="readingProgressBar" class="h-full bg-gradient-to-r from-gold-500 via-cinnabar-500 to-jade-500 rounded-full transition-all duration-500" style="width: 7%"></div>
+      </div>
+      <p class="text-[10px] text-center text-ink-600 hidden sm:block">Mẹo: Dùng phím mũi tên <b>← / →</b> trên bàn phím hoặc vuốt màn hình điện thoại để lật trang mượt mà.</p>
+    </div>
+  </main>
+
+  <!-- Sticky Floating Audio Control Bar -->
+  <div id="stickyAudioBar" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gold-400/50 shadow-[0_-6px_24px_rgba(31,41,55,0.08)] px-3 sm:px-6 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Live Shadowing Status -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div id="audioStatusDot" class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></div>
+        <div class="min-w-0">
+          <p id="audioStatusText" class="text-xs sm:text-sm font-bold text-ink-900 truncate">Sẵn sàng luyện nghe &amp; nói theo</p>
+          <p id="audioStatusSub" class="text-[11px] text-ink-600 truncate">Bấm 🔊 để nghe hoặc 🗣️ 3x để nhại lại 3 lần</p>
+        </div>
+      </div>
+
+      <!-- Speed & Voice Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-paper-200 rounded-xl p-0.5 border border-gold-400/40">
+          <button onclick="setSpeed(0.7)" data-spd="0.7" class="bar-spd-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">0.7x</button>
+          <button onclick="setSpeed(0.9)" data-spd="0.9" class="bar-spd-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">0.9x</button>
+          <button onclick="setSpeed(1.0)" data-spd="1.0" class="bar-spd-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">1.0x</button>
+        </div>
+        <span class="hidden md:inline-block text-[11px] font-semibold bg-paper-200 border border-gold-400/40 rounded-xl px-2 py-1.5 text-ink-800" title="Âm thanh thu sẵn, không phụ thuộc giọng có sẵn trên máy">🎙️ Giọng nữ zh-CN thu sẵn · Xiaoxiao</span>
+        <button onclick="stopAllAudio()" class="px-3 py-1.5 rounded-xl bg-cinnabar-50 border border-cinnabar-100 text-cinnabar-600 text-xs font-bold hover:bg-cinnabar-100 transition">
+          ⏹ Dừng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden bg-ink-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border border-gold-400/40">
+    <span id="toastIcon">✨</span>
+    <span id="toastMsg">Thông báo</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BOOK DATA (PINYIN, TONES, STROKES, VOCAB, DIALOGUE, CHENGYU, QUIZ)
+    // =========================================================================
+    const INITIALS = [
+      { p: 'b', guide: 'như "p/b" không bật hơi', ex: '爸', exP: 'bà' },
+      { p: 'p', guide: 'như "ph" bật hơi mạnh', ex: '怕', exP: 'pà' },
+      { p: 'm', guide: 'như "m" tiếng Việt', ex: '妈', exP: 'mā' },
+      { p: 'f', guide: 'như "ph" nhẹ', ex: '发', exP: 'fā' },
+      { p: 'd', guide: 'như "t" không bật hơi', ex: '大', exP: 'dà' },
+      { p: 't', guide: 'như "th" bật hơi', ex: '他', exP: 'tā' },
+      { p: 'n', guide: 'như "n" tiếng Việt', ex: '你', exP: 'nǐ' },
+      { p: 'l', guide: 'như "l" tiếng Việt', ex: '来', exP: 'lái' },
+      { p: 'g', guide: 'như "c/k" không bật hơi', ex: '哥', exP: 'gē' },
+      { p: 'k', guide: 'như "kh" bật hơi mạnh', ex: '看', exP: 'kàn' },
+      { p: 'h', guide: 'như "h/kh" nhẹ', ex: '好', exP: 'hǎo' },
+      { p: 'j', guide: 'như "ch" ép lưỡi', ex: '家', exP: 'jiā' },
+      { p: 'q', guide: 'như "ch" bật hơi mạnh', ex: '七', exP: 'qī' },
+      { p: 'x', guide: 'như "x/s" nhẹ', ex: '下', exP: 'xià' },
+      { p: 'zh', guide: 'như "tr" cuộn lưỡi', ex: '这', exP: 'zhè' },
+      { p: 'ch', guide: 'như "tr" bật hơi', ex: '吃', exP: 'chī' },
+      { p: 'sh', guide: 'như "s" uốn lưỡi', ex: '是', exP: 'shì' },
+      { p: 'r', guide: 'như "r/d" cuộn lưỡi', ex: '人', exP: 'rén' },
+      { p: 'z', guide: 'như "ch/tr" đầu lưỡi', ex: '在', exP: 'zài' },
+      { p: 'c', guide: 'như "ch" bật hơi sắc', ex: '擦', exP: 'cā' },
+      { p: 's', guide: 'như "x" đầu lưỡi', ex: '三', exP: 'sān' }
+    ];
+
+    const FINALS = [
+      { p: 'a', g: '"a"' }, { p: 'o', g: '"ô/ua"' }, { p: 'e', g: '"ơ/ưa"' }, { p: 'i', g: '"i"' },
+      { p: 'u', g: '"u"' }, { p: 'ü', g: '"uy"' }, { p: 'ai', g: '"ai"' }, { p: 'ei', g: '"ây"' },
+      { p: 'ao', g: '"ao"' }, { p: 'ou', g: '"âu"' }, { p: 'an', g: '"an"' }, { p: 'en', g: '"ân"' },
+      { p: 'ang', g: '"ang"' }, { p: 'eng', g: '"âng"' }, { p: 'ong', g: '"ung"' }, { p: 'er', g: '"ơr"' }
+    ];
+
+    const TONES = [
+      { num: '1', ex: '妈', py: 'mā', vi: 'mẹ', pitch: '5→5 Cao, đều', color: '#C83E37', path: 'M 15 22 L 85 22' },
+      { num: '2', ex: '麻', py: 'má', vi: 'cây gai', pitch: '3→5 Đi lên (dấu sắc)', color: '#C89B3C', path: 'M 15 58 L 85 20' },
+      { num: '3', ex: '马', py: 'mǎ', vi: 'con ngựa', pitch: '2→1→4 Xuống rồi lên', color: '#1B6B5A', path: 'M 15 62 Q 45 92 85 30' },
+      { num: '4', ex: '骂', py: 'mà', vi: 'mắng', pitch: '5→1 Rơi mạnh xuống', color: '#4338CA', path: 'M 15 20 L 85 86' },
+      { num: 'Nhẹ', ex: '吗', py: 'ma', vi: 'không?', pitch: 'Ngắn & nhẹ', color: '#6B7280', path: 'M 40 52 L 60 52' }
+    ];
+
+    const STROKES = [
+      { name: 'Ngang (横)', dir: 'Trái → Phải', svg: '<line x1="16" y1="50" x2="84" y2="50" stroke="#C83E37" stroke-width="8" stroke-linecap="round"/>' },
+      { name: 'Sổ (竖)', dir: 'Trên → Dưới', svg: '<line x1="50" y1="16" x2="50" y2="84" stroke="#C83E37" stroke-width="8" stroke-linecap="round"/>' },
+      { name: 'Phẩy (撇)', dir: 'Phải trên → Trái dưới', svg: '<path d="M 70 18 Q 55 55 24 84" fill="none" stroke="#C83E37" stroke-width="8" stroke-linecap="round"/>' },
+      { name: 'Mác (捺)', dir: 'Trái trên → Phải dưới', svg: '<path d="M 24 22 Q 48 58 82 82" fill="none" stroke="#C83E37" stroke-width="8" stroke-linecap="round"/>' },
+      { name: 'Chấm (点)', dir: 'Chấm nghiêng', svg: '<path d="M 38 35 Q 52 48 64 68" fill="none" stroke="#C83E37" stroke-width="9" stroke-linecap="round"/>' },
+      { name: 'Hất (提)', dir: 'Trái dưới → Phải trên', svg: '<line x1="24" y1="74" x2="78" y2="30" stroke="#C83E37" stroke-width="8" stroke-linecap="round"/>' },
+      { name: 'Gập (折)', dir: 'Ngang rồi sổ', svg: '<path d="M 22 28 L 76 28 L 76 78" fill="none" stroke="#C83E37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' },
+      { name: 'Móc (钩)', dir: 'Sổ rồi móc lên', svg: '<path d="M 55 16 L 55 78 L 34 62" fill="none" stroke="#C83E37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' }
+    ];
+
+    const CH3_GREETINGS = [
+      { zh: '你好', py: 'nǐ hǎo', mb: 'Nỉ hảo', vi: 'Xin chào' },
+      { zh: '谢谢', py: 'xièxie', mb: 'Xie xie', vi: 'Cảm ơn' },
+      { zh: '不客气', py: 'bú kèqi', mb: 'Pú khơ chi', vi: 'Không có gì / Đừng khách sáo' },
+      { zh: '对不起', py: 'duìbuqǐ', mb: 'Tuây bu chỉ', vi: 'Xin lỗi' },
+      { zh: '没关系', py: 'méi guānxi', mb: 'Mấy quan xi', vi: 'Không sao đâu' },
+      { zh: '再见', py: 'zàijiàn', mb: 'Chai chen', vi: 'Tạm biệt' },
+      { zh: '我叫小兰。', py: 'Wǒ jiào Xiǎolán.', mb: 'Ủa cheo Xẻo lán.', vi: 'Tôi tên là Tiểu Lan.' },
+      { zh: '我爱你', py: 'wǒ ài nǐ', mb: 'Ủa ai nỉ', vi: 'Tôi yêu bạn' }
+    ];
+
+    const CH4_DAILY = [
+      { zh: '一 / 十 / 百', py: 'yī / shí / bǎi', mb: 'Y / Sứ / Bải', vi: 'Một (1) / Mười (10) / Một trăm (100)', speak: '一，十，百' },
+      { zh: '今天 / 明天', py: 'jīntiān / míngtiān', mb: 'Chin then / Mính then', vi: 'Hôm nay / Ngày mai', speak: '今天，明天' },
+      { zh: '多少钱？', py: 'duōshao qián?', mb: 'Tua sảo chén?', vi: 'Bao nhiêu tiền?', speak: '多少钱？' },
+      { zh: '太贵了', py: 'tài guì le', mb: 'Thai quêi lơ', vi: 'Đắt quá rồi!', speak: '太贵了' },
+      { zh: '便宜一点儿', py: 'piányi yìdiǎnr', mb: 'Phén yi y tẻn', vi: 'Rẻ một chút nhé', speak: '便宜一点儿' },
+      { zh: '菜单', py: 'càidān', mb: 'Chai tan', vi: 'Thực đơn (menu)', speak: '菜单' },
+      { zh: '好吃', py: 'hǎochī', mb: 'Hảo chư', vi: 'Rất ngon', speak: '好吃' },
+      { zh: '买单', py: 'mǎidān', mb: 'Mải tan', vi: 'Tính tiền / Thanh toán', speak: '买单' }
+    ];
+
+    const CH5_CONFIDENT = [
+      { zh: '爸爸 / 妈妈', py: 'bàba / māma', mb: 'Ba ba / Ma ma', vi: 'Bố / Mẹ', speak: '爸爸，妈妈' },
+      { zh: '工作', py: 'gōngzuò', mb: 'Cung chua', vi: 'Công việc / Làm việc', speak: '工作' },
+      { zh: '地铁', py: 'dìtiě', mb: 'Ti thỉe', vi: 'Tàu điện ngầm', speak: '地铁' },
+      { zh: '往左走', py: 'wǎng zuǒ zǒu', mb: 'Oảng chua chẩu', vi: 'Đi về bên trái', speak: '往左走' },
+      { zh: '已经', py: 'yǐjīng', mb: 'Dỉ chinh', vi: 'Đã (rồi)', speak: '已经' },
+      { zh: '打算', py: 'dǎsuàn', mb: 'Tả soan', vi: 'Dự định / Kế hoạch', speak: '打算' },
+      { zh: '会议', py: 'huìyì', mb: 'Huây yi', vi: 'Cuộc họp', speak: '会议' },
+      { zh: '经理', py: 'jīnglǐ', mb: 'Chinh lỉ', vi: 'Giám đốc / Quản lý', speak: '经理' }
+    ];
+
+    const DIALOGUE_LINES = [
+      { sp: 'A', zh: '你好！请问你叫什么名字？', py: 'Nǐ hǎo! Qǐngwèn nǐ jiào shénme míngzi?', vi: 'Xin chào! Cho hỏi bạn tên là gì?' },
+      { sp: 'B', zh: '你好！我叫小兰，我是越南人。', py: 'Nǐ hǎo! Wǒ jiào Xiǎolán, wǒ shì Yuènánrén.', vi: 'Chào bạn! Tôi tên Tiểu Lan, tôi là người Việt Nam.' },
+      { sp: 'A', zh: '很高兴认识你！你喜欢吃中国菜吗？', py: 'Hěn gāoxìng rènshi nǐ! Nǐ xǐhuan chī Zhōngguócài ma?', vi: 'Rất vui được gặp bạn! Bạn thích ăn món Trung Quốc không?' },
+      { sp: 'B', zh: '很喜欢！这个菜非常好吃。', py: 'Hěn xǐhuan! Zhège cài fēicháng hǎochī.', vi: 'Rất thích! Món này vô cùng ngon.' },
+      { sp: 'A', zh: '谢谢！我们明天一起去喝茶吧。', py: 'Xièxie! Wǒmen míngtiān yìqǐ qù hē chá ba.', vi: 'Cảm ơn! Ngày mai chúng ta cùng đi uống trà nhé.' }
+    ];
+
+    const CHENGYU_LIST = [
+      { zh: '一举两得', py: 'yī jǔ liǎng dé', vi: 'Một công đôi việc', story: 'Làm một việc nhưng thu về hai lợi ích cùng lúc.' },
+      { zh: '半途而废', py: 'bàn tú ér fèi', vi: 'Bỏ cuộc giữa chừng', story: 'Lời khuyên kiên trì theo đuổi mục tiêu đến cùng.' },
+      { zh: '马马虎虎', py: 'mǎmǎhūhū', vi: 'Tạm tạm / Qua loa', story: 'Diễn tả mức độ bình thường hoặc làm việc thiếu cẩn thận.' },
+      { zh: '画蛇添足', py: 'huà shé tiān zú', vi: 'Vẽ rắn thêm chân', story: 'Làm thừa thãi khiến kết quả tốt ban đầu bị hỏng.' },
+      { zh: '入乡随俗', py: 'rù xiāng suí sú', vi: 'Nhập gia tùy tục', story: 'Đến nơi mới nên tôn trọng phong tục địa phương.' }
+    ];
+
+    const FLASHCARDS = [
+      { zh: '你好', py: 'nǐ hǎo', mb: 'Nỉ hảo', vi: 'Xin chào', ex: '你好！请问你叫什么名字？' },
+      { zh: '谢谢', py: 'xièxie', mb: 'Xie xie', vi: 'Cảm ơn', ex: '谢谢你的帮助！' },
+      { zh: '多少钱', py: 'duōshao qián', mb: 'Tua sảo chén', vi: 'Bao nhiêu tiền?', ex: '这个多少钱？' },
+      { zh: '好吃', py: 'hǎochī', mb: 'Hảo chư', vi: 'Rất ngon', ex: '这个菜非常好吃。' },
+      { zh: '买单', py: 'mǎidān', mb: 'Mải tan', vi: 'Tính tiền', ex: '老板，买单！' },
+      { zh: '一举两得', py: 'yī jǔ liǎng dé', mb: 'Y chủ lảng tớ', vi: 'Một công đôi việc', ex: '真是一举两得！' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: 'Từ "你好" có mẹo đọc bồi là gì?', opts: ['Nỉ hảo', 'Xie xie', 'Chai chen', 'Tuây bu chỉ'], ans: 0, exp: '你好 (nǐ hǎo) đọc gần như "Nỉ hảo", nghĩa là Xin chào.' },
+      { q: 'Thanh 3 (ǎ) có đường cao độ như thế nào?', opts: ['Cao và đều', 'Đi lên', 'Xuống rồi vút lên', 'Rơi mạnh xuống'], ans: 2, exp: 'Thanh 3 hạ xuống thấp rồi nâng nhẹ lên (2→1→4).' },
+      { q: 'Khi muốn hỏi "Bao nhiêu tiền?", bạn nói câu nào?', opts: ['对不起', '多少钱？', '没关系', '买单'], ans: 1, exp: '多少钱？ (duōshao qián?) dùng để hỏi giá tiền.' },
+      { q: 'Từ "买单" thường dùng ở đâu?', opts: ['Khi gọi tính tiền ở quán ăn', 'Khi chào tạm biệt', 'Khi đi tàu điện', 'Khi xin lỗi'], ans: 0, exp: '买单 (mǎidān) nghĩa là thanh toán / tính tiền.' },
+      { q: 'Thành ngữ "一举两得" có nghĩa là gì?', opts: ['Bỏ cuộc giữa chừng', 'Vẽ rắn thêm chân', 'Một công đôi việc', 'Nhập gia tùy tục'], ans: 2, exp: '一举两得 = Nhất cử lưỡng đắc (Một công đôi việc).' }
+    ];
+
+    const TOC_ITEMS = [
+      { page: 2, ch: 'Chương 1', title: 'Bảng Pinyin: Thanh mẫu (21 âm đầu)', badge: 'Nhập môn' },
+      { page: 3, ch: 'Chương 1', title: 'Vận mẫu & 4 Thanh điệu + Thanh nhẹ', badge: 'Nhập môn' },
+      { page: 4, ch: 'Chương 2', title: '8 Nét cơ bản & Quy tắc bút thuận', badge: 'Chữ Hán' },
+      { page: 5, ch: 'Chương 3', title: 'Giao tiếp sinh tồn: Chào hỏi & Mẹo đọc bồi', badge: 'HSK 1' },
+      { page: 6, ch: 'Chương 4', title: 'Đời sống: Số đếm, Mua sắm & Ăn uống', badge: 'HSK 1–2' },
+      { page: 7, ch: 'Chương 5', title: 'Giao tiếp tự tin: Gia đình, Công việc, Chỉ đường', badge: 'HSK 2–3' },
+      { page: 8, ch: 'Chương 6', title: 'Bài đọc hội thoại song ngữ (Nghe toàn bài)', badge: 'Luyện đọc' },
+      { page: 9, ch: 'Chương 7', title: '5 Thành ngữ (Chengyu) thông dụng', badge: 'HSK 4+' },
+      { page: 10, ch: 'Luyện tập', title: 'Flashcard lật 3D ngay trong trang sách', badge: 'Thực hành' },
+      { page: 11, ch: 'Luyện tập', title: 'Trắc nghiệm kiểm tra nhanh', badge: 'Kiểm tra' },
+      { page: 12, ch: 'Phụ lục', title: 'Bí quyết tự học 15 phút mỗi ngày', badge: 'Mẹo hay' },
+      { page: 13, ch: 'Bìa sau', title: 'Tổng kết tiến độ học tập của bạn', badge: 'Hoàn thành' }
+    ];
+
+    const TOTAL_PAGES = 14; // 0..13
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORE_KEY = 'han_ngu_flipbook_v2_audio';
+    let state = {
+      currentPage: 0,      // 0..13
+      visitedPages: [0],   // track read pages
+      speed: 0.9,
+      voiceName: '',
+      sfxEnabled: true,
+      readShowPinyin: true,
+      readShowVi: true,
+      fcIdx: 0,
+      fcFlipped: false,
+      quizIdx: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      quizDone: false,
+      bestQuizScore: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.visitedPages = Array.isArray(p.visitedPages) ? p.visitedPages : [0];
+          state.speed = [0.7, 0.9, 1.0].includes(p.speed) ? p.speed : 0.9;
+          state.voiceName = p.voiceName || '';
+          state.sfxEnabled = p.sfxEnabled !== undefined ? p.sfxEnabled : true;
+          state.bestQuizScore = p.bestQuizScore !== undefined ? p.bestQuizScore : null;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          visitedPages: state.visitedPages,
+          speed: state.speed,
+          voiceName: state.voiceName,
+          sfxEnabled: state.sfxEnabled,
+          bestQuizScore: state.bestQuizScore
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg, icon = '✨') {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    // =========================================================================
+    // 3. PAPER FLIP SOUND (WEB AUDIO API)
+    // =========================================================================
+    function playFlipSound() {
+      if (!state.sfxEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const bufferSize = ctx.sampleRate * 0.14;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.25;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 0.12);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.14);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function toggleSoundFx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      saveState();
+      document.getElementById('sfxBtn').textContent = state.sfxEnabled ? '📄🔊' : '📄🔇';
+      showToast(state.sfxEnabled ? 'Đã bật tiếng lật giấy' : 'Đã tắt tiếng lật giấy', '📄');
+    }
+
+    // =========================================================================
+    // 4. ÂM THANH THU SẴN MP3 (zh-CN Xiaoxiao) + SHADOWING 3X + READ DIALOGUE
+    // =========================================================================
+    let speechSeqId = 0;
+    let shadowTimer = null;
+
+    // Âm thanh thu sẵn MP3 thật: giọng nữ phổ thông Trung Quốc đại lục
+    // zh-CN-XiaoxiaoNeural — không phụ thuộc giọng có sẵn trên máy người đọc.
+    const AUDIO_MAP = {
+      "爸": "audio/zh001.mp3",
+      "怕": "audio/zh002.mp3",
+      "妈": "audio/zh003.mp3",
+      "发": "audio/zh004.mp3",
+      "大": "audio/zh005.mp3",
+      "他": "audio/zh006.mp3",
+      "你": "audio/zh007.mp3",
+      "来": "audio/zh008.mp3",
+      "哥": "audio/zh009.mp3",
+      "看": "audio/zh010.mp3",
+      "好": "audio/zh011.mp3",
+      "家": "audio/zh012.mp3",
+      "七": "audio/zh013.mp3",
+      "下": "audio/zh014.mp3",
+      "这": "audio/zh015.mp3",
+      "吃": "audio/zh016.mp3",
+      "是": "audio/zh017.mp3",
+      "人": "audio/zh018.mp3",
+      "在": "audio/zh019.mp3",
+      "擦": "audio/zh020.mp3",
+      "三": "audio/zh021.mp3",
+      "麻": "audio/zh022.mp3",
+      "马": "audio/zh023.mp3",
+      "骂": "audio/zh024.mp3",
+      "吗": "audio/zh025.mp3",
+      "a": "audio/zh026.mp3",
+      "o": "audio/zh027.mp3",
+      "e": "audio/zh028.mp3",
+      "i": "audio/zh029.mp3",
+      "u": "audio/zh030.mp3",
+      "ü": "audio/zh031.mp3",
+      "ai": "audio/zh032.mp3",
+      "ei": "audio/zh033.mp3",
+      "ao": "audio/zh034.mp3",
+      "ou": "audio/zh035.mp3",
+      "an": "audio/zh036.mp3",
+      "en": "audio/zh037.mp3",
+      "ang": "audio/zh038.mp3",
+      "eng": "audio/zh039.mp3",
+      "ong": "audio/zh040.mp3",
+      "er": "audio/zh041.mp3",
+      "你好": "audio/zh042.mp3",
+      "谢谢": "audio/zh043.mp3",
+      "不客气": "audio/zh044.mp3",
+      "对不起": "audio/zh045.mp3",
+      "没关系": "audio/zh046.mp3",
+      "再见": "audio/zh047.mp3",
+      "我叫小兰。": "audio/zh048.mp3",
+      "我爱你": "audio/zh049.mp3",
+      "一，十，百": "audio/zh050.mp3",
+      "今天，明天": "audio/zh051.mp3",
+      "多少钱？": "audio/zh052.mp3",
+      "太贵了": "audio/zh053.mp3",
+      "便宜一点儿": "audio/zh054.mp3",
+      "菜单": "audio/zh055.mp3",
+      "好吃": "audio/zh056.mp3",
+      "买单": "audio/zh057.mp3",
+      "爸爸，妈妈": "audio/zh058.mp3",
+      "工作": "audio/zh059.mp3",
+      "地铁": "audio/zh060.mp3",
+      "往左走": "audio/zh061.mp3",
+      "已经": "audio/zh062.mp3",
+      "打算": "audio/zh063.mp3",
+      "会议": "audio/zh064.mp3",
+      "经理": "audio/zh065.mp3",
+      "你好！请问你叫什么名字？": "audio/zh066.mp3",
+      "你好！我叫小兰，我是越南人。": "audio/zh067.mp3",
+      "很高兴认识你！你喜欢吃中国菜吗？": "audio/zh068.mp3",
+      "很喜欢！这个菜非常好吃。": "audio/zh069.mp3",
+      "谢谢！我们明天一起去喝茶吧。": "audio/zh070.mp3",
+      "一举两得": "audio/zh071.mp3",
+      "半途而废": "audio/zh072.mp3",
+      "马马虎虎": "audio/zh073.mp3",
+      "画蛇添足": "audio/zh074.mp3",
+      "入乡随俗": "audio/zh075.mp3",
+      "谢谢你的帮助！": "audio/zh076.mp3",
+      "多少钱": "audio/zh077.mp3",
+      "这个多少钱？": "audio/zh078.mp3",
+      "这个菜非常好吃。": "audio/zh079.mp3",
+      "老板，买单！": "audio/zh080.mp3",
+      "真是一举两得！": "audio/zh081.mp3"
+};
+    let currentAudio = null;
+    let currentResolve = null;
+
+    function setAudioStatus(text, sub, mode = 'idle') {
+      const dot = document.getElementById('audioStatusDot');
+      const t = document.getElementById('audioStatusText');
+      const s = document.getElementById('audioStatusSub');
+      if (!dot || !t || !s) return;
+      t.textContent = text;
+      s.textContent = sub;
+      dot.className = mode === 'listen'
+        ? 'w-3 h-3 rounded-full bg-jade-500 animate-pulse shrink-0'
+        : mode === 'repeat'
+          ? 'w-3 h-3 rounded-full bg-gold-500 animate-ping shrink-0'
+          : 'w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0';
+    }
+
+    function clearReadingHighlights() {
+      document.querySelectorAll('.reading-active').forEach(el => el.classList.remove('reading-active'));
+    }
+
+    function stopAllAudio() {
+      speechSeqId++;
+      clearTimeout(shadowTimer);
+      clearReadingHighlights();
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+      if (currentResolve) { const r = currentResolve; currentResolve = null; r(); }
+      document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+      setAudioStatus('Đã dừng phát âm', 'Bấm 🔊 hoặc 🗣️ 3x để tiếp tục luyện nói', 'idle');
+    }
+
+    function speakPromise(text, rate, btnEl = null) {
+      return new Promise((resolve) => {
+        const src = AUDIO_MAP[text];
+        if (!src) {
+          setAudioStatus('Chưa có file tiếng cho mục này', text, 'idle');
+          return resolve();
+        }
+        const audio = new Audio(src);
+        audio.preload = 'auto';
+        audio.playbackRate = rate;
+        if ('preservesPitch' in audio) audio.preservesPitch = true;
+        currentAudio = audio;
+        let settled = false;
+        const finish = () => {
+          if (settled) return; settled = true;
+          if (btnEl) btnEl.classList.remove('speaking');
+          if (currentAudio === audio) currentAudio = null;
+          if (currentResolve === finish) currentResolve = null;
+          resolve();
+        };
+        currentResolve = finish;
+        audio.onended = finish;
+        audio.onerror = () => {
+          setAudioStatus('Không tải được file tiếng, kiểm tra mạng rồi bấm lại', text, 'idle');
+          finish();
+        };
+        if (btnEl) btnEl.classList.add('speaking');
+        audio.play().catch(() => {
+          setAudioStatus('Trình duyệt chưa cho phát tiếng, bấm lại nút nghe nhé', text, 'idle');
+          finish();
+        });
+      });
+    }
+
+    function speakZh(text, btnEl = null) {
+      stopAllAudio();
+      const mySeq = speechSeqId;
+      setAudioStatus(`Đang đọc (${state.speed}x): ${text}`, 'Lắng nghe rõ từng thanh điệu', 'listen');
+      speakPromise(text, state.speed, btnEl).then(() => {
+        if (mySeq === speechSeqId) setAudioStatus('Sẵn sàng luyện nghe & nói theo', 'Bấm 🗣️ 3x để nhại lại 3 lần tự động', 'idle');
+      });
+    }
+
+    async function shadowSpeak3x(text, btnEl = null) {
+      stopAllAudio();
+      const mySeq = speechSeqId;
+      const steps = [
+        { rate: 0.5, label: 'Lần 1/3 — Rất chậm (0.5x)' },
+        { rate: 0.7, label: 'Lần 2/3 — Chậm (0.7x)' },
+        { rate: 1.0, label: 'Lần 3/3 — Chuẩn (1.0x)' }
+      ];
+      for (let i = 0; i < steps.length; i++) {
+        if (mySeq !== speechSeqId) return;
+        setAudioStatus(`🎧 Lắng nghe: ${text}`, steps[i].label, 'listen');
+        await speakPromise(text, steps[i].rate, btnEl);
+        if (mySeq !== speechSeqId) return;
+        if (i < steps.length - 1) {
+          for (let sec = 2; sec >= 1; sec--) {
+            if (mySeq !== speechSeqId) return;
+            setAudioStatus(`🗣️ Tới lượt bạn đọc theo! (${sec}s)`, `Nhại lại: ${text}`, 'repeat');
+            await new Promise(r => { shadowTimer = setTimeout(r, 1000); });
+          }
+        }
+      }
+      if (mySeq === speechSeqId) {
+        setAudioStatus('✅ Tuyệt vời! Đã hoàn thành 3 lượt đọc theo', text, 'idle');
+        showToast('Hoàn thành luyện nói 3x!', '🎉');
+      }
+    }
+
+    async function readWholeDialogue() {
+      stopAllAudio();
+      const mySeq = speechSeqId;
+      for (let i = 0; i < DIALOGUE_LINES.length; i++) {
+        if (mySeq !== speechSeqId) return;
+        clearReadingHighlights();
+        const el = document.getElementById(`dlg-line-${i}`);
+        if (el) {
+          el.classList.add('reading-active');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        setAudioStatus(`Đang đọc câu ${i + 1}/${DIALOGUE_LINES.length} (${state.speed}x)`, DIALOGUE_LINES[i].zh, 'listen');
+        await speakPromise(DIALOGUE_LINES[i].zh, state.speed);
+        if (mySeq !== speechSeqId) return;
+        await new Promise(r => { shadowTimer = setTimeout(r, 650); });
+      }
+      if (mySeq === speechSeqId) {
+        clearReadingHighlights();
+        setAudioStatus('✅ Đã đọc xong toàn bài hội thoại!', 'Bấm từng câu để nhại theo 3x', 'idle');
+      }
+    }
+
+    function setSpeed(spd) {
+      state.speed = spd;
+      saveState();
+      updateSpeedButtons();
+      showToast(`Tốc độ đọc: ${spd}x`, '🔊');
+    }
+
+    function updateSpeedButtons() {
+      document.querySelectorAll('.bar-spd-btn').forEach(b => {
+        const val = Number(b.dataset.spd);
+        b.className = state.speed === val
+          ? 'bar-spd-btn px-2 py-1 rounded-lg text-[11px] font-bold transition bg-cinnabar-500 text-white shadow-sm'
+          : 'bar-spd-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition text-ink-700 hover:bg-paper-300';
+      });
+    }
+
+    // =========================================================================
+    // 5. PAGE BUILDERS (0..13)
+    // =========================================================================
+    function pageFooter(num, label) {
+      return `
+        <div class="mt-auto pt-3 border-t border-gold-400/25 flex items-center justify-between text-[11px] font-semibold text-gold-600">
+          <span>${label}</span>
+          <span>Trang ${num} / ${TOTAL_PAGES - 1}</span>
+        </div>
+      `;
+    }
+
+    function vocabCardRow(item) {
+      const spk = item.speak || item.zh;
+      return `
+        <div class="p-2.5 sm:p-3 rounded-xl bg-white border border-gold-400/30 shadow-sm flex items-center justify-between gap-2 hover:border-gold-500 transition">
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span class="font-zh text-lg sm:text-xl font-bold text-ink-900">${item.zh}</span>
+              <span class="text-xs font-bold text-cinnabar-500">${item.py}</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">Đọc: "${item.mb}"</span>
+              <span class="text-xs text-ink-700 font-medium">${item.vi}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="speakZh('${spk}', this)" class="w-8 h-8 rounded-lg bg-paper-200 hover:bg-paper-300 border border-gold-400/30 flex items-center justify-center text-xs transition" title="Nghe">🔊</button>
+            <button onclick="shadowSpeak3x('${spk}', this)" class="px-2 h-8 rounded-lg bg-jade-500 hover:bg-jade-600 text-white text-[10px] font-bold transition" title="Đọc theo 3 lần">3x</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getPageHtml(p) {
+      switch (p) {
+        case 0: // LUXURY COVER
+          return `
+            <div class="min-h-[500px] sm:min-h-[560px] flex flex-col items-center justify-center text-center p-6 sm:p-10 gold-frame rounded-2xl bg-gradient-to-br from-paper-50 via-paper-100 to-paper-300 relative overflow-hidden">
+              <div class="absolute -right-8 -top-10 font-zh text-[200px] font-bold text-gold-400/10 select-none pointer-events-none leading-none">汉</div>
+              <div class="absolute -left-8 -bottom-10 font-zh text-[160px] font-bold text-cinnabar-500/10 select-none pointer-events-none leading-none">学</div>
+              <span class="inline-block px-4 py-1 rounded-full bg-jade-50 border border-jade-500/30 text-jade-600 text-xs font-bold tracking-widest uppercase mb-4">
+                Tự Học Tiếng Trung Toàn Diện
+              </span>
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cinnabar-500 to-cinnabar-700 text-white flex items-center justify-center font-zh text-4xl font-bold shadow-lg border-2 border-gold-300 mb-5">汉</div>
+              <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-ink-900 tracking-tight leading-tight">
+                HÁN NGỮ LỘ TRÌNH
+              </h2>
+              <p class="mt-2 font-serif italic text-lg sm:text-2xl text-cinnabar-600">Từ Số 0 Đến Giao Tiếp</p>
+              <div class="w-28 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent my-5"></div>
+              <p class="max-w-md text-xs sm:text-sm text-ink-700 leading-relaxed">
+                Sách lật 3D tương tác siêu dễ hiểu — Tích hợp giọng đọc chuẩn <b>zh-CN thu sẵn</b> chậm rãi, <b>mẹo đọc bồi tiếng Việt</b>, luyện nói <b>Shadowing 3x</b>, Flashcard &amp; Trắc nghiệm tức thì.
+              </p>
+              <button onclick="goToPage(1)" class="mt-7 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cinnabar-500 to-cinnabar-600 hover:from-cinnabar-600 hover:to-cinnabar-700 text-white font-bold text-sm sm:text-base shadow-lg border border-gold-300/60 hover:scale-105 transition">
+                📖 MỞ SÁCH HỌC NGAY
+              </button>
+              <p class="mt-5 text-[11px] font-semibold text-gold-600 tracking-wider uppercase">Phiên bản Cao cấp • 14 Trang Tương Tác</p>
+            </div>
+          `;
+
+        case 1: // TABLE OF CONTENTS
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2.5 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-gold-600">Dẫn đường học tập</span>
+                <h2 class="font-serif text-2xl font-bold text-ink-900">Mục Lục Tương Tác</h2>
+              </div>
+              <div class="space-y-1.5 page-scroll overflow-y-auto pr-1 flex-1">
+                ${TOC_ITEMS.map(item => `
+                  <button onclick="goToPage(${item.page})" class="w-full text-left px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-gold-400/25 hover:border-gold-500 transition flex items-center justify-between gap-2 group">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cinnabar-50 text-cinnabar-600">${item.ch}</span>
+                        <span class="text-xs font-bold text-ink-800 group-hover:text-cinnabar-600 truncate">${item.title}</span>
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold text-gold-600 shrink-0">tr.${item.page} →</span>
+                  </button>
+                `).join('')}
+              </div>
+              ${pageFooter(1, 'Mục lục')}
+            </div>
+          `;
+
+        case 2: // CH 1: INITIALS
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-cinnabar-500">Chương 1 • Nhập môn</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">21 Thanh Mẫu (Phụ âm đầu)</h2>
+                <p class="text-[11px] text-ink-600 mt-0.5">Bấm vào từng ô để nghe phát âm chuẩn <b>zh-CN</b>.</p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 page-scroll overflow-y-auto pr-1 flex-1">
+                ${INITIALS.map(i => `
+                  <button onclick="speakZh('${i.ex}', this)" class="text-left p-2 rounded-xl bg-white border border-gold-400/25 hover:border-cinnabar-500 shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                      <span class="text-lg font-extrabold text-cinnabar-500">${i.p}</span>
+                      <span class="font-zh text-xs bg-paper-200 px-1.5 py-0.5 rounded">${i.ex} <span class="font-sans text-[10px] text-ink-600">${i.exP}</span></span>
+                    </div>
+                    <p class="text-[10px] text-ink-600 mt-1 leading-tight">${i.guide}</p>
+                  </button>
+                `).join('')}
+              </div>
+              ${pageFooter(2, 'Chương 1: Pinyin')}
+            </div>
+          `;
+
+        case 3: // CH 1 CONT: FINALS & TONES
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-cinnabar-500">Chương 1 • Tiếp theo</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">4 Thanh Điệu &amp; Vận Mẫu</h2>
+              </div>
+              <div class="space-y-3 page-scroll overflow-y-auto pr-1 flex-1">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  ${TONES.map(t => `
+                    <button onclick="speakZh('${t.ex}', this)" class="text-left p-2 rounded-xl bg-white border border-gold-400/30 hover:border-jade-500 transition">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-ink-600">Thanh ${t.num}</span>
+                        <span class="text-xs">🔊</span>
+                      </div>
+                      <svg viewBox="0 0 100 100" class="w-full h-11 my-1 bg-paper-100 rounded border border-paper-300">
+                        <line x1="10" y1="22" x2="90" y2="22" stroke="#E5D5B5" stroke-dasharray="3 3"/>
+                        <line x1="10" y1="55" x2="90" y2="55" stroke="#E5D5B5" stroke-dasharray="3 3"/>
+                        <line x1="10" y1="86" x2="90" y2="86" stroke="#E5D5B5" stroke-dasharray="3 3"/>
+                        <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="7" stroke-linecap="round"/>
+                      </svg>
+                      <div class="flex items-baseline gap-1.5">
+                        <span class="font-zh text-lg font-bold">${t.ex}</span>
+                        <span class="text-xs font-bold text-cinnabar-500">${t.py}</span>
+                      </div>
+                      <p class="text-[10px] text-ink-600">${t.pitch}</p>
+                    </button>
+                  `).join('')}
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-jade-600 mb-1.5">Vận mẫu tiêu biểu (bấm nghe):</p>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${FINALS.map(f => `
+                      <button onclick="speakZh('${f.p}', this)" class="p-1.5 rounded-lg bg-white border border-gold-400/25 hover:border-jade-500 text-center transition">
+                        <span class="text-xs font-extrabold text-jade-600 block">${f.p}</span>
+                        <span class="text-[9px] text-ink-600">${f.g}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              ${pageFooter(3, 'Chương 1: Thanh điệu')}
+            </div>
+          `;
+
+        case 4: // CH 2: 8 STROKES
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-jade-600">Chương 2 • Chữ Hán</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">8 Nét Cơ Bản &amp; Bút Thuận</h2>
+              </div>
+              <div class="page-scroll overflow-y-auto pr-1 flex-1 space-y-3">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${STROKES.map(s => `
+                    <div class="p-2 rounded-xl bg-white border border-gold-400/25 text-center">
+                      <svg viewBox="0 0 100 100" class="w-12 h-12 mx-auto bg-paper-100 rounded-lg border border-paper-300 mb-1">
+                        <line x1="50" y1="0" x2="50" y2="100" stroke="#E5D5B5" stroke-dasharray="3 3"/>
+                        <line x1="0" y1="50" x2="100" y2="50" stroke="#E5D5B5" stroke-dasharray="3 3"/>
+                        ${s.svg}
+                      </svg>
+                      <p class="text-[11px] font-bold text-ink-900">${s.name}</p>
+                      <p class="text-[9px] text-ink-600">${s.dir}</p>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="p-3 rounded-xl bg-jade-50 border border-jade-500/25">
+                  <p class="text-xs font-bold text-jade-700 mb-1.5">7 Quy tắc bút thuận vàng:</p>
+                  <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-ink-800">
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Ngang trước, sổ sau (十)</span>
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Phẩy trước, mác sau (人)</span>
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Trên trước, dưới sau (三)</span>
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Trái trước, phải sau (你)</span>
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Ngoài trước, trong sau (同)</span>
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Vào trước, đóng sau (国)</span>
+                    <span class="px-2 py-0.5 bg-white rounded border border-jade-500/20">Giữa trước, hai bên sau (小)</span>
+                  </div>
+                </div>
+              </div>
+              ${pageFooter(4, 'Chương 2: Nét chữ')}
+            </div>
+          `;
+
+        case 5: // CH 3: HSK 1 GREETINGS
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-cinnabar-500">Chương 3 • HSK 1</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">Chào Hỏi &amp; Giao Tiếp Sinh Tồn</h2>
+              </div>
+              <div class="space-y-2 page-scroll overflow-y-auto pr-1 flex-1">
+                ${CH3_GREETINGS.map(vocabCardRow).join('')}
+              </div>
+              ${pageFooter(5, 'Chương 3: HSK 1')}
+            </div>
+          `;
+
+        case 6: // CH 4: HSK 1-2 DAILY
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-cinnabar-500">Chương 4 • HSK 1–2</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">Số Đếm, Mua Sắm &amp; Ăn Uống</h2>
+              </div>
+              <div class="space-y-2 page-scroll overflow-y-auto pr-1 flex-1">
+                ${CH4_DAILY.map(vocabCardRow).join('')}
+              </div>
+              ${pageFooter(6, 'Chương 4: Đời sống')}
+            </div>
+          `;
+
+        case 7: // CH 5: HSK 2-3 CONFIDENT
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-jade-600">Chương 5 • HSK 2–3</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">Gia Đình, Công Việc &amp; Đi Lại</h2>
+              </div>
+              <div class="space-y-2 page-scroll overflow-y-auto pr-1 flex-1">
+                ${CH5_CONFIDENT.map(vocabCardRow).join('')}
+              </div>
+              ${pageFooter(7, 'Chương 5: Tự tin')}
+            </div>
+          `;
+
+        case 8: // CH 6: BILINGUAL DIALOGUE
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-jade-600">Chương 6 • Luyện đọc</span>
+                  <h2 class="font-serif text-xl font-bold text-ink-900">Hội Thoại Song Ngữ</h2>
+                </div>
+                <div class="flex gap-1">
+                  <button onclick="readWholeDialogue()" class="px-2.5 py-1 rounded-lg bg-jade-500 text-white text-[10px] font-bold hover:bg-jade-600">▶ Nghe cả bài</button>
+                  <button onclick="state.readShowPinyin=!state.readShowPinyin; renderBook();" class="px-2 py-1 rounded-lg bg-paper-200 border border-gold-400/40 text-[10px] font-bold">${state.readShowPinyin ? 'Ẩn Py' : 'Hiện Py'}</button>
+                  <button onclick="state.readShowVi=!state.readShowVi; renderBook();" class="px-2 py-1 rounded-lg bg-paper-200 border border-gold-400/40 text-[10px] font-bold">${state.readShowVi ? 'Ẩn VN' : 'Hiện VN'}</button>
+                </div>
+              </div>
+              <div class="space-y-2 page-scroll overflow-y-auto pr-1 flex-1">
+                ${DIALOGUE_LINES.map((l, idx) => `
+                  <div id="dlg-line-${idx}" class="p-2.5 rounded-xl bg-white border border-gold-400/30 flex items-start justify-between gap-2 transition">
+                    <div>
+                      <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-cinnabar-50 text-cinnabar-600 mr-1">${l.sp}</span>
+                      <span class="font-zh text-base font-bold text-ink-900">${l.zh}</span>
+                      ${state.readShowPinyin ? `<p class="text-[11px] font-semibold text-jade-600 mt-0.5">${l.py}</p>` : ''}
+                      ${state.readShowVi ? `<p class="text-xs text-ink-700 mt-0.5">${l.vi}</p>` : ''}
+                    </div>
+                    <div class="flex flex-col gap-1 shrink-0">
+                      <button onclick="speakZh('${l.zh}', this)" class="w-7 h-7 rounded bg-paper-200 text-xs">🔊</button>
+                      <button onclick="shadowSpeak3x('${l.zh}', this)" class="px-1.5 py-0.5 rounded bg-jade-500 text-white text-[9px] font-bold">3x</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              ${pageFooter(8, 'Chương 6: Hội thoại')}
+            </div>
+          `;
+
+        case 9: // CH 7: CHENGYU
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-gold-600">Chương 7 • HSK 4+</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">5 Thành Ngữ (Chengyu) Tinh Hoa</h2>
+              </div>
+              <div class="space-y-2 page-scroll overflow-y-auto pr-1 flex-1">
+                ${CHENGYU_LIST.map(c => `
+                  <div class="p-3 rounded-xl bg-white border border-gold-400/30 shadow-sm">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <span class="font-zh text-xl font-bold text-cinnabar-600">${c.zh}</span>
+                        <span class="text-xs font-semibold text-ink-600 ml-2">${c.py}</span>
+                      </div>
+                      <button onclick="shadowSpeak3x('${c.zh}', this)" class="px-2 py-1 rounded-lg bg-jade-500 text-white text-[10px] font-bold">🗣️ 3x</button>
+                    </div>
+                    <p class="text-xs font-bold text-ink-900 mt-1">${c.vi}</p>
+                    <p class="text-[11px] text-ink-600 mt-0.5">${c.story}</p>
+                  </div>
+                `).join('')}
+              </div>
+              ${pageFooter(9, 'Chương 7: Thành ngữ')}
+            </div>
+          `;
+
+        case 10: // PRACTICE: 3D FLASHCARD
+          const fc = FLASHCARDS[state.fcIdx];
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-cinnabar-500">Góc luyện tập</span>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">Flashcard Lật 3D</h2>
+                </div>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-paper-300 text-ink-800">${state.fcIdx + 1}/${FLASHCARDS.length}</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center justify-center">
+                <div class="fc-perspective w-full max-w-xs h-60 cursor-pointer" onclick="toggleFlipcard()">
+                  <div id="fcInner" class="fc-inner ${state.fcFlipped ? 'flipped' : ''}">
+                    <div class="fc-face rounded-2xl bg-gradient-to-br from-white to-paper-200 border-2 border-gold-400/60 shadow-lg flex flex-col items-center justify-center p-5 text-center">
+                      <span class="text-[10px] uppercase tracking-widest text-gold-600 font-bold mb-2">Bấm để lật thẻ</span>
+                      <div class="font-zh text-5xl font-bold text-ink-900">${fc.zh}</div>
+                      <p class="text-base font-bold text-cinnabar-500 mt-2">${fc.py}</p>
+                      <button onclick="event.stopPropagation(); speakZh('${fc.zh}', this)" class="mt-4 px-3 py-1 rounded-full bg-paper-300 text-xs font-bold">🔊 Nghe</button>
+                    </div>
+                    <div class="fc-face fc-back rounded-2xl bg-gradient-to-br from-cinnabar-500 to-cinnabar-700 text-white shadow-lg flex flex-col items-center justify-center p-5 text-center border-2 border-gold-300">
+                      <p class="text-xs font-bold text-gold-300">Đọc bồi: "${fc.mb}"</p>
+                      <p class="text-2xl font-extrabold mt-2">${fc.vi}</p>
+                      <p class="font-zh text-sm mt-3 bg-white/15 px-3 py-1.5 rounded-lg">${fc.ex}</p>
+                      <button onclick="event.stopPropagation(); shadowSpeak3x('${fc.ex}', this)" class="mt-3 px-3 py-1 rounded-full bg-white/25 text-xs font-bold">🗣️ Đọc mẫu 3x</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5 flex gap-2">
+                  <button onclick="moveFc(-1)" class="px-4 py-2 rounded-xl bg-white border border-gold-400/40 text-xs font-bold hover:bg-paper-200">← Trước</button>
+                  <button onclick="moveFc(1)" class="px-4 py-2 rounded-xl bg-cinnabar-500 text-white text-xs font-bold hover:bg-cinnabar-600">Tiếp →</button>
+                </div>
+              </div>
+              ${pageFooter(10, 'Flashcard 3D')}
+            </div>
+          `;
+
+        case 11: // PRACTICE: MINI QUIZ
+          if (state.quizDone) {
+            return `
+              <div class="h-full flex flex-col">
+                <div class="border-b border-gold-400/35 pb-2 mb-3">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-jade-600">Kết quả</span>
+                  <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">Trắc Nghiệm Nhanh</h2>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                  <div class="text-5xl mb-2">🏆</div>
+                  <p class="text-3xl font-extrabold text-jade-600">${state.quizScore} / ${QUIZ_QUESTIONS.length}</p>
+                  <p class="text-xs text-ink-600 mt-1">Điểm cao nhất đã được lưu tự động!</p>
+                  <button onclick="restartQuiz()" class="mt-5 px-5 py-2.5 rounded-xl bg-cinnabar-500 text-white text-xs font-bold hover:bg-cinnabar-600">Làm lại bài kiểm tra</button>
+                </div>
+                ${pageFooter(11, 'Trắc nghiệm')}
+              </div>
+            `;
+          }
+          const q = QUIZ_QUESTIONS[state.quizIdx];
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-jade-600">Kiểm tra nhanh</span>
+                  <h2 class="font-serif text-xl font-bold text-ink-900">Câu ${state.quizIdx + 1} / ${QUIZ_QUESTIONS.length}</h2>
+                </div>
+                <span class="text-xs font-bold text-jade-600">Điểm: ${state.quizScore}</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-center">
+                <p class="text-sm sm:text-base font-bold text-ink-900 mb-3">${q.q}</p>
+                <div class="space-y-2" id="bookQuizOpts">
+                  ${q.opts.map((o, idx) => `
+                    <button onclick="answerBookQuiz(${idx})" data-idx="${idx}" ${state.quizAnswered ? 'disabled' : ''} class="bq-opt w-full text-left p-2.5 rounded-xl bg-white border border-gold-400/35 hover:border-cinnabar-500 text-xs sm:text-sm font-semibold transition">
+                      <b>${String.fromCharCode(65 + idx)}.</b> ${o}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="bqFeedback" class="hidden mt-3 p-2.5 rounded-xl text-xs"></div>
+                <button id="bqNextBtn" onclick="nextBookQuiz()" class="hidden mt-3 self-end px-4 py-2 rounded-xl bg-cinnabar-500 text-white text-xs font-bold">
+                  ${state.quizIdx + 1 < QUIZ_QUESTIONS.length ? 'Câu tiếp →' : 'Xem kết quả'}
+                </button>
+              </div>
+              ${pageFooter(11, 'Trắc nghiệm')}
+            </div>
+          `;
+
+        case 12: // APPENDIX: 15-MIN STUDY PLAN
+          return `
+            <div class="h-full flex flex-col">
+              <div class="border-b border-gold-400/35 pb-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-gold-600">Phụ lục</span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">Bí Quyết Tự Học 15 Phút/Ngày</h2>
+              </div>
+              <div class="space-y-2.5 flex-1 text-xs sm:text-sm text-ink-700 leading-relaxed">
+                <div class="p-3 rounded-xl bg-white border border-gold-400/30">
+                  <b class="text-cinnabar-600">5 phút đầu — Nghe &amp; Nhại (Shadowing 3x):</b>
+                  <p class="mt-0.5">Mở Chương 3 hoặc 4, chọn tốc độ <b>0.7x</b> rồi <b>0.9x</b>, bấm nút <b>3x</b> và đọc lớn theo máy.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-gold-400/30">
+                  <b class="text-jade-600">5 phút giữa — Lật Flashcard 3D:</b>
+                  <p class="mt-0.5">Lật 6 thẻ ở trang 10 mỗi ngày, nhớ đọc kèm <b>mẹo đọc bồi tiếng Việt</b> trước khi nghe mẫu.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-gold-400/30">
+                  <b class="text-gold-600">5 phút cuối — Hội thoại &amp; Trắc nghiệm:</b>
+                  <p class="mt-0.5">Ẩn Pinyin ở trang 8 để luyện phản xạ đọc mặt chữ, sau đó làm 5 câu trắc nghiệm trang 11.</p>
+                </div>
+              </div>
+              ${pageFooter(12, 'Phụ lục')}
+            </div>
+          `;
+
+        case 13: // BACK COVER / PROGRESS SUMMARY
+          const readPct = Math.round((state.visitedPages.length / TOTAL_PAGES) * 100);
+          return `
+            <div class="min-h-[500px] sm:min-h-[560px] flex flex-col items-center justify-center text-center p-6 sm:p-10 gold-frame rounded-2xl bg-gradient-to-br from-paper-100 via-paper-50 to-paper-300">
+              <div class="text-5xl mb-3">🎓</div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">Bìa sau • Tổng kết</span>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink-900 mt-1">Tiến Độ Của Bạn</h2>
+              <div class="grid grid-cols-2 gap-4 w-full max-w-sm mt-6">
+                <div class="p-4 rounded-2xl bg-white border border-gold-400/40 shadow-sm">
+                  <p class="text-[11px] font-semibold text-ink-600">Trang đã đọc</p>
+                  <p class="text-2xl font-extrabold text-jade-600 mt-1">${state.visitedPages.length}/${TOTAL_PAGES}</p>
+                  <p class="text-[10px] text-ink-600">(${readPct}%)</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-gold-400/40 shadow-sm">
+                  <p class="text-[11px] font-semibold text-ink-600">Điểm Quiz cao nhất</p>
+                  <p class="text-2xl font-extrabold text-cinnabar-600 mt-1">${state.bestQuizScore !== null ? state.bestQuizScore + '/' + QUIZ_QUESTIONS.length : '--'}</p>
+                  <p class="text-[10px] text-ink-600">Tự động lưu</p>
+                </div>
+              </div>
+              <div class="mt-7 flex flex-wrap justify-center gap-3">
+                <button onclick="goToPage(0)" class="px-5 py-2.5 rounded-xl bg-cinnabar-500 text-white text-xs sm:text-sm font-bold hover:bg-cinnabar-600 shadow">Về bìa sách</button>
+                <button onclick="resetAllBookProgress()" class="px-5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-ink-800 text-xs sm:text-sm font-bold hover:bg-paper-200">Học lại từ đầu</button>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    // =========================================================================
+    // 6. 3D FLIPBOOK RENDER & NAVIGATION
+    // =========================================================================
+    function isDesktopSpread() {
+      return window.innerWidth >= 1024;
+    }
+
+    function markVisited(page) {
+      if (!state.visitedPages.includes(page)) {
+        state.visitedPages.push(page);
+      }
+      if (isDesktopSpread() && page > 0 && page < TOTAL_PAGES - 1) {
+        const right = page % 2 === 1 ? page + 1 : page;
+        if (right < TOTAL_PAGES && !state.visitedPages.includes(right)) {
+          state.visitedPages.push(right);
+        }
+      }
+      saveState();
+    }
+
+    function renderBook(direction = null) {
+      const vp = document.getElementById('bookViewport');
+      if (!vp) return;
+
+      const spread = isDesktopSpread();
+      const p = state.currentPage;
+
+      // Apply 3D flip animation smoothly
+      if (direction) {
+        vp.classList.remove('flip-in-next', 'flip-in-prev', 'flip-out-next', 'flip-out-prev');
+        void vp.offsetWidth;
+        vp.classList.add(direction === 'next' ? 'flip-in-next' : 'flip-in-prev');
+      }
+
+      if (p === 0 || p === TOTAL_PAGES - 1 || !spread) {
+        vp.innerHTML = `<div class="page-single p-4 sm:p-8 min-h-[520px] sm:min-h-[580px] flex flex-col">${getPageHtml(p)}</div>`;
+      } else {
+        // 2-page open spread (left odd page, right even page)
+        const leftIdx = p % 2 === 1 ? p : p - 1;
+        const rightIdx = leftIdx + 1;
+        vp.innerHTML = `
+          <div class="relative grid grid-cols-2 min-h-[580px] max-h-[640px]">
+            <div class="page-left p-6 flex flex-col overflow-hidden">${getPageHtml(leftIdx)}</div>
+            <div class="spine-shadow absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-12 z-10"></div>
+            <div class="page-right p-6 flex flex-col overflow-hidden">${rightIdx < TOTAL_PAGES ? getPageHtml(rightIdx) : ''}</div>
+          </div>
+        `;
+      }
+
+      // Update indicator & progress bar
+      const ind = document.getElementById('pageIndicator');
+      if (p === 0) ind.textContent = 'Bìa sách';
+      else if (p === TOTAL_PAGES - 1) ind.textContent = 'Bìa sau';
+      else if (spread) {
+        const l = p % 2 === 1 ? p : p - 1;
+        ind.textContent = `Trang ${l}–${Math.min(l + 1, TOTAL_PAGES - 2)} / ${TOTAL_PAGES - 2}`;
+      } else {
+        ind.textContent = `Trang ${p} / ${TOTAL_PAGES - 2}`;
+      }
+
+      document.getElementById('prevPageBtn').disabled = p === 0;
+      document.getElementById('nextPageBtn').disabled = p === TOTAL_PAGES - 1;
+      const pct = Math.max(7, Math.round(((p + 1) / TOTAL_PAGES) * 100));
+      document.getElementById('readingProgressBar').style.width = `${pct}%`;
+    }
+
+    function goToPage(target) {
+      const clamped = Math.max(0, Math.min(TOTAL_PAGES - 1, target));
+      if (clamped === state.currentPage) return;
+      const dir = clamped > state.currentPage ? 'next' : 'prev';
+      state.currentPage = clamped;
+      markVisited(clamped);
+      playFlipSound();
+      renderBook(dir);
+    }
+
+    function nextPage() {
+      const spread = isDesktopSpread();
+      if (state.currentPage === 0) return goToPage(1);
+      if (spread && state.currentPage < TOTAL_PAGES - 1) {
+        const l = state.currentPage % 2 === 1 ? state.currentPage : state.currentPage - 1;
+        const next = l + 2;
+        return goToPage(next >= TOTAL_PAGES - 1 ? TOTAL_PAGES - 1 : next);
+      }
+      goToPage(state.currentPage + 1);
+    }
+
+    function prevPage() {
+      const spread = isDesktopSpread();
+      if (state.currentPage === TOTAL_PAGES - 1) return goToPage(TOTAL_PAGES - 2);
+      if (spread && state.currentPage > 0) {
+        const l = state.currentPage % 2 === 1 ? state.currentPage : state.currentPage - 1;
+        const prev = l - 2;
+        return goToPage(prev <= 0 ? 0 : prev);
+      }
+      goToPage(state.currentPage - 1);
+    }
+
+    // Flashcard & Quiz helpers inside book
+    function toggleFlipcard() {
+      state.fcFlipped = !state.fcFlipped;
+      const inner = document.getElementById('fcInner');
+      if (inner) inner.classList.toggle('flipped', state.fcFlipped);
+    }
+    function moveFc(delta) {
+      state.fcIdx = (state.fcIdx + delta + FLASHCARDS.length) % FLASHCARDS.length;
+      state.fcFlipped = false;
+      renderBook();
+    }
+    function answerBookQuiz(idx) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const q = QUIZ_QUESTIONS[state.quizIdx];
+      const ok = idx === q.ans;
+      if (ok) state.quizScore++;
+      document.querySelectorAll('.bq-opt').forEach(b => {
+        const bi = Number(b.dataset.idx);
+        b.disabled = true;
+        if (bi === q.ans) b.className = 'bq-opt w-full text-left p-2.5 rounded-xl bg-jade-50 border-2 border-jade-500 text-jade-700 text-xs sm:text-sm font-bold';
+        else if (bi === idx && !ok) b.className = 'bq-opt w-full text-left p-2.5 rounded-xl bg-cinnabar-50 border-2 border-cinnabar-500 text-cinnabar-700 text-xs sm:text-sm font-semibold';
+      });
+      const fb = document.getElementById('bqFeedback');
+      fb.className = `mt-3 p-2.5 rounded-xl text-xs border ${ok ? 'bg-jade-50 border-jade-500/30 text-jade-700' : 'bg-cinnabar-50 border-cinnabar-500/30 text-cinnabar-700'}`;
+      fb.innerHTML = `<b>${ok ? '✅ Chính xác!' : '❌ Chưa đúng!'}</b> ${q.exp}`;
+      fb.classList.remove('hidden');
+      document.getElementById('bqNextBtn').classList.remove('hidden');
+    }
+    function nextBookQuiz() {
+      if (state.quizIdx + 1 < QUIZ_QUESTIONS.length) {
+        state.quizIdx++;
+        state.quizAnswered = false;
+        renderBook();
+      } else {
+        state.quizDone = true;
+        if (state.bestQuizScore === null || state.quizScore > state.bestQuizScore) {
+          state.bestQuizScore = state.quizScore;
+          saveState();
+        }
+        renderBook();
+      }
+    }
+    function restartQuiz() {
+      state.quizIdx = 0;
+      state.quizScore = 0;
+      state.quizAnswered = false;
+      state.quizDone = false;
+      renderBook();
+    }
+    function resetAllBookProgress() {
+      state.visitedPages = [0];
+      state.bestQuizScore = null;
+      saveState();
+      goToPage(0);
+      showToast('Đã đặt lại tiến độ học tập.', '🔄');
+    }
+
+    // Keyboard Arrows & Mobile Swipe Support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextPage();
+      else if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    let touchStartX = 0;
+    document.getElementById('bookShell').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById('bookShell').addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) nextPage();
+        else prevPage();
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => renderBook());
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateSpeedButtons();
+      document.getElementById('sfxBtn').textContent = state.sfxEnabled ? '📄🔊' : '📄🔇';
+      renderBook();
+    });
+  </script>
+</body>
+</html>
