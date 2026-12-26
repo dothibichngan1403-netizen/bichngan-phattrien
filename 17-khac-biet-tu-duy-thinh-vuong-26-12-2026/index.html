@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-mode="slide">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17 Khác Biệt Trong Tư Duy Thịnh Vượng — CMA Đỗ Thị Bích Ngân</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>💎</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg-page: #faf6ef;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #f3ecdf;
+      --bg-header: rgba(250, 246, 239, 0.94);
+      --text-main: #1f242d;
+      --text-muted: #555e6e;
+      --border-soft: #e2d7c5;
+      --border-strong: #cbb89a;
+      --accent-gold: #b45309;
+      --accent-gold-bright: #d97706;
+      --accent-gold-bg: #fff8e6;
+      --rich-border: #d97706;
+      --rich-bg: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      --rich-text: #78350f;
+      --rich-badge: #b45309;
+      --poor-border: #64748b;
+      --poor-bg: linear-gradient(135deg, #f8fafc 0%, #e9eef5 100%);
+      --poor-text: #334155;
+      --poor-badge: #475569;
+      --shadow-card: 0 14px 36px rgba(45, 32, 16, 0.08);
+      --shadow-btn: 0 4px 14px rgba(180, 83, 9, 0.22);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0d1321;
+      --bg-surface: #151e31;
+      --bg-surface-soft: #1d2942;
+      --bg-header: rgba(13, 19, 33, 0.94);
+      --text-main: #f4f6fb;
+      --text-muted: #b6c2d6;
+      --border-soft: #2a3958;
+      --border-strong: #475a82;
+      --accent-gold: #fbbf24;
+      --accent-gold-bright: #f59e0b;
+      --accent-gold-bg: rgba(245, 158, 11, 0.14);
+      --rich-border: #f59e0b;
+      --rich-bg: linear-gradient(135deg, rgba(120, 53, 15, 0.36) 0%, rgba(180, 83, 9, 0.24) 100%);
+      --rich-text: #fef3c7;
+      --rich-badge: #f59e0b;
+      --poor-border: #64748b;
+      --poor-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%);
+      --poor-text: #cbd5e1;
+      --poor-badge: #64748b;
+      --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.45);
+      --shadow-btn: 0 4px 16px rgba(245, 158, 11, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: calc(18px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.62;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* ===== TOP TOOLBAR ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-gold-bg);
+      border: 1.5px solid var(--accent-gold-bright);
+      color: var(--accent-gold);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .progress-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tb-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .tb-btn:hover { border-color: var(--accent-gold-bright); transform: translateY(-1px); }
+    .tb-btn.active {
+      background: var(--accent-gold-bright);
+      color: #ffffff;
+      border-color: var(--accent-gold-bright);
+      box-shadow: var(--shadow-btn);
+    }
+    html[data-theme="dark"] .tb-btn.active { color: #0d1321; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-switch .tb-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      box-shadow: none;
+    }
+    .mode-switch .tb-btn.active {
+      background: var(--accent-gold-bright);
+      color: #fff;
+    }
+    html[data-theme="dark"] .mode-switch .tb-btn.active { color: #0d1321; }
+
+    .progress-bar-track {
+      position: sticky;
+      top: 56px;
+      z-index: 890;
+      height: 4px;
+      background: var(--border-soft);
+      width: 100%;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d97706, #0284c7, #059669);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .stage-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 96px;
+    }
+
+    /* ===== VIEW VISIBILITY ===== */
+    #scrollView { display: none; }
+    html[data-mode="scroll"] #slideView { display: none; }
+    html[data-mode="scroll"] #scrollView { display: block; }
+    html[data-mode="scroll"] .slide-nav-bar { display: none; }
+
+    /* ===== HERO / COVER CARD (Slide 0) ===== */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(24px, 4vw, 48px);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold-bright);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.24;
+      margin: 16px 0 12px;
+      color: var(--text-main);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 78ch;
+      margin: 0 0 22px;
+    }
+    .hero-author {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px dashed var(--border-strong);
+    }
+    .hero-preview-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    .hero-preview-strip img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-preview-strip img:hover { transform: scale(1.02); border-color: var(--accent-gold-bright); }
+
+    .section-heading {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.28rem;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .analysis-item {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .analysis-item h4 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: var(--accent-gold);
+    }
+    .analysis-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .stage-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stage-chip {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-top: 5px solid var(--chip-color, #d97706);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stage-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .stage-chip .sc-range {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--chip-color, #d97706);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stage-chip .sc-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0 5px;
+    }
+    .stage-chip .sc-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      align-items: center;
+    }
+    .cta-primary {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-2px); }
+    .cta-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cta-secondary:hover { border-color: var(--accent-gold-bright); }
+
+    /* ===== MINDSET CARD (Used in BOTH Slide & Scroll Mode) ===== */
+    .mindset-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(18px, 3vw, 32px);
+      margin-bottom: 34px;
+    }
+    .ms-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .ms-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .ms-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--stage-color, #d97706);
+      letter-spacing: 0.03em;
+    }
+    .ms-stage-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-surface-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+    .ms-title {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(1.32rem, 2.4vw, 1.88rem);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.28;
+    }
+    .speak-btn {
+      border: 1.5px solid var(--accent-gold-bright);
+      background: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .speak-btn.speaking {
+      background: var(--accent-gold-bright);
+      color: #fff;
+    }
+    html[data-theme="dark"] .speak-btn.speaking { color: #0d1321; }
+
+    /* Artwork 16:9 frame */
+    .artwork-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      background: #111827;
+      cursor: zoom-in;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+    }
+    .artwork-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .artwork-frame:hover img { transform: scale(1.015); }
+    .art-side-tag {
+      position: absolute;
+      bottom: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .art-side-tag.left {
+      left: 12px;
+      background: rgba(180, 83, 9, 0.9);
+      color: #fffbeb;
+      border: 1px solid #fcd34d;
+    }
+    .art-side-tag.right {
+      right: 12px;
+      background: rgba(30, 41, 59, 0.88);
+      color: #e2e8f0;
+      border: 1px solid #94a3b8;
+    }
+    .zoom-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .artwork-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 8px 2px 18px;
+      text-align: center;
+    }
+
+    /* Binary Contrast Columns */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .contrast-box {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contrast-box.rich {
+      background: var(--rich-bg);
+      border: 2px solid var(--rich-border);
+      color: var(--rich-text);
+    }
+    .contrast-box.poor {
+      background: var(--poor-bg);
+      border: 2px solid var(--poor-border);
+      color: var(--poor-text);
+    }
+    .contrast-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .contrast-box.rich .contrast-label { color: var(--rich-badge); }
+    .contrast-box.poor .contrast-label { color: var(--poor-badge); }
+    .contrast-quote {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(1.06rem, 1.8vw, 1.26rem);
+      font-weight: 700;
+      line-height: 1.44;
+      margin: 0;
+    }
+
+    /* Analysis + 3D Flip Card Grid */
+    .depth-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .analysis-panel {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .panel-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+    .analysis-panel p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    /* 3D Flip Card */
+    .flip-scene {
+      perspective: 1100px;
+      cursor: pointer;
+      min-height: 168px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 168px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-scene.flipped .flip-card { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-front {
+      background: var(--bg-surface);
+      border: 2px dashed var(--accent-gold-bright);
+    }
+    .flip-back {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ecfdf5;
+      border: 2px solid #34d399;
+      transform: rotateY(180deg);
+    }
+    .flip-face p { margin: 4px 0 8px; font-size: 0.9rem; line-height: 1.5; }
+    .flip-back .panel-kicker { color: #a7f3d0; }
+    .flip-hint {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .flip-back .flip-hint { color: #6ee7b7; }
+
+    /* Declaration Banner */
+    .declaration-bar {
+      margin-top: 18px;
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      background: var(--accent-gold-bg);
+      border-left: 6px solid var(--accent-gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .declaration-text strong {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 3px;
+    }
+    .declaration-text span {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ===== SLIDE 18: QUIZ / THERMOMETER ===== */
+    .quiz-summary-card {
+      background: var(--bg-surface-soft);
+      border: 2px solid var(--accent-gold-bright);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .score-circle {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent-gold-bright) var(--pct, 0%), var(--border-soft) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-inner {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .score-num {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+    .score-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .stage-bars { display: flex; flex-direction: column; gap: 9px; }
+    .sb-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 54px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .sb-track {
+      height: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .sb-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .priority-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.85rem;
+    }
+    .quiz-item {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--bg-surface);
+    }
+    .quiz-item-head {
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quiz-opt {
+      appearance: none;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--accent-gold-bright); }
+    .quiz-opt.selected-rich {
+      background: var(--rich-bg);
+      border-color: var(--rich-border);
+      color: var(--rich-text);
+      font-weight: 800;
+    }
+    .quiz-opt.selected-poor {
+      background: var(--poor-bg);
+      border-color: #ef4444;
+      color: var(--poor-text);
+      font-weight: 800;
+    }
+
+    /* ===== BOTTOM SLIDE NAVIGATION BAR ===== */
+    .slide-nav-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 880;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    .nav-arrow {
+      border: none;
+      background: var(--accent-gold-bright);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .nav-arrow { color: #0d1321; }
+    .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-counter {
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-width: 112px;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    /* ===== DRAWER (TOC) ===== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 24, 0.55);
+      z-index: 990;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .toc-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 92vw);
+      background: var(--bg-surface);
+      border-left: 2px solid var(--border-strong);
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .toc-drawer.open { transform: translateX(0); }
+    .toc-head {
+      padding: 16px 18px;
+      border-bottom: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+    .toc-body {
+      padding: 14px 16px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .toc-group-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 14px 0 6px;
+      color: var(--accent-gold);
+    }
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .toc-item.active {
+      border-color: var(--accent-gold-bright);
+      background: var(--accent-gold-bg);
+      font-weight: 800;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 18, 0.92);
+      z-index: 1100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1240px, 96vw);
+      max-height: 74vh;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-cap {
+      max-width: 960px;
+      margin-top: 14px;
+      color: #f8fafc;
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      border: 1.5px solid #f59e0b;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fef3c7;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ===== FOOTER ===== */
+    .page-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 96px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+    }
+    .page-footer a { color: var(--accent-gold); }
+
+    /* ===== SCROLL MODE INTRO HEADER ===== */
+    .scroll-banner {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-card);
+    }
+    .scroll-stage-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 34px 0 16px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--bg-surface-soft);
+      border-left: 6px solid var(--stage-color, #d97706);
+    }
+    .scroll-stage-divider h3 {
+      margin: 0;
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.08rem;
+    }
+    .scroll-stage-divider p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 1200;
+      display: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1020px) {
+      .stage-map { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .hero-preview-strip { grid-template-columns: 1fr; }
+      .analysis-grid,
+      .contrast-grid,
+      .depth-grid,
+      .quiz-choices { grid-template-columns: 1fr; }
+      .quiz-summary-card { grid-template-columns: 1fr; }
+      .sb-row { grid-template-columns: 130px 1fr 48px; }
+      .flip-scene, .flip-card { min-height: 196px; }
+      .art-side-tag { font-size: 0.64rem; padding: 3px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TOOLBAR -->
+  <header class="topbar">
+    <div class="brand-block">
+      <span class="brand-pill">💎 Kiến Tạo Cuộc Sống xAI</span>
+      <span class="progress-text" id="topSubtitle">17 Tư Duy Thịnh Vượng · CMA Đỗ Thị Bích Ngân</span>
+    </div>
+    <div class="toolbar-controls">
+      <div class="mode-switch" role="group" aria-label="Chế độ xem">
+        <button class="tb-btn active" id="btnModeSlide" onclick="setViewMode('slide')">🎬 Trình Chiếu</button>
+        <button class="tb-btn" id="btnModeScroll" onclick="setViewMode('scroll')">📰 Báo Ảnh</button>
+      </div>
+      <button class="tb-btn" onclick="openToc()" title="Mở mục lục 17 tư duy">🗂️ Mục Lục</button>
+      <button class="tb-btn" onclick="stepFont(-0.08)" title="Giảm cỡ chữ">A-</button>
+      <span class="progress-text" id="fontLabel">100%</span>
+      <button class="tb-btn" onclick="stepFont(0.08)" title="Tăng cỡ chữ">A+</button>
+      <button class="tb-btn" id="btnTheme" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+    </div>
+  </header>
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBarFill"></div></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="stage-wrap">
+    <section id="slideView" aria-live="polite"></section>
+    <section id="scrollView"></section>
+  </main>
+
+  <footer class="page-footer">
+    <strong>CMA Đỗ Thị Bích Ngân - Jenifer_DoNa · Kiến Tạo Cuộc Sống xAI</strong><br />
+    Nghiên cứu phong cách từ bài viết <a href="https://vnexpress.net/17-khac-biet-trong-tu-duy-cua-nguoi-giau-2848306.html" target="_blank" rel="noopener">VnExpress — 17 khác biệt trong tư duy của người giàu</a> (chuyển thể từ T. Harv Eker).<br />
+    Toàn bộ 17 hình minh họa tương phản 16:9 được khởi tạo riêng bằng <strong>Google Flow (Nano Banana 3)</strong>.
+  </footer>
+
+  <!-- BOTTOM SLIDE NAV -->
+  <nav class="slide-nav-bar" aria-label="Điều hướng trang">
+    <button class="nav-arrow" id="btnPrev" onclick="goSlide(currentSlide - 1)">← Trước</button>
+    <span class="nav-counter" id="navCounter">Trang bìa</span>
+    <button class="nav-arrow" id="btnNext" onclick="goSlide(currentSlide + 1)">Tiếp →</button>
+  </nav>
+
+  <!-- TOC DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeToc()"></div>
+  <aside class="toc-drawer" id="tocDrawer" aria-label="Mục lục 17 Tư duy">
+    <div class="toc-head">
+      <span>🗂️ Mục Lục Bài Giảng (19 Trang)</span>
+      <button class="tb-btn" onclick="closeToc()">✕ Đóng</button>
+    </div>
+    <div class="toc-body" id="tocBody"></div>
+  </aside>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Đóng (Esc)</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LECTURE = {"meta": {"title": "17 Khác Biệt Trong Tư Duy Thịnh Vượng", "subtitle": "Giải mã phong cách trực quan tương phản & Chuyển hoá tâm thức dành cho người trưởng thành", "source_url": "https://vnexpress.net/17-khac-biet-trong-tu-duy-cua-nguoi-giau-2848306.html", "source_note": "Chuyển thể từ bộ tranh \"17 tư duy thịnh vượng\" (VnExpress, 2013) dựa trên tác phẩm \"Bí quyết Tư duy Triệu phú\" của T. Harv Eker.", "author": "CMA Đỗ Thị Bích Ngân - Jenifer_DoNa", "brand": "Kiến Tạo Cuộc Sống xAI", "date_label": "Chuyên đề Tư duy Phát triển", "image_source_note": "17 tranh tương phản 16:9 tạo bằng Google Flow (Nano Banana 3)"}, "stages": [{"id": 1, "name": "Làm Chủ & Tầm Nhìn Khởi Nguyên", "short": "Chặng 1 · Làm Chủ", "range": "Tư duy 01 – 04", "color": "#d97706", "desc": "Chuyển từ vai nạn nhân chờ đợi số phận sang người cầm lái cuộc đời với quyết tâm và tầm nhìn rộng mở."}, {"id": 2, "name": "Năng Lượng, Kết Nối & Giá Trị Bản Thân", "short": "Chặng 2 · Kết Nối", "range": "Tư duy 05 – 08", "color": "#0284c7", "desc": "Huấn luyện đôi mắt nhìn thấy cơ hội, chọn môi trường tích cực và tự tin trao đi giá trị đích thực."}, {"id": 3, "name": "Bản Lĩnh Đón Nhận & Tư Duy Cả Hai", "short": "Chặng 3 · Bản Lĩnh", "range": "Tư duy 09 – 12", "color": "#059669", "desc": "Nâng tầm vóc nội lực cao hơn vấn đề, mở lòng đón nhận và phá vỡ cái bẫy phải đánh đổi một chiều."}, {"id": 4, "name": "Trí Tuệ Tài Sản & Quản Trị Dòng Tiền", "short": "Chặng 4 · Tài Sản", "range": "Tư duy 13 – 15", "color": "#7c3aed", "desc": "Xây nền tảng tổng tài sản bền vững, quản lý tiền có kỷ luật và để tiền làm việc thay mình."}, {"id": 5, "name": "Hành Động & Học Hỏi Trọn Đời", "short": "Chặng 5 · Trưởng Thành", "range": "Tư duy 16 – 17", "color": "#dc2626", "desc": "Bước đi ngay cả khi còn e ngại và giữ tâm thế chiếc ly rỗng để không ngừng nâng cấp bản thân."}], "style_analysis": [{"icon": "⚖️", "title": "Cấu trúc nhị phân đối chiếu trực diện", "detail": "Mỗi trang chỉ đặt đúng 1 cặp câu cực ngắn (5–12 chữ) đối xứng giữa Người giàu và Người nghèo. Bộ não người đọc nhận ra sự tương phản trong dưới 3 giây mà không bị ngợp chữ."}, {"icon": "🎭", "title": "Hai nhân vật xuyên suốt toàn bộ 17 tranh", "detail": "VnExpress giữ cố định cặp nhân vật Mr. Rich (áo đỏ, nón cao, chủ động) và Mr. Poor (áo xanh sờn, rụt rè). Trong bài giảng mới trên Google Flow, ta nâng cấp thành Mr. Thịnh Vượng (vét-tông đỏ-navy, ánh nắng vàng ấm) và Mr. Do Dự (sơ-mi xám xanh, nền trời u ám)."}, {"icon": "🎯", "title": "Ẩn dụ thị giác siêu cụ thể, chạm tức thì", "detail": "Thay vì giảng giải lý thuyết dài dòng, từng tư duy trừu tượng được biến thành hình ảnh đời thường: bánh lái du thuyền đối lập thuyền nan thủng, kính viễn vọng đối lập hộp giấy, 6 chiếc hũ thủy tinh đối lập xô thủng."}, {"icon": "🪜", "title": "Nâng cấp từ bài báo thành bài giảng chuyển hoá", "detail": "Bài giảng giữ trọn nét sắc sảo của tranh tương phản VnExpress nhưng bổ sung thêm: Phân nhóm 5 chặng, Giải mã tâm thức tuổi 38–58, Thẻ lật hành động 3D, Tuyên ngôn đọc to, Giọng đọc tiếng Việt và Bài tự chấm Nhiệt kế Tư duy."}], "mindsets": [{"num": 1, "stage": 1, "title": "Làm Chủ Bánh Lái Cuộc Đời", "rich": "Tôi tạo ra cuộc đời tôi.", "poor": "Cuộc sống toàn những việc bất ngờ xảy đến với tôi.", "visual_metaphor": "Vững vàng cầm bánh lái du thuyền giữa nắng mai vs. quỳ hoảng loạn cầu cứu trên con thuyền gỗ thủng.", "analysis": "Sự khác biệt đầu tiên nằm ở chỗ bạn ngồi ở ghế thuyền trưởng hay ghế hành khách. Khi còn đổ lỗi cho hoàn cảnh, thị trường hay gia đình, ta tự tay trao quyền quyết định tương lai cho người khác.", "self_check": "Tuần qua, khi một việc không như ý xảy ra, phản xạ đầu tiên của tôi là than thở, giải thích hay bình tĩnh hỏi: 'Mình có thể làm gì khác đi từ giây phút này?'", "action_today": "Viết xuống 1 việc bạn từng đổ lỗi cho hoàn cảnh và đổi sang câu mở đầu: 'Tôi chọn chịu trách nhiệm 100% và bước đầu tiên tôi làm hôm nay là...'", "declaration": "Tôi là thuyền trưởng cầm lái cuộc đời và tài chính của chính mình."}, {"num": 2, "stage": 1, "title": "Chơi Để Chiến Thắng", "rich": "Tham gia cuộc chơi tiền bạc để thắng.", "poor": "Tham gia cuộc chơi tiền bạc chỉ để không bị thua.", "visual_metaphor": "Hào hứng lao lên ghi bàn cùng cờ chiến thắng vs. co rúm sau hàng bao cát cố thủ trước khung thành.", "analysis": "Nhiều người trung niên sống với mục tiêu 'chỉ cần đủ ăn, đủ trả hóa đơn, an toàn là được'. Tâm thế phòng thủ giúp bạn không rơi nhanh, nhưng cũng khiến mọi nguồn lực và sáng tạo co lại trong sợ hãi.", "self_check": "Mục tiêu tài chính năm nay của tôi đang là 'cầm cự cho yên ổn' hay đang là 'tạo ra sự dư dả, tự do và bình an thực sự'?", "action_today": "Nâng cấp 1 mục tiêu phòng thủ thành mục tiêu chiến thắng có con số rõ ràng và thời hạn cụ thể (ví dụ: không chỉ 'trả hết nợ' mà là 'tích lũy quỹ dự phòng 12 tháng').", "declaration": "Mục tiêu của tôi là kiến tạo sự thịnh vượng vượt trội và bền vững."}, {"num": 3, "stage": 1, "title": "Quyết Tâm Chứ Không Chỉ Mong Muốn", "rich": "Quyết tâm làm giàu.", "poor": "Muốn trở nên giàu có.", "visual_metaphor": "Tập trung hành động bên bản vẽ và kế hoạch sáng rực vs. nằm ngủ mơ về túi vàng bay trên đầu.", "analysis": "Ai cũng 'muốn' cuộc sống tốt đẹp hơn, nhưng chỉ số ít 'quyết tâm' trả giá bằng kỷ luật, thời gian học và sự kiên trì mỗi ngày. Mong muốn chỉ dừng ở giấc mơ; quyết tâm biến giấc mơ thành lịch làm việc.", "self_check": "Nhìn lại lịch trình 7 ngày qua, tôi đang dành bao nhiêu giờ thật sự cho mục tiêu tài chính mình hay nói là 'rất muốn'?", "action_today": "Khóa cứng 1 khung giờ 45 phút mỗi ngày trong tuần này chỉ dành cho việc tạo giá trị mới, học kỹ năng sinh lời hoặc rà soát tài chính.", "declaration": "Tôi cam kết và quyết tâm hành động mỗi ngày để trở nên thịnh vượng."}, {"num": 4, "stage": 1, "title": "Tầm Nhìn Lớn Vượt Khỏi Hộp Giấy", "rich": "Suy nghĩ lớn.", "poor": "Suy nghĩ nhỏ.", "visual_metaphor": "Đứng trên đỉnh đồi nhìn qua kính viễn vọng ra chân trời rực sáng vs. cúi gằm trong hộp giấy soi một đồng xu.", "analysis": "Thu nhập của bạn thường tỷ lệ thuận với giá trị bạn mang đến cho cộng đồng và quy mô bài toán bạn dám giải. Tư duy nhỏ giữ ta loay hoay với những đồng lẻ trước mắt thay vì xây dựng giải pháp lâu dài.", "self_check": "Công việc hoặc chuyên môn hiện tại của tôi đang phục vụ bao nhiêu người, và có cách nào nhân rộng giá trị gấp 5 lần nhờ công nghệ không?", "action_today": "Dành 10 phút trả lời câu hỏi: 'Nếu không sợ thiếu thời gian hay vốn, tôi có thể giúp được 100 người giải quyết khó khăn gì bằng kinh nghiệm của mình?'", "declaration": "Tôi suy nghĩ lớn và sẵn sàng giúp đỡ hàng ngàn người bằng giá trị của mình."}, {"num": 5, "stage": 2, "title": "Huấn Luyện Đôi Mắt Nhìn Thấy Cơ Hội", "rich": "Tập trung vào các cơ hội.", "poor": "Tập trung vào những khó khăn.", "visual_metaphor": "Mỉm cười chỉ về cây cầu vàng bắc qua sông núi vs. bịt mắt lo sợ trước vài hòn đá nhọn dưới chân.", "analysis": "Cùng một bối cảnh kinh tế biến động, người bi quan chỉ thấy rủi ro và ngồi yên chờ bão tan. Người thịnh vượng vẫn thấy khó khăn nhưng chọn soi đèn vào khe cửa mới, nhu cầu mới mà người khác bỏ sót.", "self_check": "Khi nghe tin về AI hay thay đổi thị trường, đầu tôi tự động liệt kê 5 lý do 'khó lắm' hay 3 cơ hội 'mình có thể thử'?", "action_today": "Viết ra 1 khó khăn lớn nhất trong công việc hiện nay, rồi ép bản thân tìm ít nhất 3 cách biến chính vấn đề đó thành lợi thế hoặc dịch vụ mới.", "declaration": "Tôi tập trung vào cơ hội, giải pháp và sẵn sàng bước vào hành động."}, {"num": 6, "stage": 2, "title": "Ngưỡng Mộ Để Hấp Thụ Thành Công", "rich": "Ngưỡng mộ người thành công và giàu có khác.", "poor": "Bực tức với những ai thành công và giàu có.", "visual_metaphor": "Chăm chú vỗ tay học hỏi từ người đi trước vs. khoanh tay ghen tị dưới đám mây giông xám xịt.", "analysis": "Tâm thức không bao giờ mang đến cho bạn điều mà trong sâu thẳm bạn đang ghét bỏ hay phán xét. Nếu thấy người giàu là 'chắc lại chiêu trò', tiềm thức sẽ vô thức đẩy tiền bạc và thành công rời xa bạn.", "self_check": "Khi thấy bạn bè hoặc người trẻ hơn thành công rực rỡ, cảm giác thoáng qua đầu tiên của tôi là chúc phúc thật lòng hay hơi chạnh lòng, nghi ngờ?", "action_today": "Chọn 1 người thành công tử tế bạn biết và chủ động nhắn một lời chúc mừng hoặc bày tỏ sự ngưỡng mộ chân thành về điều bạn học được từ họ.", "declaration": "Tôi ngưỡng mộ, chúc phúc và học hỏi từ những người thành công tử tế."}, {"num": 7, "stage": 2, "title": "Môi Trường Tạo Nên Tần Số", "rich": "Kết giao với người tích cực và thành công.", "poor": "Giao du với người tiêu cực hoặc thất bại.", "visual_metaphor": "Rạng rỡ bàn ý tưởng cùng cộng đồng tích cực vs. ủ rũ giữa đám đông than phiền trong sương xám.", "analysis": "Năng lượng có tính lây lan rất mạnh. Ở tuổi 38–58, bạn không còn nhiều năng lượng để tiêu hao vào những buổi gặp chỉ xoay quanh chuyện phàn nàn, soi mói và sợ hãi tương lai.", "self_check": "Sau khi trò chuyện với 3 người tôi gặp nhiều nhất tuần này, tôi cảm thấy tràn đầy hy vọng hơn hay nặng nề và mệt mỏi hơn?", "action_today": "Giảm ít nhất 1 cuộc trò chuyện than vãn không mang tính xây dựng tuần này, và chủ động hẹn trao đổi cùng 1 người tích cực, giàu tư duy học hỏi.", "declaration": "Tôi noi gương và đồng hành cùng những người tích cực, tử tế và thành công."}, {"num": 8, "stage": 2, "title": "Tự Tin Tôn Vinh Giá Trị Đích Thực", "rich": "Sẵn sàng tôn vinh bản thân và giá trị của họ.", "poor": "Suy nghĩ tiêu cực về bán hàng, quảng bá.", "visual_metaphor": "Tự hào tỏa sáng trên sân khấu giới thiệu viên ngọc quý vs. e thẹn nấp sau rèm giấu kín hộp giá trị.", "analysis": "Nếu bạn sở hữu kinh nghiệm, sản phẩm hoặc giải pháp thực sự giúp người khác bớt đau khổ hay làm việc tốt hơn, việc im lặng không giới thiệu chính là để người cần nó phải tiếp tục loay hoay.", "self_check": "Tôi có đang ngại chia sẻ thành quả, sản phẩm hay năng lực của mình vì sợ người khác nghĩ mình 'khoe khoang' hay 'chèo kéo'?", "action_today": "Chia sẻ 1 bài viết, câu chuyện hoặc lời giới thiệu ngắn gọn nêu rõ: tôi đã giúp ai giải quyết được vấn đề gì và giá trị thật họ nhận lại.", "declaration": "Tôi tự tin chia sẻ giá trị đích thực của mình với sự chân thành và nhiệt huyết."}, {"num": 9, "stage": 3, "title": "Đứng Cao Hơn Mọi Vấn Đề", "rich": "Đứng cao hơn những vấn đề của họ.", "poor": "Nhỏ bé hơn những vấn đề của họ.", "visual_metaphor": "Vóc dáng khổng lồ bình thản bước qua những viên sỏi nhỏ vs. nhỏ bé run rẩy trước bóng tảng đá khổng lồ.", "analysis": "Bí quyết thành công không phải là cầu mong hết khó khăn, mà là rèn luyện bản thân trở nên lớn hơn mọi khó khăn. Cùng một khoản nợ hay xung đột, với người tầm vóc cấp 3 nó là thảm họa, nhưng với người tầm vóc cấp 8 nó chỉ là một bài toán.", "self_check": "Vấn đề đang làm tôi mất ngủ tuần này thực sự lớn đến mức đó, hay vì năng lực xử lý hiện tại của tôi chưa được nâng cấp?", "action_today": "Đánh giá vấn đề lớn nhất hiện tại theo thang 1–10, rồi hỏi: 'Một người khôn ngoan, bản lĩnh gấp đôi tôi sẽ bình tĩnh giải quyết việc này bằng 2 bước nào?'", "declaration": "Tôi luôn lớn hơn mọi vấn đề và đủ bản lĩnh giải quyết mọi thử thách."}, {"num": 10, "stage": 3, "title": "Mở Rộng Chiếc Bát Đón Nhận", "rich": "Rất biết đón nhận.", "poor": "Không biết đón nhận.", "visual_metaphor": "Dang rộng tay cầm bát vàng hứng cơn mưa sao và quà tặng vs. nép dưới chiếc ô xám đẩy cơ hội ra xa.", "analysis": "Rất nhiều người Việt giỏi cho đi nhưng lại lúng túng khi nhận lại: ai khen thì vội chối, ai giúp thì áy náy, định giá thấp công sức của chính mình. Nếu bạn khép tay trước lời khen nhỏ, vũ trụ khó trao cho bạn cơ hội lớn.", "self_check": "Lần gần nhất có người khen ngợi tôi, tôi đáp lại gọn gàng bằng 'Cảm ơn rất nhiều!' hay vội vàng xua tay 'Có gì đâu, bình thường thôi'?", "action_today": "Tập luyện câu đáp duy nhất khi nhận lời khen, món quà hay ghi nhận trong ngày hôm nay: mỉm cười thật tươi và nói đúng 3 chữ 'Tôi cảm ơn!'", "declaration": "Tôi là người đón nhận cừ khôi và xứng đáng với những điều tốt đẹp."}, {"num": 11, "stage": 3, "title": "Nhận Thành Quả Xứng Đáng Giá Trị", "rich": "Chọn được trả công theo kết quả.", "poor": "Chọn được trả công theo thời gian.", "visual_metaphor": "Tự hào giới thiệu cây vàng sai trĩu quả vs. kiệt sức ngồi bị xích cạnh đồng hồ treo tường tích tắc.", "analysis": "Mỗi người chỉ có đúng 24 giờ mỗi ngày, nên bán thời gian luôn có trần thu nhập cứng. Trả công theo kết quả và giá trị tạo ra — dù trong vai trò nhân sự cấp cao, kinh doanh hay tư vấn — mới mở khóa đòn bẩy không giới hạn.", "self_check": "Thu nhập của tôi hiện tại tăng lên khi tôi làm việc nhiều giờ hơn, hay khi tôi tạo ra kết quả đo lường được tốt hơn?", "action_today": "Liệt kê 2 chỉ số kết quả quan trọng nhất (KPI / giá trị đầu ra) mà bạn có thể cải thiện hoặc tự động hóa để tạo thêm giá trị mà không phải thức khuya thêm.", "declaration": "Tôi chọn được trả công xứng đáng dựa trên kết quả và giá trị tôi kiến tạo."}, {"num": 12, "stage": 3, "title": "Phá Bỏ Cái Bẫy Phải Chọn Một", "rich": "Suy nghĩ \"cả hai\".", "poor": "Suy nghĩ \"hoặc là/ hoặc\".", "visual_metaphor": "Mỉm cười cân bằng cả cán cân thịnh vượng lẫn trái tim gia đình vs. vò đầu bứt tai giữa ngã tư chật hẹp.", "analysis": "Người thiếu thốn thường nghĩ: 'Hoặc giàu có hoặc hạnh phúc gia đình', 'Hoặc kiếm tiền hoặc giữ sức khỏe'. Tư duy 'cả hai' buộc bộ não sáng tạo phải đi tìm mô hình thông minh để dung hòa tài chính, bình an và tình thân.", "self_check": "Tôi đang tự nhủ mình phải hy sinh điều quý giá nào vì công việc, trong khi hoàn toàn có thể thiết kế lại cách làm để giữ được cả hai?", "action_today": "Thay 1 câu 'hoặc... hoặc...' trong đầu bằng câu hỏi mở: 'Làm cách nào để tôi vừa đạt [Mục tiêu A] vừa nuôi dưỡng [Giá trị B] cùng lúc?'", "declaration": "Tôi luôn tìm thấy con đường khôn ngoan để có được cả hai."}, {"num": 13, "stage": 4, "title": "Xây Tổng Tài Sản Thay Vì Chỉ Lương Tháng", "rich": "Chú trọng vào tổng tài sản.", "poor": "Chú trọng vào thu nhập từ làm việc.", "visual_metaphor": "Bao quát điền trang vững chãi, vườn cây sinh lời và biểu đồ đi lên vs. chạy hụt hơi trong vòng xoay chuột đuổi theo phong bì lương.", "analysis": "Kiếm nhiều tiền mà tiêu hết hoặc chỉ giữ tiền mặt đứng yên không tạo nên tự do. Thước đo sức khỏe tài chính thực sự của tuổi trung niên là tổng tài sản ròng (tài sản trừ đi nợ phải trả) và khả năng tự nuôi sống khi ngừng làm việc.", "self_check": "Tôi có nắm chính xác tổng tài sản ròng hiện tại của gia đình mình (nhà cửa, tiết kiệm, đầu tư trừ đi các khoản nợ) là bao nhiêu không?", "action_today": "Mở một bảng tính đơn giản gồm 2 cột: 'Tài sản thực' và 'Khoản nợ', cập nhật con số thực tế hôm nay và đặt mục tiêu tăng đều mỗi quý.", "declaration": "Tôi tập trung xây dựng và gia tăng tổng tài sản ròng bền vững mỗi ngày."}, {"num": 14, "stage": 4, "title": "Kỷ Luật Quản Trị Từng Đồng Tiền", "rich": "Quản lý tốt tiền của họ.", "poor": "Không biết quản lý tốt tiền của họ.", "visual_metaphor": "Điềm tĩnh phân bổ tiền vàng vào 6 chiếc hũ thủy tinh sáng bóng vs. bối rối nhìn tiền chảy qua đáy xô thủng.", "analysis": "Nhiều người nghĩ 'khi nào có nhiều tiền tôi mới học quản lý'. Sự thật hoàn toàn ngược lại: chỉ khi bạn biết quản lý tốt số tiền đang có, bạn mới đủ năng lực giữ và nhân lên số tiền lớn hơn.", "self_check": "Tiền về tài khoản mỗi tháng có tự động được chia vào các quỹ riêng (chi tiêu thiết yếu, tự do tài chính, học tập, hưởng thụ, cho đi) hay chi theo cảm xúc?", "action_today": "Áp dụng ngay nguyên tắc 'trả cho mình trước': thiết lập 1 tài khoản riêng tách biệt để tự động trích ít nhất 10% thu nhập ngay ngày nhận tiền.", "declaration": "Tôi là người quản lý tiền bạc xuất sắc và kỷ luật."}, {"num": 15, "stage": 4, "title": "Để Đồng Tiền Làm Việc Thay Mình", "rich": "Bắt tiền của họ làm việc chăm chỉ.", "poor": "Làm việc chăm chỉ vì tiền của họ.", "visual_metaphor": "Thảnh thơi thưởng trà nhìn đội quân đồng xu xây tháp tài sản vs. mồ hôi nhễ nhại kéo cỗ xe chở ông chủ đồng xu nặng nề.", "analysis": "Chăm chỉ là phẩm chất quý báu, nhưng nếu sức khỏe và thời gian là động cơ duy nhất thì bạn sẽ không bao giờ dám nghỉ. Mục tiêu của tuổi trưởng thành là biến tiền nhàn rỗi, tri thức và hệ thống thành những người lính trung thành sinh lời đều đặn.", "self_check": "Hiện tại tôi đang có bao nhiêu phần trăm thu nhập đến từ tài sản, hệ thống hoặc đầu tư thay vì 100% từ sức lao động trực tiếp?", "action_today": "Chọn 1 khoản tiền đang nằm yên không sinh lời hoặc 1 quy trình tốn sức lặp lại, lên kế hoạch tìm hiểu kênh đầu tư an toàn hoặc công cụ tự động hóa.", "declaration": "Tiền của tôi làm việc chăm chỉ mỗi ngày để mang lại tự do cho tôi."}, {"num": 16, "stage": 5, "title": "Hành Động Ngay Cả Khi Còn Sợ Hãi", "rich": "Hành động bất chấp sợ hãi.", "poor": "Để nỗi sợ hãi ngăn cản họ.", "visual_metaphor": "Mạnh dạn nhảy qua hẻm vực hướng về bình minh bất chấp bóng sợ kéo áo vs. đóng băng sau dải ruy băng thấp trước cái bóng nhỏ.", "analysis": "Người thành công không phải người hết sạch nỗi sợ; họ chỉ không để nỗi sợ ngồi ở ghế cầm lái. Vùng an toàn tạo cảm giác dễ chịu ngắn hạn nhưng lại âm thầm làm teo tóp khả năng thích nghi dài hạn.", "self_check": "Có việc quan trọng nào tôi đã trì hoãn suốt nhiều tháng qua chỉ vì cảm giác ngại, sợ sai, hoặc sợ người khác đánh giá?", "action_today": "Chọn đúng 1 bước cực nhỏ (tốn chưa tới 15 phút) của việc bạn đang sợ nhất và làm ngay trong hôm nay trước khi bộ não kịp kiếm cớ.", "declaration": "Tôi hành động bất chấp nỗi sợ hãi và tự tin bước ra khỏi vùng an toàn."}, {"num": 17, "stage": 5, "title": "Chiếc Ly Rỗng Và Học Hỏi Trọn Đời", "rich": "Luôn học hỏi và phát triển.", "poor": "Nghĩ họ đã biết hết.", "visual_metaphor": "Hào hứng leo cầu thang xoắn ốc bằng sách và công nghệ hướng tới ngôi sao vs. khoanh tay cố thủ trong tách trà nứt đầy nước đọng.", "analysis": "Ba chữ nguy hiểm nhất ở tuổi trưởng thành là 'Tôi biết rồi'. Thế giới và công nghệ AI thay đổi từng quý; chỉ người giữ được tâm thế hiếu kỳ, khiêm tốn và cập nhật mỗi ngày mới giữ vững vị thế và sự bình an bền lâu.", "self_check": "Trong 30 ngày qua, tôi đã học được kỹ năng hoặc tư duy mới nào mà trước đây tôi nghĩ 'tuổi này chắc không cần đâu'?", "action_today": "Dành 20 phút mỗi sáng học sâu 1 chủ đề mới (tài chính, sức khỏe tinh thần hoặc ứng dụng AI thực chiến) và ghi lại 1 điều áp dụng được ngay.", "declaration": "Tôi cam kết học hỏi, khiêm tốn và phát triển bản thân không ngừng mỗi ngày."}]};
+    const IMAGES = {"01": "./images/mindset_01.jpg", "02": "./images/mindset_02.jpg", "03": "./images/mindset_03.jpg", "04": "./images/mindset_04.jpg", "05": "./images/mindset_05.jpg", "06": "./images/mindset_06.jpg", "07": "./images/mindset_07.jpg", "08": "./images/mindset_08.jpg", "09": "./images/mindset_09.jpg", "10": "./images/mindset_10.jpg", "11": "./images/mindset_11.jpg", "12": "./images/mindset_12.jpg", "13": "./images/mindset_13.jpg", "14": "./images/mindset_14.jpg", "15": "./images/mindset_15.jpg", "16": "./images/mindset_16.jpg", "17": "./images/mindset_17.jpg"};
+    const TOTAL_SLIDES = 19; // 0: Cover, 1..17: Mindsets, 18: Thermometer Quiz
+    let currentSlide = 0;
+    let fontScale = 1.0;
+    let activeSpeechBtn = null;
+    const quizAnswers = {}; // num -> 'rich' | 'poor'
+
+    function stageById(id) {
+      return LECTURE.stages.find(s => s.id === id) || LECTURE.stages[0];
+    }
+
+    function imgSrc(num) {
+      const key = String(num).padStart(2, '0');
+      return IMAGES[key] || `./images/mindset_${key}.jpg`;
+    }
+
+    function esc(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    /* ===== BUILD COVER HTML ===== */
+    function renderCoverHtml() {
+      const previews = [1, 4, 14].map(n => {
+        const m = LECTURE.mindsets[n - 1];
+        return `<img src="${imgSrc(n)}" alt="Xem trước Tư duy ${n}: ${esc(m.title)}" onclick="openLightbox(${n})" title="Bấm phóng to minh họa Tư duy ${n}" />`;
+      }).join('');
+
+      const analysisHtml = LECTURE.style_analysis.map(a => `
+        <div class="analysis-item">
+          <h4>${a.icon} ${esc(a.title)}</h4>
+          <p>${esc(a.detail)}</p>
+        </div>
+      `).join('');
+
+      const stagesHtml = LECTURE.stages.map(s => {
+        const firstNum = LECTURE.mindsets.find(m => m.stage === s.id).num;
+        return `
+          <button class="stage-chip" style="--chip-color:${s.color}" onclick="goSlide(${firstNum})">
+            <div class="sc-range">${esc(s.range)}</div>
+            <div class="sc-name">${esc(s.name)}</div>
+            <div class="sc-desc">${esc(s.desc)}</div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="hero-card">
+          <span class="hero-eyebrow">📰 Giải Mã Phong Cách VnExpress · 17 Tranh Tương Phản Google Flow</span>
+          <h1 class="hero-title">${esc(LECTURE.meta.title)}</h1>
+          <p class="hero-sub">${esc(LECTURE.meta.subtitle)} — ${esc(LECTURE.meta.source_note)}</p>
+          <div class="hero-author">✍️ ${esc(LECTURE.meta.author)} · ${esc(LECTURE.meta.brand)} · ${esc(LECTURE.meta.image_source_note)}</div>
+
+          <div class="hero-preview-strip">${previews}</div>
+
+          <h3 class="section-heading">🔬 Kết Quả Nghiên Cứu Sâu Phong Cách Gốc</h3>
+          <div class="analysis-grid">${analysisHtml}</div>
+
+          <h3 class="section-heading">🗺️ Bản Đồ 5 Chặng Chuyển Hóa Tâm Thức</h3>
+          <div class="stage-map">${stagesHtml}</div>
+
+          <div class="cta-row">
+            <button class="cta-primary" onclick="goSlide(1)">▶ Bắt đầu Tư duy 01</button>
+            <button class="cta-secondary" onclick="setViewMode('scroll')">📰 Xem dạng Báo Ảnh cuộn dọc</button>
+            <button class="cta-secondary" onclick="goSlide(18)">🌡️ Đo Nhiệt Kế Tư Duy (17 câu)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===== BUILD SINGLE MINDSET CARD ===== */
+    function renderMindsetCardHtml(m, contextId) {
+      const st = stageById(m.stage);
+      const pad = String(m.num).padStart(2, '0');
+      const flipId = `flip-${contextId}-${m.num}`;
+      const speakId = `spk-${contextId}-${m.num}`;
+      return `
+        <article class="mindset-card" style="--stage-color:${st.color}">
+          <div class="ms-head">
+            <div>
+              <div class="ms-meta-row">
+                <span class="ms-num-badge">TƯ DUY ${pad} / 17</span>
+                <span class="ms-stage-pill">${esc(st.short)}</span>
+              </div>
+              <h2 class="ms-title">${esc(m.title)}</h2>
+            </div>
+            <button class="speak-btn" id="${speakId}" onclick="toggleSpeakMindset(${m.num}, '${speakId}')">🔊 Nghe thuyết minh</button>
+          </div>
+
+          <div class="artwork-frame" onclick="openLightbox(${m.num})" title="Bấm để phóng to tranh 16:9">
+            <img src="${imgSrc(m.num)}" alt="Minh họa tương phản Tư duy ${pad}: ${esc(m.title)}" loading="lazy" />
+            <span class="zoom-hint">🔍 Bấm phóng to</span>
+            <span class="art-side-tag left">✨ Mr. Thịnh Vượng</span>
+            <span class="art-side-tag right">⛓️ Mr. Do Dự</span>
+          </div>
+          <div class="artwork-caption">Ẩn dụ thị giác: ${esc(m.visual_metaphor)}</div>
+
+          <div class="contrast-grid">
+            <div class="contrast-box rich">
+              <div class="contrast-label">✨ Tư duy Người giàu / Thịnh vượng</div>
+              <p class="contrast-quote">“${esc(m.rich)}”</p>
+            </div>
+            <div class="contrast-box poor">
+              <div class="contrast-label">⛓️ Tư duy Người nghèo / Giới hạn</div>
+              <p class="contrast-quote">“${esc(m.poor)}”</p>
+            </div>
+          </div>
+
+          <div class="depth-grid">
+            <div class="analysis-panel">
+              <div class="panel-kicker">🔍 Giải mã tâm thức (Tuổi 38–58)</div>
+              <p>${esc(m.analysis)}</p>
+            </div>
+            <div class="flip-scene" id="${flipId}" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+              <div class="flip-card">
+                <div class="flip-face flip-front">
+                  <div>
+                    <div class="panel-kicker">🪞 Mặt trước · Dấu hiệu tự soi</div>
+                    <p>${esc(m.self_check)}</p>
+                  </div>
+                  <span class="flip-hint">🔄 Bấm vào thẻ để lật xem Hành động hôm nay →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <div>
+                    <div class="panel-kicker">⚡ Mặt sau · 1 Hành động hôm nay</div>
+                    <p>${esc(m.action_today)}</p>
+                  </div>
+                  <span class="flip-hint">↩ Bấm để lật lại câu hỏi tự soi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="declaration-bar">
+            <div class="declaration-text">
+              <strong>💬 Tuyên ngôn tái lập trình (đặt tay lên ngực đọc to)</strong>
+              <span>“${esc(m.declaration)}”</span>
+            </div>
+            <button class="tb-btn" onclick="copyText('${esc(m.declaration)}', 'Đã chép câu tuyên ngôn!')">📋 Chép</button>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ===== BUILD QUIZ (SLIDE 18) ===== */
+    function renderQuizHtml() {
+      const itemsHtml = LECTURE.mindsets.map(m => {
+        const pad = String(m.num).padStart(2, '0');
+        const st = stageById(m.stage);
+        const ans = quizAnswers[m.num];
+        return `
+          <div class="quiz-item">
+            <div class="quiz-item-head">
+              <span>${pad}. ${esc(m.title)}</span>
+              <span style="font-size:0.72rem;color:${st.color}">${esc(st.short)}</span>
+            </div>
+            <div class="quiz-choices">
+              <button class="quiz-opt ${ans==='rich' ? 'selected-rich' : ''}" onclick="setQuizAnswer(${m.num}, 'rich')">
+                ✨ ${esc(m.rich)}
+              </button>
+              <button class="quiz-opt ${ans==='poor' ? 'selected-poor' : ''}" onclick="setQuizAnswer(${m.num}, 'poor')">
+                ⛓️ ${esc(m.poor)}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="hero-card" id="quizContainer">
+          <span class="hero-eyebrow">🌡️ Thực Hành Tự Đánh Giá · 17 Cặp Tư Duy</span>
+          <h2 class="hero-title" style="font-size:clamp(1.5rem,2.6vw,2.1rem);margin-top:12px;">Nhiệt Kế Tư Duy Thịnh Vượng</h2>
+          <p class="hero-sub">Hãy chọn thật lòng xem hiện tại bạn đang nghiêng về cực nào ở mỗi cặp tư duy để nhận biểu đồ 5 Chặng và 3 tư duy ưu tiên chuyển hoá tuần này.</p>
+
+          <div class="quiz-summary-card" id="quizSummary"></div>
+          <div id="quizList">${itemsHtml}</div>
+
+          <div class="cta-row">
+            <button class="cta-primary" onclick="copyQuizSummary()">📋 Sao chép kết quả gửi nhóm học tập</button>
+            <button class="cta-secondary" onclick="resetQuiz()">🔄 Làm lại bài đo</button>
+            <button class="cta-secondary" onclick="goSlide(0)">🏠 Về trang bìa</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateQuizSummary() {
+      const box = document.getElementById('quizSummary');
+      if (!box) return;
+      const answered = Object.keys(quizAnswers).length;
+      const richCount = Object.values(quizAnswers).filter(v => v === 'rich').length;
+      const pct = Math.round((richCount / 17) * 100);
+
+      let levelText = 'Bấm chọn các cặp bên dưới';
+      if (answered > 0) {
+        if (richCount >= 14) levelText = '🌟 Tư duy Thịnh vượng nổi bật';
+        else if (richCount >= 9) levelText = '🌱 Đang chuyển hoá tích cực';
+        else levelText = '🔥 Cần tái lập trình mạnh mẽ';
+      }
+
+      const stageBarsHtml = LECTURE.stages.map(s => {
+        const group = LECTURE.mindsets.filter(m => m.stage === s.id);
+        const r = group.filter(m => quizAnswers[m.num] === 'rich').length;
+        const p = Math.round((r / group.length) * 100);
+        return `
+          <div class="sb-row">
+            <span style="color:${s.color}">${esc(s.short)}</span>
+            <div class="sb-track"><div class="sb-fill" style="width:${p}%;background:${s.color}"></div></div>
+            <span style="text-align:right">${r}/${group.length}</span>
+          </div>
+        `;
+      }).join('');
+
+      const poorList = LECTURE.mindsets.filter(m => quizAnswers[m.num] === 'poor').slice(0, 3);
+      let priorityHtml = '';
+      if (answered === 0) {
+        priorityHtml = `Chưa chọn câu nào. Chị có thể bấm nhanh ở 17 mục bên dưới để hệ thống chấm điểm tự động.`;
+      } else if (poorList.length === 0) {
+        priorityHtml = `Tuyệt vời! Hiện chưa có tư duy giới hạn nào được đánh dấu (${answered}/17 câu đã chọn).`;
+      } else {
+        priorityHtml = `<strong>🎯 3 Tư duy ưu tiên chuyển hoá tuần này:</strong><br/>` +
+          poorList.map(m => `• <strong>TD ${String(m.num).padStart(2,'0')} (${esc(m.title)}):</strong> ${esc(m.action_today)}`).join('<br/>');
+      }
+
+      box.innerHTML = `
+        <div class="score-circle" style="--pct:${pct}%">
+          <div class="score-inner">
+            <div class="score-num">${richCount}/17</div>
+            <div class="score-label">${pct}% Thịnh vượng</div>
+            <div class="score-label" style="margin-top:2px;">Đã chọn: ${answered}/17</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:800;margin-bottom:10px;font-size:0.96rem;">${levelText}</div>
+          <div class="stage-bars">${stageBarsHtml}</div>
+          <div class="priority-box">${priorityHtml}</div>
+        </div>
+      `;
+    }
+
+    function setQuizAnswer(num, val) {
+      quizAnswers[num] = val;
+      if (document.documentElement.dataset.mode === 'slide' && currentSlide === 18) {
+        renderSlideView();
+      } else {
+        updateQuizSummary();
+      }
+    }
+
+    function resetQuiz() {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      renderSlideView();
+      showToast('Đã xóa lựa chọn để làm lại từ đầu.');
+    }
+
+    function copyQuizSummary() {
+      const answered = Object.keys(quizAnswers).length;
+      const richCount = Object.values(quizAnswers).filter(v => v === 'rich').length;
+      const poorList = LECTURE.mindsets.filter(m => quizAnswers[m.num] === 'poor').slice(0, 3);
+      const lines = [
+        `🌡️ KẾT QUẢ NHIỆT KẾ TƯ DUY THỊNH VƯỢNG (${richCount}/17 điểm · ${Math.round(richCount/17*100)}%)`,
+        `Đã tự đánh giá: ${answered}/17 tư duy.`,
+        ...LECTURE.stages.map(s => {
+          const g = LECTURE.mindsets.filter(m => m.stage === s.id);
+          const r = g.filter(m => quizAnswers[m.num] === 'rich').length;
+          return `- ${s.short}: ${r}/${g.length}`;
+        })
+      ];
+      if (poorList.length) {
+        lines.push('🎯 3 Tư duy ưu tiên tuần này:');
+        poorList.forEach(m => lines.push(`  • TD ${String(m.num).padStart(2,'0')} - ${m.title}`));
+      }
+      lines.push(`— ${LECTURE.meta.author} · ${LECTURE.meta.brand}`);
+      copyText(lines.join('\n'), 'Đã sao chép báo cáo Nhiệt Kế Tư Duy!');
+    }
+
+    /* ===== RENDER VIEWS ===== */
+    function renderSlideView() {
+      const host = document.getElementById('slideView');
+      stopSpeech();
+      if (currentSlide === 0) {
+        host.innerHTML = renderCoverHtml();
+      } else if (currentSlide >= 1 && currentSlide <= 17) {
+        host.innerHTML = renderMindsetCardHtml(LECTURE.mindsets[currentSlide - 1], 'slide');
+      } else {
+        host.innerHTML = renderQuizHtml();
+        updateQuizSummary();
+      }
+
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      document.getElementById('btnNext').disabled = currentSlide === TOTAL_SLIDES - 1;
+      const counter = document.getElementById('navCounter');
+      if (currentSlide === 0) counter.textContent = 'Trang bìa';
+      else if (currentSlide === 18) counter.textContent = 'Tự đo · 18/18';
+      else counter.textContent = `Tư duy ${String(currentSlide).padStart(2,'0')} / 17`;
+
+      const pct = Math.round((currentSlide / (TOTAL_SLIDES - 1)) * 100);
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      renderToc();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderScrollView() {
+      const host = document.getElementById('scrollView');
+      if (host.dataset.rendered === '1') return;
+      let html = `
+        <div class="scroll-banner">
+          <span class="hero-eyebrow">📰 Chế Độ Báo Ảnh Tương Phản (Phong cách VnExpress Visual Story)</span>
+          <h1 class="hero-title" style="font-size:clamp(1.6rem,3vw,2.3rem);margin:12px 0 8px;">${esc(LECTURE.meta.title)}</h1>
+          <p class="hero-sub" style="margin-bottom:0;">Cuộn dọc để xem liên tiếp toàn bộ 17 cặp tranh tương phản từ Google Flow. Bấm vào bất kỳ bức tranh nào để phóng to, bấm vào thẻ đứt nét để lật xem Hành động hôm nay.</p>
+        </div>
+      `;
+      LECTURE.stages.forEach(s => {
+        html += `
+          <div class="scroll-stage-divider" style="--stage-color:${s.color}">
+            <div>
+              <h3 style="color:${s.color}">${esc(s.short)} — ${esc(s.name)}</h3>
+              <p>${esc(s.range)} · ${esc(s.desc)}</p>
+            </div>
+          </div>
+        `;
+        LECTURE.mindsets.filter(m => m.stage === s.id).forEach(m => {
+          html += renderMindsetCardHtml(m, 'scroll');
+        });
+      });
+      html += `
+        <div class="hero-card" style="text-align:center;">
+          <h3 class="section-heading" style="justify-content:center;margin-top:0;">🌡️ Sẵn sàng đo điểm tư duy của riêng bạn?</h3>
+          <p style="color:var(--text-muted);margin:0 0 18px;">Chuyển sang bài tự chấm điểm 17 câu để xem biểu đồ 5 Chặng và 3 ưu tiên tuần này.</p>
+          <button class="cta-primary" onclick="setViewMode('slide');goSlide(18);">Mở Nhiệt Kế Tư Duy Thịnh Vượng</button>
+        </div>
+      `;
+      host.innerHTML = html;
+      host.dataset.rendered = '1';
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= TOTAL_SLIDES) return;
+      currentSlide = idx;
+      if (document.documentElement.dataset.mode !== 'slide') {
+        document.documentElement.dataset.mode = 'slide';
+        syncModeButtons();
+      }
+      renderSlideView();
+      closeToc();
+    }
+
+    function setViewMode(mode) {
+      document.documentElement.dataset.mode = mode;
+      syncModeButtons();
+      stopSpeech();
+      if (mode === 'scroll') {
+        renderScrollView();
+        document.getElementById('progressBarFill').style.width = '100%';
+      } else {
+        renderSlideView();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncModeButtons() {
+      const m = document.documentElement.dataset.mode;
+      document.getElementById('btnModeSlide').classList.toggle('active', m === 'slide');
+      document.getElementById('btnModeScroll').classList.toggle('active', m === 'scroll');
+    }
+
+    /* ===== TOC ===== */
+    function renderToc() {
+      const body = document.getElementById('tocBody');
+      if (!body) return;
+      let html = `<button class="toc-item ${currentSlide===0?'active':''}" onclick="goSlide(0)">🏠 <span>Trang bìa & Phân tích phong cách</span></button>`;
+      LECTURE.stages.forEach(s => {
+        html += `<div class="toc-group-title" style="color:${s.color}">${esc(s.short)} (${esc(s.range)})</div>`;
+        LECTURE.mindsets.filter(m => m.stage === s.id).forEach(m => {
+          html += `<button class="toc-item ${currentSlide===m.num?'active':''}" onclick="goSlide(${m.num})"><strong>${String(m.num).padStart(2,'0')}</strong><span>${esc(m.title)}</span></button>`;
+        });
+      });
+      html += `<div class="toc-group-title">Thực hành & Chuyển hoá</div>`;
+      html += `<button class="toc-item ${currentSlide===18?'active':''}" onclick="goSlide(18)">🌡️ <span>Nhiệt Kế Tư Duy Thịnh Vượng (17 câu)</span></button>`;
+      body.innerHTML = html;
+    }
+    function openToc() {
+      renderToc();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('tocDrawer').classList.add('open');
+    }
+    function closeToc() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('tocDrawer').classList.remove('open');
+    }
+
+    /* ===== THEME & FONT SCALE ===== */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+      html.dataset.theme = next;
+      document.getElementById('btnTheme').textContent = next === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    }
+    function stepFont(delta) {
+      fontScale = Math.min(1.4, Math.max(0.92, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      document.getElementById('fontLabel').textContent = `${Math.round(fontScale * 100)}%`;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    function openLightbox(num) {
+      const m = LECTURE.mindsets[num - 1];
+      document.getElementById('lightboxImg').src = imgSrc(num);
+      document.getElementById('lightboxCap').innerHTML =
+        `<strong>Tư duy ${String(num).padStart(2,'0')} · ${esc(m.title)}</strong><br/>` +
+        `✨ <em>${esc(m.rich)}</em> &nbsp;|&nbsp; ⛓️ <em>${esc(m.poor)}</em>`;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function stopSpeech(){var a=document.getElementById('audioBai');if(a)a.pause()} function toggleSpeakMindset(n){var c=document.getElementById('chonDoan');if(c){c.value=n;ngheDoanChon()}}
+    /* ===== CLIPBOARD ===== */
+    function copyText(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+      } else {
+        fallbackCopy(txt, okMsg);
+      }
+    }
+    function fallbackCopy(txt, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(okMsg);
+    }
+
+    /* ===== KEYBOARD NAV ===== */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeToc();
+      } else if (document.documentElement.dataset.mode === 'slide') {
+        if (e.key === 'ArrowRight') goSlide(currentSlide + 1);
+        else if (e.key === 'ArrowLeft') goSlide(currentSlide - 1);
+      }
+    });
+
+    /* ===== INIT ===== */
+    renderSlideView();
+  </script>
+
+<style>
+#ngheBar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(15,18,32,.96);color:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-family:inherit;box-shadow:0 -4px 24px rgba(0,0,0,.35)}
+#ngheBar button{min-height:44px;border-radius:999px;border:1px solid #d4af37;background:#1d2440;color:#fff;padding:8px 14px;font-size:15px;cursor:pointer}
+#ngheBar button.main{background:#d4af37;color:#141414;font-weight:700}
+#ngheBar select{min-height:44px;border-radius:999px;padding:8px;font-size:15px;max-width:46vw}
+#phuDe{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:9989;width:min(920px,94vw);background:rgba(10,10,18,.92);color:#fff;border:1px solid #d4af37;border-radius:14px;padding:10px 16px;font-size:clamp(17px,2.6vw,23px);line-height:1.45;text-align:center;display:none}
+#phuDe .lab{display:block;font-size:12px;letter-spacing:.14em;color:#f2d57e;margin-bottom:4px}
+#hopTuyChinh{position:fixed;right:12px;bottom:84px;z-index:9991;width:min(320px,88vw);background:#171c31;color:#fff;border:1px solid #d4af37;border-radius:18px;padding:18px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#hopTuyChinh.open{display:block}
+#hopTuyChinh button{width:100%;min-height:48px;margin:6px 0;border-radius:12px;border:1px solid #d4af37;background:#232b4d;color:#fff;font-size:16px;cursor:pointer}
+#dongHop{position:absolute;top:8px;right:8px;width:44px!important;height:44px;min-height:44px!important;border-radius:50%!important;font-size:20px!important}
+#manDem{position:fixed;inset:0;background:#000;z-index:9995;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:#888}
+#manDem.open{display:flex}
+#manDem button{min-height:52px;padding:10px 22px;border-radius:999px;background:#111;color:#ddd;border:1px solid #444;font-size:17px}
+#phaoHoa{position:fixed;inset:0;z-index:9988;pointer-events:none;display:none}
+body{padding-bottom:92px}html,body{overflow-x:hidden}
+</style>
+<div id="phuDe"><span class="lab" id="phuDeLab">💬 PHỤ ĐỀ</span><span id="phuDeTxt"></span></div>
+<canvas id="phaoHoa"></canvas>
+<div id="hopTuyChinh" role="dialog" aria-label="Tuỳ chỉnh">
+<button id="dongHop" aria-label="Đóng tuỳ chỉnh" onclick="dongTuyChinh()">✕</button>
+<h3 style="margin:4px 40px 10px 0">⚙ Tuỳ chỉnh</h3>
+<button onclick="ngheTu(0)">▶▶ Nghe toàn bài từ đầu</button>
+<button onclick="batDem()">🌙 Nghe đêm · màn hình đen</button>
+<button onclick="banPhao()">🎆 Pháo hoa tung toé</button>
+<button onclick="ccBatTat()" id="nutCC">💬 Phụ đề: Bật</button>
+<a href="audio.mp3" download style="display:block;text-align:center;padding:13px;margin:6px 0;border:1px solid #d4af37;border-radius:12px;color:#fff;text-decoration:none;background:#232b4d">⬇ Tải MP3 nghe tắt màn hình</a>
+<p style="font-size:14px;line-height:1.55;color:#cfd6f5">Giọng nữ Aria đoạn lẻ, nam Helio đoạn chẵn, phát 0,95x. Đây là giọng tổng hợp quốc tế đọc tiếng Việt, chưa phải giọng miền Nam chuẩn FPT.AI.<br>Để máy tự tắt theo thời gian chờ: trang giữ màn hình sáng khi đang phát. Muốn màn hình đen nghỉ mắt: bấm 🌙 Nghe đêm, đừng bấm nút nguồn. Muốn tắt hẳn màn hình: nghe file MP3 bằng ứng dụng nhạc.</p>
+</div>
+<div id="manDem"><div>🌙 Đang nghe đêm</div><button onclick="tatDem()">⏹ Dừng và hiện trang</button></div>
+<div id="ngheBar">
+<button class="main" id="nutNghe" onclick="ngheToanBai()">▶ Nghe toàn bài</button>
+<select id="chonDoan" aria-label="Chọn đoạn nghe"></select>
+<button onclick="ngheDoanChon()">▶ Nghe đoạn này</button>
+<button onclick="moTuyChinh()">⚙ Tuỳ chỉnh</button>
+</div>
+<audio id="audioBai" src="audio.mp3" preload="metadata"></audio>
+<script>
+const STARTS=[0, 40.52, 93.24, 144.52, 191.0, 238.68, 289.8, 340.32, 390.36, 444.2, 498.84, 548.2, 602.12, 654.8, 707.64, 759.08, 813.36, 866.6], TOTAL=920.76, LABELS=["Mở đầu", "Tư duy 1", "Tư duy 2", "Tư duy 3", "Tư duy 4", "Tư duy 5", "Tư duy 6", "Tư duy 7", "Tư duy 8", "Tư duy 9", "Tư duy 10", "Tư duy 11", "Tư duy 12", "Tư duy 13", "Tư duy 14", "Tư duy 15", "Tư duy 16", "Tư duy 17"], SENT=[["Mở đầu.", "Mười bảy khác biệt trong tư duy thịnh vượng.", "Giải mã phong cách trực quan tương phản và chuyển hoá tâm thức dành cho người trưởng thành.", "Bài demo của Thầy Tuấn, ngày hai mươi sáu tháng mười hai năm hai nghìn không trăm hai mươi sáu, do chị Đỗ Thị Bích Ngân trình bày.", "Mười bảy tư duy được chia thành năm chặng.", "Chặng một, làm chủ và tầm nhìn khởi nguyên.", "Chặng hai, năng lượng, kết nối và giá trị bản thân.", "Chặng ba, bản lĩnh đón nhận và tư duy cả hai.", "Chặng bốn, trí tuệ tài sản và quản trị dòng tiền.", "Chặng năm, hành động và học hỏi trọn đời.", "Mời bạn nghe từng tư duy, tự soi chiếu và chọn một hành động nhỏ cho hôm nay."], ["Tư duy số 1.", "Làm Chủ Bánh Lái Cuộc Đời.", "Tư duy thịnh vượng.", "Tôi tạo ra cuộc đời tôi.", "Tư duy hạn hẹp.", "Cuộc sống toàn những việc bất ngờ xảy đến với tôi.", "Giải mã tâm thức.", "Sự khác biệt đầu tiên nằm ở chỗ bạn ngồi ở ghế thuyền trưởng hay ghế hành khách.", "Khi còn đổ lỗi cho hoàn cảnh, thị trường hay gia đình, ta tự tay trao quyền quyết định tương lai cho người khác.", "Tự soi chiếu.", "Tuần qua, khi một việc không như ý xảy ra, phản xạ đầu tiên của tôi là than thở, giải thích hay bình tĩnh hỏi: 'Mình có thể làm gì khác đi từ giây phút này?' Hành động hôm nay.", "Viết xuống 1 việc bạn từng đổ lỗi cho hoàn cảnh và đổi sang câu mở đầu: 'Tôi chọn chịu trách nhiệm 100% và bước đầu tiên tôi làm hôm nay là...' Tuyên ngôn.", "Tôi là thuyền trưởng cầm lái cuộc đời và tài chính của chính mình."], ["Tư duy số 2.", "Chơi Để Chiến Thắng.", "Tư duy thịnh vượng.", "Tham gia cuộc chơi tiền bạc để thắng.", "Tư duy hạn hẹp.", "Tham gia cuộc chơi tiền bạc chỉ để không bị thua.", "Giải mã tâm thức.", "Nhiều người trung niên sống với mục tiêu 'chỉ cần đủ ăn, đủ trả hóa đơn, an toàn là được'.", "Tâm thế phòng thủ giúp bạn không rơi nhanh, nhưng cũng khiến mọi nguồn lực và sáng tạo co lại trong sợ hãi.", "Tự soi chiếu.", "Mục tiêu tài chính năm nay của tôi đang là 'cầm cự cho yên ổn' hay đang là 'tạo ra sự dư dả, tự do và bình an thực sự'?", "Hành động hôm nay.", "Nâng cấp 1 mục tiêu phòng thủ thành mục tiêu chiến thắng có con số rõ ràng và thời hạn cụ thể (ví dụ: không chỉ 'trả hết nợ' mà là 'tích lũy quỹ dự phòng 12 tháng').", "Tuyên ngôn.", "Mục tiêu của tôi là kiến tạo sự thịnh vượng vượt trội và bền vững."], ["Tư duy số 3.", "Quyết Tâm Chứ Không Chỉ Mong Muốn.", "Tư duy thịnh vượng.", "Quyết tâm làm giàu.", "Tư duy hạn hẹp.", "Muốn trở nên giàu có.", "Giải mã tâm thức.", "Ai cũng 'muốn' cuộc sống tốt đẹp hơn, nhưng chỉ số ít 'quyết tâm' trả giá bằng kỷ luật, thời gian học và sự kiên trì mỗi ngày.", "Mong muốn chỉ dừng ở giấc mơ; quyết tâm biến giấc mơ thành lịch làm việc.", "Tự soi chiếu.", "Nhìn lại lịch trình 7 ngày qua, tôi đang dành bao nhiêu giờ thật sự cho mục tiêu tài chính mình hay nói là 'rất muốn'?", "Hành động hôm nay.", "Khóa cứng 1 khung giờ 45 phút mỗi ngày trong tuần này chỉ dành cho việc tạo giá trị mới, học kỹ năng sinh lời hoặc rà soát tài chính.", "Tuyên ngôn.", "Tôi cam kết và quyết tâm hành động mỗi ngày để trở nên thịnh vượng."], ["Tư duy số 4.", "Tầm Nhìn Lớn Vượt Khỏi Hộp Giấy.", "Tư duy thịnh vượng.", "Suy nghĩ lớn.", "Tư duy hạn hẹp.", "Suy nghĩ nhỏ.", "Giải mã tâm thức.", "Thu nhập của bạn thường tỷ lệ thuận với giá trị bạn mang đến cho cộng đồng và quy mô bài toán bạn dám giải.", "Tư duy nhỏ giữ ta loay hoay với những đồng lẻ trước mắt thay vì xây dựng giải pháp lâu dài.", "Tự soi chiếu.", "Công việc hoặc chuyên môn hiện tại của tôi đang phục vụ bao nhiêu người, và có cách nào nhân rộng giá trị gấp 5 lần nhờ công nghệ không?", "Hành động hôm nay.", "Dành 10 phút trả lời câu hỏi: 'Nếu không sợ thiếu thời gian hay vốn, tôi có thể giúp được 100 người giải quyết khó khăn gì bằng kinh nghiệm của mình?' Tuyên ngôn.", "Tôi suy nghĩ lớn và sẵn sàng giúp đỡ hàng ngàn người bằng giá trị của mình."], ["Tư duy số 5.", "Huấn Luyện Đôi Mắt Nhìn Thấy Cơ Hội.", "Tư duy thịnh vượng.", "Tập trung vào các cơ hội.", "Tư duy hạn hẹp.", "Tập trung vào những khó khăn.", "Giải mã tâm thức.", "Cùng một bối cảnh kinh tế biến động, người bi quan chỉ thấy rủi ro và ngồi yên chờ bão tan.", "Người thịnh vượng vẫn thấy khó khăn nhưng chọn soi đèn vào khe cửa mới, nhu cầu mới mà người khác bỏ sót.", "Tự soi chiếu.", "Khi nghe tin về ây ai hay thay đổi thị trường, đầu tôi tự động liệt kê 5 lý do 'khó lắm' hay 3 cơ hội 'mình có thể thử'?", "Hành động hôm nay.", "Viết ra 1 khó khăn lớn nhất trong công việc hiện nay, rồi ép bản thân tìm ít nhất 3 cách biến chính vấn đề đó thành lợi thế hoặc dịch vụ mới.", "Tuyên ngôn.", "Tôi tập trung vào cơ hội, giải pháp và sẵn sàng bước vào hành động."], ["Tư duy số 6.", "Ngưỡng Mộ Để Hấp Thụ Thành Công.", "Tư duy thịnh vượng.", "Ngưỡng mộ người thành công và giàu có khác.", "Tư duy hạn hẹp.", "Bực tức với những ai thành công và giàu có.", "Giải mã tâm thức.", "Tâm thức không bao giờ mang đến cho bạn điều mà trong sâu thẳm bạn đang ghét bỏ hay phán xét.", "Nếu thấy người giàu là 'chắc lại chiêu trò', tiềm thức sẽ vô thức đẩy tiền bạc và thành công rời xa bạn.", "Tự soi chiếu.", "Khi thấy bạn bè hoặc người trẻ hơn thành công rực rỡ, cảm giác thoáng qua đầu tiên của tôi là chúc phúc thật lòng hay hơi chạnh lòng, nghi ngờ?", "Hành động hôm nay.", "Chọn 1 người thành công tử tế bạn biết và chủ động nhắn một lời chúc mừng hoặc bày tỏ sự ngưỡng mộ chân thành về điều bạn học được từ họ.", "Tuyên ngôn.", "Tôi ngưỡng mộ, chúc phúc và học hỏi từ những người thành công tử tế."], ["Tư duy số 7.", "Môi Trường Tạo Nên Tần Số.", "Tư duy thịnh vượng.", "Kết giao với người tích cực và thành công.", "Tư duy hạn hẹp.", "Giao du với người tiêu cực hoặc thất bại.", "Giải mã tâm thức.", "Năng lượng có tính lây lan rất mạnh.", "Ở tuổi 38–58, bạn không còn nhiều năng lượng để tiêu hao vào những buổi gặp chỉ xoay quanh chuyện phàn nàn, soi mói và sợ hãi tương lai.", "Tự soi chiếu.", "Sau khi trò chuyện với 3 người tôi gặp nhiều nhất tuần này, tôi cảm thấy tràn đầy hy vọng hơn hay nặng nề và mệt mỏi hơn?", "Hành động hôm nay.", "Giảm ít nhất 1 cuộc trò chuyện than vãn không mang tính xây dựng tuần này, và chủ động hẹn trao đổi cùng 1 người tích cực, giàu tư duy học hỏi.", "Tuyên ngôn.", "Tôi noi gương và đồng hành cùng những người tích cực, tử tế và thành công."], ["Tư duy số 8.", "Tự Tin Tôn Vinh Giá Trị Đích Thực.", "Tư duy thịnh vượng.", "Sẵn sàng tôn vinh bản thân và giá trị của họ.", "Tư duy hạn hẹp.", "Suy nghĩ tiêu cực về bán hàng, quảng bá.", "Giải mã tâm thức.", "Nếu bạn sở hữu kinh nghiệm, sản phẩm hoặc giải pháp thực sự giúp người khác bớt đau khổ hay làm việc tốt hơn, việc im lặng không giới thiệu chính là để người cần nó phải tiếp tục loay hoay.", "Tự soi chiếu.", "Tôi có đang ngại chia sẻ thành quả, sản phẩm hay năng lực của mình vì sợ người khác nghĩ mình 'khoe khoang' hay 'chèo kéo'?", "Hành động hôm nay.", "Chia sẻ 1 bài viết, câu chuyện hoặc lời giới thiệu ngắn gọn nêu rõ: tôi đã giúp ai giải quyết được vấn đề gì và giá trị thật họ nhận lại.", "Tuyên ngôn.", "Tôi tự tin chia sẻ giá trị đích thực của mình với sự chân thành và nhiệt huyết."], ["Tư duy số 9.", "Đứng Cao Hơn Mọi Vấn Đề.", "Tư duy thịnh vượng.", "Đứng cao hơn những vấn đề của họ.", "Tư duy hạn hẹp.", "Nhỏ bé hơn những vấn đề của họ.", "Giải mã tâm thức.", "Bí quyết thành công không phải là cầu mong hết khó khăn, mà là rèn luyện bản thân trở nên lớn hơn mọi khó khăn.", "Cùng một khoản nợ hay xung đột, với người tầm vóc cấp 3 nó là thảm họa, nhưng với người tầm vóc cấp 8 nó chỉ là một bài toán.", "Tự soi chiếu.", "Vấn đề đang làm tôi mất ngủ tuần này thực sự lớn đến mức đó, hay vì năng lực xử lý hiện tại của tôi chưa được nâng cấp?", "Hành động hôm nay.", "Đánh giá vấn đề lớn nhất hiện tại theo thang 1–10, rồi hỏi: 'Một người khôn ngoan, bản lĩnh gấp đôi tôi sẽ bình tĩnh giải quyết việc này bằng 2 bước nào?' Tuyên ngôn.", "Tôi luôn lớn hơn mọi vấn đề và đủ bản lĩnh giải quyết mọi thử thách."], ["Tư duy số 10.", "Mở Rộng Chiếc Bát Đón Nhận.", "Tư duy thịnh vượng.", "Rất biết đón nhận.", "Tư duy hạn hẹp.", "Không biết đón nhận.", "Giải mã tâm thức.", "Rất nhiều người Việt giỏi cho đi nhưng lại lúng túng khi nhận lại: ai khen thì vội chối, ai giúp thì áy náy, định giá thấp công sức của chính mình.", "Nếu bạn khép tay trước lời khen nhỏ, vũ trụ khó trao cho bạn cơ hội lớn.", "Tự soi chiếu.", "Lần gần nhất có người khen ngợi tôi, tôi đáp lại gọn gàng bằng 'Cảm ơn rất nhiều!' hay vội vàng xua tay 'Có gì đâu, bình thường thôi'?", "Hành động hôm nay.", "Tập luyện câu đáp duy nhất khi nhận lời khen, món quà hay ghi nhận trong ngày hôm nay: mỉm cười thật tươi và nói đúng 3 chữ 'Tôi cảm ơn!' Tuyên ngôn.", "Tôi là người đón nhận cừ khôi và xứng đáng với những điều tốt đẹp."], ["Tư duy số 11.", "Nhận Thành Quả Xứng Đáng Giá Trị.", "Tư duy thịnh vượng.", "Chọn được trả công theo kết quả.", "Tư duy hạn hẹp.", "Chọn được trả công theo thời gian.", "Giải mã tâm thức.", "Mỗi người chỉ có đúng 24 giờ mỗi ngày, nên bán thời gian luôn có trần thu nhập cứng.", "Trả công theo kết quả và giá trị tạo ra — dù trong vai trò nhân sự cấp cao, kinh doanh hay tư vấn — mới mở khóa đòn bẩy không giới hạn.", "Tự soi chiếu.", "Thu nhập của tôi hiện tại tăng lên khi tôi làm việc nhiều giờ hơn, hay khi tôi tạo ra kết quả đo lường được tốt hơn?", "Hành động hôm nay.", "Liệt kê 2 chỉ số kết quả quan trọng nhất (KPI / giá trị đầu ra) mà bạn có thể cải thiện hoặc tự động hóa để tạo thêm giá trị mà không phải thức khuya thêm.", "Tuyên ngôn.", "Tôi chọn được trả công xứng đáng dựa trên kết quả và giá trị tôi kiến tạo."], ["Tư duy số 12.", "Phá Bỏ Cái Bẫy Phải Chọn Một.", "Tư duy thịnh vượng.", "Suy nghĩ \"cả hai\".", "Tư duy hạn hẹp.", "Suy nghĩ \"hoặc là/ hoặc\".", "Giải mã tâm thức.", "Người thiếu thốn thường nghĩ: 'Hoặc giàu có hoặc hạnh phúc gia đình', 'Hoặc kiếm tiền hoặc giữ sức khỏe'.", "Tư duy 'cả hai' buộc bộ não sáng tạo phải đi tìm mô hình thông minh để dung hòa tài chính, bình an và tình thân.", "Tự soi chiếu.", "Tôi đang tự nhủ mình phải hy sinh điều quý giá nào vì công việc, trong khi hoàn toàn có thể thiết kế lại cách làm để giữ được cả hai?", "Hành động hôm nay.", "Thay 1 câu 'hoặc...", "hoặc...' trong đầu bằng câu hỏi mở: 'Làm cách nào để tôi vừa đạt [Mục tiêu A] vừa nuôi dưỡng [Giá trị B] cùng lúc?' Tuyên ngôn.", "Tôi luôn tìm thấy con đường khôn ngoan để có được cả hai."], ["Tư duy số 13.", "Xây Tổng Tài Sản Thay Vì Chỉ Lương Tháng.", "Tư duy thịnh vượng.", "Chú trọng vào tổng tài sản.", "Tư duy hạn hẹp.", "Chú trọng vào thu nhập từ làm việc.", "Giải mã tâm thức.", "Kiếm nhiều tiền mà tiêu hết hoặc chỉ giữ tiền mặt đứng yên không tạo nên tự do.", "Thước đo sức khỏe tài chính thực sự của tuổi trung niên là tổng tài sản ròng (tài sản trừ đi nợ phải trả) và khả năng tự nuôi sống khi ngừng làm việc.", "Tự soi chiếu.", "Tôi có nắm chính xác tổng tài sản ròng hiện tại của gia đình mình (nhà cửa, tiết kiệm, đầu tư trừ đi các khoản nợ) là bao nhiêu không?", "Hành động hôm nay.", "Mở một bảng tính đơn giản gồm 2 cột: 'Tài sản thực' và 'Khoản nợ', cập nhật con số thực tế hôm nay và đặt mục tiêu tăng đều mỗi quý.", "Tuyên ngôn.", "Tôi tập trung xây dựng và gia tăng tổng tài sản ròng bền vững mỗi ngày."], ["Tư duy số 14.", "Kỷ Luật Quản Trị Từng Đồng Tiền.", "Tư duy thịnh vượng.", "Quản lý tốt tiền của họ.", "Tư duy hạn hẹp.", "Không biết quản lý tốt tiền của họ.", "Giải mã tâm thức.", "Nhiều người nghĩ 'khi nào có nhiều tiền tôi mới học quản lý'.", "Sự thật hoàn toàn ngược lại: chỉ khi bạn biết quản lý tốt số tiền đang có, bạn mới đủ năng lực giữ và nhân lên số tiền lớn hơn.", "Tự soi chiếu.", "Tiền về tài khoản mỗi tháng có tự động được chia vào các quỹ riêng (chi tiêu thiết yếu, tự do tài chính, học tập, hưởng thụ, cho đi) hay chi theo cảm xúc?", "Hành động hôm nay.", "Áp dụng ngay nguyên tắc 'trả cho mình trước': thiết lập 1 tài khoản riêng tách biệt để tự động trích ít nhất 10% thu nhập ngay ngày nhận tiền.", "Tuyên ngôn.", "Tôi là người quản lý tiền bạc xuất sắc và kỷ luật."], ["Tư duy số 15.", "Để Đồng Tiền Làm Việc Thay Mình.", "Tư duy thịnh vượng.", "Bắt tiền của họ làm việc chăm chỉ.", "Tư duy hạn hẹp.", "Làm việc chăm chỉ vì tiền của họ.", "Giải mã tâm thức.", "Chăm chỉ là phẩm chất quý báu, nhưng nếu sức khỏe và thời gian là động cơ duy nhất thì bạn sẽ không bao giờ dám nghỉ.", "Mục tiêu của tuổi trưởng thành là biến tiền nhàn rỗi, tri thức và hệ thống thành những người lính trung thành sinh lời đều đặn.", "Tự soi chiếu.", "Hiện tại tôi đang có bao nhiêu phần trăm thu nhập đến từ tài sản, hệ thống hoặc đầu tư thay vì 100% từ sức lao động trực tiếp?", "Hành động hôm nay.", "Chọn 1 khoản tiền đang nằm yên không sinh lời hoặc 1 quy trình tốn sức lặp lại, lên kế hoạch tìm hiểu kênh đầu tư an toàn hoặc công cụ tự động hóa.", "Tuyên ngôn.", "Tiền của tôi làm việc chăm chỉ mỗi ngày để mang lại tự do cho tôi."], ["Tư duy số 16.", "Hành Động Ngay Cả Khi Còn Sợ Hãi.", "Tư duy thịnh vượng.", "Hành động bất chấp sợ hãi.", "Tư duy hạn hẹp.", "Để nỗi sợ hãi ngăn cản họ.", "Giải mã tâm thức.", "Người thành công không phải người hết sạch nỗi sợ; họ chỉ không để nỗi sợ ngồi ở ghế cầm lái.", "Vùng an toàn tạo cảm giác dễ chịu ngắn hạn nhưng lại âm thầm làm teo tóp khả năng thích nghi dài hạn.", "Tự soi chiếu.", "Có việc quan trọng nào tôi đã trì hoãn suốt nhiều tháng qua chỉ vì cảm giác ngại, sợ sai, hoặc sợ người khác đánh giá?", "Hành động hôm nay.", "Chọn đúng 1 bước cực nhỏ (tốn chưa tới 15 phút) của việc bạn đang sợ nhất và làm ngay trong hôm nay trước khi bộ não kịp kiếm cớ.", "Tuyên ngôn.", "Tôi hành động bất chấp nỗi sợ hãi và tự tin bước ra khỏi vùng an toàn."], ["Tư duy số 17.", "Chiếc Ly Rỗng Và Học Hỏi Trọn Đời.", "Tư duy thịnh vượng.", "Luôn học hỏi và phát triển.", "Tư duy hạn hẹp.", "Nghĩ họ đã biết hết.", "Giải mã tâm thức.", "Ba chữ nguy hiểm nhất ở tuổi trưởng thành là 'Tôi biết rồi'.", "Thế giới và công nghệ ây ai thay đổi từng quý; chỉ người giữ được tâm thế hiếu kỳ, khiêm tốn và cập nhật mỗi ngày mới giữ vững vị thế và sự bình an bền lâu.", "Tự soi chiếu.", "Trong 30 ngày qua, tôi đã học được kỹ năng hoặc tư duy mới nào mà trước đây tôi nghĩ 'tuổi này chắc không cần đâu'?", "Hành động hôm nay.", "Dành 20 phút mỗi sáng học sâu 1 chủ đề mới (tài chính, sức khỏe tinh thần hoặc ứng dụng ây ai thực chiến) và ghi lại 1 điều áp dụng được ngay.", "Tuyên ngôn.", "Tôi cam kết học hỏi, khiêm tốn và phát triển bản thân không ngừng mỗi ngày."]];
+const au=document.getElementById('audioBai'); au.playbackRate=0.95;
+let dungCuoi=null, cc=true, wake=null;
+const chon=document.getElementById('chonDoan');
+LABELS.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i%2?'♂ ':'♀ ')+l;chon.appendChild(o)});
+async function giuMan(){try{if('wakeLock' in navigator) wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function thaMan(){try{wake&&wake.release()}catch(e){} wake=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!au.paused)giuMan()});
+function capNhatNut(){document.getElementById('nutNghe').textContent=au.paused?'▶ Nghe toàn bài':'⏸ Tạm dừng'}
+au.addEventListener('play',()=>{au.playbackRate=0.95;giuMan();capNhatNut()});
+au.addEventListener('pause',()=>{thaMan();capNhatNut()});
+au.addEventListener('ended',()=>{thaMan();capNhatNut();dungCuoi=null});
+if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'17 Khác Biệt Trong Tư Duy Thịnh Vượng',artist:'Bài demo Thầy Tuấn 26.12.2026'});navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause())}
+function ngheTu(i){dungCuoi=null;au.currentTime=STARTS[i];chon.value=i;au.play()}
+function ngheToanBai(){if(!au.paused){au.pause();return} if(au.currentTime<1||au.ended){ngheTu(0)}else{dungCuoi=null;au.play()}}
+function ngheDoanChon(){const i=+chon.value;dungCuoi=(i+1<STARTS.length?STARTS[i+1]:TOTAL);au.currentTime=STARTS[i];au.play()}
+function toggleSpeakMindset(num,btnId){chon.value=num;ngheDoanChon()}
+function stopSpeech(){au.pause()}
+function moTuyChinh(){document.getElementById('hopTuyChinh').classList.add('open')}
+function dongTuyChinh(){document.getElementById('hopTuyChinh').classList.remove('open')}
+document.addEventListener('click',e=>{const h=document.getElementById('hopTuyChinh');if(h.classList.contains('open')&&!h.contains(e.target)&&!e.target.closest('#ngheBar'))dongTuyChinh()});
+function ccBatTat(){cc=!cc;document.getElementById('nutCC').textContent='💬 Phụ đề: '+(cc?'Bật':'Tắt');if(!cc)document.getElementById('phuDe').style.display='none'}
+function batDem(){dongTuyChinh();document.getElementById('manDem').classList.add('open');if(au.paused)ngheToanBai()}
+function tatDem(){au.pause();document.getElementById('manDem').classList.remove('open')}
+au.addEventListener('timeupdate',()=>{
+ if(dungCuoi!==null&&au.currentTime>=dungCuoi-0.15){au.pause();dungCuoi=null;return}
+ let i=0;while(i+1<STARTS.length&&au.currentTime>=STARTS[i+1])i++;
+ if(document.activeElement!==chon)chon.value=i;
+ if(!cc||au.paused)return;
+ const s0=STARTS[i],s1=(i+1<STARTS.length?STARTS[i+1]:TOTAL),frac=Math.min(1,Math.max(0,(au.currentTime-s0)/(s1-s0)));
+ const cau=SENT[i],tong=cau.reduce((a,c)=>a+c.length,0);let acc=0,txt=cau[cau.length-1],idx=cau.length-1;
+ for(let j=0;j<cau.length;j++){acc+=cau[j].length/tong;if(frac<=acc){txt=cau[j];idx=j;break}}
+ const pd=document.getElementById('phuDe');pd.style.display='block';
+ document.getElementById('phuDeLab').textContent='💬 PHỤ ĐỀ · '+LABELS[i]+' · Giọng '+(i%2?'nam':'nữ')+' · Câu '+(idx+1)+'/'+cau.length;
+ document.getElementById('phuDeTxt').textContent=txt;
+});
+let phaoTimer=null;
+function banPhao(){const cv=document.getElementById('phaoHoa');if(cv.style.display==='block'){cv.style.display='none';clearInterval(phaoTimer);return}
+ dongTuyChinh();cv.width=innerWidth;cv.height=innerHeight;cv.style.display='block';const x=cv.getContext('2d');let ps=[];
+ const mau=['#ffd166','#ef476f','#06d6a0','#118ab2','#f78c6b','#c77dff','#ffffff'];
+ function no(){const cx=Math.random()*cv.width,cy=Math.random()*cv.height*.55+40,c=mau[Math.floor(Math.random()*mau.length)];
+  for(let k=0;k<70;k++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*4.5;ps.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:55+Math.random()*35,c})}}
+ no();no();no();
+ phaoTimer=setInterval(()=>{x.clearRect(0,0,cv.width,cv.height);if(Math.random()<.16)no();
+  ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.l--;x.globalAlpha=Math.max(0,p.l/70);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()});x.globalAlpha=1},30);
+ setTimeout(()=>{cv.style.display='none';clearInterval(phaoTimer)},6500)}
+</script>
+</body>
+</html>
