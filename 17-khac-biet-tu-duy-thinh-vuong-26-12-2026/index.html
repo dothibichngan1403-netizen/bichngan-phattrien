@@ -1666,12 +1666,57 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .mindset-card.dang-doc .speak-btn{background:#d4af37;color:#141414}
 #hopTuyChinh .follow-btn.active{background:#d4af37;color:#141414;border-color:#fff;font-weight:800}
 @media (max-width:560px){#ngheBar{gap:6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}#ngheBar button{padding:8px 10px;font-size:14px}#ngheBar select{max-width:38vw;font-size:14px}#phuDe{bottom:118px}}
+/* ===== v6: ĐIỆN THOẠI THÔNG THOÁNG — CHỈ NGHE + TUỲ CHỈNH ===== */
+#hopTuyChinh select{min-height:48px}
+@media (max-width:820px){
+ .toolbar-controls{display:none!important}
+ .slide-nav-bar{display:none!important}
+ .topbar{padding:8px 12px;flex-wrap:nowrap}
+ #topSubtitle{display:none}
+ .brand-pill{font-size:.82rem;padding:6px 12px}
+ .progress-bar-track{top:49px}
+ .stage-wrap{padding-top:16px}
+ #ngheBar{flex-wrap:nowrap;gap:10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+ #ngheBar .bar-extra{display:none!important}
+ #ngheBar button{flex:1 1 0;min-height:52px;font-size:16px;padding:10px 12px;white-space:nowrap}
+ #phuDe{bottom:84px;width:94vw}
+ body{padding-bottom:76px}
+ #hopTuyChinh{left:10px;right:10px;bottom:76px;width:auto;max-height:calc(100dvh - 92px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+ #hopTuyChinh button,#hopTuyChinh select,#hopTuyChinh a{min-height:48px}
+ #dongHop{position:sticky;float:right;top:0;z-index:2}
+}
+@media (min-width:821px){
+ #ngheBar{gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+ #ngheBar button,#ngheBar select{min-height:44px}
+ #hopTuyChinh{max-height:calc(100dvh - 104px);overflow-y:auto}
+}
+
 </style>
 <div id="phuDe"><span class="lab" id="phuDeLab">💬 PHỤ ĐỀ</span><span id="phuDeTxt"></span></div>
 <canvas id="phaoHoa"></canvas>
 <div id="hopTuyChinh" role="dialog" aria-label="Tuỳ chỉnh">
 <button id="dongHop" aria-label="Đóng tuỳ chỉnh" onclick="dongTuyChinh()">✕</button>
 <h3 style="margin:4px 40px 10px 0">⚙ Tuỳ chỉnh</h3>
+<p style="margin:8px 0 4px;font-weight:800;color:#f2d57e">🎧 Nghe theo đoạn</p>
+<label for="chonDoanHop" style="display:block;font-size:14px;margin:4px 0">Chọn đoạn muốn nghe</label>
+<select id="chonDoanHop" aria-label="Chọn đoạn nghe trong tuỳ chỉnh" style="width:100%;min-height:48px;margin:6px 0;border-radius:12px;border:1px solid #d4af37;background:#232b4d;color:#fff;font-size:16px;padding:8px 12px"></select>
+<button onclick="ngheDoanTrongHop()">▶ Nghe đoạn này</button>
+<p style="margin:14px 0 4px;font-weight:800;color:#f2d57e">👀 Cách xem &amp; đọc</p>
+<div class="rate-row" role="group" aria-label="Chế độ xem">
+<button class="rate-btn" id="btnModeSlideHop" onclick="doiCheDoXemHop('slide')">🎬 Trình Chiếu</button>
+<button class="rate-btn" id="btnModeScrollHop" onclick="doiCheDoXemHop('scroll')">📰 Báo Ảnh</button>
+</div>
+<button onclick="moMucLucTuHop()">🗂️ Mục lục 17 tư duy</button>
+<div class="rate-row" role="group" aria-label="Cỡ chữ">
+<button class="rate-btn" onclick="stepFont(-0.08);capNhatDieuChinhHop()">A- Chữ nhỏ</button>
+<button class="rate-btn" id="fontLabelHop" aria-label="Cỡ chữ hiện tại">100%</button>
+<button class="rate-btn" onclick="stepFont(0.08);capNhatDieuChinhHop()">A+ Chữ lớn</button>
+</div>
+<button id="btnThemeHop" onclick="toggleTheme();capNhatDieuChinhHop()">🌙 Giao diện tối</button>
+<div class="rate-row" role="group" aria-label="Chuyển trang">
+<button class="rate-btn" onclick="chuyenTrangTuHop(-1)">← Trang trước</button>
+<button class="rate-btn" onclick="chuyenTrangTuHop(1)">Trang tiếp →</button>
+</div>
 <p style="margin:8px 0 4px;font-weight:800;color:#f2d57e">🎨 Phong cách trình bày</p>
 <button class="style-btn" data-style-btn="hologram" onclick="doiPhongCach('hologram')">1 · Hologram 4D</button>
 <button class="style-btn" data-style-btn="infographic" onclick="doiPhongCach('infographic')">2 · Infographic</button>
@@ -1693,15 +1738,15 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <button onclick="ccBatTat()" id="nutCC">💬 Phụ đề: Bật</button>
 <button onclick="batTatHinhTheoGiong()" id="nutHinhTheoGiong" class="follow-btn active" aria-pressed="true">🖼️ Hình chạy theo giọng: Bật</button>
 <a href="audio.mp3" download style="display:block;text-align:center;padding:13px;margin:6px 0;border:1px solid #d4af37;border-radius:12px;color:#fff;text-decoration:none;background:#232b4d">⬇ Tải MP3 nghe tắt màn hình</a>
-<p style="font-size:14px;line-height:1.55;color:#cfd6f5">Giọng nữ Aria đoạn lẻ, nam Helio đoạn chẵn, tốc độ mặc định 0,95x, chỉnh nhanh – chậm ở nút ⏩ trên thanh nghe hoặc trong hộp tuỳ chỉnh này. Hình ảnh từng tư duy tự chạy theo giọng đang đọc; cuộn tay sẽ tạm ngưng tự cuộn trong đoạn đó, tắt/bật ở nút “Hình chạy theo giọng”. Đây là giọng tổng hợp quốc tế đọc tiếng Việt, chưa phải giọng miền Nam chuẩn FPT.AI.<br>Để máy tự tắt theo thời gian chờ: trang giữ màn hình sáng khi đang phát. Muốn màn hình đen nghỉ mắt: bấm 🌙 Nghe đêm, đừng bấm nút nguồn. Muốn tắt hẳn màn hình: nghe file MP3 bằng ứng dụng nhạc.</p>
+<p style="font-size:14px;line-height:1.55;color:#cfd6f5">Giọng nữ Aria đoạn lẻ, nam Helio đoạn chẵn, tốc độ mặc định 0,95x, chỉnh nhanh – chậm trong hộp tuỳ chỉnh này. Hình ảnh từng tư duy tự chạy theo giọng đang đọc; cuộn tay sẽ tạm ngưng tự cuộn trong đoạn đó, tắt/bật ở nút “Hình chạy theo giọng”. Đây là giọng tổng hợp quốc tế đọc tiếng Việt, chưa phải giọng miền Nam chuẩn FPT.AI.<br>Để máy tự tắt theo thời gian chờ: trang giữ màn hình sáng khi đang phát. Muốn màn hình đen nghỉ mắt: bấm 🌙 Nghe đêm, đừng bấm nút nguồn. Muốn tắt hẳn màn hình: nghe file MP3 bằng ứng dụng nhạc.</p>
 </div>
 <div id="manDem"><div>🌙 Đang nghe đêm</div><button onclick="tatDem()">⏹ Dừng và hiện trang</button></div>
 <div id="ngheBar">
 <button class="main" id="nutNghe" onclick="ngheToanBai()">▶ Nghe toàn bài</button>
-<select id="chonDoan" aria-label="Chọn đoạn nghe"></select>
-<button onclick="ngheDoanChon()">▶ Nghe đoạn này</button>
-<button id="nutTocDo" onclick="tocDoTiep()" aria-label="Đổi tốc độ giọng" title="Bấm để đổi tốc độ giọng nhanh – chậm">⏩ 0,95x</button>
-<button onclick="moTuyChinh()">⚙ Tuỳ chỉnh</button>
+<select class="bar-extra" id="chonDoan" aria-label="Chọn đoạn nghe"></select>
+<button class="bar-extra" onclick="ngheDoanChon()">▶ Nghe đoạn này</button>
+<button class="bar-extra" id="nutTocDo" onclick="tocDoTiep()" aria-label="Đổi tốc độ giọng" title="Bấm để đổi tốc độ giọng nhanh – chậm">⏩ 0,95x</button>
+<button id="nutTuyChinh" onclick="moTuyChinh()">⚙ Tuỳ chỉnh</button>
 </div>
 <audio id="audioBai" src="audio.mp3" preload="metadata"></audio>
 <script>
@@ -1735,6 +1780,29 @@ function toggleSpeakMindset(num,btnId){chon.value=num;ngheDoanChon()}
 function stopSpeech(){if(window.__giuGiongDongBo)return;au.pause()}
 function moTuyChinh(){document.getElementById('hopTuyChinh').classList.add('open')}
 function dongTuyChinh(){document.getElementById('hopTuyChinh').classList.remove('open')}
+
+/* ===== v6: MỌI ĐIỀU CHỈNH TRONG HỘP TUỲ CHỈNH ===== */
+const chonHop=document.getElementById('chonDoanHop');
+if(chonHop){LABELS.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i%2?'♂ ':'♀ ')+l;chonHop.appendChild(o)});chonHop.value=chon.value;
+ chonHop.addEventListener('change',()=>{chon.value=chonHop.value});
+ chon.addEventListener('change',()=>{chonHop.value=chon.value});
+ setInterval(()=>{if(document.activeElement!==chonHop&&chonHop.value!==chon.value)chonHop.value=chon.value},600);}
+function ngheDoanTrongHop(){if(chonHop)chon.value=chonHop.value;dongTuyChinh();ngheDoanChon()}
+function capNhatDieuChinhHop(){
+ const m=document.documentElement.dataset.mode;
+ const a=document.getElementById('btnModeSlideHop'),b=document.getElementById('btnModeScrollHop');
+ if(a){a.classList.toggle('active',m==='slide');a.setAttribute('aria-pressed',m==='slide'?'true':'false')}
+ if(b){b.classList.toggle('active',m==='scroll');b.setAttribute('aria-pressed',m==='scroll'?'true':'false')}
+ const fl=document.getElementById('fontLabel'),fh=document.getElementById('fontLabelHop');if(fl&&fh)fh.textContent=fl.textContent;
+ const th=document.getElementById('btnThemeHop');if(th)th.textContent=document.documentElement.dataset.theme==='dark'?'☀️ Giao diện sáng':'🌙 Giao diện tối';
+ if(chonHop&&document.activeElement!==chonHop)chonHop.value=chon.value;
+}
+function doiCheDoXemHop(mode){setViewMode(mode);capNhatDieuChinhHop();dongTuyChinh()}
+function moMucLucTuHop(){dongTuyChinh();openToc()}
+function chuyenTrangTuHop(d){dongTuyChinh();if(typeof goSlide==='function'&&typeof currentSlide!=='undefined')goSlide(currentSlide+d)}
+const moTuyChinhGoc=moTuyChinh;
+moTuyChinh=function(){capNhatDieuChinhHop();moTuyChinhGoc()};
+capNhatDieuChinhHop();
 document.addEventListener('click',e=>{const h=document.getElementById('hopTuyChinh');if(h.classList.contains('open')&&!h.contains(e.target)&&!e.target.closest('#ngheBar'))dongTuyChinh()});
 function ccBatTat(){cc=!cc;document.getElementById('nutCC').textContent='💬 Phụ đề: '+(cc?'Bật':'Tắt');if(!cc)document.getElementById('phuDe').style.display='none'}
 function batDem(){dongTuyChinh();document.getElementById('manDem').classList.add('open');if(au.paused)ngheToanBai()}
