@@ -1229,7 +1229,7 @@
       }).join('');
 
       return `
-        <div class="hero-card">
+        <div class="hero-card" data-mindset="0">
           <span class="hero-eyebrow">📰 Giải Mã Phong Cách VnExpress · 17 Tranh Tương Phản Google Flow</span>
           <h1 class="hero-title">${esc(LECTURE.meta.title)}</h1>
           <p class="hero-sub">${esc(LECTURE.meta.subtitle)} — ${esc(LECTURE.meta.source_note)}</p>
@@ -1259,7 +1259,7 @@
       const flipId = `flip-${contextId}-${m.num}`;
       const speakId = `spk-${contextId}-${m.num}`;
       return `
-        <article class="mindset-card" style="--stage-color:${st.color}">
+        <article class="mindset-card" data-mindset="${m.num}" style="--stage-color:${st.color}">
           <div class="ms-head">
             <div>
               <div class="ms-meta-row">
@@ -1482,14 +1482,14 @@
       document.getElementById('progressBarFill').style.width = `${pct}%`;
       renderToc();
       hydrateImages(); hydrateVideos();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if(!window.__giuGiongDongBo) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderScrollView() {
       const host = document.getElementById('scrollView');
       if (host.dataset.rendered === '1') return;
       let html = `
-        <div class="scroll-banner">
+        <div class="scroll-banner" data-mindset="0">
           <span class="hero-eyebrow">📰 Chế Độ Báo Ảnh Tương Phản (Phong cách VnExpress Visual Story)</span>
           <h1 class="hero-title" style="font-size:clamp(1.6rem,3vw,2.3rem);margin:12px 0 8px;">${esc(LECTURE.meta.title)}</h1>
           <p class="hero-sub" style="margin-bottom:0;">Cuộn dọc để xem liên tiếp toàn bộ 17 cặp tranh tương phản từ Google Flow. Bấm vào bất kỳ bức tranh nào để phóng to, bấm vào thẻ đứt nét để lật xem Hành động hôm nay.</p>
@@ -1601,7 +1601,7 @@
       document.getElementById('lightbox').classList.remove('open');
     }
 
-    function stopSpeech(){var a=document.getElementById('audioBai');if(a)a.pause()} function toggleSpeakMindset(n){var c=document.getElementById('chonDoan');if(c){c.value=n;ngheDoanChon()}}
+    function stopSpeech(){if(window.__giuGiongDongBo)return;var a=document.getElementById('audioBai');if(a)a.pause()} function toggleSpeakMindset(n){var c=document.getElementById('chonDoan');if(c){c.value=n;ngheDoanChon()}}
     /* ===== CLIPBOARD ===== */
     function copyText(txt, okMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1659,6 +1659,12 @@ body{padding-bottom:92px}html,body{overflow-x:hidden}
 img,video{max-width:100%}
 video{background:#111}
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[data-mindset]{scroll-margin-top:84px}
+.mindset-card.dang-doc,.hero-card.dang-doc,.scroll-banner.dang-doc{outline:3px solid #d4af37;outline-offset:3px;box-shadow:0 0 0 6px rgba(212,175,55,.22),0 18px 50px rgba(212,175,55,.35)}
+.mindset-card.dang-doc .artwork-frame{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.55),0 14px 38px rgba(212,175,55,.4)}
+.mindset-card.dang-doc .artwork-frame::after{content:'🔊 Đang đọc';position:absolute;top:12px;left:12px;z-index:3;background:rgba(20,16,4,.88);color:#f2d57e;border:1px solid #d4af37;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;pointer-events:none}
+.mindset-card.dang-doc .speak-btn{background:#d4af37;color:#141414}
+#hopTuyChinh .follow-btn.active{background:#d4af37;color:#141414;border-color:#fff;font-weight:800}
 @media (max-width:560px){#ngheBar{gap:6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}#ngheBar button{padding:8px 10px;font-size:14px}#ngheBar select{max-width:38vw;font-size:14px}#phuDe{bottom:118px}}
 </style>
 <div id="phuDe"><span class="lab" id="phuDeLab">💬 PHỤ ĐỀ</span><span id="phuDeTxt"></span></div>
@@ -1685,8 +1691,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <button onclick="batDem()">🌙 Nghe đêm · màn hình đen</button>
 <button onclick="banPhao()">🎆 Pháo hoa tung toé</button>
 <button onclick="ccBatTat()" id="nutCC">💬 Phụ đề: Bật</button>
+<button onclick="batTatHinhTheoGiong()" id="nutHinhTheoGiong" class="follow-btn active" aria-pressed="true">🖼️ Hình chạy theo giọng: Bật</button>
 <a href="audio.mp3" download style="display:block;text-align:center;padding:13px;margin:6px 0;border:1px solid #d4af37;border-radius:12px;color:#fff;text-decoration:none;background:#232b4d">⬇ Tải MP3 nghe tắt màn hình</a>
-<p style="font-size:14px;line-height:1.55;color:#cfd6f5">Giọng nữ Aria đoạn lẻ, nam Helio đoạn chẵn, tốc độ mặc định 0,95x, chỉnh nhanh – chậm ở nút ⏩ trên thanh nghe hoặc trong hộp tuỳ chỉnh này. Đây là giọng tổng hợp quốc tế đọc tiếng Việt, chưa phải giọng miền Nam chuẩn FPT.AI.<br>Để máy tự tắt theo thời gian chờ: trang giữ màn hình sáng khi đang phát. Muốn màn hình đen nghỉ mắt: bấm 🌙 Nghe đêm, đừng bấm nút nguồn. Muốn tắt hẳn màn hình: nghe file MP3 bằng ứng dụng nhạc.</p>
+<p style="font-size:14px;line-height:1.55;color:#cfd6f5">Giọng nữ Aria đoạn lẻ, nam Helio đoạn chẵn, tốc độ mặc định 0,95x, chỉnh nhanh – chậm ở nút ⏩ trên thanh nghe hoặc trong hộp tuỳ chỉnh này. Hình ảnh từng tư duy tự chạy theo giọng đang đọc; cuộn tay sẽ tạm ngưng tự cuộn trong đoạn đó, tắt/bật ở nút “Hình chạy theo giọng”. Đây là giọng tổng hợp quốc tế đọc tiếng Việt, chưa phải giọng miền Nam chuẩn FPT.AI.<br>Để máy tự tắt theo thời gian chờ: trang giữ màn hình sáng khi đang phát. Muốn màn hình đen nghỉ mắt: bấm 🌙 Nghe đêm, đừng bấm nút nguồn. Muốn tắt hẳn màn hình: nghe file MP3 bằng ứng dụng nhạc.</p>
 </div>
 <div id="manDem"><div>🌙 Đang nghe đêm</div><button onclick="tatDem()">⏹ Dừng và hiện trang</button></div>
 <div id="ngheBar">
@@ -1721,21 +1728,72 @@ au.addEventListener('play',()=>{apTocDo();giuMan();capNhatNut()});
 au.addEventListener('pause',()=>{thaMan();capNhatNut()});
 au.addEventListener('ended',()=>{thaMan();capNhatNut();dungCuoi=null});
 if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'17 Khác Biệt Trong Tư Duy Thịnh Vượng',artist:'Bài demo Thầy Tuấn 26.12.2026'});navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause())}
-function ngheTu(i){dungCuoi=null;au.currentTime=STARTS[i];chon.value=i;au.play()}
+function ngheTu(i){dungCuoi=null;tamNgungDoan=-1;au.currentTime=STARTS[i];chon.value=i;au.play()}
 function ngheToanBai(){if(!au.paused){au.pause();return} if(au.currentTime<1||au.ended){ngheTu(0)}else{dungCuoi=null;au.play()}}
-function ngheDoanChon(){const i=+chon.value;dungCuoi=(i+1<STARTS.length?STARTS[i+1]:TOTAL);au.currentTime=STARTS[i];au.play()}
+function ngheDoanChon(){const i=+chon.value;tamNgungDoan=-1;dungCuoi=(i+1<STARTS.length?STARTS[i+1]:TOTAL);au.currentTime=STARTS[i];au.play()}
 function toggleSpeakMindset(num,btnId){chon.value=num;ngheDoanChon()}
-function stopSpeech(){au.pause()}
+function stopSpeech(){if(window.__giuGiongDongBo)return;au.pause()}
 function moTuyChinh(){document.getElementById('hopTuyChinh').classList.add('open')}
 function dongTuyChinh(){document.getElementById('hopTuyChinh').classList.remove('open')}
 document.addEventListener('click',e=>{const h=document.getElementById('hopTuyChinh');if(h.classList.contains('open')&&!h.contains(e.target)&&!e.target.closest('#ngheBar'))dongTuyChinh()});
 function ccBatTat(){cc=!cc;document.getElementById('nutCC').textContent='💬 Phụ đề: '+(cc?'Bật':'Tắt');if(!cc)document.getElementById('phuDe').style.display='none'}
 function batDem(){dongTuyChinh();document.getElementById('manDem').classList.add('open');if(au.paused)ngheToanBai()}
 function tatDem(){au.pause();document.getElementById('manDem').classList.remove('open')}
+
+/* ===== HÌNH CHẠY THEO GIỌNG (v5) ===== */
+let hinhTheoGiong=(()=>{try{return localStorage.getItem('tv-follow')!=='0'}catch(e){return true}})();
+let doanDangDoc=-1, tamNgungDoan=-1;
+function capNhatNutHinh(){const b=document.getElementById('nutHinhTheoGiong');if(!b)return;b.textContent='🖼️ Hình chạy theo giọng: '+(hinhTheoGiong?'Bật':'Tắt');b.classList.toggle('active',hinhTheoGiong);b.setAttribute('aria-pressed',hinhTheoGiong?'true':'false')}
+function batTatHinhTheoGiong(){hinhTheoGiong=!hinhTheoGiong;try{localStorage.setItem('tv-follow',hinhTheoGiong?'1':'0')}catch(e){} capNhatNutHinh();
+ if(hinhTheoGiong){tamNgungDoan=-1;if(!au.paused&&doanDangDoc>=0)dongBoHinh(doanDangDoc,true)}
+ else document.querySelectorAll('.dang-doc').forEach(el=>el.classList.remove('dang-doc'));
+ if(typeof showToast==='function')showToast('Hình chạy theo giọng: '+(hinhTheoGiong?'Bật':'Tắt'))}
+capNhatNutHinh();
+function theDangDoc(i){
+ const mode=document.documentElement.dataset.mode;
+ if(mode==='scroll'){if(typeof renderScrollView==='function')renderScrollView();
+  return document.querySelector('#scrollView [data-mindset="'+i+'"]')}
+ if(typeof currentSlide!=='undefined'&&currentSlide!==i&&typeof goSlide==='function'){
+  window.__giuGiongDongBo=true;try{goSlide(i)}finally{window.__giuGiongDongBo=false}}
+ return document.querySelector('#slideView [data-mindset="'+i+'"]');
+}
+function dongBoHinh(i,batBuoc){
+ if(!hinhTheoGiong)return;
+ const moi=(i!==doanDangDoc); doanDangDoc=i;
+ if(moi&&tamNgungDoan!==i)tamNgungDoan=-1;
+ const the=theDangDoc(i); if(!the)return;
+ document.querySelectorAll('.dang-doc').forEach(el=>{if(el!==the)el.classList.remove('dang-doc')});
+ the.classList.add('dang-doc');
+ const clip=the.querySelector('video[data-video]');
+ if(clip){clip.dataset.visible='1';
+  if(typeof loadImage==='function'&&!clip.poster)loadImage(i).then(u=>{clip.poster=u}).catch(()=>{});
+  if(clip.src){clip.play().catch(()=>{})}
+  else if(typeof loadVideo==='function'){clip.dataset.loaded='1';loadVideo(i).then(u=>{clip.src=u;clip.play().catch(()=>{})}).catch(()=>{})}}
+ const hinh=the.querySelector('img[data-img]');
+ if(hinh&&typeof loadImage==='function')loadImage(+hinh.dataset.img).then(u=>{hinh.src=u}).catch(()=>{});
+ if((moi||batBuoc)&&tamNgungDoan!==i){
+  const dich=the.querySelector('.artwork-frame')||the;
+  requestAnimationFrame(()=>{try{dich.scrollIntoView({behavior:'smooth',block:(i===0?'start':'center')})}catch(e){dich.scrollIntoView()}});
+ }
+}
+/* Cuộn tay: tạm ngưng tự cuộn trong đoạn đang đọc, đoạn sau tự chạy tiếp */
+['wheel','touchmove'].forEach(ev=>window.addEventListener(ev,()=>{
+ if(!au.paused&&hinhTheoGiong&&doanDangDoc>=0&&tamNgungDoan!==doanDangDoc){
+  tamNgungDoan=doanDangDoc;
+  if(typeof showToast==='function')showToast('Đã tạm ngưng tự cuộn — hình sẽ chạy theo giọng ở đoạn tiếp theo');
+ }},{passive:true}));
+window.addEventListener('keydown',e=>{
+ if(['PageDown','PageUp','End','Home'].includes(e.key)&&!au.paused&&hinhTheoGiong&&doanDangDoc>=0)tamNgungDoan=doanDangDoc;
+});
+au.addEventListener('play',()=>{tamNgungDoan=-1;
+ let i=0;while(i+1<STARTS.length&&au.currentTime>=STARTS[i+1])i++;
+ dongBoHinh(i,true)});
+au.addEventListener('ended',()=>{document.querySelectorAll('.dang-doc').forEach(el=>el.classList.remove('dang-doc'));doanDangDoc=-1});
 au.addEventListener('timeupdate',()=>{
  if(dungCuoi!==null&&au.currentTime>=dungCuoi-0.15){au.pause();dungCuoi=null;return}
  let i=0;while(i+1<STARTS.length&&au.currentTime>=STARTS[i+1])i++;
  if(document.activeElement!==chon)chon.value=i;
+ if(!au.paused)dongBoHinh(i,false);
  if(!cc||au.paused)return;
  const s0=STARTS[i],s1=(i+1<STARTS.length?STARTS[i+1]:TOTAL),frac=Math.min(1,Math.max(0,(au.currentTime-s0)/(s1-s0)));
  const cau=SENT[i],tong=cau.reduce((a,c)=>a+c.length,0);let acc=0,txt=cau[cau.length-1],idx=cau.length-1;
