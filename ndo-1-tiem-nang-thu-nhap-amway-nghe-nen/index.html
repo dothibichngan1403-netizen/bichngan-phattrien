@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>NDO 1: Tiềm Năng Thu Nhập &amp; Giá Trị Kinh Doanh Amway — Hoàng Quân FCA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens — educational warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Extended palette tokens for semantic educational highlights & floral ornaments */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+      --highlight-gold-wash: #fbf0cc;
+      --highlight-teal-wash: #e5eff2;
+      --highlight-pine-wash: #e6f2ec;
+      --highlight-rose-wash: #f9ebe8;
+      --floral-tint: #b58d3d;
+      --floral-leaf: #2b6e52;
+      --border-soft-mid: #c8c4b8;
+
+      /* Typography */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape & rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Fireworks Overlay Canvas */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Educational Inline Highlight Tokens (Colored + Bold) */
+    .hl-teal {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .hl-amber {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .hl-pine {
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .hl-brick {
+      color: var(--error);
+      font-weight: 700;
+    }
+    .hl-gold-mark {
+      background-color: var(--highlight-gold-wash);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: 0.05rem var(--space-xs);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Shell & Header */
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      position: relative;
+    }
+
+    .masthead {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      overflow: hidden;
+    }
+
+    .floral-corner {
+      position: absolute;
+      pointer-events: none;
+      color: var(--floral-tint);
+      opacity: 0.45;
+    }
+    .floral-corner.top-right {
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+    }
+    .floral-corner.bottom-left {
+      bottom: 0;
+      left: 0;
+      width: 140px;
+      height: 140px;
+      transform: rotate(180deg);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      position: relative;
+      z-index: 1;
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+      max-width: 65ch;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-intro {
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Interactive Action Bar in Masthead (Audio + Fireworks + Progress) */
+    .control-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .audio-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-soft-mid);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background: var(--warning);
+    }
+    .btn-icon {
+      min-width: 44px;
+      padding: var(--space-sm);
+    }
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .volume-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .volume-slider {
+      width: 90px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .volume-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 3.2em;
+      text-align: right;
+      color: var(--secondary);
+    }
+
+    .voice-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .audio-status-line {
+      width: 100%;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* 6-3-1 Primary Grid Layout */
+    .layout-631 {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .layout-631 > * { min-width: 0; }
+
+    .col-6-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .col-3-companion {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    .col-1-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      position: sticky;
+      top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .rail-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--tertiary);
+      font-weight: 700;
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .rail-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .rail-link:hover {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .rail-link.is-done {
+      background: var(--highlight-pine-wash);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .rail-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    /* Section Cards & Floral Dividers */
+    .lecture-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 60ch;
+    }
+
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Floral Divider between blocks */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+      color: var(--floral-tint);
+    }
+    .floral-divider::before,
+    .floral-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--outline-variant);
+    }
+
+    /* 6-3-1 Framework Visual Banner */
+    .framework-631-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .fw-block {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--card-border);
+    }
+    .fw-6 { background: var(--highlight-teal-wash); border-left: 4px solid var(--secondary); }
+    .fw-3 { background: var(--highlight-gold-wash); border-left: 4px solid var(--warning); }
+    .fw-1 { background: var(--highlight-pine-wash); border-left: 4px solid var(--positive); }
+    .fw-num {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Step-by-Step 10 Commissions Grid */
+    .commission-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .comm-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .comm-card.is-highlighted {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--secondary);
+    }
+    .comm-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .comm-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--secondary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .comm-rate-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--highlight-gold-wash);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+    .comm-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .comm-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .comm-subbox {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .comm-sublabel {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      font-size: 0.9375rem;
+    }
+    tr.is-milestone-row {
+      background: var(--highlight-gold-wash);
+      font-weight: 700;
+    }
+
+    /* Interactive Calculator & Simulator */
+    .sim-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .slider-pair {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .slider-pair input[type="range"] {
+      flex: 1;
+      accent-color: var(--secondary);
+    }
+    .num-input {
+      width: 78px;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--border-soft-mid);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .figure-card .fig-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .figure-card .fig-value {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Fairness Simulator */
+    .fairness-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Chart Container */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    /* Roadmap Timeline */
+    .roadmap-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .roadmap-step-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .roadmap-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .roadmap-step-btn.is-selected {
+      background: var(--highlight-gold-wash);
+      border-color: var(--outline);
+      border-left: 4px solid var(--secondary);
+    }
+    .roadmap-detail-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    /* Diamond Leadership Showcase */
+    .diamond-spotlight {
+      background: var(--highlight-teal-wash);
+      border: var(--card-border);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: relative;
+    }
+    .privilege-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .privilege-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Quote Cards */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quote-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Core Values & 360 Success */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .value-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Companion Column (3fr) */
+    .aside-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .aside-heading {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Box */
+    .quiz-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .quiz-opt-btn:hover { background: var(--surface-container); }
+    .quiz-opt-btn.is-correct {
+      background: var(--highlight-pine-wash);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--highlight-rose-wash);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .control-deck {
+        grid-template-columns: 1fr;
+      }
+      .layout-631 {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 3fr);
+      }
+      .col-1-rail {
+        grid-column: 1 / -1;
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .rail-title {
+        width: 100%;
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-sm); }
+      .masthead, .lecture-section { padding: var(--space-md); }
+      .layout-631 { grid-template-columns: 1fr; }
+      .col-3-companion { position: static; }
+      .framework-631-grid { grid-template-columns: 1fr; }
+      .floral-corner.top-right { width: 110px; height: 110px; opacity: 0.3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <!-- Delicate SVG Floral Corner Flourishes -->
+      <svg class="floral-corner top-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M190 10 C150 35, 135 65, 120 95 C105 125, 70 140, 30 155" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M155 40 C170 25, 185 28, 188 42 C180 55, 162 55, 155 40 Z" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M122 88 C104 78, 95 92, 108 104 C120 112, 132 100, 122 88 Z" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="145" cy="58" r="9" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="145" cy="44" r="7" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="158" cy="54" r="7" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="153" cy="69" r="7" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="137" cy="69" r="7" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="132" cy="54" r="7" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="145" cy="58" r="3" fill="currentColor"/>
+        <circle cx="88" cy="128" r="5" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="96" cy="122" r="4" stroke="currentColor" stroke-width="1"/>
+        <circle cx="80" cy="122" r="4" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <div class="dossier-bar">
+        <span class="dossier-pill">NDO 1 · BÀI GIẢNG TƯƠNG TÁC</span>
+        <span class="dossier-meta">DIỄN GIẢ: HOÀNG QUÂN FCA · KÊNH HUỲNH LÊ HOÀNG QUÂN · CẬP NHẬT 2026</span>
+      </div>
+
+      <h1 class="hero-title">Tiềm Năng Thu Nhập &amp; Giá Trị Kinh Doanh Amway</h1>
+      <p class="hero-standfirst">Phân tích từng bước 10 khoản hoa hồng, bài toán công bằng, lộ trình chinh phục Diamond và di sản giá trị 360°.</p>
+      <p class="hero-intro">
+        Trang học tập tương tác giúp bạn tách bạch từng phần trọng điểm trong bài giảng <span class="hl-teal">NDO số 1</span> của anh <span class="hl-amber">Hoàng Quân FCA</span>: từ mục tiêu đầu tiên <span class="hl-gold-mark">21% (30–35 triệu/tháng)</span> đến dòng thu nhập thụ động, quỹ thưởng <span class="hl-pine">Emerald · Diamond · FAA</span> và triết lý sống để lại môi trường kế thừa cho thế hệ sau.
+      </p>
+
+      <!-- AUDIO & FIREWORKS CONTROL DECK (6-3-1 aligned) -->
+      <div class="control-deck" role="region" aria-label="Bảng điều khiển giọng đọc và pháo hoa">
+        <div class="audio-panel">
+          
+          <button type="button" class="btn btn-secondary" id="btn-stop-speech" onclick="stopSpeech()">
+            <i data-lucide="square" aria-hidden="true"></i>
+            <span>Dừng</span>
+          </button>
+
+          <div class="voice-select-group" role="group" aria-label="Chọn giọng đọc miền Nam Việt Nam">
+            <button type="button" class="btn btn-secondary is-active" id="btn-voice-female" onclick="selectVoiceGender('female')">
+              <span>Giọng Nữ Miền Nam</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-voice-male" onclick="selectVoiceGender('male')">
+              <span>Giọng Nam Miền Nam</span>
+            </button>
+          </div>
+
+          <div class="volume-group" aria-label="Điều chỉnh âm lượng">
+            <button type="button" class="btn btn-secondary btn-icon" id="btn-vol-down" onclick="adjustVolume(-10)" aria-label="Giảm âm lượng">
+              <i data-lucide="minus" aria-hidden="true"></i>
+            </button>
+            <label for="volume-slider" class="field-label" style="margin:0;">Âm lượng</label>
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" step="5" value="85" oninput="setVolumeFromSlider(this.value)">
+            <span class="volume-readout" id="volume-readout">85%</span>
+            <button type="button" class="btn btn-secondary btn-icon" id="btn-vol-up" onclick="adjustVolume(10)" aria-label="Tăng âm lượng">
+              <i data-lucide="plus" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-secondary btn-icon" id="btn-mute" onclick="toggleMute()" aria-label="Tắt hoặc bật âm thanh">
+              <i data-lucide="volume-x" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="audio-status-line" id="audio-status-text">
+            Sẵn sàng đọc tiếng Việt (Giọng Nữ Miền Nam · Âm lượng 85%). Bấm «Nghe» ở từng phần để học theo nhịp riêng.
+          </div>
+        </div>
+
+        <div class="voice-select-group">
+          <label for="rate-select" class="field-label" style="margin-right: var(--space-xs);">Tốc độ đọc:</label>
+          <select id="rate-select" class="num-input" style="width: auto; text-align: left;" onchange="setSpeechRate(this.value)">
+            <option value="0.88">Chậm (0.88x)</option>
+            <option value="0.98" selected>Chuẩn (0.98x)</option>
+            <option value="1.12">Nhanh (1.12x)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-gold" onclick="launchFireworks(5)" style="width:100%;">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Pháo hoa</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN 6-3-1 EDUCATIONAL GRID -->
+    <div class="layout-631">
+      <!-- 6 PHẦN: NỘI DUNG GIẢNG DẠY TỪNG BƯỚC -->
+      <main class="col-6-main">
+
+        <!-- SECTION 01: TƯ DUY NỀN TẢNG & BỐ CỤC 6-3-1 -->
+        <section class="lecture-section" id="sec-01">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 01 · TỔNG QUAN NDO 1</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Mục tiêu khởi đầu không phải 3% — Mà là cột mốc 21%</h2>
+              <p class="section-deck">Cấu trúc học tập 6–3–1 giúp bạn nắm ngay xương sống của sự nghiệp Amway trước khi đi vào 10 khoản thưởng.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-01" onclick="toggleDone('sec-01')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <p>
+            Trong buổi chia sẻ <span class="hl-teal">NDO số 1</span>, anh <span class="hl-amber">Hoàng Quân FCA</span> nhấn mạnh: nhiều người mới tìm hiểu thường nhầm tưởng đến Amway để bán lẻ kiếm vài triệu mỗi tháng. Thực tế tại TP.HCM và cả nước năm 2026, chi phí sinh hoạt cơ bản cho một gia đình có hai con nhỏ và báo hiếu cha mẹ đã rơi vào khoảng <span class="hl-gold-mark">30 triệu đồng/tháng</span> (10 triệu cá nhân + 10 triệu cho 2 con + 10 triệu quan hệ &amp; hiếu kính). Vì vậy, <span class="hl-pine">21% (doanh số 10.000 PV ≈ 300 triệu+, thu nhập 30–35 triệu/tháng)</span> mới chính là <strong>bước đi đầu tiên</strong> bạn cần nhắm tới trong vòng <span class="hl-teal">6 đến 12 tháng</span> làm việc nghiêm túc.
+          </p>
+
+          <div class="framework-631-grid" aria-label="Mô hình 6-3-1 trong bài giảng">
+            <div class="fw-block fw-6">
+              <div class="fw-num">6</div>
+              <div class="hl-teal">6 Nhánh Diamond &amp; 6–12 Tháng Nền Tảng</div>
+              <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+                Trung bình <strong>6–12 tháng</strong> chinh phục 21%. Và ở tầm cao chiến lược, xây dựng <span class="hl-teal">6 tuyến bảo trợ đạt 21%</span> (tối thiểu 6 tháng/năm) để bước vào hàng ngũ <strong>Diamond</strong> (thu nhập 2,5–3 tỷ/năm).
+              </p>
+            </div>
+            <div class="fw-block fw-3">
+              <div class="fw-num">3</div>
+              <div class="hl-amber">3 Nhánh Emerald &amp; 3 Tuyến BF/BB</div>
+              <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+                Ngay từ đầu, xây kết cấu tối thiểu <span class="hl-amber">3 tuyến bảo trợ</span> để nhận thêm 15% + 20% tiền thưởng mở rộng, tiến lên <strong>Emerald</strong> (~1,5 tỷ/năm).
+              </p>
+            </div>
+            <div class="fw-block fw-1">
+              <div class="fw-num">1</div>
+              <div class="hl-pine">1 Mục Tiêu Duy Nhất</div>
+              <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+                <strong>Thành công 360°</strong> &amp; kế thừa môi trường sống nhân văn cho thế hệ con cái.
+              </p>
+            </div>
+          </div>
+
+          <div class="floral-divider" aria-hidden="true">
+            <svg width="84" height="22" viewBox="0 0 84 22" fill="none">
+              <path d="M4 11 H28 M56 11 H80" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="42" cy="11" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="42" cy="4.5" r="3" stroke="currentColor" stroke-width="1"/>
+              <circle cx="42" cy="17.5" r="3" stroke="currentColor" stroke-width="1"/>
+              <circle cx="35.5" cy="11" r="3" stroke="currentColor" stroke-width="1"/>
+              <circle cx="48.5" cy="11" r="3" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            <strong>Hạ tầng giao nhận hỗ trợ 2026:</strong> Tất cả khách hàng và nhà phân phối đều có mã số ID (<span class="hl-teal">ADA</span>) ghi nhận minh bạch từng phút trên hệ thống máy tính. Hiện Amway có <span class="hl-amber">24 cửa hàng toàn quốc</span> kết hợp cùng mô hình <em>Share Office với VNPost</em>, trung tâm phân phối tại TP.HCM (410 Nguyễn Thị Minh Khai, số 1 Nguyễn Thái Bình…), đặt hàng qua website hoặc gọi tổng đài miễn phí <span class="hl-pine">1800 1700</span> giao tận nhà.
+          </p>
+        </section>
+
+        <!-- SECTION 02: PHÂN TÍCH SÂU 10 KHOẢN HOA HỒNG -->
+        <section class="lecture-section" id="sec-02">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 02 · HỆ THỐNG CHI TRẢ TOÀN CẦU</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Phân tích sâu 10 khoản hoa hồng &amp; tiền thưởng Amway</h2>
+              <p class="section-deck">Chia rõ 5 khoản hoa hồng tháng (tối đa 30% trên doanh số) và 5 khoản thưởng năm/danh hiệu giúp xây dựng tài sản bền vững.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-02" onclick="toggleDone('sec-02')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="commission-list" id="commission-list-container">
+            <!-- Khoản 1 -->
+            <article class="comm-card is-highlighted">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 01</span>
+                  <span class="comm-rate-tag">10% CHÊNH LỆCH BÁN LẺ</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng bán lẻ (Retail Margin)</h3>
+              <p style="margin:0;">
+                Mua sản phẩm theo giá nhà phân phối và giao đến tay người tiêu dùng nhận <span class="hl-amber">10%</span> (ví dụ tuýp kem đánh răng giá NPP <span class="hl-teal">139.000đ</span> năm 2026). Đây là khoản <em>tiền xăng xe đi lại</em> phù hợp cho sinh viên, nội trợ kiếm thêm nhỏ lẻ.
+              </p>
+              <div class="comm-meta-grid">
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Công việc chính thực sự</span>
+                  Không phải đi bán từng món, mà là <span class="hl-pine">mở thẻ giảm 10% cho người tiêu dùng</span> và tìm kiếm những người bạn muốn <span class="hl-teal">khởi nghiệp kinh doanh</span>.
+                </div>
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Góc nhìn thầy cô hệ thống</span>
+                  Nếu chỉ muốn bán lẻ lấy hoa hồng, bán bất động sản hay bảo hiểm mệnh giá lớn sẽ lời nhanh hơn; Amway mạnh ở <strong>xây hệ thống tiêu dùng</strong>.
+                </div>
+              </div>
+            </article>
+
+            <!-- Khoản 2 -->
+            <article class="comm-card is-highlighted">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 02</span>
+                  <span class="comm-rate-tag">3% – 21% + THƯỞNG BF/BB &amp; PQ</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng thành tích (3%–21%), Thưởng kết cấu (15% + 20%) &amp; Thưởng năm PQ</h3>
+              <p style="margin:0;">
+                Hệ thống cộng dồn doanh số toàn tuyến bảo trợ trong tháng theo đơn vị PV (<span class="hl-teal">1 PV ≈ 26.800đ</span> chưa thuế). Khi đạt <span class="hl-gold-mark">10.000 PV (~300 triệu+)</span>, mức thành tích đạt đỉnh <span class="hl-pine">21%</span>.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mức PV / Tháng</th>
+                      <th>Doanh số ước tính</th>
+                      <th>Tỷ lệ</th>
+                      <th>Thu nhập tham khảo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>200 PV</td><td>~6 triệu</td><td>3%</td><td>Vài trăm nghìn</td></tr>
+                    <tr><td>600 PV</td><td>~18 triệu</td><td>6%</td><td>~1 – 1,5 triệu</td></tr>
+                    <tr><td>1.200 PV</td><td>~36 triệu</td><td>9%</td><td>~3 – 4 triệu</td></tr>
+                    <tr><td>2.400 PV</td><td>~70 triệu</td><td>12%</td><td>~7 – 8 triệu</td></tr>
+                    <tr><td>4.000 PV</td><td>~120 triệu</td><td>15%</td><td>~12 – 15 triệu</td></tr>
+                    <tr><td>7.000 PV</td><td>~210 triệu</td><td>18%</td><td>~20 – 25 triệu</td></tr>
+                    <tr class="is-milestone-row"><td>10.000 PV</td><td>~300 triệu+</td><td>21%</td><td>30 – 35 triệu/tháng (Cột mốc #1)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="comm-meta-grid">
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Thưởng Kết Cấu NPP Mới (BF/BB)</span>
+                  • Nhóm ≥ 1.200 PV (~40tr+) &amp; 3 nhánh ≥ 3% (~6tr+): thưởng thêm <span class="hl-amber">+15%</span> trên hoa hồng thành tích.<br>
+                  • Nhóm ≥ 4.000 PV (~120tr+) &amp; 3 nhánh ≥ 6%: thưởng thêm <span class="hl-pine">+20%</span> (nhận gộp cả hai = <strong>+35%</strong>, nâng mức 21% từ 30,9tr lên <span class="hl-gold-mark">41,6 triệu/tháng</span>).
+                </div>
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Tiền thưởng tăng trưởng năm (PQ)</span>
+                  Năm tài chính <strong>01/09 – 31/08</strong>. Đạt 21% 1–2 tháng: hệ số <span class="hl-teal">20%</span>; 3–5 tháng: <span class="hl-amber">25%</span>; ≥ 6 tháng: <span class="hl-pine">30%</span>. VD: 30tr × 12 × 30% = <strong>108 triệu/năm</strong> (lương tháng 13). Tổng 1 năm đạt 21% ổn định có thể vượt <span class="hl-gold-mark">500 triệu/năm</span>.
+                </div>
+              </div>
+            </article>
+
+            <!-- Khoản 3 -->
+            <article class="comm-card is-highlighted">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 03</span>
+                  <span class="comm-rate-tag">6% LÃNH ĐẠO (18 TRIỆU/NHÁNH)</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng lãnh đạo — Cánh cửa của Thu Nhập Thụ Động</h3>
+              <p style="margin:0;">
+                Khi bạn hướng dẫn được một người bạn (nhánh A) đạt <span class="hl-teal">21% (300 triệu)</span>, người bạn đó nhận trọn 30–35 triệu của họ, còn Amway trả riêng cho bạn <span class="hl-pine">6% × 300 triệu = 18 triệu/tháng</span> như tiền công đào tạo thay công ty.
+              </p>
+              <div class="comm-meta-grid">
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Giá trị tài sản tương đương</span>
+                  18 triệu/tháng = gửi ngân hàng <strong>4–5 tỷ</strong> (lãi 5–6%) hoặc mua căn nhà <strong>10 tỷ</strong> cho thuê. Mỗi năm thu <strong>216 triệu</strong>; trong 40 năm tạo ra <span class="hl-gold-mark">8,6 tỷ đồng</span> từ hệ thống tiêu dùng ổn định.
+                </div>
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Giúp 3 nhánh đạt 21%</span>
+                  6% × 300tr × 3 = <span class="hl-amber">54 triệu</span> + 30–35tr nhánh cá nhân = <span class="hl-pine">80 – 100 triệu/tháng</span> (mục tiêu đầu tiên giúp anh Quân mua nhà trả góp tại TP.HCM hơn 10 năm trước).
+                </div>
+              </div>
+            </article>
+
+            <!-- Khoản 4 -->
+            <article class="comm-card">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 04</span>
+                  <span class="comm-rate-tag">2% DOANH SỐ NHÓM LỚN</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng Ruby (2%)</h3>
+              <p style="margin:0;">
+                Dành cho nhà phân phối có năng suất vượt trội: khi tổng doanh số nhóm (không bao gồm nhánh đã tách 21%) đạt từ <span class="hl-amber">20.000 PV (~600 triệu+)</span> trở lên, bạn nhận thêm <span class="hl-teal">2%</span> (ví dụ: 2% × 22.000 PV × 26.800đ ≈ <span class="hl-pine">12 triệu/tháng</span>).
+              </p>
+            </article>
+
+            <!-- Khoản 5 -->
+            <article class="comm-card">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 05</span>
+                  <span class="comm-rate-tag">1% CHIỀU SÂU ĐỘI NHÓM</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng phát triển (1%)</h3>
+              <p style="margin:0;">
+                Khi đạt 21% và có <span class="hl-teal">3 nhánh đạt 21% chuẩn</span>, bạn nhận <span class="hl-amber">1%</span> doanh số của các nhánh 21% tầng sâu bên dưới (đến tầng 1 của NPP tiếp theo cũng đạt 3 nhánh 21%). Ví dụ 10 nhóm sâu = <span class="hl-pine">30 triệu/tháng</span>, nâng tổng thu nhập lên <strong>&gt; 100 triệu/tháng</strong>. Khoản này xóa nhòa khoảng cách giữa lãnh đạo cấp cao và tuyến dưới để cùng hỗ trợ nhau.
+              </p>
+              <p style="margin: var(--space-xs) 0 0 0; font-family: var(--font-label); font-size: 0.85rem; color: var(--secondary);">
+                → Tổng trần hoa hồng tháng = 21% (Thành tích) + 2% (Ruby) + 6% (Lãnh đạo) + 1% (Phát triển) = <strong>30%</strong>.
+              </p>
+            </article>
+
+            <!-- Khoản 6 -->
+            <article class="comm-card is-highlighted">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 06</span>
+                  <span class="comm-rate-tag">0,25% QUỸ NĂM EMERALD</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng năm Emerald (3 nhánh bền vững ≥ 6 tháng)</h3>
+              <p style="margin:0;">
+                Amway trích <span class="hl-amber">0,25%</span> tổng doanh số của toàn thể nhà phân phối từ 3 nhánh trở lên tại thị trường Việt Nam để chia theo tỷ lệ (thực tế anh Quân nhận khoảng <span class="hl-teal">60–100 triệu/năm</span>). Tổng thu nhập 1 năm của cấp độ <span class="hl-pine">Emerald ổn định đạt ~1,5 tỷ đồng</span> (360tr 21% + 648tr Lãnh đạo + 360tr Phát triển + Emerald + 200–250tr PQ/FQ).
+              </p>
+              <div class="comm-meta-grid">
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Ý nghĩa gắn kết cổ đông</span>
+                  Từ đây bạn không còn phân biệt tuyến mình hay tuyến bạn: mọi người tiêu dùng bước ra từ trung tâm Amway toàn quốc đều góp vào quỹ chung, giúp bạn đồng hành lâu dài như một cổ đông.
+                </div>
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Bước ngoặt nhà đầu tư</span>
+                  Chi tiêu 500–600tr/năm vẫn dư <span class="hl-gold-mark">900 triệu – 1 tỷ/năm</span> để tích lũy bất động sản không cần đòn bẩy nợ vay.
+                </div>
+              </div>
+            </article>
+
+            <!-- Khoản 7 -->
+            <article class="comm-card is-highlighted">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 07</span>
+                  <span class="comm-rate-tag">0,25% QUỸ NĂM DIAMOND</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng năm Diamond (6 nhánh bền vững ≥ 6 tháng)</h3>
+              <p style="margin:0;">
+                Nhân đôi từ 3 nhánh lên <span class="hl-teal">6 tuyến bảo trợ (A, B, C, D, E, F)</span> đạt 21% tối thiểu 6 tháng/năm. Ngoài hưởng chung quỹ 3 nhánh, bạn được chia riêng quỹ <span class="hl-amber">0,25%</span> dành cho nhóm ≥ 6 nhánh. Tổng thu nhập <span class="hl-pine">Founder Diamond ổn định đạt 2,5 – 3 tỷ đồng/năm</span> (360tr thành tích + 1,296 tỷ lãnh đạo + 1,08 tỷ phát triển 30 tầng + các quỹ năm &amp; thưởng PQ/FQ/FA).
+              </p>
+            </article>
+
+            <!-- Khoản 8 -->
+            <article class="comm-card">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 08</span>
+                  <span class="comm-rate-tag">0,25% DIAMOND PLUS</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Hoa hồng năm Diamond Plus (Từ 7 nhánh trở lên)</h3>
+              <p style="margin:0;">
+                Khi xuất hiện nhánh thứ 7 đạt doanh số 300 triệu từ 6 tháng trở lên trong năm tài chính, bạn bước vào quỹ chia <span class="hl-amber">0,25%</span> dành riêng cho nhóm Diamond Plus trở lên theo công thức tỷ lệ của Amway.
+              </p>
+            </article>
+
+            <!-- Khoản 9 -->
+            <article class="comm-card">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 09</span>
+                  <span class="comm-rate-tag">QUỸ THƯỞNG LÊN ĐẾN 20 TỶ</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Tiền thưởng danh hiệu mới (OTCA / Executive lên tới Crown Ambassador)</h3>
+              <p style="margin:0;">
+                Mỗi lần chinh phục danh hiệu mới bạn nhận thưởng ngay (và thêm 1 lần duy trì vào năm kế tiếp): <span class="hl-teal">EDC</span> nhận <span class="hl-amber">437 triệu</span>, <span class="hl-teal">Double Diamond</span> nhận <span class="hl-amber">625 triệu</span> (+206 triệu năm sau), tiếp đến Triple Diamond, Crown, Crown Ambassador và Founder Crown Ambassador. Tổng ngân sách thưởng danh hiệu đặt sẵn là <span class="hl-gold-mark">20 tỷ đồng</span>.
+              </p>
+            </article>
+
+            <!-- Khoản 10 -->
+            <article class="comm-card is-highlighted">
+              <div class="comm-top">
+                <div class="comm-badge-wrap">
+                  <span class="index-num">KHOẢN 10</span>
+                  <span class="comm-rate-tag">FAA · LÊN TỚI 750% + NHÁNH ĐẶC BIỆT</span>
+                </div>
+                
+              </div>
+              <h3 class="comm-title">Tiền thưởng FAA (Founder Achievement Award — Từ Nhà Sáng Lập)</h3>
+              <p style="margin:0;">
+                Phần thưởng danh giá nhất từ nhà sáng lập Amway dành cho <span class="hl-teal">Diamond trở lên</span> có ít nhất <span class="hl-amber">4 tuyến Founder Platinum</span> và đạt tối thiểu <span class="hl-pine">20 điểm FAA</span> (Founder Platinum = 1đ, tối đa 6đ/nhánh; Emerald = 1,5đ; Diamond = 3đ — không giới hạn chiều sâu, tối đa <strong>30 điểm/nhánh</strong>).
+              </p>
+              <div class="comm-meta-grid">
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Hệ số nhân &amp; Nhánh đặc biệt (30 điểm)</span>
+                  • 20 điểm (4 nhánh) = <strong>200%</strong>; 27đ = 250%; 35đ = 300%<br>
+                  • 8 nhánh (45–75đ) = <strong>450%–500%</strong>; 12 nhánh (150đ) = <span class="hl-amber">750%</span><br>
+                  • Nhánh 30đ: 2 nhánh = 40.000 USD; 4 nhánh = 80.000 USD; 8 nhánh = <span class="hl-pine">220.000 USD/năm</span>.
+                </div>
+                <div class="comm-subbox">
+                  <span class="comm-sublabel">Ví dụ thực tế: Ông Jimmy</span>
+                  Thu nhập tháng bình quân 1,5 tỷ × 750% + 4 nhánh đặc biệt (~500tr/nhánh = 2 tỷ) = <span class="hl-gold-mark">13,5 tỷ/năm</span> (chưa tính thu nhập tháng, và vẫn tiếp tục chi trả qua đời con).
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 03: BỘ MÔ PHỎNG CÔNG THỨC & CHỨNG MINH SỰ CÔNG BẰNG -->
+        <section class="lecture-section" id="sec-03">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 03 · THỰC HÀNH TƯƠNG TÁC</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Mô phỏng Công thức Tính Tiền &amp; Chứng minh Sự Công Bằng</h2>
+              <p class="section-deck">Công thức bất biến: Tiền của bạn = Tổng tiền cả nhóm bạn − Tiền của các tuyến bảo trợ bên dưới bạn.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-03" onclick="toggleDone('sec-03')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <p>
+            Tại sao doanh số 300 triệu nhân 21% bằng ~60–62 triệu nhưng bạn chỉ thực nhận <span class="hl-teal">30,9 triệu</span> (chưa tính thưởng BF/BB)? Vì bạn không tự đi bán 300 triệu một mình, mà hướng dẫn 5 người bạn A, B, C, D, E cùng phân phối. Hãy tự kéo thanh trượt dưới đây để kiểm chứng cách chia hoa hồng và các khoản thưởng kèm theo:
+          </p>
+
+          <div class="sim-box">
+            <h3 style="margin-top:0; font-family: var(--font-headline);">A. Bộ tính Hoa hồng Thành tích + Thưởng Kết Cấu (BF/BB) + Thưởng Năm PQ</h3>
+            <div class="sim-grid">
+              <div class="field-group">
+                <label class="field-label" for="slider-you">Khách hàng &amp; Bạn (triệu đ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-you" min="0" max="100" step="2" value="20" oninput="syncBranchFromSlider('you', this.value)">
+                  <input type="number" id="num-you" class="num-input" min="0" max="300" step="1" value="20" oninput="syncBranchFromNum('you', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="slider-a">Nhánh A (triệu đ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-a" min="0" max="300" step="5" value="10" oninput="syncBranchFromSlider('a', this.value)">
+                  <input type="number" id="num-a" class="num-input" min="0" max="500" step="1" value="10" oninput="syncBranchFromNum('a', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="slider-b">Nhánh B (triệu đ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-b" min="0" max="300" step="5" value="30" oninput="syncBranchFromSlider('b', this.value)">
+                  <input type="number" id="num-b" class="num-input" min="0" max="500" step="1" value="30" oninput="syncBranchFromNum('b', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="slider-c">Nhánh C (triệu đ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-c" min="0" max="300" step="5" value="60" oninput="syncBranchFromSlider('c', this.value)">
+                  <input type="number" id="num-c" class="num-input" min="0" max="500" step="1" value="60" oninput="syncBranchFromNum('c', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="slider-d">Nhánh D (triệu đ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-d" min="0" max="300" step="5" value="80" oninput="syncBranchFromSlider('d', this.value)">
+                  <input type="number" id="num-d" class="num-input" min="0" max="500" step="1" value="80" oninput="syncBranchFromNum('d', this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="slider-e">Nhánh E (triệu đ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="slider-e" min="0" max="300" step="5" value="100" oninput="syncBranchFromSlider('e', this.value)">
+                  <input type="number" id="num-e" class="num-input" min="0" max="500" step="1" value="100" oninput="syncBranchFromNum('e', this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-sm);">
+              <div class="field-group" style="max-width: 280px;">
+                <label class="field-label" for="pq-months">Số tháng đạt 21% trong năm (Tính thưởng PQ):</label>
+                <select id="pq-months" class="num-input" style="width: 100%; text-align:left;" onchange="recalcSimulator()">
+                  <option value="0">0 tháng (Chưa đạt 21%)</option>
+                  <option value="2">2 tháng (Hệ số +20%)</option>
+                  <option value="5">5 tháng (Hệ số +25%)</option>
+                  <option value="10" selected>10 tháng (Hệ số +30%)</option>
+                  <option value="12">12 tháng (Hệ số +30%)</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="resetSimulatorDefault()">Khôi phục ví dụ bài giảng (300tr)</button>
+            </div>
+
+            <div class="kpi-strip" id="sim-kpi-strip">
+              <div class="figure-card">
+                <span class="fig-label">Tổng Doanh Số Nhóm</span>
+                <div class="fig-value" id="out-total-sales">300 triệu</div>
+                <span id="out-your-pct" class="hl-amber">Mức thành tích: 21%</span>
+              </div>
+              <div class="figure-card">
+                <span class="fig-label">Hoa Hồng Thành Tích</span>
+                <div class="fig-value" id="out-base-comm">30,90 triệu</div>
+                <span id="out-downline-sum" style="font-size:0.85rem; color: var(--on-surface-variant);">Đã trừ nhóm dưới: 29,10tr</span>
+              </div>
+              <div class="figure-card">
+                <span class="fig-label">Thưởng Kết Cấu (15% / 20%)</span>
+                <div class="fig-value" id="out-bfbb-bonus">+10,82 triệu</div>
+                <span id="out-bfbb-status" class="hl-pine">Đủ cả 15% + 20% (35%)</span>
+              </div>
+              <div class="figure-card" style="background: var(--highlight-gold-wash);">
+                <span class="fig-label">Tổng Thu Nhập Tháng &amp; PQ Năm</span>
+                <div class="fig-value" id="out-month-total" style="color: var(--tertiary);">41,72 triệu/tháng</div>
+                <span id="out-pq-year" class="hl-teal">Thưởng năm PQ: ~92,70 triệu</span>
+              </div>
+            </div>
+
+            <div id="sim-breakdown-text" style="margin-top: var(--space-md); font-size: 0.92rem; color: var(--on-surface-variant);"></div>
+          </div>
+
+          <div class="sim-box" style="margin-top: var(--space-lg);">
+            <h3 style="margin-top:0; font-family: var(--font-headline);">B. Giải đáp thắc mắc: Người vào sau có làm cho người trước hưởng không?</h3>
+            <p style="margin-top:0; font-size: 0.9375rem;">
+              Chọn một kịch bản thực tế từ bài giảng để xem ngay ai làm nhiều hơn thì hưởng nhiều hơn:
+            </p>
+            <div class="fairness-presets">
+              <button type="button" class="btn btn-secondary is-active" id="fair-btn-1" onclick="runFairnessScenario(1)">Kịch bản 1: Nhánh nhỏ (Bạn 2tr · A 10tr · B 20tr)</button>
+              <button type="button" class="btn btn-secondary" id="fair-btn-2" onclick="runFairnessScenario(2)">Kịch bản 2: Cấp Lãnh đạo (A 1 nhánh · B 3 nhánh · C 6 nhánh)</button>
+            </div>
+            <div id="fairness-output" class="comm-subbox" style="background: var(--surface-container-low);"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 04: LỘ TRÌNH CHINH PHỤC DIAMOND & KỶ LUẬT THỜI GIAN -->
+        <section class="lecture-section" id="sec-04">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 04 · LỘ TRÌNH DIAMOND</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Lộ trình từng bước chinh phục cấp bậc Diamond</h2>
+              <p class="section-deck">Thu nhập tại Amway hoàn toàn biết trước kết quả và không có giới hạn trần. Chọn từng cột mốc để xem điều kiện và thu nhập tương ứng.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-04" onclick="toggleDone('sec-04')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="roadmap-steps" id="roadmap-buttons">
+            <button type="button" class="roadmap-step-btn is-selected" id="rm-btn-1" onclick="selectRoadmapStep(1)">
+              <span class="index-num">BƯỚC 1 · 6–12 THÁNG</span>
+              <div style="font-weight:700; margin-top: var(--space-xs);">Silver / 21% (10.000 PV)</div>
+              <div style="font-size:0.875rem; color: var(--secondary); font-weight:600;">30 – 41 triệu/tháng</div>
+            </button>
+            <button type="button" class="roadmap-step-btn" id="rm-btn-2" onclick="selectRoadmapStep(2)">
+              <span class="index-num">BƯỚC 2 · 6–12 THÁNG ĐẠT 21%</span>
+              <div style="font-weight:700; margin-top: var(--space-xs);">Platinum &amp; Founder Platinum</div>
+              <div style="font-size:0.875rem; color: var(--secondary); font-weight:600;">&gt; 500 triệu/năm</div>
+            </button>
+            <button type="button" class="roadmap-step-btn" id="rm-btn-3" onclick="selectRoadmapStep(3)">
+              <span class="index-num">BƯỚC 3 · 3 NHÁNH 21%</span>
+              <div style="font-weight:700; margin-top: var(--space-xs);">Emerald (3 Tuyến Bảo Trợ)</div>
+              <div style="font-size:0.875rem; color: var(--tertiary); font-weight:600;">~1,5 tỷ/năm (Dư ~1 tỷ đầu tư)</div>
+            </button>
+            <button type="button" class="roadmap-step-btn" id="rm-btn-4" onclick="selectRoadmapStep(4)">
+              <span class="index-num">BƯỚC 4 · 6 NHÁNH 21%</span>
+              <div style="font-weight:700; margin-top: var(--space-xs);">Diamond (6 Tuyến Bảo Trợ)</div>
+              <div style="font-size:0.875rem; color: var(--positive); font-weight:600;">2,5 – 3 tỷ/năm + Đặc quyền</div>
+            </button>
+            <button type="button" class="roadmap-step-btn" id="rm-btn-5" onclick="selectRoadmapStep(5)">
+              <span class="index-num">BƯỚC 5 · 8–14 NHÁNH</span>
+              <div style="font-weight:700; margin-top: var(--space-xs);">Double Diamond → FCA</div>
+              <div style="font-size:0.875rem; color: var(--secondary); font-weight:600;">300tr → &gt;1 tỷ/tháng + 20 tỷ thưởng</div>
+            </button>
+          </div>
+
+          <div class="roadmap-detail-panel" id="roadmap-detail-panel"></div>
+
+          <div class="chart-card">
+            <h3 style="margin:0 0 var(--space-xs) 0; font-family: var(--font-headline);">Biểu đồ tiềm năng thu nhập năm theo cấp bậc (Triệu đồng/năm)</h3>
+            <p style="margin:0 0 var(--space-sm) 0; font-size:0.875rem; color: var(--on-surface-variant);">
+              Số liệu đối chiếu trực tiếp từ ví dụ của diễn giả Hoàng Quân FCA (từ nền tảng 21% đến mức Jimmy FAA).
+            </p>
+            <div class="chart-wrap">
+              <canvas id="income-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="sim-box" style="margin-top: var(--space-lg);">
+            <h3 style="margin-top:0; font-family: var(--font-headline);">Kỷ luật thời gian 24 giờ để xây sự nghiệp trong 2–5 năm</h3>
+            <p style="margin-top:0; font-size: 0.9375rem;">
+              Chúng ta mất <span class="hl-teal">17 năm đi học</span> (12 năm phổ thông + 5 năm đại học) vẫn chưa chắc có thu nhập cao hay ngôi nhà mơ ước. Với Amway, bạn không cần bỏ việc hiện tại — hãy tối ưu hóa quỹ 24 giờ/ngày:
+            </p>
+            <div class="comm-meta-grid">
+              <div class="comm-subbox">
+                <span class="comm-sublabel">8 tiếng công việc chính</span>
+                Làm tròn trách nhiệm chuyên môn ban ngày để đảm bảo cuộc sống hiện tại.
+              </div>
+              <div class="comm-subbox">
+                <span class="comm-sublabel">6 tiếng ngủ + 5–6 tiếng sinh hoạt</span>
+                Tiết giảm 2 tiếng ngủ dư và 3 tiếng giải trí lướt mạng để dành <span class="hl-amber">2–3 giờ buổi tối &amp; ngày Chủ Nhật</span> học tập, xây dựng hệ thống.
+              </div>
+              <div class="comm-subbox">
+                <span class="comm-sublabel">Tầm nhìn 2 – 5 – 10 năm</span>
+                Kiên trì học <strong>NDO 1–5</strong>, quy trình bán hàng &amp; sản phẩm để gặt hái thành quả Emerald / Diamond bền vững.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 05: ĐIỂM NHẤN CHIA SẺ CỦA CÁC LÃNH ĐẠO DIAMOND -->
+        <section class="lecture-section" id="sec-05">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 05 · GÓC NHÌN LÃNH ĐẠO DIAMOND</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Điểm nhấn chia sẻ từ các lãnh đạo Diamond &amp; Hoàng Quân FCA</h2>
+              <p class="section-deck">Những giá trị phi tài chính chỉ có ở vị trí Diamond và hình mẫu thực tế của các bậc thầy đi trước.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-05" onclick="toggleDone('sec-05')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+              <button type="button" class="btn btn-gold" onclick="launchFireworks(6)">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Chúc mừng Diamond</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="diamond-spotlight">
+            <h3 style="margin-top:0; font-family: var(--font-headline); color: var(--secondary);">
+              Hành trình thực chứng của Diamond Hoàng Quân &amp; Các Thầy Tuyến Trên
+            </h3>
+            <p style="margin:0;">
+              Cách đây hơn 10 năm, anh <span class="hl-amber">Hoàng Quân</span> đặt mục tiêu giúp 3 người bạn đạt 21% (80–100 triệu/tháng) để trả góp căn nhà đầu tiên tại TP.HCM, rồi vươn lên <span class="hl-teal">Diamond</span> và <span class="hl-pine">FCA</span>. Trong hệ thống còn có những tấm gương rực rỡ như <span class="hl-gold-mark">Thầy Khu (Founder Crown Ambassador)</span> và người thầy của thầy Khu là <span class="hl-gold-mark">Thầy Fu Hawkin</span> — người đạt Founder Crown Ambassador tại <strong>3 quốc gia</strong> với khoảng <strong>60 tuyến bảo trợ</strong> khác nhau.
+            </p>
+
+            <div class="privilege-grid">
+              <div class="privilege-item">
+                <span class="comm-sublabel">1. Vinh danh sân khấu >10.000 người</span>
+                Được tri ân trên nhà thi đấu lớn và chỉ duy nhất <span class="hl-amber">cha mẹ mình mới được mời lên sân khấu</span> cùng chứng kiến giây phút tự hào.
+              </div>
+              <div class="privilege-item">
+                <span class="comm-sublabel">2. Thảm đỏ &amp; Ghế danh dự toàn cầu</span>
+                Đi đến bất kỳ quốc gia nào trong <strong>109 nước</strong> Amway có mặt đều được ngồi ghế danh dự và hình ảnh treo tại <span class="hl-teal">trụ sở chính ở Mỹ</span>.
+              </div>
+              <div class="privilege-item">
+                <span class="comm-sublabel">3. Du lịch hạng Thương gia (Business Class)</span>
+                Mỗi năm trải nghiệm du lịch miễn phí đẳng cấp 5 sao toàn cầu trên khoang <span class="hl-pine">Business Class</span>.
+              </div>
+              <div class="privilege-item">
+                <span class="comm-sublabel">4. Chương trình đào tạo Thế hệ Thứ 2</span>
+                Khác với vị trí CEO/Giám đốc tài chính nghỉ hưu là hết quyền điều hành, Amway lên kế hoạch đào tạo con cái của Diamond ngay từ nhỏ để yêu và <span class="hl-amber">tiếp nối sứ mệnh</span> chứ không chỉ thụ hưởng tiền bạc.
+              </div>
+            </div>
+          </div>
+          <div class="floral-divider" aria-hidden="true">
+            <svg width="84" height="22" viewBox="0 0 84 22" fill="none">
+              <path d="M4 11 H28 M56 11 H80" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="42" cy="11" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="42" cy="4.5" r="3" stroke="currentColor" stroke-width="1"/>
+              <circle cx="42" cy="17.5" r="3" stroke="currentColor" stroke-width="1"/>
+              <circle cx="35.5" cy="11" r="3" stroke="currentColor" stroke-width="1"/>
+              <circle cx="48.5" cy="11" r="3" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- SECTION 06: CÁC CÂU NÓI HAY CỦA ANH HOÀNG QUÂN -->
+        <section class="lecture-section" id="sec-06">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 06 · TRÍCH DẪN TRUYỀN CẢM HỨNG</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Những câu nói đắt giá của anh Hoàng Quân FCA</h2>
+              <p class="section-deck">Bấm vào nút nghe ở từng câu trích dẫn để cảm nhận trọn vẹn tinh thần chia sẻ nhiệt huyết trong buổi giảng.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-06" onclick="toggleDone('sec-06')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quotes-grid">
+            <blockquote class="quote-card" style="margin:0;">
+              <p class="quote-text">“Thành công trong Amway không phải là bạn thắng bao nhiêu người, không phải hơn bao nhiêu người — mà quan trọng nhất là bạn giúp được bao nhiêu người cùng thành công.”</p>
+              <footer class="quote-footer">
+                <span>Giá trị giúp đỡ · Hoa hồng 6%</span>
+                
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card" style="margin:0;">
+              <p class="quote-text">“Vào trước hay vào sau không quan trọng, mà quan trọng là sự nỗ lực của chúng ta. Ước mơ lớn, giúp đỡ nhiều người thì thu nhập vẫn cao hơn người đi trước.”</p>
+              <footer class="quote-footer">
+                <span>Sự công bằng tuyệt đối</span>
+                
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card" style="margin:0;">
+              <p class="quote-text">“Nếu đến Amway mà chỉ muốn bán lẻ để kiếm 10% thì không đáng; công việc chính của chúng ta là xây dựng hệ thống người tiêu dùng và kết nối người muốn khởi nghiệp.”</p>
+              <footer class="quote-footer">
+                <span>Tư duy xây dựng hệ thống</span>
+                
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card" style="margin:0;">
+              <p class="quote-text">“Điều quan trọng ở sự kế thừa không phải chỉ để lại tài sản hay vị trí, mà là thừa kế cho con một môi trường tích cực — luôn động viên, nâng đỡ và không áp lực KPI.”</p>
+              <footer class="quote-footer">
+                <span>Di sản văn hóa cho thế hệ 2</span>
+                
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card" style="margin:0;">
+              <p class="quote-text">“Không hiểu Amway thì thấy Amway nhỏ, nhưng khi đã hiểu rồi thì thấy Amway rất giá trị và mang lại sự đảm bảo vững chắc cho cả dòng tộc.”</p>
+              <footer class="quote-footer">
+                <span>Tầm nhìn dài hạn 40 năm</span>
+                
+              </footer>
+            </blockquote>
+
+            <blockquote class="quote-card" style="margin:0;">
+              <p class="quote-text">“Làm việc đến hôm nay đã mười mấy năm, Quân vẫn liên tục làm và chia sẻ với tâm thế luôn như ngày đầu tiên.”</p>
+              <footer class="quote-footer">
+                <span>Tâm thế nhà lãnh đạo FCA</span>
+                
+              </footer>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- SECTION 07: GIÁ TRỊ CỐT LÕI & THÀNH CÔNG 360 ĐỘ + QUIZ -->
+        <section class="lecture-section" id="sec-07">
+          <div class="section-header-row">
+            <div>
+              <span class="dossier-pill">PHẦN 07 · GIÁ TRỊ CỐT LÕI &amp; KIỂM TRA NHANH</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">4 Lợi ích bền vững, 5 Giá trị cốt lõi &amp; Thành công 360°</h2>
+              <p class="section-deck">Ngoài tài chính, kinh doanh Amway mang lại sự trọn vẹn về sức khỏe, thời gian, gia đình và đóng góp cho xã hội.</p>
+            </div>
+            <div class="section-actions">
+              
+              <button type="button" class="btn btn-secondary" id="done-btn-sec-07" onclick="toggleDone('sec-07')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="values-grid">
+            <div class="value-card">
+              <span class="index-num">4 LỢI ÍCH CỘNG HƯỞNG</span>
+              <ul style="padding-left: 1.15rem; margin: var(--space-sm) 0 0 0;">
+                <li><span class="hl-teal">Lợi cho mình:</span> Có thu nhập &amp; dùng sản phẩm chất lượng.</li>
+                <li><span class="hl-amber">Lợi cho người:</span> Trao cơ hội đổi đời &amp; sức khỏe cho bạn bè.</li>
+                <li><span class="hl-pine">Lợi cho xã hội:</span> Tự chủ khởi nghiệp, giảm gánh nặng an sinh.</li>
+                <li><span class="hl-pine">Lợi cho môi trường:</span> Sản phẩm sinh học giữ những dòng sông xanh.</li>
+              </ul>
+            </div>
+
+            <div class="value-card">
+              <span class="index-num">5 GIÁ TRỊ KINH DOANH</span>
+              <ul style="padding-left: 1.15rem; margin: var(--space-sm) 0 0 0;">
+                <li><span class="hl-teal">Làm chủ:</span> Tự chủ thời gian &amp; thu nhập; nhà xưởng, pháp lý, giao nhận đã có Amway lo.</li>
+                <li><span class="hl-amber">Công bằng:</span> Không phân biệt bằng cấp, giàu nghèo, mặt bằng.</li>
+                <li><span class="hl-pine">Giúp đỡ &amp; Cộng đồng:</span> Người đi trước cầm tay chỉ việc.</li>
+                <li><span class="hl-teal">Sự nghiệp lớn &amp; Đảm bảo:</span> Mở rộng 109 quốc gia với mặt hàng thiết yếu (đánh răng, gội đầu, dinh dưỡng).</li>
+                <li><span class="hl-amber">Kế thừa:</span> Để lại môi trường tích cực cho con cái.</li>
+              </ul>
+            </div>
+
+            <div class="value-card">
+              <span class="index-num">THÀNH CÔNG 360°</span>
+              <ul style="padding-left: 1.15rem; margin: var(--space-sm) 0 0 0;">
+                <li><span class="hl-pine">Sức khỏe</span> &amp; kiến thức chăm sóc chủ động.</li>
+                <li><span class="hl-teal">Tài chính</span> &amp; tự do làm chủ thời gian.</li>
+                <li><span class="hl-amber">Gia đình hạnh phúc:</span> Ba mẹ, con cái, dâu rể có thể đồng hành.</li>
+                <li><span class="hl-teal">Phát triển bản thân:</span> Amway thuê chuyên gia MC, thuyết trình, quản lý đào tạo từ cấp Silver/Platinum.</li>
+                <li><span class="hl-pine">Du lịch 5 sao miễn phí</span> &amp; để lại sự nghiệp trường tồn.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sim-box" style="margin-top: var(--space-lg);">
+            <h3 style="margin-top:0; font-family: var(--font-headline);">Ôn tập nhanh NDO 1 (Trả lời đúng cả 4 câu để kích hoạt pháo hoa chúc mừng!)</h3>
+            <div id="quiz-container"></div>
+            <div id="quiz-summary" style="font-weight:700; color: var(--secondary); margin-top: var(--space-sm);"></div>
+          </div>
+        </section>
+
+        <footer style="text-align: center; padding: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+          Nguồn nội dung: Bản ghi bài giảng «NDO 1 Tiềm năng thu nhập &amp; Giá trị KD Amway» — Diễn giả Hoàng Quân FCA (Kênh YouTube Huỳnh Lê Hoàng Quân). Dành cho mục đích học tập &amp; ôn luyện.
+        </footer>
+      </main>
+
+      <!-- 3 PHẦN: BẢNG ĐỒNG HÀNH HỌC TẬP & TRA CỨU NHANH -->
+      <aside class="col-3-companion" aria-label="Bảng tóm tắt và công cụ đồng hành">
+        <div class="aside-box">
+          <span class="dossier-pill">TIẾN ĐỘ HỌC TẬP</span>
+          <h3 class="aside-heading" style="margin-top: var(--space-xs);">Hoàn thành bài giảng NDO 1</h3>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family: var(--font-label); font-size: var(--label-size);">
+            <span id="progress-label">0 / 7 phần đã hiểu</span>
+            <button type="button" style="background:none; border:none; color: var(--secondary); font-weight:700; cursor:pointer; padding:0;" onclick="resetProgress(this)">Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <span class="dossier-pill">CÔNG THỨC VÀNG</span>
+          <h3 class="aside-heading" style="margin-top: var(--space-xs);">Quy tắc tính thu nhập</h3>
+          <p style="margin:0; font-size: 0.9rem;">
+            <span class="hl-teal">Thu nhập của bạn</span> = Tổng tiền nhóm bạn đạt được <strong>trừ đi</strong> tổng tiền của các tuyến bảo trợ bên dưới bạn.
+          </p>
+          <hr style="border:none; border-top: var(--card-border); margin: var(--space-sm) 0;">
+          <p style="margin:0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            • <strong>1 PV</strong> ≈ 26.800đ (chưa thuế)<br>
+            • <strong>Năm tài chính:</strong> 01/09 – 31/08<br>
+            • <strong>Trần hoa hồng tháng:</strong> 21% + 2% + 6% + 1% = <span class="hl-amber">30%</span><br>
+            • <strong>Tổng đài đặt hàng:</strong> <span class="hl-pine">1800 1700</span>
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <span class="dossier-pill">TÓM TẮT 10 KHOẢN</span>
+          <h3 class="aside-heading" style="margin-top: var(--space-xs);">Danh mục tra nhanh</h3>
+          <ol style="padding-left: 1.25rem; margin: 0; font-size: 0.875rem; line-height: 1.6;">
+            <li>Bán lẻ (<span class="hl-amber">10%</span>)</li>
+            <li>Thành tích (<span class="hl-teal">3%–21%</span> + BF/BB + PQ)</li>
+            <li>Lãnh đạo (<span class="hl-pine">6%</span> ≈ 18tr/nhánh)</li>
+            <li>Ruby (<span class="hl-teal">2%</span> từ 20.000 PV)</li>
+            <li>Phát triển (<span class="hl-amber">1%</span> chiều sâu)</li>
+            <li>Năm Emerald (<span class="hl-pine">0,25%</span> · 3 nhánh)</li>
+            <li>Năm Diamond (<span class="hl-teal">0,25%</span> · 6 nhánh)</li>
+            <li>Diamond Plus (<span class="hl-amber">0,25%</span> · 7 nhánh)</li>
+            <li>Thưởng danh hiệu (<span class="hl-pine">20 tỷ</span>)</li>
+            <li>Quỹ nhà sáng lập <span class="hl-brick">FAA</span> (đến 750%)</li>
+          </ol>
+        </div>
+
+        <div class="aside-box" style="background: var(--highlight-gold-wash);">
+          <h3 class="aside-heading">Ghi chú cá nhân khi học</h3>
+          <label for="personal-note" class="field-label">Mục tiêu 6–12 tháng của bạn:</label>
+          <textarea id="personal-note" rows="3" style="width:100%; margin-top: var(--space-xs); padding: var(--space-sm); border-radius: var(--rounded); border: var(--card-border); background: var(--surface-container-low);" placeholder="Ví dụ: Đạt 21% vào tháng 8/2027 cùng 3 tuyến bảo trợ…" oninput="saveUserNote(this.value)"></textarea>
+          <div id="note-saved-msg" style="font-family: var(--font-label); font-size: 0.72rem; color: var(--positive); margin-top: var(--space-xs);"></div>
+        </div>
+      </aside>
+
+      <!-- 1 PHẦN: THANH CHỈ MỤC DỌC (1FR) -->
+      <nav class="col-1-rail" aria-label="Điều hướng nhanh 7 phần">
+        <div class="rail-title">Mục lục</div>
+        <a href="#sec-01" class="rail-link" id="rail-sec-01"><span class="rail-num">01</span><span>21% &amp; 6-3-1</span></a>
+        <a href="#sec-02" class="rail-link" id="rail-sec-02"><span class="rail-num">02</span><span>10 Hoa hồng</span></a>
+        <a href="#sec-03" class="rail-link" id="rail-sec-03"><span class="rail-num">03</span><span>Tính &amp; Công bằng</span></a>
+        <a href="#sec-04" class="rail-link" id="rail-sec-04"><span class="rail-num">04</span><span>Lộ trình</span></a>
+        <a href="#sec-05" class="rail-link" id="rail-sec-05"><span class="rail-num">05</span><span>Diamond</span></a>
+        <a href="#sec-06" class="rail-link" id="rail-sec-06"><span class="rail-num">06</span><span>Câu nói hay</span></a>
+        <a href="#sec-07" class="rail-link" id="rail-sec-07"><span class="rail-num">07</span><span>360° &amp; Quiz</span></a>
+        <div style="text-align:center; padding-top: var(--space-xs); color: var(--floral-tint);" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="3" fill="currentColor"/>
+            <circle cx="14" cy="7" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="14" cy="21" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="7" cy="14" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="21" cy="14" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       STATE & PERSISTENCE (Gemini Notebook Shim API)
+    ============================================================ */
+    const appState = {
+      completedSections: [],
+      voiceGender: `female`,
+      volume: 85,
+      muted: false,
+      rate: 0.98,
+      roadmapStep: 1,
+      quizAnswers: {},
+      note: ``
+    };
+
+    const ALL_SECTIONS = [`sec-01`, `sec-02`, `sec-03`, `sec-04`, `sec-05`, `sec-06`, `sec-07`];
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      renderQuiz();
+      selectRoadmapStep(1, true);
+      recalcSimulator();
+      runFairnessScenario(1, true);
+      renderIncomeChart();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedSections)) appState.completedSections = saved.completedSections;
+            if (saved.voiceGender === `male` || saved.voiceGender === `female`) appState.voiceGender = saved.voiceGender;
+            if (typeof saved.volume === `number`) appState.volume = saved.volume;
+            if (typeof saved.muted === `boolean`) appState.muted = saved.muted;
+            if (typeof saved.rate === `number`) appState.rate = saved.rate;
+            if (typeof saved.roadmapStep === `number`) appState.roadmapStep = saved.roadmapStep;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.note === `string`) appState.note = saved.note;
+          }
+        } catch (e) {
+          // Ignore load errors
+        }
+      }
+
+      applyRestoredUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function applyRestoredUI() {
+      selectVoiceGender(appState.voiceGender, true);
+      updateVolumeUI();
+      const rateSel = document.getElementById(`rate-select`);
+      if (rateSel) rateSel.value = String(appState.rate);
+      const noteEl = document.getElementById(`personal-note`);
+      if (noteEl) noteEl.value = appState.note || ``;
+      selectRoadmapStep(appState.roadmapStep || 1, true);
+      updateProgressUI();
+      restoreQuizUI();
+    }
+
+    /* ============================================================
+       PROGRESS TRACKING
+    ============================================================ */
+    function toggleDone(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+        playChime(587.33, 0.12);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateProgressUI() {
+      ALL_SECTIONS.forEach((id) => {
+        const isDone = appState.completedSections.includes(id);
+        const btn = document.getElementById(`done-btn-${id}`);
+        const rail = document.getElementById(`rail-${id}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, isDone);
+          btn.innerHTML = isDone
+            ? `<span>✓ Đã hiểu</span>`
+            : `<span>Đánh dấu xong</span>`;
+        }
+        if (rail) {
+          rail.classList.toggle(`is-done`, isDone);
+        }
+      });
+
+      const count = appState.completedSections.length;
+      const pct = Math.round((count / ALL_SECTIONS.length) * 100);
+      const fill = document.getElementById(`progress-fill`);
+      const wrap = document.getElementById(`progress-bar-wrap`);
+      const lbl = document.getElementById(`progress-label`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(pct));
+      if (lbl) lbl.textContent = `${count} / ${ALL_SECTIONS.length} phần đã hiểu (${pct}%)`;
+    }
+
+    function resetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Bấm lần nữa để xóa`;
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Đặt lại`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Đặt lại`;
+      appState.completedSections = [];
+      appState.quizAnswers = {};
+      updateProgressUI();
+      renderQuiz();
+      persistState();
+    }
+
+    function saveUserNote(val) {
+      appState.note = val;
+      const msg = document.getElementById(`note-saved-msg`);
+      if (msg) msg.textContent = `Đã lưu ghi chú học tập`;
+      persistState();
+    }
+
+    /* ============================================================
+       WEB AUDIO CHIME & SPEECH SYNTHESIS (SOUTHERN VIETNAMESE)
+    ============================================================ */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      return audioCtx;
+    }
+
+    function playChime(freq, duration) {
+      if (appState.muted || appState.volume <= 0) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === `suspended`) ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      const vol = (appState.volume / 100) * 0.14;
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    let availableVoices = [];
+    function loadVoices() {
+      if (`speechSynthesis` in window) {
+        availableVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if (`speechSynthesis` in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickSouthernVietnameseVoice(gender) {
+      loadVoices();
+      const viVoices = availableVoices.filter((v) =>
+        (v.lang || ``).toLowerCase().startsWith(`vi`)
+      );
+      if (viVoices.length === 0) return null;
+
+      const femaleHints = [`linh`, `hoai my`, `hoài my`, `my`, `mai`, `lan`, `chi`, `female`, `nu`, `nữ`, `an`];
+      const maleHints = [`nam minh`, `minh`, `nam`, `hieu`, `hiếu`, `trung`, `hung`, `male`];
+      const hints = gender === `female` ? femaleHints : maleHints;
+
+      const matched = viVoices.find((v) => {
+        const n = (v.name || ``).toLowerCase();
+        return hints.some((h) => n.includes(h));
+      });
+      if (matched) return matched;
+      if (gender === `male` && viVoices.length > 1) return viVoices[1];
+      return viVoices[0];
+    }
+
+    let isSpeakingAll = false;
+    let speakQueue = [];
+
+    function selectVoiceGender(gender, silent) {
+      appState.voiceGender = gender;
+      const btnF = document.getElementById(`btn-voice-female`);
+      const btnM = document.getElementById(`btn-voice-male`);
+      if (btnF) btnF.classList.toggle(`is-active`, gender === `female`);
+      if (btnM) btnM.classList.toggle(`is-active`, gender === `male`);
+      updateAudioStatus(
+        `Đã chọn ${gender === `female` ? `Giọng Nữ Miền Nam` : `Giọng Nam Miền Nam`} · Âm lượng ${appState.muted ? 0 : appState.volume}%.`
+      );
+      if (!silent) {
+        playChime(gender === `female` ? 660 : 440, 0.1);
+        persistState();
+      }
+    }
+
+    function adjustVolume(delta) {
+      appState.muted = false;
+      appState.volume = Math.max(0, Math.min(100, appState.volume + delta));
+      updateVolumeUI();
+      playChime(523.25, 0.08);
+      persistState();
+    }
+
+    function setVolumeFromSlider(val) {
+      appState.muted = false;
+      appState.volume = Math.max(0, Math.min(100, Number(val)));
+      updateVolumeUI();
+      persistState();
+    }
+
+    function toggleMute() {
+      appState.muted = !appState.muted;
+      updateVolumeUI();
+      if (!appState.muted) playChime(523.25, 0.08);
+      if (appState.muted && `speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      persistState();
+    }
+
+    function setSpeechRate(val) {
+      appState.rate = Number(val) || 0.98;
+      updateAudioStatus(`Tốc độ đọc: ${appState.rate}x · Âm lượng ${appState.muted ? 0 : appState.volume}%.`);
+      persistState();
+    }
+
+    function updateVolumeUI() {
+      const effectiveVol = appState.muted ? 0 : appState.volume;
+      const slider = document.getElementById(`volume-slider`);
+      const readout = document.getElementById(`volume-readout`);
+      const muteBtn = document.getElementById(`btn-mute`);
+      if (slider) slider.value = String(effectiveVol);
+      if (readout) readout.textContent = `${effectiveVol}%`;
+      if (muteBtn) muteBtn.classList.toggle(`is-active`, appState.muted);
+    }
+
+    function updateAudioStatus(text) {
+      const el = document.getElementById(`audio-status-text`);
+      if (el) el.textContent = text;
+    }
+
+    function speakText(text, label) {
+      if (!(`speechSynthesis` in window)) {
+        updateAudioStatus(`Trình duyệt hiện tại không hỗ trợ Web Speech API. Bạn vẫn có thể điều chỉnh âm lượng hiệu ứng chuông.`);
+        return;
+      }
+      window.speechSynthesis.cancel();
+
+      const cleanText = text.replace(/\s+/g, ` `).trim();
+      const chunks = splitVietnameseText(cleanText, 240);
+      speakQueue = chunks;
+      speakNextChunk(label);
+    }
+
+    function splitVietnameseText(text, maxLen) {
+      const sentences = text.split(/(?<=[.!?])\s+/);
+      const chunks = [];
+      let buf = ``;
+      sentences.forEach((s) => {
+        if ((buf + ` ` + s).length > maxLen && buf.length > 0) {
+          chunks.push(buf.trim());
+          buf = s;
+        } else {
+          buf += (buf ? ` ` : ``) + s;
+        }
+      });
+      if (buf.trim()) chunks.push(buf.trim());
+      return chunks;
+    }
+
+    function speakNextChunk(label) {
+      if (speakQueue.length === 0) {
+        isSpeakingAll = false;
+        const lbl = document.getElementById(`play-all-label`);
+        if (lbl) lbl.textContent = `Nghe toàn bài`;
+        updateAudioStatus(`Đã đọc xong: ${label}.`);
+        return;
+      }
+      const part = speakQueue.shift();
+      const utt = new SpeechSynthesisUtterance(part);
+      utt.lang = `vi-VN`;
+      const voice = pickSouthernVietnameseVoice(appState.voiceGender);
+      if (voice) utt.voice = voice;
+
+      utt.volume = appState.muted ? 0 : appState.volume / 100;
+      utt.rate = appState.rate;
+      // Southern Vietnamese warm cadence tuning for Male vs Female
+      utt.pitch = appState.voiceGender === `female` ? 1.08 : 0.85;
+
+      const voiceLabel = appState.voiceGender === `female` ? `Nữ Miền Nam` : `Nam Miền Nam`;
+      updateAudioStatus(`Đang đọc (${voiceLabel}${voice ? ` · ` + voice.name : ``}): ${label}…`);
+
+      utt.onend = () => speakNextChunk(label);
+      utt.onerror = () => {
+        speakQueue = [];
+        isSpeakingAll = false;
+        updateAudioStatus(`Không phát được giọng đọc trên thiết bị này — hãy thử bấm lại hoặc kiểm tra gói giọng tiếng Việt.`);
+      };
+      window.speechSynthesis.speak(utt);
+    }
+
+    function speakSection(secId, label) {
+      const el = document.getElementById(secId);
+      if (!el) return;
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(`button, select, input, canvas`).forEach((n) => n.remove());
+      speakText(clone.textContent || ``, label);
+    }
+
+    function togglePlayAll() {
+      if (isSpeakingAll && `speechSynthesis` in window) {
+        stopSpeech();
+        return;
+      }
+      isSpeakingAll = true;
+      const lbl = document.getElementById(`play-all-label`);
+      if (lbl) lbl.textContent = `Đang đọc (Bấm dừng)`;
+      const fullText = [
+        `Chào mừng bạn đến với bài giảng NDO số 1 của anh Hoàng Quân FCA về tiềm năng thu nhập và giá trị kinh doanh Amway.`,
+        `Bước đầu tiên không phải kiếm 3 phần trăm, mà là chinh phục cột mốc 21 phần trăm với thu nhập 30 đến 35 triệu đồng một tháng trong 6 đến 12 tháng.`,
+        `Thứ hai, hệ thống chi trả 10 khoản hoa hồng: từ 10 phần trăm bán lẻ, 3 đến 21 phần trăm thành tích kèm thưởng kết cấu 15 cộng 20 phần trăm và thưởng năm PQ 30 phần trăm.`,
+        `Khoản thứ ba là hoa hồng lãnh đạo 6 phần trăm tương đương 18 triệu mỗi tháng trên một nhánh 21 phần trăm — đây chính là thu nhập thụ động bền vững.`,
+        `Tiếp theo là 2 phần trăm Ruby, 1 phần trăm hoa hồng phát triển chiều sâu, và các quỹ chia năm 0,25 phần trăm cho Emerald 3 nhánh, Diamond 6 nhánh, Diamond Plus 7 nhánh, thưởng danh hiệu mới 20 tỷ và quỹ FAA lên tới 750 phần trăm.`,
+        `Quan trọng nhất, Amway vô cùng công bằng: người vào sau nếu nỗ lực giúp nhiều người hơn vẫn đạt thu nhập vượt xa người đi trước, đồng thời để lại môi trường nhân văn kế thừa cho thế hệ con cái.`
+      ].join(` `);
+      speakText(fullText, `Tóm tắt toàn bài NDO 1`);
+    }
+
+    function stopSpeech() {
+      speakQueue = [];
+      isSpeakingAll = false;
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      const lbl = document.getElementById(`play-all-label`);
+      if (lbl) lbl.textContent = `Nghe toàn bài`;
+      updateAudioStatus(`Đã dừng giọng đọc.`);
+    }
+
+    const COMMISSION_SCRIPTS = {
+      1: `Khoản 1: Hoa hồng bán lẻ 10 phần trăm. Mua giá nhà phân phối, ví dụ tuýp kem đánh răng 139 nghìn đồng, giao cho khách hàng nhận 10 phần trăm chi phí đi lại. Nhưng việc chính là xây dựng hệ thống người tiêu dùng và kết nối đối tác khởi nghiệp.`,
+      2: `Khoản 2: Hoa hồng thành tích từ 3 đến 21 phần trăm. Mức 21 phần trăm đạt ở 10 nghìn PV tương đương hơn 300 triệu, thu nhập 30 đến 35 triệu mỗi tháng. Khi có 3 tuyến bảo trợ, bạn nhận thêm 15 phần trăm cộng 20 phần trăm tiền thưởng kết cấu nâng lên 41,6 triệu, cộng thêm thưởng năm PQ lên tới 30 phần trăm.`,
+      3: `Khoản 3: Hoa hồng lãnh đạo 6 phần trăm. Khi giúp một người bạn đạt 300 triệu, Amway trả riêng cho bạn 18 triệu một tháng, tương đương sở hữu căn nhà 10 tỷ cho thuê. Giúp 3 người bạn sẽ có thu nhập 80 đến 100 triệu một tháng.`,
+      4: `Khoản 4: Hoa hồng Ruby 2 phần trăm, dành cho người có doanh số nhóm đạt từ 20 nghìn PV tương đương hơn 600 triệu trở lên, nhận thêm khoảng 12 triệu mỗi tháng.`,
+      5: `Khoản 5: Hoa hồng phát triển 1 phần trăm theo chiều sâu khi bạn đạt 21 phần trăm và có 3 nhánh 21 phần trăm. Ví dụ có 10 nhóm sâu sẽ nhận thêm 30 triệu mỗi tháng, xóa nhòa khoảng cách giữa lãnh đạo cấp trên và tuyến dưới.`,
+      6: `Khoản 6: Hoa hồng năm Emerald 0,25 phần trăm khi có 3 tuyến bảo trợ đạt 21 phần trăm từ 6 tháng trở lên. Thu nhập cả năm cấp Emerald ổn định đạt khoảng 1,5 tỷ đồng.`,
+      7: `Khoản 7: Hoa hồng năm Diamond 0,25 phần trăm khi có 6 tuyến bảo trợ đạt 21 phần trăm từ 6 tháng trở lên. Tổng thu nhập cả năm cấp Founder Diamond ổn định đạt 2,5 đến 3 tỷ đồng.`,
+      8: `Khoản 8: Hoa hồng năm Diamond Plus 0,25 phần trăm dành cho nhà phân phối phát triển từ 7 nhánh đạt 300 triệu trở lên.`,
+      9: `Khoản 9: Tiền thưởng danh hiệu mới với tổng quỹ lên tới 20 tỷ đồng. Ví dụ lên EDC nhận 437 triệu, Double Diamond nhận 625 triệu.`,
+      10: `Khoản 10: Tiền thưởng FAA từ nhà sáng lập Amway, dành cho Diamond có ít nhất 4 tuyến Founder Platinum và 20 điểm FAA trở lên, hệ số thưởng lên tới 750 phần trăm cùng thưởng nhánh đặc biệt tới 220 nghìn đô la một năm.`
+    };
+
+    function speakSingleCommission(num) {
+      const txt = COMMISSION_SCRIPTS[num];
+      if (txt) speakText(txt, `Khoản hoa hồng số ${num}`);
+    }
+
+    const QUOTES_SCRIPTS = [
+      `Thành công trong Amway không phải là bạn thắng bao nhiêu người, không phải hơn bao nhiêu người, mà quan trọng nhất là bạn giúp được bao nhiêu người cùng thành công.`,
+      `Vào trước hay vào sau không quan trọng, mà quan trọng là sự nỗ lực của chúng ta. Ước mơ lớn, giúp đỡ nhiều người thì thu nhập vẫn cao hơn người đi trước.`,
+      `Nếu đến Amway mà chỉ muốn bán lẻ để kiếm 10 phần trăm thì không đáng; công việc chính của chúng ta là xây dựng hệ thống người tiêu dùng và kết nối người muốn khởi nghiệp.`,
+      `Điều quan trọng ở sự kế thừa không phải chỉ để lại tài sản hay vị trí, mà là thừa kế cho con một môi trường tích cực — luôn động viên, nâng đỡ và không áp lực KPI.`,
+      `Không hiểu Amway thì thấy Amway nhỏ, nhưng khi đã hiểu rồi thì thấy Amway rất giá trị và mang lại sự đảm bảo vững chắc cho cả dòng tộc.`,
+      `Làm việc đến hôm nay đã mười mấy năm, Quân vẫn liên tục làm và chia sẻ với tâm thế luôn như ngày đầu tiên.`
+    ];
+
+    function speakQuote(idx) {
+      const txt = QUOTES_SCRIPTS[idx];
+      if (txt) speakText(txt, `Câu nói hay của anh Hoàng Quân`);
+    }
+
+    /* ============================================================
+       SIMULATOR: ACHIEVEMENT + BF/BB + PQ + FAIRNESS
+    ============================================================ */
+    function getAchievementRate(salesMil) {
+      if (salesMil >= 300) return 0.21;
+      if (salesMil >= 210) return 0.18;
+      if (salesMil >= 120) return 0.15;
+      if (salesMil >= 70) return 0.12;
+      if (salesMil >= 36) return 0.09;
+      if (salesMil >= 18) return 0.06;
+      if (salesMil >= 6) return 0.03;
+      return 0;
+    }
+
+    function syncBranchFromSlider(key, val) {
+      const numEl = document.getElementById(`num-${key}`);
+      if (numEl) numEl.value = val;
+      recalcSimulator();
+    }
+
+    function syncBranchFromNum(key, val) {
+      const sliderEl = document.getElementById(`slider-${key}`);
+      if (sliderEl) sliderEl.value = Math.min(300, Math.max(0, Number(val) || 0));
+      recalcSimulator();
+    }
+
+    function resetSimulatorDefault() {
+      const defaults = { you: 20, a: 10, b: 30, c: 60, d: 80, e: 100 };
+      Object.keys(defaults).forEach((k) => {
+        const s = document.getElementById(`slider-${k}`);
+        const n = document.getElementById(`num-${k}`);
+        if (s) s.value = defaults[k];
+        if (n) n.value = defaults[k];
+      });
+      const pq = document.getElementById(`pq-months`);
+      if (pq) pq.value = `10`;
+      recalcSimulator();
+    }
+
+    function recalcSimulator() {
+      const getVal = (k) => {
+        const el = document.getElementById(`num-${k}`);
+        return Math.max(0, Number(el ? el.value : 0) || 0);
+      };
+      const you = getVal(`you`);
+      const branches = [getVal(`a`), getVal(`b`), getVal(`c`), getVal(`d`), getVal(`e`)];
+      const total = you + branches.reduce((acc, v) => acc + v, 0);
+      const yourRate = getAchievementRate(total);
+      const grossPool = total * yourRate;
+
+      let downlineTotal = 0;
+      const branchDetails = branches.map((val, idx) => {
+        const r = getAchievementRate(val);
+        const amt = val * r;
+        downlineTotal += amt;
+        const name = [`A`, `B`, `C`, `D`, `E`][idx];
+        return `${name} (${val}tr × ${Math.round(r * 100)}% = ${amt.toFixed(2)}tr)`;
+      });
+
+      const baseComm = Math.max(0, grossPool - downlineTotal);
+
+      // BF (15%) & BB (20%) structure check
+      const legs3Pct = branches.filter((v) => v >= 6).length;
+      const legs6Pct = branches.filter((v) => v >= 18).length;
+      const hasBF = total >= 40 && legs3Pct >= 3;
+      const hasBB = total >= 120 && legs6Pct >= 3;
+      const bonusRate = (hasBF ? 0.15 : 0) + (hasBB ? 0.20 : 0);
+      const bfbbBonus = baseComm * bonusRate;
+      const monthTotal = baseComm + bfbbBonus;
+
+      const pqSel = document.getElementById(`pq-months`);
+      const pqMonths = Number(pqSel ? pqSel.value : 10);
+      let pqRate = 0;
+      if (pqMonths >= 6) pqRate = 0.30;
+      else if (pqMonths >= 3) pqRate = 0.25;
+      else if (pqMonths >= 1) pqRate = 0.20;
+      const pqTotal = total >= 300 ? baseComm * pqMonths * pqRate : 0;
+
+      const setTxt = (id, t) => {
+        const e = document.getElementById(id);
+        if (e) e.textContent = t;
+      };
+      setTxt(`out-total-sales`, `${total.toFixed(0)} triệu`);
+      setTxt(`out-your-pct`, `Mức thành tích: ${Math.round(yourRate * 100)}%`);
+      setTxt(`out-base-comm`, `${baseComm.toFixed(2)} triệu`);
+      setTxt(`out-downline-sum`, `Trừ tuyến dưới: ${downlineTotal.toFixed(2)}tr`);
+      setTxt(`out-bfbb-bonus`, `+${bfbbBonus.toFixed(2)} triệu`);
+
+      let bfbbLabel = `Chưa đủ 3 nhánh tối thiểu 3%`;
+      if (hasBF && hasBB) bfbbLabel = `Đủ cả 15% + 20% (+35%)`;
+      else if (hasBF) bfbbLabel = `Đạt mức 15% (cần 120tr & 3 nhánh 6% để nhận +20%)`;
+      setTxt(`out-bfbb-status`, bfbbLabel);
+
+      setTxt(`out-month-total`, `${monthTotal.toFixed(2)} triệu/tháng`);
+      setTxt(`out-pq-year`, total >= 300
+        ? `Thưởng năm PQ (${pqMonths} tháng × ${Math.round(pqRate * 100)}%): ~${pqTotal.toFixed(2)} triệu`
+        : `Cần đạt ≥ 300tr (21%) để mở khóa thưởng PQ`
+      );
+
+      const bdEl = document.getElementById(`sim-breakdown-text`);
+      if (bdEl) {
+        bdEl.innerHTML = `<strong>Chi tiết phân chia:</strong> Quỹ nhóm = ${total}tr × ${Math.round(yourRate * 100)}% = <strong>${grossPool.toFixed(2)}tr</strong>. Trừ đi tuyến dưới [${branchDetails.join(` · `)}] = <strong>${downlineTotal.toFixed(2)}tr</strong> → Bạn thực nhận hoa hồng thành tích <strong>${baseComm.toFixed(2)}tr</strong>.`;
+      }
+    }
+
+    function runFairnessScenario(num) {
+      const b1 = document.getElementById(`fair-btn-1`);
+      const b2 = document.getElementById(`fair-btn-2`);
+      if (b1) b1.classList.toggle(`is-active`, num === 1);
+      if (b2) b2.classList.toggle(`is-active`, num === 2);
+
+      const out = document.getElementById(`fairness-output`);
+      if (!out) return;
+
+      if (num === 1) {
+        out.innerHTML = `
+          <strong>Ví dụ 1 — Bạn vào trước nhưng làm ít hơn A và B:</strong><br>
+          • Doanh số cá nhân: Bạn = <strong>2 triệu</strong>; tuyến dưới A = <strong>10 triệu</strong>; tuyến dưới của A là B = <strong>20 triệu</strong>.<br>
+          • <strong>Người B (vào sau cùng):</strong> 20tr × 6% = <span class="hl-pine">1.200.000đ</span>.<br>
+          • <strong>Người A:</strong> Tổng nhóm 30tr × 6% = 1,8tr − 1,2tr (của B) = <span class="hl-amber">600.000đ</span>.<br>
+          • <strong>Bạn (người bảo trợ đầu tiên):</strong> Tổng nhóm 32tr × 6% = 1,92tr − 1,8tr (của nhóm A) = <span class="hl-brick">120.000đ</span>!<br>
+          <em>Kết luận: Không có chuyện ngồi hưởng thành quả của tuyến dưới — muốn thu nhập cao, bạn phải mở thêm nhánh mới và nỗ lực thực sự.</em>
+        `;
+      } else {
+        out.innerHTML = `
+          <strong>Ví dụ 2 — Cấp độ Lãnh đạo 21% (Ai giúp được nhiều người hơn, người đó thắng):</strong><br>
+          • <strong>Anh Quân (người A — vào trước):</strong> Đạt 21% (30tr) và giúp được 1 bạn B đạt 21% (nhận 6% = 18tr) → Tổng thu nhập: <span class="hl-amber">48 triệu/tháng</span>.<br>
+          • <strong>Người B:</strong> Đạt 21% (30tr) và giúp được 3 bạn đạt 21% (3 × 18tr = 54tr) → Tổng thu nhập: <span class="hl-teal">~84 triệu/tháng</span>.<br>
+          • <strong>Bạn (người C — vào sau cả A và B):</strong> Đạt 21% (30tr) và giúp được <strong>6 người</strong> đạt 21% (6 × 18tr = 108tr) → Tổng thu nhập: <span class="hl-pine">138 triệu/tháng</span> (chưa tính các quỹ thưởng năm)!<br>
+          <em>Kết luận: Vào sau hoàn toàn có thể vượt xa người vào trước nhờ ước mơ lớn và tinh thần giúp đỡ.</em>
+        `;
+      }
+    }
+
+    /* ============================================================
+       ROADMAP STEPS & INCOME CHART
+    ============================================================ */
+    const ROADMAP_DETAILS = {
+      1: {
+        title: `Bước 1: Chinh phục cột mốc 21% (10.000 PV) trong 6 – 12 tháng`,
+        body: `Đây là cột mốc khởi đầu bắt buộc để giải quyết bài toán chi tiêu cơ bản của gia đình (30 triệu/tháng). Với kết cấu 3–5 nhánh tiêu dùng & đối tác, thu nhập đạt 30,9 triệu + 10,7 triệu thưởng BF/BB = 41,6 triệu/tháng.`
+      },
+      2: {
+        title: `Bước 2: Platinum (6 tháng 21%) & Founder Platinum (12 tháng 21%)`,
+        body: `Ổn định hệ thống 21% từ 6 đến 12 tháng trong năm tài chính (01/09 – 31/08). Nhận đầy đủ hoa hồng tháng kèm thưởng tăng trưởng PQ hệ số 30% (~90–108 triệu cuối năm), đưa thu nhập năm vượt mốc 500 triệu/năm và được Amway đào tạo kỹ năng thuyết trình, quản lý.`
+      },
+      3: {
+        title: `Bước 3: Emerald — Giúp 3 tuyến bảo trợ đạt 21% (≥ 6 tháng/năm)`,
+        body: `Cột mốc chuyển mình sang nhà đầu tư thực thụ: Thu nhập ước tính ~1,5 tỷ/năm (360tr 21% + 648tr Lãnh đạo 3 nhánh + 360tr Phát triển + quỹ năm 0,25% Emerald + 200–250tr PQ/FQ). Chi tiêu 500–600 triệu vẫn tích lũy gần 1 tỷ/năm.`
+      },
+      4: {
+        title: `Bước 4: Diamond — Giúp 6 tuyến bảo trợ đạt 21% (≥ 6 tháng/năm)`,
+        body: `Thu nhập ổn định 2,5 – 3 tỷ/năm. Được vinh danh trước hơn 10.000 người và mời ba mẹ lên sân khấu; ngồi ghế danh dự ở 109 quốc gia; treo ảnh tại trụ sở chính Mỹ; du lịch Business Class và tham gia chương trình đào tạo kế thừa Thế hệ Thứ 2 cho con cái.`
+      },
+      5: {
+        title: `Bước 5: Double Diamond → Triple → Crown → Founder Crown Ambassador`,
+        body: `Mở rộng 8 nhánh (25đ · 300–450tr/tháng), 10 nhánh (43đ · 500–700tr/tháng), 12 nhánh (64đ · >700tr/tháng) và đỉnh cao 14 nhánh với 100 điểm (>1 tỷ/tháng) như Thầy Khu & Thầy Fu Hawkin, cộng quỹ thưởng danh hiệu lên tới 20 tỷ và quỹ FAA tới 750%.`
+      }
+    };
+
+    function selectRoadmapStep(step, silent) {
+      appState.roadmapStep = step;
+      for (let i = 1; i <= 5; i++) {
+        const b = document.getElementById(`rm-btn-${i}`);
+        if (b) b.classList.toggle(`is-selected`, i === step);
+      }
+      const panel = document.getElementById(`roadmap-detail-panel`);
+      const info = ROADMAP_DETAILS[step];
+      if (panel && info) {
+        panel.innerHTML = `
+          <h4 style="margin:0 0 var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.25rem; color: var(--secondary);">${info.title}</h4>
+          <p style="margin:0;">${info.body}</p>
+        `;
+      }
+      if (!silent) {
+        playChime(587.33, 0.08);
+        persistState();
+      }
+    }
+
+    function renderIncomeChart() {
+      const canvas = document.getElementById(`income-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const cs = getComputedStyle(document.documentElement);
+      const c1 = cs.getPropertyValue(`--data-1`).trim();
+      const c2 = cs.getPropertyValue(`--data-2`).trim();
+      const c3 = cs.getPropertyValue(`--data-3`).trim();
+      const c4 = cs.getPropertyValue(`--data-4`).trim();
+
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `21% Ổn định (10–12 tháng)`,
+            `Emerald (3 nhánh)`,
+            `Founder Diamond (6 nhánh)`,
+            `Ví dụ Jimmy (FAA 750% năm)`
+          ],
+          datasets: [{
+            label: `Thu nhập năm ước tính (Triệu đồng)`,
+            data: [500, 1500, 2800, 13500],
+            backgroundColor: [c1, c2, c3, c4],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.parsed.y.toLocaleString(`vi-VN`)} triệu đồng/năm`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: `Triệu đồng / năm` }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       INTERACTIVE QUIZ
+    ============================================================ */
+    const QUIZ_DATA = [
+      {
+        q: `1. Theo Hoàng Quân FCA, cột mốc thu nhập đầu tiên người làm Amway cần hướng tới (trong 6–12 tháng) là mức nào?`,
+        opts: [
+          `3% để bán lẻ kiếm thêm vài trăm nghìn`,
+          `21% (10.000 PV ≈ 300 triệu+, thu nhập 30–35 triệu/tháng)`,
+          `6% (600 PV) là đủ cho gia đình ở thành phố`
+        ],
+        correct: 1,
+        explain: `Chính xác! Với chi phí gia đình ~30 triệu/tháng, 21% là bước khởi đầu thực sự trong Amway.`
+      },
+      {
+        q: `2. Khoản hoa hồng nào mới thực sự tạo ra dòng "thu nhập thụ động" tương đương sở hữu nhà 10 tỷ cho thuê?`,
+        opts: [
+          `Hoa hồng bán lẻ 10%`,
+          `Hoa hồng lãnh đạo 6% (18 triệu/tháng từ 1 nhánh 21%)`,
+          `Tiền đặt hàng qua tổng đài 1800 1700`
+        ],
+        correct: 1,
+        explain: `Chuẩn xác! 6% × 300 triệu = 18 triệu/tháng (216 triệu/năm, 8,6 tỷ trong 40 năm) mà không trừ vào tiền của tuyến dưới.`
+      },
+      {
+        q: `3. Khi tổng doanh số nhóm đạt trên 120 triệu (15%) và có 3 tuyến bảo trợ đạt 6% trở lên, NPP mới nhận thêm tổng cộng bao nhiêu % thưởng BF/BB?`,
+        opts: [
+          `Chỉ nhận 15%`,
+          `Chỉ nhận 20%`,
+          `Nhận gộp cả 15% + 20% = 35% trên hoa hồng thành tích`
+        ],
+        correct: 2,
+        explain: `Đúng rồi! Đạt điều kiện 20% tự động bao gồm điều kiện 15%, giúp nâng mức 21% (30,9tr) lên 41,6 triệu/tháng.`
+      },
+      {
+        q: `4. Điều quan trọng nhất khi nói về "Giá trị kế thừa" trong Amway cho thế hệ con cái là gì?`,
+        opts: [
+          `Chỉ để lại số tiền hoa hồng để con nghỉ ngơi hưởng thụ`,
+          `Thừa kế một môi trường văn hóa tích cực, luôn nâng đỡ và đào tạo Thế hệ Thứ 2 yêu sứ mệnh giúp người`,
+          `Bắt buộc con phải chạy KPI áp lực như công ty truyền thống`
+        ],
+        correct: 1,
+        explain: `Tuyệt vời! Thừa kế môi trường và cộng đồng tích cực mới giúp con cái phát triển bền vững.`
+      }
+    ];
+
+    function renderQuiz() {
+      const box = document.getElementById(`quiz-container`);
+      if (!box) return;
+      box.innerHTML = QUIZ_DATA.map((item, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${qIdx}">
+          <div style="font-weight:700;">${item.q}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt-btn" id="q-${qIdx}-o-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>
+            `).join(``)}
+          </div>
+          <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+        </div>
+      `).join(``);
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      restoreQuizUI();
+      if (oIdx === QUIZ_DATA[qIdx].correct) {
+        playChime(698.46, 0.14);
+      } else {
+        playChime(261.63, 0.14);
+      }
+      const allCorrect = QUIZ_DATA.every((q, i) => appState.quizAnswers[i] === q.correct);
+      if (allCorrect) {
+        launchFireworks(6);
+      }
+      persistState();
+    }
+
+    function restoreQuizUI() {
+      let correctCount = 0;
+      QUIZ_DATA.forEach((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const fb = document.getElementById(`q-fb-${qIdx}`);
+        item.opts.forEach((_, oIdx) => {
+          const btn = document.getElementById(`q-${qIdx}-o-${oIdx}`);
+          if (!btn) return;
+          btn.classList.remove(`is-correct`, `is-wrong`);
+          if (chosen !== undefined) {
+            if (oIdx === item.correct) btn.classList.add(`is-correct`);
+            else if (oIdx === chosen) btn.classList.add(`is-wrong`);
+          }
+        });
+        if (chosen !== undefined && fb) {
+          if (chosen === item.correct) {
+            correctCount++;
+            fb.style.color = `var(--positive)`;
+            fb.textContent = item.explain;
+          } else {
+            fb.style.color = `var(--error)`;
+            fb.textContent = `Chưa chính xác — hãy xem lại đáp án được tô xanh hoặc nghe lại phần giảng tương ứng.`;
+          }
+        }
+      });
+      const sum = document.getElementById(`quiz-summary`);
+      if (sum) {
+        const answered = Object.keys(appState.quizAnswers).length;
+        if (answered > 0) {
+          sum.textContent = `Kết quả hiện tại: ${correctCount} / ${QUIZ_DATA.length} câu đúng.${correctCount === QUIZ_DATA.length ? ` Xuất sắc! Chúc mừng bạn nắm trọn bài giảng NDO 1!` : ``}`;
+        }
+      }
+    }
+
+    /* ============================================================
+       FIREWORKS ENGINE (CANVAS + WEB AUDIO SPARKLE)
+    ============================================================ */
+    let fwParticles = [];
+    let fwAnimId = null;
+
+    function launchFireworks(burstCount) {
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const cs = getComputedStyle(document.documentElement);
+      const palette = [
+        cs.getPropertyValue(`--primary-container`).trim(),
+        cs.getPropertyValue(`--data-1`).trim(),
+        cs.getPropertyValue(`--data-2`).trim(),
+        cs.getPropertyValue(`--data-3`).trim(),
+        cs.getPropertyValue(`--data-4`).trim(),
+        cs.getPropertyValue(`--floral-tint`).trim()
+      ];
+      const count = burstCount || 4;
+
+      for (let b = 0; b < count; b++) {
+        setTimeout(() => {
+          const cx = canvas.width * (0.2 + Math.random() * 0.6);
+          const cy = canvas.height * (0.18 + Math.random() * 0.42);
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          playChime(520 + Math.random() * 380, 0.16);
+          for (let i = 0; i < 42; i++) {
+            const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.2;
+            const speed = 2.2 + Math.random() * 4.5;
+            fwParticles.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              color: color,
+              size: 2.2 + Math.random() * 2.5
+            });
+          }
+          startFireworksLoop();
+        }, b * 220);
+      }
+    }
+
+    function startFireworksLoop() {
+      if (fwAnimId !== null) return;
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fwParticles = fwParticles.filter((p) => p.alpha > 0.03);
+        fwParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.075;
+          p.vx *= 0.985;
+          p.alpha *= 0.965;
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        if (fwParticles.length > 0) {
+          fwAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          fwAnimId = null;
+        }
+      }
+      fwAnimId = requestAnimationFrame(frame);
+    }
+
+    window.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+<style>
+#tc-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b1f3a;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 -4px 24px rgba(0,0,0,.35);font-family:system-ui,sans-serif}
+#tc-bar button{min-height:48px;border-radius:999px;border:1px solid #c9a227;background:#c9a227;color:#0b1f3a;font-weight:700;font-size:16px;padding:0 20px;cursor:pointer}
+#tc-bar #tc-custom{background:transparent;color:#fff}
+#tc-badge{position:fixed;left:12px;bottom:84px;z-index:99998;background:rgba(11,31,58,.92);color:#f3d27a;padding:6px 12px;border-radius:999px;font-size:13px;font-family:system-ui,sans-serif}
+#tc-panel{position:fixed;right:12px;bottom:84px;z-index:99999;background:#fff;color:#14213d;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:16px;width:min(340px,calc(100vw - 24px));display:none;font-family:system-ui,sans-serif}
+#tc-panel.open{display:block}
+#tc-panel .row{margin:8px 0}
+#tc-panel button,#tc-panel select,#tc-panel a{display:block;width:100%;min-height:44px;border-radius:10px;border:1px solid #d7dce6;background:#f6f8fc;color:#14213d;font-size:15px;padding:10px;text-align:left;cursor:pointer;text-decoration:none;box-sizing:border-box}
+#tc-close{float:right;width:44px!important;text-align:center!important}
+#tc-night{position:fixed;inset:0;background:#000;color:#888;z-index:100000;display:none;align-items:center;justify-content:center;text-align:center;font-family:system-ui,sans-serif}
+#tc-night.open{display:flex}
+#tc-night button{min-height:48px;border-radius:999px;padding:0 22px;font-size:16px;margin-top:18px}
+body{padding-bottom:96px!important}
+</style>
+<div id="tc-badge">Bài HTML nghe nền — NDO 1 · Giọng miền Nam Thục Đoan – Thái Sơn</div>
+<audio id="tc-audio" src="audio-ndo1.mp3" preload="metadata"></audio>
+<div id="tc-bar"><button type="button" id="tc-play">▶ Nghe toàn bài · 9p35</button><button type="button" id="tc-custom" aria-label="Tuỳ chỉnh">⚙ Tuỳ chỉnh</button></div>
+<div id="tc-panel"><button type="button" id="tc-close" aria-label="Đóng">✕</button><strong>Tuỳ chỉnh nghe</strong><div class="row"><button type="button" class="tc-jump" data-start="0.0">▶ Phần 1 · Cột mốc 21% (0:00)</button></div><div class="row"><button type="button" class="tc-jump" data-start="81.65">▶ Phần 2 · 10 khoản hoa hồng (1:22)</button></div><div class="row"><button type="button" class="tc-jump" data-start="209.3">▶ Phần 3 · Tính tiền & công bằng (3:29)</button></div><div class="row"><button type="button" class="tc-jump" data-start="281.68">▶ Phần 4 · Lộ trình Diamond (4:42)</button></div><div class="row"><button type="button" class="tc-jump" data-start="360.99">▶ Phần 5 · Góc nhìn Diamond (6:01)</button></div><div class="row"><button type="button" class="tc-jump" data-start="432.15">▶ Phần 6 · Câu nói đắt giá (7:12)</button></div><div class="row"><button type="button" class="tc-jump" data-start="501.08">▶ Phần 7 · Giá trị cốt lõi 360° (8:21)</button></div>
+<div class="row"><label>Tốc độ <select id="tc-speed"><option value="0.85">0,85x</option><option value="1" selected>1x</option><option value="1.15">1,15x</option><option value="1.3">1,3x</option></select></label></div>
+<div class="row"><button type="button" id="tc-night-btn">🌙 Nghe đêm · màn hình đen</button></div>
+<div class="row"><a href="audio-ndo1.mp3" download>⬇ Tải MP3 nghe tắt màn hình</a></div></div>
+<div id="tc-night"><div><div style="font-size:20px">🌙 Đang nghe trong đêm<br><span style="font-size:15px">Màn hình đen để nghỉ mắt, bài vẫn đọc tiếp. Đừng bấm nút nguồn.</span></div><button type="button" id="tc-night-stop">⏸ Dừng nghe</button></div></div>
+<script>
+(function(){
+  var a=document.getElementById('tc-audio'),play=document.getElementById('tc-play'),panel=document.getElementById('tc-panel'),night=document.getElementById('tc-night'),wl=null;
+  function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  function lock(){if('wakeLock' in navigator){navigator.wakeLock.request('screen').then(function(w){wl=w;}).catch(function(){});}}
+  function unlock(){if(wl){wl.release().catch(function(){});wl=null;}}
+  play.onclick=function(){if(a.paused) a.play(); else a.pause();};
+  a.addEventListener('play',function(){lock();play.textContent='⏸ Tạm dừng · '+fmt(a.currentTime)+' / 9p35';});
+  a.addEventListener('pause',function(){unlock();play.textContent='▶ Nghe tiếp · '+fmt(a.currentTime)+' / 9p35';});
+  a.addEventListener('timeupdate',function(){if(!a.paused) play.textContent='⏸ Tạm dừng · '+fmt(a.currentTime)+' / 9p35';});
+  a.addEventListener('ended',function(){unlock();night.classList.remove('open');play.textContent='▶ Nghe lại toàn bài · 9p35';});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!a.paused) lock();});
+  document.getElementById('tc-custom').onclick=function(){panel.classList.toggle('open');};
+  document.getElementById('tc-close').onclick=function(){panel.classList.remove('open');};
+  panel.querySelectorAll('.tc-jump').forEach(function(b){b.onclick=function(){a.currentTime=parseFloat(b.dataset.start);a.play();panel.classList.remove('open');};});
+  document.getElementById('tc-speed').onchange=function(e){a.playbackRate=parseFloat(e.target.value);};
+  document.getElementById('tc-night-btn').onclick=function(){panel.classList.remove('open');night.classList.add('open');if(a.paused) a.play();};
+  document.getElementById('tc-night-stop').onclick=function(){a.pause();night.classList.remove('open');};
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:'NDO 1 — Tiềm Năng Thu Nhập Amway',artist:'Giọng miền Nam Thục Đoan – Thái Sơn',album:'Bài HTML nghe nền'});
+    navigator.mediaSession.setActionHandler('play',function(){a.play();});
+    navigator.mediaSession.setActionHandler('pause',function(){a.pause();});
+    navigator.mediaSession.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-15);});
+    navigator.mediaSession.setActionHandler('seekforward',function(){a.currentTime=Math.min(a.duration||0,a.currentTime+15);});
+  }
+})();
+</script>
+</body>
+</html>
