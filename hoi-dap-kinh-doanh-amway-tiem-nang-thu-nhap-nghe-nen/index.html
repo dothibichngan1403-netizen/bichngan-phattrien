@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ef">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="canopy">
   <title>Hỏi đáp Kinh doanh Amway &amp; Tiềm năng Thu nhập — Diamond Quỳnh Lê Hoàng Quân</title>
@@ -10,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 
   <style>
     :root {
@@ -868,6 +869,50 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* ===== v3 · 29/12/2026 — mượt trên mọi thiết bị ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { overscroll-behavior-y: none; }
+    img, svg, canvas, video { max-width: 100%; }
+    img, video { height: auto; }
+    button, a, input, select, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .btn-sm, .pillar-chip { min-height: 44px; }
+    .season-cell { min-width: 44px; height: 44px; }
+    .volume-slider { min-height: 44px; }
+    .table-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .chart-box { height: clamp(240px, 42vw, 340px); min-height: 0; }
+    .chart-box canvas { width: 100% !important; height: 100% !important; }
+    /* quick-dock không che thanh nghe */
+    .quick-dock { bottom: calc(96px + env(safe-area-inset-bottom)); }
+    @media (hover: none) {
+      .card.is-interactive:hover { transform: none; box-shadow: var(--shadow-soft); }
+      .season-cell:hover { transform: none; }
+    }
+    @media (max-width: 980px) {
+      .layout-6-3-1, .calc-grid, .roadmap-grid, .qa-grid, .commissions-grid, .quotes-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md) var(--space-sm) 9rem; gap: var(--space-lg); }
+      .card, .calc-shell, .spotlight-box, .story-builder, .life-compare-box { padding: var(--space-md); }
+      .floral-backdrop { display: none; }
+      .quick-dock { display: none; }
+      .hero-title { max-width: 100%; }
+      .life-bar { font-size: 0.68rem; }
+      table.almanac-table { font-size: 0.875rem; }
+      table.almanac-table th, table.almanac-table td { padding: 0.6rem 0.7rem; }
+    }
+    /* máy yếu / tiết kiệm dữ liệu: bỏ bóng, chuyển động, nền trang trí */
+    html.lite .floral-backdrop { display: none; }
+    html.lite *, html.lite *::before, html.lite *::after {
+      box-shadow: none !important;
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .floral-backdrop, #fireworks-canvas { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1696,6 +1741,7 @@
 
   <api-shim></api-shim>
   <script>
+    (function(){try{var lite=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.connection&&navigator.connection.saveData)||window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(lite)document.documentElement.classList.add('lite');}catch(e){}})();
     /* =====================================================================
        DATA DEFINITIONS (Strictly Backtick Template Literals, Grounded in Source)
        ===================================================================== */
@@ -2164,10 +2210,12 @@
     }
 
     function launchFireworks(withSound) {
+      if (window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) return;
       const canvas = document.getElementById(`fireworks-canvas`);
       if (!canvas) return;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const liteFw = document.documentElement.classList.contains(`lite`) || window.innerWidth < 640;
+      canvas.width = Math.min(window.innerWidth, 1280);
+      canvas.height = Math.min(window.innerHeight, 900);
 
       if (withSound) playChime(`celebrate`);
 
@@ -2179,12 +2227,12 @@
         getThemeColor(`--data-4`)
       ];
 
-      const bursts = 5;
+      const bursts = liteFw ? 2 : 5;
       for (let b = 0; b < bursts; b++) {
         const cx = canvas.width * (0.18 + Math.random() * 0.64);
         const cy = canvas.height * (0.16 + Math.random() * 0.42);
         const color = palette[b % palette.length];
-        const count = 42;
+        const count = liteFw ? 18 : 42;
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
           const speed = 2.2 + Math.random() * 4.8;
@@ -2218,18 +2266,17 @@
         p.vy += 0.07;
         p.vx *= 0.985;
         p.alpha -= p.decay;
-        ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
 
       if (fwParticles.length > 0) {
         fwAnimId = requestAnimationFrame(renderFireworks);
       } else {
+        ctx.globalAlpha = 1;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         cancelAnimationFrame(fwAnimId);
         fwAnimId = null;
@@ -2667,7 +2714,7 @@
       const labels = [`Chênh lệch %`, `Thưởng CSI`, `Bronze BF/BB`, `Lãnh đạo 6%`, `Chiều sâu 1%`];
       if (monthlyChart) {
         monthlyChart.data.datasets[0].data = values;
-        monthlyChart.update();
+        monthlyChart.update(`none`);
         return;
       }
 
@@ -2685,6 +2732,9 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: false,
+          resizeDelay: 150,
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -2858,7 +2908,7 @@
 
       if (faChart) {
         faChart.data.datasets[0].data = values;
-        faChart.update();
+        faChart.update(`none`);
         return;
       }
 
@@ -2876,6 +2926,9 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: false,
+          resizeDelay: 150,
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -2940,7 +2993,10 @@
         /* Fallback cleanly to defaults */
       }
 
-      if (typeof lucide !== `undefined`) lucide.createIcons();
+      if (typeof lucide !== `undefined`) {
+        if (`requestIdleCallback` in window) requestIdleCallback(function(){ lucide.createIcons(); }, { timeout: 1200 });
+        else lucide.createIcons();
+      }
 
       if (`speechSynthesis` in window) {
         window.speechSynthesis.getVoices();
@@ -2975,8 +3031,8 @@
 #tc-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0b1f3a;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 -4px 24px rgba(0,0,0,.35);font-family:system-ui,sans-serif}
 #tc-bar button{min-height:48px;border-radius:999px;border:1px solid #c9a227;background:#c9a227;color:#0b1f3a;font-weight:700;font-size:16px;padding:0 20px;cursor:pointer}
 #tc-bar #tc-custom{background:transparent;color:#fff}
-#tc-badge{position:fixed;left:12px;bottom:84px;z-index:99998;background:rgba(11,31,58,.92);color:#f3d27a;padding:6px 12px;border-radius:999px;font-size:13px;font-family:system-ui,sans-serif;max-width:calc(100vw - 24px)}
-#tc-panel{position:fixed;right:12px;bottom:84px;z-index:99999;background:#fff;color:#14213d;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:16px;width:min(340px,calc(100vw - 24px));display:none;font-family:system-ui,sans-serif;max-height:70vh;overflow:auto}
+#tc-badge{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99998;background:rgba(11,31,58,.92);color:#f3d27a;padding:6px 12px;border-radius:999px;font-size:13px;font-family:system-ui,sans-serif;max-width:calc(100vw - 24px)}
+#tc-panel{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99999;background:#fff;color:#14213d;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:16px;width:min(340px,calc(100vw - 24px));display:none;font-family:system-ui,sans-serif;max-height:70vh;overflow:auto}
 #tc-panel.open{display:block}
 #tc-panel .row{margin:8px 0}
 #tc-panel button,#tc-panel select,#tc-panel a{display:block;width:100%;min-height:44px;border-radius:10px;border:1px solid #d7dce6;background:#f6f8fc;color:#14213d;font-size:15px;padding:10px;text-align:left;cursor:pointer;text-decoration:none;box-sizing:border-box}
@@ -2984,10 +3040,11 @@
 #tc-night{position:fixed;inset:0;background:#000;color:#888;z-index:100000;display:none;align-items:center;justify-content:center;text-align:center;font-family:system-ui,sans-serif}
 #tc-night.open{display:flex}
 #tc-night button{min-height:48px;border-radius:999px;padding:0 22px;font-size:16px;margin-top:18px}
-body{padding-bottom:96px!important}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+@media(max-width:640px){#tc-badge{display:none}#tc-bar button{flex:1;padding:0 10px;font-size:15px}}
 </style>
-<div id="tc-badge">Bài HTML nghe nền — v2 · 29/12/2026 · Giọng miền Nam Thục Đoan – Thái Sơn</div>
-<audio id="tc-audio" src="audio-hoi-dap-v2.mp3" preload="metadata"></audio>
+<div id="tc-badge">Bài HTML nghe nền — v3 · 29/12/2026 · Mượt trên mọi thiết bị · Giọng miền Nam Thục Đoan – Thái Sơn</div>
+<audio id="tc-audio" src="audio-hoi-dap-v2.mp3" preload="none"></audio>
 <div id="tc-bar"><button type="button" id="tc-play">▶ Nghe toàn bài · 9p23</button><button type="button" id="tc-custom" aria-label="Tuỳ chỉnh">⚙ Tuỳ chỉnh</button></div>
 <div id="tc-panel"><button type="button" id="tc-close" aria-label="Đóng">✕</button><strong>Tuỳ chỉnh nghe</strong><div class="row"><button type="button" class="tc-jump" data-start="0.0">▶ Phần 1 · Năm điểm trọng tâm (0:00)</button></div><div class="row"><button type="button" class="tc-jump" data-start="75.47">▶ Phần 2 · Câu 1 · Ăn nói & quan hệ (1:15)</button></div><div class="row"><button type="button" class="tc-jump" data-start="151.56">▶ Phần 3 · Câu 2 · Người quen tránh Amway (2:32)</button></div><div class="row"><button type="button" class="tc-jump" data-start="217.71">▶ Phần 4 · Câu 3-4 · Tuổi tác & gia đình (3:38)</button></div><div class="row"><button type="button" class="tc-jump" data-start="286.95">▶ Phần 5 · Thang hoa hồng & khoản 01-03 (4:47)</button></div><div class="row"><button type="button" class="tc-jump" data-start="359.82">▶ Phần 6 · Khoản 04-06 (6:00)</button></div><div class="row"><button type="button" class="tc-jump" data-start="423.32">▶ Phần 7 · Khoản 07-10 · Chiều sâu (7:03)</button></div><div class="row"><button type="button" class="tc-jump" data-start="485.11">▶ Phần 8 · Kế hoạch 1-3-3 & kim chỉ nam (8:05)</button></div>
 <div class="row"><label>Tốc độ <select id="tc-speed"><option value="0.85">0,85x</option><option value="1" selected>1x</option><option value="1.15">1,15x</option><option value="1.3">1,3x</option></select></label></div>
@@ -3003,7 +3060,7 @@ body{padding-bottom:96px!important}
   play.onclick=function(){if(a.paused) a.play(); else a.pause();};
   a.addEventListener('play',function(){lock();play.textContent='⏸ Tạm dừng · '+fmt(a.currentTime)+' / 9p23';});
   a.addEventListener('pause',function(){unlock();play.textContent='▶ Nghe tiếp · '+fmt(a.currentTime)+' / 9p23';});
-  a.addEventListener('timeupdate',function(){if(!a.paused) play.textContent='⏸ Tạm dừng · '+fmt(a.currentTime)+' / 9p23';});
+  var lastSec=-1;a.addEventListener('timeupdate',function(){var sec=Math.floor(a.currentTime);if(!a.paused&&sec!==lastSec){lastSec=sec;play.textContent='⏸ Tạm dừng · '+fmt(a.currentTime)+' / 9p23';}});
   a.addEventListener('ended',function(){unlock();night.classList.remove('open');play.textContent='▶ Nghe lại toàn bài · 9p23';});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&!a.paused) lock();});
   document.getElementById('tc-custom').onclick=function(){panel.classList.toggle('open');};
