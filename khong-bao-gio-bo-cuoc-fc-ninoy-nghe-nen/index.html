@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Không Bao Giờ Bỏ Cuộc — Bài Học Thực Hành Từ Triple Diamond Ninoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 60% Nền giáo dục ấm dịu mắt (Topsoil cream & loam) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-card: #fdfaf4;
+
+      /* 30% Tông bổ trợ hài hòa (Warm clay-loam & canopy leaf) */
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+
+      /* Ink & Lines */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+      --secondary: #5c635c;
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* 10% Điểm nhấn nổi bật (Harvest ochre & terracotta clay) */
+      --tertiary: #8f5822;
+      --tertiary-strong: #734214;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #5c3408;
+      --accent-clay: #a85438;
+      --accent-clay-soft: #f6e3dc;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2d6a42;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape & Effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.1);
+      --border-soft: 1px solid rgb(203 197 184 / 0.68);
+      --border-accent: 1px solid rgb(143 88 34 / 0.3);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+      --floral-leaf: rgb(54 105 72 / 0.18);
+      --floral-petal: rgb(143 88 34 / 0.22);
+      --floral-clay: rgb(168 84 56 / 0.16);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Fireworks Canvas Overlay */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-bottom: calc(var(--space-2xl) + var(--space-xl));
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Inline bold highlights (10% prominent accent) */
+    .hl {
+      color: var(--tertiary-strong);
+      font-weight: 800;
+      background-color: var(--tertiary-container);
+      padding: 0 var(--space-xs);
+      border-radius: 4px;
+    }
+    .hl-green {
+      color: var(--on-primary-container);
+      font-weight: 800;
+      background-color: var(--primary-container);
+      padding: 0 var(--space-xs);
+      border-radius: 4px;
+    }
+    .hl-clay {
+      color: var(--accent-clay);
+      font-weight: 800;
+    }
+
+    /* Subtle Floral Botanical Ornaments */
+    .floral-corner {
+      position: absolute;
+      pointer-events: none;
+      color: var(--floral-leaf);
+      z-index: 0;
+    }
+    .floral-corner--tr { top: var(--space-md); right: var(--space-md); width: 132px; height: 132px; }
+    .floral-corner--bl { bottom: var(--space-sm); left: var(--space-md); width: 100px; height: 100px; color: var(--floral-petal); }
+
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin: var(--space-sm) 0;
+      color: var(--tertiary);
+    }
+    .floral-divider::before,
+    .floral-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--outline-variant);
+    }
+    .floral-divider svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: var(--accent-clay);
+    }
+
+    /* Hero Band */
+    .hero-band {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-card {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .metric-card.is-leaf-highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+    }
+    .metric-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .metric-card.is-leaf-highlight .metric-note {
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Control Hub (Almanac Strip + Audio + Fireworks) */
+    .control-hub {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hub-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex: 1 1 420px;
+    }
+    .season-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 0;
+      cursor: pointer;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover { transform: translateY(-1px); background-color: var(--tertiary-container); }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 240px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Audio & Voice Studio Bar */
+    .audio-panel {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .audio-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .voice-status {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .volume-meter {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-width: 48px;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) { background-color: var(--on-primary-container); }
+    .btn--accent {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn--accent:hover:not(:disabled) { background-color: var(--tertiary-strong); }
+    .btn--clay {
+      background-color: var(--accent-clay);
+      color: var(--on-primary);
+    }
+    .btn--soft {
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      color: var(--on-surface);
+    }
+    .btn--active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--sm {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* Section Cards */
+    .chapter-section {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-col p { margin: 0; max-width: 65ch; }
+
+    .insight-box {
+      background-color: var(--surface-card);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .insight-box--accent {
+      border-left-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .insight-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .insight-box--accent .insight-title {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Action Steps Checklist Card */
+    .steps-card {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .steps-heading {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .step-item.is-done {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .step-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .step-label {
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .step-num-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tertiary-strong);
+      margin-right: var(--space-xs);
+    }
+
+    /* Inspirational Quote Card */
+    .quote-banner {
+      background-color: var(--surface-card);
+      border: var(--border-accent);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      position: relative;
+    }
+    .quote-text-wrap {
+      flex: 1 1 420px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quote-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-clay);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Labs */
+    .interactive-lab {
+      background-color: var(--surface-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .seconds-bar-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .seconds-bar {
+      height: 26px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      display: flex;
+    }
+    .sec-lost {
+      background-color: var(--error);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .sec-saved {
+      background-color: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .lab-result-box {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    /* Cake Experiment Grid */
+    .cake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cake-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid transparent;
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .cake-card.is-selected {
+      border-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+    }
+
+    /* Vision Board Builder */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .vision-preview {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .vision-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vision-pill {
+      background-color: var(--surface-card);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    /* Quote Vault & Filter */
+    .quote-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quote-tile {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reflection Quiz */
+    .quiz-item {
+      background-color: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      font-weight: 600;
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--accent-clay-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.92rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+
+    /* Floating Bottom Dock for Audio + Fireworks */
+    .quick-float-bar {
+      position: fixed;
+      bottom: var(--space-md);
+      right: var(--space-md);
+      z-index: 900;
+      background-color: var(--surface-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      box-shadow: var(--shadow-soft-hover);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      max-width: calc(100vw - 2rem);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); padding-bottom: 5.5rem; }
+      .hero-band, .chapter-section, .control-hub { padding: var(--space-lg) var(--space-md); }
+      .quick-float-bar {
+        left: var(--space-sm);
+        right: var(--space-sm);
+        bottom: var(--space-sm);
+        justify-content: center;
+        border-radius: var(--rounded-lg);
+      }
+      .floral-corner { width: 82px; height: 82px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-grid">
+    <!-- HERO SECTION -->
+    <header class="hero-band">
+      <svg class="floral-corner floral-corner--tr" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <path d="M122 18C95 24 74 44 66 72C94 65 114 44 122 18Z" fill="currentColor"/>
+        <path d="M72 22C62 42 64 62 76 76C88 60 88 38 72 22Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M118 68C96 66 78 76 68 92C88 94 106 84 118 68Z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="68" cy="74" r="7" fill="currentColor"/>
+        <path d="M36 96C50 86 64 78 70 74" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="floral-corner floral-corner--bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M20 100C26 74 46 56 72 50C66 76 46 94 20 100Z" fill="currentColor"/>
+        <circle cx="74" cy="48" r="6" fill="currentColor"/>
+        <path d="M52 24C56 40 66 48 74 48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <div class="hero-inner">
+        <span class="kicker">
+          <i data-lucide="sprout" style="width:16px;height:16px;"></i>
+          BÀI HỌC THỰC HÀNH CHUYÊN SÂU • STUDIO ABO • DIỄN GIẢ TRIPLE DIAMOND (FC) NINOY
+        </span>
+        <h1 class="hero-title">Không Bao Giờ Bỏ Cuộc — <em>Never Give Up</em></h1>
+        <p class="hero-lede">
+          Tổng hợp có hệ thống và chuyển hóa thành <strong class="hl">từng bước thực hành cụ thể</strong> từ buổi chia sẻ của anh <strong class="hl-green">Nigaras Magaungi (FC Ninoy)</strong> trong giai đoạn <strong class="hl">100 ngày nước rút cuối năm tài chính</strong> (Tháng 5 – Tháng 8). Hãy đọc, tương tác, nghe giọng đọc và đánh dấu hành động của riêng bạn.
+        </p>
+
+        <div class="hero-meta-grid">
+          <div class="metric-card is-leaf-highlight">
+            <span class="metric-label">CHẶNG NƯỚC RÚT</span>
+            <span class="metric-value">100 Ngày</span>
+            <span class="metric-note">500m cuối cùng thay đổi cục diện cả năm tài chính.</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">QUỸ THỜI GIAN MỖI NGÀY</span>
+            <span class="metric-value">86.400 Giây</span>
+            <span class="metric-note">Lời từ chối chỉ lấy đi 10 giây — đừng dâng cả ngày còn lại.</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">BA GỐC RỄ CỐT LÕI</span>
+            <span class="metric-value">Kiến Thức · Tư Duy · Niềm Tin</span>
+            <span class="metric-note">Rễ ăn sâu nứt mặt đường giúp cây lớn trụ vững trước bão.</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">KỶ LUẬT ĐÁNH ĐỔI</span>
+            <span class="metric-value">04:00 Sáng</span>
+            <span class="metric-note">Đánh đổi sự thoải mái nhất thời để mua lại tự do trọn đời.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE CONTROL HUB: NAVIGATION STRIP + AUDIO + FIREWORKS -->
+    <section class="control-hub" aria-label="Bảng điều khiển học tập và âm thanh">
+      <div class="hub-top-row">
+        <div class="season-strip">
+          <span class="season-label">
+            <i data-lucide="compass" style="width:16px;height:16px;color:var(--primary);"></i>
+            LỘ TRÌNH 7 CHƯƠNG HỌC
+          </span>
+          <div class="season-cells" id="chapter-strip">
+            <button type="button" class="season-cell is-prep" data-target="sec-1" onclick="jumpToSection('sec-1')" title="Chương 1: 100 Ngày Nước Rút">01</button>
+            <button type="button" class="season-cell" data-target="sec-2" onclick="jumpToSection('sec-2')" title="Chương 2: Bình Hoa & 86.400 Giây">02</button>
+            <button type="button" class="season-cell" data-target="sec-3" onclick="jumpToSection('sec-3')" title="Chương 3: 3 Gốc Rễ Vượt Nỗi Sợ">03</button>
+            <button type="button" class="season-cell" data-target="sec-4" onclick="jumpToSection('sec-4')" title="Chương 4: Hai Miếng Bánh & Con Ngựa">04</button>
+            <button type="button" class="season-cell" data-target="sec-5" onclick="jumpToSection('sec-5')" title="Chương 5: Bảng Tầm Nhìn & Tôi Luyện">05</button>
+            <button type="button" class="season-cell" data-target="sec-6" onclick="jumpToSection('sec-6')" title="Chương 6: Kỷ Luật & Thói Quen">06</button>
+            <button type="button" class="season-cell" data-target="sec-7" onclick="jumpToSection('sec-7')" title="Chương 7: Gia Đình, Đời Đạo & 90 Ngày">07</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <span class="progress-text" id="overall-progress-text">0 / 21 bước</span>
+        </div>
+      </div>
+
+      <div class="audio-panel">
+        <div class="audio-group">
+          <button type="button" class="btn btn--primary" id="btn-play-active" onclick="togglePlayCurrentSection()">
+            <i data-lucide="play" style="width:17px;height:17px;"></i>
+            <span id="play-btn-label">Nghe tóm tắt bài học</span>
+          </button>
+          <button type="button" class="btn btn--soft" onclick="stopSpeech()" title="Dừng đọc">
+            <i data-lucide="square" style="width:16px;height:16px;"></i>
+            Dừng
+          </button>
+          <button type="button" class="btn btn--active" id="btn-gender-female" onclick="setVoiceGender('female')" title="Giọng Nữ miền Nam Việt Nam">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            Giọng Nữ
+          </button>
+          <button type="button" class="btn btn--soft" id="btn-gender-male" onclick="setVoiceGender('male')" title="Giọng Nam miền Nam Việt Nam">
+            <i data-lucide="user-check" style="width:16px;height:16px;"></i>
+            Giọng Nam
+          </button>
+        </div>
+
+        <div class="audio-group">
+          <button type="button" class="btn btn--soft btn--sm" onclick="changeVolume(-0.15)" aria-label="Giảm âm lượng">
+            <i data-lucide="volume-1" style="width:16px;height:16px;"></i>
+            Giảm −
+          </button>
+          <span class="volume-meter" id="volume-display">85%</span>
+          <button type="button" class="btn btn--soft btn--sm" onclick="changeVolume(0.15)" aria-label="Tăng âm lượng">
+            <i data-lucide="volume-2" style="width:16px;height:16px;"></i>
+            Tăng +
+          </button>
+          <button type="button" class="btn btn--soft btn--sm" id="btn-speed" onclick="cycleSpeechRate()" title="Đổi tốc độ đọc">
+            1.0x
+          </button>
+          <button type="button" class="btn btn--accent" onclick="launchFireworks(true)" title="Bắn pháo hoa chúc mừng">
+            <i data-lucide="sparkles" style="width:17px;height:17px;"></i>
+            Bắn Pháo Hoa
+          </button>
+        </div>
+
+        <div class="voice-status" id="voice-status-text" style="flex-basis:100%;">
+          <i data-lucide="radio" style="width:15px;height:15px;color:var(--primary);"></i>
+          <span>Đang kiểm tra giọng đọc tiếng Việt của trình duyệt…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter-section reveal-section" id="sec-1">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 01 • KHỞI ĐIỂM &amp; TƯ DUY NƯỚC RÚT</span>
+          <h2 class="chapter-title">Chiến Lược 100 Ngày Nước Rút &amp; Cam Kết Như Lời Thề</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-1')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 1
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Xuất thân từ gia đình sở hữu nhà máy sản xuất bún, hủ tiếu, bột gạo xuất khẩu, từng du học tại Úc và hoàn thành Thạc sĩ Tài chính tại đại học Chulalongkorn, anh <strong class="hl-green">Ninoy</strong> bắt đầu sự nghiệp từ tháng 11/2008 khi mới 24 tuổi. Sau 10 năm bền bỉ, anh đứng tại Studio ABO đúng thời điểm <strong class="hl">còn chính xác 100 ngày cuối năm tài chính</strong> (Tháng 6, 7, 8) để chia sẻ bí quyết bứt phá.
+          </p>
+          <p>
+            Theo anh Ninoy, điều đầu tiên để tự tạo động lực không phải đi tìm chiêu thức lạ, mà là <strong class="hl">nói chuyện dứt khoát với chính mình</strong>: coi quyết định gắn bó với công việc này giống như <strong class="hl-clay">lời thề kết hôn</strong> — dù phong ba bão táp vẫn giữ trọn cam kết cùng nhau.
+          </p>
+          <div class="insight-box">
+            <span class="insight-title">Phân nhóm mục tiêu trong 100 ngày cuối</span>
+            <span>
+              <strong>1. Nhóm đang nhắm Paris (IOS):</strong> Đây là <strong class="hl">500 mét cuối cùng</strong> sau 8–9 tháng chiến đấu, chỉ cần tập trung từng tuần và dồn toàn lực.<br>
+              <strong>2. Nhóm chưa nhắm IOS:</strong> Tuyệt đối <strong class="hl-clay">không về số mo</strong> (ngừng hoạt động), dùng 100 ngày để rèn bản thân mạnh mẽ cho năm tài chính mới.<br>
+              <strong>3. Người mới gia nhập:</strong> Đừng tốn thời gian đi tìm "phương pháp tốt nhất" — hãy chọn <strong class="hl-green">phương pháp mình có thể làm được ngay</strong>.
+            </span>
+          </div>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Thực Hành Phần 1
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s1-1">
+              <input type="checkbox" class="step-checkbox" id="s1-1" onchange="toggleStep('s1-1')">
+              <label class="step-label" for="s1-1"><span class="step-num-badge">[B1]</span>Viết xuống lý do cá nhân không thể thương lượng khiến bạn chọn con đường này (cam kết như lời thề).</label>
+            </li>
+            <li class="step-item" id="li-s1-2">
+              <input type="checkbox" class="step-checkbox" id="s1-2" onchange="toggleStep('s1-2')">
+              <label class="step-label" for="s1-2"><span class="step-num-badge">[B2]</span>Tham vấn ngay người bảo trợ và đội nhóm: hỏi rõ cần bao nhiêu nhánh, bao nhiêu doanh số để đạt mục tiêu thu nhập hoặc chuyến du lịch.</label>
+            </li>
+            <li class="step-item" id="li-s1-3">
+              <input type="checkbox" class="step-checkbox" id="s1-3" onchange="toggleStep('s1-3')">
+              <label class="step-label" for="s1-3"><span class="step-num-badge">[B3]</span>Bắt tay hành động ngay trong tuần này bằng một việc làm được, chấm dứt việc ngồi chờ phương pháp hoàn hảo.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">CÂU NÓI TRUYỀN CẢM HỨNG — FC NINOY</span>
+          <p class="quote-text">“Nếu bạn không thấy tôi trên đỉnh núi, thì bạn sẽ thấy tôi chết ở bên đường, chứ chắc chắn bạn sẽ không bao giờ thấy tôi đứng yên một chỗ.”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Nếu bạn không thấy tôi trên đỉnh núi, thì bạn sẽ thấy tôi chết ở bên đường, chứ chắc chắn bạn sẽ không bao giờ thấy tôi đứng yên một chỗ. Trong kinh doanh này không có người thất bại, chỉ có người không chịu phát triển bản thân.`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter-section reveal-section" id="sec-2">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 02 • QUẢN TRỊ CẢM XÚC &amp; NĂNG LƯỢNG</span>
+          <h2 class="chapter-title">Bình Hoa, Hạt Cát &amp; Quy Luật 86.400 Giây Trong Ngày</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-2')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 2
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Khi cảm xúc tiêu cực xuất hiện, người lãnh đạo rất dễ rơi vào một cái bẫy: <strong class="hl-clay">khi hưng phấn thì lên rất nhanh, nhưng khi tụt dốc cũng xuống rất nhanh và ở dưới đáy quá lâu</strong>. Cách giải quyết là làm những việc dễ cho thật chắc chắn — việc dễ nhất là <strong class="hl-green">quản lý bản thân đi họp và đến trung tâm (Center)</strong>.
+          </p>
+          <p>
+            Hãy hình dung chúng ta là <strong class="hl">những bông hoa tươi</strong> (hoặc hạt cát mịn), còn Center và người bảo trợ chính là <strong class="hl-green">nước</strong>. Hoa tách khỏi bình nước tất yếu héo úa; cát khô gặp gió sẽ bay, nhưng khi đổ nước vào cát, gió thổi thế nào cũng không bay. Điện thoại sắp hết pin ta còn cuống cuồng tìm sạc dự phòng — vậy khi niềm tin sắp cạn, tại sao lại không chạy ngay đến Center?
+          </p>
+          <div class="insight-box insight-box--accent">
+            <span class="insight-title">Bài toán 86.400 Baht &amp; 86.400 Giây</span>
+            <span>
+              Nếu bạn có 86.400 baht trong túi và bị trộm mất 10 baht, bạn có vứt cả 86.390 baht còn lại để đuổi theo không? Một ngày có <strong class="hl">86.400 giây</strong>. Lời từ chối chỉ lấy của bạn đúng <strong class="hl-clay">10 giây</strong> (như trúng một phát súng rồi người ta đi mất). Đừng tự cầm súng máy bắn vào chính mình suốt 86.390 giây còn lại bằng việc dằn vặt suy nghĩ cả ngày!
+            </span>
+          </div>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Thực Hành Phần 2
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s2-1">
+              <input type="checkbox" class="step-checkbox" id="s2-1" onchange="toggleStep('s2-1')">
+              <label class="step-label" for="s2-1"><span class="step-num-badge">[B1]</span>Khóa lịch tham dự Center / họp nhóm hàng tuần như lịch "sạc pin niềm tin" bất di bất dịch.</label>
+            </li>
+            <li class="step-item" id="li-s2-2">
+              <input type="checkbox" class="step-checkbox" id="s2-2" onchange="toggleStep('s2-2')">
+              <label class="step-label" for="s2-2"><span class="step-num-badge">[B2]</span>Khi gặp cảm giác chùng xuống, bật dậy ngay trong vài phút bằng cách gọi điện cho người bảo trợ hoặc nghe ngay một câu chuyện thành công.</label>
+            </li>
+            <li class="step-item" id="li-s2-3">
+              <input type="checkbox" class="step-checkbox" id="s2-3" onchange="toggleStep('s2-3')">
+              <label class="step-label" for="s2-3"><span class="step-num-badge">[B3]</span>Áp dụng "nguyên tắc 10 giây": khi khách hàng từ chối, hít sâu, cảm ơn và khép lại suy nghĩ ngay để bảo toàn 86.390 giây còn lại.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1 -->
+      <div class="interactive-lab">
+        <div class="lab-header">
+          <h3 class="lab-title">Phòng Thực Hành 1: Mô Phỏng Quỹ 86.400 Giây Khi Bị Từ Chối</h3>
+          <span class="lab-badge">TƯƠNG TÁC HIỂU SÂU</span>
+        </div>
+        <p style="margin:0;font-size:0.95rem;color:var(--on-surface-variant);">
+          Giả sử lúc 9:00 sáng, một người bạn từ chối cuộc hẹn của bạn chỉ trong 10 giây. Hãy thử chọn cách phản ứng để quan sát sự biến động quỹ thời gian cả ngày:
+        </p>
+        <div class="audio-group">
+          <button type="button" class="btn btn--soft" id="btn-sim-spiral" onclick="runSecondsLab('spiral')">
+            Phản ứng A: Suy nghĩ dằn vặt cả ngày (Tự bắn mình)
+          </button>
+          <button type="button" class="btn btn--primary" id="btn-sim-reset" onclick="runSecondsLab('reset')">
+            Phản ứng B: Xem là 10 giây từ thiện &amp; bước tiếp
+          </button>
+        </div>
+        <div class="seconds-bar-wrap">
+          <div class="seconds-bar" aria-label="Biểu đồ quỹ 86.400 giây">
+            <div class="sec-lost" id="sec-lost-bar" style="width: 1%;"></div>
+            <div class="sec-saved" id="sec-saved-bar" style="width: 99%;"></div>
+          </div>
+          <div class="lab-result-box" id="seconds-lab-output">
+            Chọn một phản ứng ở trên để xem bài học thực tế từ FC Ninoy.
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">CÂU NÓI TRUYỀN CẢM HỨNG — FC NINOY</span>
+          <p class="quote-text">“Chẳng có ai chỉ vì trúng một phát súng từ chối mà bỏ cuộc ngay đâu; chính việc ta tự cầm súng máy suy nghĩ đi suy nghĩ lại suốt cả ngày mới là thứ khiến ta gục ngã.”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Chẳng có ai chỉ vì trúng một phát súng từ chối mà bỏ cuộc ngay đâu; chính việc ta tự cầm súng máy suy nghĩ đi suy nghĩ lại suốt cả ngày mới là thứ khiến ta gục ngã. Lời từ chối chỉ mất vài giây thôi, đừng vì vài giây đó mà đánh mất cả một ngày của mình.`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter-section reveal-section" id="sec-3">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 03 • NỀN TẢNG VƯỢT QUA NỖI SỢ</span>
+          <h2 class="chapter-title">Xây Dựng "3 Gốc Rễ" Giúp Cây Lớn Đứng Vững Trước Bão Táp</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-3')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 3
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Trong công viên hay khu rừng, những cây cổ thụ càng lớn thì càng phải hứng chịu nắng gió bão táp dữ dội hơn. Chúng không gãy đổ vì bộ rễ cắm sâu và mạnh đến mức <strong class="hl">có thể làm nứt cả mặt đường bê tông</strong>. Để vượt qua nỗi sợ bị từ chối và bước xuyên qua bức tường giới hạn, bạn bắt buộc phải nuôi đủ <strong class="hl-green">3 gốc rễ</strong>:
+          </p>
+          <p>
+            <strong class="hl">1. Gốc rễ Kiến thức:</strong> Gồm kiến thức công ty (lịch sử từ năm 1959, kế hoạch trả thưởng 6%–9%–12%... học một lần là xong, nhưng <strong class="hl-green">kiến thức về sản phẩm</strong> mới là thứ biến bạn thành chuyên gia) và kiến thức phương pháp (giúp ứng viên thấy công việc này xứng đáng để chiến đấu). Hãy tìm hiểu thêm dữ liệu thực tế: trong khi người ngoài chỉ biết mỗi kem đánh răng và đoán quy mô vài triệu, thực tế doanh số tại Thái Lan đạt <strong class="hl">18 tỷ baht</strong> — nằm trong nhóm rất ít doanh nghiệp vượt mốc 10 tỷ trên thị trường.
+          </p>
+          <p>
+            <strong class="hl">2. Gốc rễ Tư duy (Chánh tư duy):</strong> Cốt lõi nhất là trách nhiệm <strong class="hl-green">chăm lo được cho ba mẹ</strong> và <strong class="hl-green">tự lo được cho bản thân</strong>. Khi gốc rễ này cắm sâu, áp lực bên ngoài không thể làm bạn chao đảo.
+          </p>
+          <p>
+            <strong class="hl">3. Gốc rễ Niềm tin:</strong> Niềm tin sâu sắc đến từ việc thấu hiểu triết lý nhân văn đằng sau sản phẩm và công ty. Qua cuốn sách <strong class="hl-clay">"The Possible Dream" (Giấc mơ có thật)</strong> do bên thứ ba viết, anh Ninoy nhớ mãi câu chuyện một nhà phân phối Platinum đang chuẩn bị lên Emerald không may qua đời đầu tháng để lại nhiều hàng chuẩn bị giao khách — công ty đã chủ động đề nghị mua lại toàn bộ số hàng đó dù không hề có nghĩa vụ pháp lý. Khi đủ cả 3 gốc rễ, bạn chỉ việc <strong class="hl">"vào số 5"</strong> mà tiến thẳng.
+          </p>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Thực Hành Phần 3
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s3-1">
+              <input type="checkbox" class="step-checkbox" id="s3-1" onchange="toggleStep('s3-1')">
+              <label class="step-label" for="s3-1"><span class="step-num-badge">[B1]</span>Tự trải nghiệm, minh họa và học chuyên sâu ít nhất 3–5 sản phẩm chủ lực để tự tin như một chuyên gia thực thụ.</label>
+            </li>
+            <li class="step-item" id="li-s3-2">
+              <input type="checkbox" class="step-checkbox" id="s3-2" onchange="toggleStep('s3-2')">
+              <label class="step-label" for="s3-2"><span class="step-num-badge">[B2]</span>Trang bị số liệu kinh doanh chuẩn xác về quy mô đối tác để hoàn toàn tự tin khi ngồi đối diện khách hàng tiềm năng.</label>
+            </li>
+            <li class="step-item" id="li-s3-3">
+              <input type="checkbox" class="step-checkbox" id="s3-3" onchange="toggleStep('s3-3')">
+              <label class="step-label" for="s3-3"><span class="step-num-badge">[B3]</span>Tìm đọc cuốn sách "The Possible Dream" (Giấc mơ có thật) để hiểu triết lý kinh doanh và củng cố gốc rễ niềm tin.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">CÂU NÓI TRUYỀN CẢM HỨNG — FC NINOY</span>
+          <p class="quote-text">“Trong công việc này, gốc rễ tư duy cực kỳ quan trọng; tư duy phải mạnh mẽ thì mới không bỏ cuộc được — nó không hề nằm ở phương pháp làm. Khi đủ ba gốc rễ, hãy vào số 5 và tiến lên!”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Trong công việc này, gốc rễ tư duy cực kỳ quan trọng; tư duy phải mạnh mẽ thì mới không bỏ cuộc được, nó không hề nằm ở phương pháp làm. Khi đủ ba gốc rễ kiến thức, tư duy và niềm tin, hãy vào số 5 và tiến lên!`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter-section reveal-section" id="sec-4">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 04 • NGHỆ THUẬT XỬ LÝ LỜI TỪ CHỐI</span>
+          <h2 class="chapter-title">Thí Nghiệm "Hai Miếng Bánh" &amp; Chàng Học Giả Cưỡi Ngựa</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-4')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 4
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Ngay cả ở năm thứ 10 làm kinh doanh, anh Ninoy vẫn nhận lời từ chối mỗi ngày. Trên sân khấu Studio ABO, anh mời hai khán giả (chị P và anh Chapon) nếm thử hai miếng bánh giống hệt nhau: một miếng giới thiệu đến từ <strong class="hl">khách sạn 5 sao nổi tiếng</strong>, miếng kia mua từ <strong class="hl-clay">tiệm bình dân đầu ngõ</strong>. Kết quả, người nếm vẫn cảm thấy miếng "5 sao" mềm mịn hơn — nhưng sự thật cả hai được cắt từ <strong class="hl-green">cùng một ổ bánh trong tủ cà phê</strong>, cùng trứng, bột và sô-cô-la!
+          </p>
+          <p>
+            Bài học tâm lý sâu sắc: <strong class="hl">"Đồng ý" và "Từ chối" thực chất chỉ là những phần khách quan của một chiếc bánh mang tên KẾT QUẢ</strong>. Chính suy nghĩ chủ quan của chúng ta tự gán nhãn "Đồng ý = ngon, vui" và "Từ chối = dở, đau khổ".
+          </p>
+          <p>
+            Hãy nhớ câu chuyện <strong class="hl-green">chàng học giả có 5 tấm bằng đại học và bằng tiến sĩ</strong> leo lên lưng con bạch mã cha tặng. Con ngựa phi điên cuồng xuyên làng này sang tỉnh nọ, từ tuổi trẻ đến khi chàng hóa thành bộ xương tóc bạc trắng vẫn không thể dừng lại. Chúng ta chính là chàng học giả đầy tri thức đó, còn <strong class="hl-clay">con ngựa phi không ngừng nghỉ chính là suy nghĩ của ta</strong>. Nếu không học cách <strong class="hl">"xuống ngựa"</strong> (buông bỏ sự bám chấp vào kết quả), ta sẽ mệt mỏi suốt đời.
+          </p>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Thực Hành Phần 4
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s4-1">
+              <input type="checkbox" class="step-checkbox" id="s4-1" onchange="toggleStep('s4-1')">
+              <label class="step-label" for="s4-1"><span class="step-num-badge">[B1]</span>Ghi nhận câu trả lời "Có" hay "Không" đơn thuần là kết quả xác suất khách quan, không đồng nghĩa với giá trị bản thân bạn.</label>
+            </li>
+            <li class="step-item" id="li-s4-2">
+              <input type="checkbox" class="step-checkbox" id="s4-2" onchange="toggleStep('s4-2')">
+              <label class="step-label" for="s4-2"><span class="step-num-badge">[B2]</span>Chuyển 100% sự tập trung từ "đoán kết quả" sang "hoàn thiện chất lượng quá trình hành động" (chia sẻ chân thành, chuẩn bị kỹ).</label>
+            </li>
+            <li class="step-item" id="li-s4-3">
+              <input type="checkbox" class="step-checkbox" id="s4-3" onchange="toggleStep('s4-3')">
+              <label class="step-label" for="s4-3"><span class="step-num-badge">[B3]</span>Thực hành "xuống ngựa": kết thúc mỗi buổi gặp, ghi chú bài học khách quan rồi buông bỏ suy nghĩ dằn vặt ngay lập tức.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2 -->
+      <div class="interactive-lab">
+        <div class="lab-header">
+          <h3 class="lab-title">Phòng Thực Hành 2: Thí Nghiệm Tâm Lý "Hai Miếng Bánh Kết Quả"</h3>
+          <span class="lab-badge">TRẢI NGHIỆM TRỰC QUAN</span>
+        </div>
+        <p style="margin:0;font-size:0.95rem;color:var(--on-surface-variant);">
+          Bước 1: Chọn miếng bánh mà bạn nghĩ sẽ mang lại hương vị ngon hơn và giá trị cao hơn:
+        </p>
+        <div class="cake-grid">
+          <button type="button" class="cake-card" id="cake-5star" onclick="selectCake('5star')">
+            <span class="kicker">MIẾNG BÁNH A</span>
+            <strong>Bánh Khách Sạn 5 Sao</strong>
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">Tượng trưng cho lời "ĐỒNG Ý" (tinh tế, êm ái, khiến bạn hào hứng).</span>
+          </button>
+          <button type="button" class="cake-card" id="cake-alley" onclick="selectCake('alley')">
+            <span class="kicker">MIẾNG BÁNH B</span>
+            <strong>Bánh Tiệm Đầu Ngõ</strong>
+            <span style="font-size:0.88rem;color:var(--on-surface-variant);">Tượng trưng cho lời "TỪ CHỐI" (thô ráp, dễ khiến ta thấy chạnh lòng).</span>
+          </button>
+        </div>
+        <div class="audio-group">
+          <button type="button" class="btn btn--accent" onclick="revealCakeTruth()">
+            <i data-lucide="eye" style="width:16px;height:16px;"></i>
+            Lật mở sự thật từ tủ bánh
+          </button>
+        </div>
+        <div class="lab-result-box" id="cake-truth-output" style="display:none;"></div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">CÂU NÓI TRUYỀN CẢM HỨNG — FC NINOY</span>
+          <p class="quote-text">“Hãy xuống ngựa đi! Suy nghĩ của chúng ta phi đi không bao giờ ngừng nghỉ. Mọi thứ nằm ở hành động và quá trình, không phải ở việc người ta nói Có hay Không.”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Hãy xuống ngựa đi! Suy nghĩ của chúng ta phi đi không bao giờ ngừng nghỉ. Dù là Có hay Không thì chúng cũng cùng từ một ổ bánh kết quả mà ra. Mọi thứ nằm ở hành động và quá trình, làm được như vậy bạn chắc chắn sẽ thành công.`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter-section reveal-section" id="sec-5">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 05 • ĐỘNG LỰC TỪ BẢNG TẦM NHÌN</span>
+          <h2 class="chapter-title">Sức Mạnh Của Vision Board &amp; Thời Gian Tôi Luyện Bản Lĩnh</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-5')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 5
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            Đêm trước ngày <strong class="hl">19/01/2009</strong>, cha của anh Ninoy yêu cầu anh lựa chọn giữa nhà máy gia đình hay tự lập với kinh doanh mới. Sáng hôm sau, anh rời nhà bắt đầu từ con số 0. Những lúc tài chính eo hẹp thời còn là Platinum (chỉ mới có 2 nhánh), thứ giữ anh đứng vững chính là <strong class="hl-green">Bảng Tầm Nhìn (Vision Board)</strong> tự tay cắt dán:
+          </p>
+          <p>
+            Anh xin thiệp mời Diamond của tuyến trên, cắt ghép ảnh mình vào, ghi rõ từng mốc thời gian: <strong class="hl">Emerald 2010–2011</strong>, <strong class="hl">IDC 2012–2013</strong>. Anh dán ảnh chuyến đi Las Vegas Bellagio (phải tích đủ 7.875 điểm), dán ảnh khu nghỉ dưỡng <strong class="hl-clay">Bora Bora</strong> và kết quả sau này được xếp ở chính xác căn phòng số <strong class="hl">122</strong> trong ảnh. Thậm chí, anh in ảnh chị <strong class="hl-green">Fiona</strong> từ Facebook khi còn thầm thương trộm nhớ để "khóa mục tiêu" lập gia đình!
+          </p>
+          <div class="insight-box">
+            <span class="insight-title">Tại sao giai đoạn vật lộn 21% Silver lại quý giá nhất?</span>
+            <span>
+              Khoảng thời gian bạn chật vật với mục tiêu <strong class="hl">10.000 PV (21% Silver)</strong> chính là lúc ông trời rèn giũa bạn thành con người bạn xứng đáng trở thành. Khi đã thành công rực rỡ và rơi vào vùng an toàn (comfort zone), bạn sẽ không còn cơ hội nếm trải sức ép tôi luyện tuyệt vời đó nữa.
+            </span>
+          </div>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Thực Hành Phần 5
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s5-1">
+              <input type="checkbox" class="step-checkbox" id="s5-1" onchange="toggleStep('s5-1')">
+              <label class="step-label" for="s5-1"><span class="step-num-badge">[B1]</span>In ảnh thật các mục tiêu rõ ràng (danh hiệu, mức thu nhập, chuyến du lịch, gia đình) kèm năm tháng cụ thể.</label>
+            </li>
+            <li class="step-item" id="li-s5-2">
+              <input type="checkbox" class="step-checkbox" id="s5-2" onchange="toggleStep('s5-2')">
+              <label class="step-label" for="s5-2"><span class="step-num-badge">[B2]</span>Đặt Bảng Tầm Nhìn tại nơi dễ nhìn thấy nhất mỗi ngày: đầu giường ngủ, bàn ăn hoặc bàn làm việc.</label>
+            </li>
+            <li class="step-item" id="li-s5-3">
+              <input type="checkbox" class="step-checkbox" id="s5-3" onchange="toggleStep('s5-3')">
+              <label class="step-label" for="s5-3"><span class="step-num-badge">[B3]</span>Trân trọng áp lực của giai đoạn chạy mục tiêu 3 tháng cuối năm — nhìn lại Vision Board mỗi khi gặp trở ngại.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE VISION BOARD BUILDER -->
+      <div class="interactive-lab">
+        <div class="lab-header">
+          <h3 class="lab-title">Thiết Lập Thẻ Tầm Nhìn 100 Ngày Của Riêng Bạn</h3>
+          <span class="lab-badge">LƯU TỰ ĐỘNG</span>
+        </div>
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="vb-pin">Mục tiêu cột mốc / Danh hiệu</label>
+            <input type="text" class="field-input" id="vb-pin" placeholder="Ví dụ: Đạt Silver 21% hoặc Emerald" oninput="updateVisionBoard()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="vb-family">Mục tiêu Báo hiếu / Gia đình</label>
+            <input type="text" class="field-input" id="vb-family" placeholder="Ví dụ: Đưa ba mẹ đi du lịch hoặc gửi 20tr/tháng" oninput="updateVisionBoard()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="vb-deadline">Thời hạn khóa mục tiêu</label>
+            <select class="field-select" id="vb-deadline" onchange="updateVisionBoard()">
+              <option value="Kết thúc 100 ngày nước rút (Tháng 8)">Kết thúc 100 ngày nước rút (Tháng 8)</option>
+              <option value="Trong vòng 90 ngày tập trung cao độ">Trong vòng 90 ngày tập trung cao độ</option>
+              <option value="Năm tài chính tiếp theo">Năm tài chính tiếp theo</option>
+            </select>
+          </div>
+        </div>
+        <div class="vision-preview">
+          <span class="kicker" style="color:var(--on-primary-container);">BẢNG TẦM NHÌN CÁ NHÂN — KHÓA MỤC TIÊU</span>
+          <div class="vision-items">
+            <div class="vision-pill">
+              <div class="metric-label">CỘT MỐC SỰ NGHIỆP</div>
+              <strong id="vb-out-pin">Chạm mốc Silver 21% bền vững</strong>
+            </div>
+            <div class="vision-pill">
+              <div class="metric-label">TRÁCH NHIỆM YÊU THƯƠNG</div>
+              <strong id="vb-out-family">Chăm lo đủ đầy cho ba mẹ &amp; bản thân</strong>
+            </div>
+            <div class="vision-pill">
+              <div class="metric-label">THỜI HẠN CAM KẾT</div>
+              <strong id="vb-out-deadline">Kết thúc 100 ngày nước rút (Tháng 8)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">CÂU NÓI TRUYỀN CẢM HỨNG — FC NINOY</span>
+          <p class="quote-text">“Khi tướng lĩnh buông gươm, quân lính bỏ vũ khí, điều duy nhất giúp bạn tiếp tục cầm quân chính là Ước Mơ. Khoảng thời gian bạn vật lộn chiến đấu vì ước mơ chính là khoảng thời gian giá trị nhất cuộc đời.”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Khi tướng lĩnh buông gươm, quân lính bỏ vũ khí, điều duy nhất giúp bạn tiếp tục cầm quân chính là ước mơ. Khoảng thời gian bạn vật lộn chiến đấu vì ước mơ chính là khoảng thời gian giá trị nhất trong cuộc đời.`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- CHAPTER 6 -->
+    <section class="chapter-section reveal-section" id="sec-6">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 06 • KỶ LUẬT, HỌC TẬP &amp; XÂY DỰNG HỆ THỐNG</span>
+          <h2 class="chapter-title">Công Thức "Quyết Định", Ba Người Thầy &amp; Cân Bằng Rộng – Sâu</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-6')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 6
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            <strong>4 Nguyên tắc tự tiếp lửa khi chùng bước:</strong> (1) Luôn đứng dậy chiến đấu làm gương, không bao giờ ngừng hoạt động; (2) Mang tư duy doanh nhân thực thụ như bác sĩ Thô dạy — quán cà phê tháng nào cũng phải tối đa doanh thu, không phụ thuộc năm tài chính hay kỳ thi du lịch; (3) Đo bằng <strong class="hl">"bài kiểm tra nhanh"</strong> mỗi tuần là số người đến Center, House Meeting và nhánh tham dự Camp DLC/LC; (4) Dùng lý trí quay về niềm tin: <strong class="hl-green">kiến thức sản phẩm học cả đời, nhưng niềm tin thành công chỉ cần xác quyết 1 lần</strong>.
+          </p>
+          <p>
+            Khi trả lời khán giả về ý nghĩa của từ <strong class="hl">"Quyết định"</strong>, anh Ninoy đưa ra công thức ngắn gọn: <strong class="hl-clay">Quyết định = Kỷ luật + Hành động</strong>. Nếu chỉ có kỷ luật mà không hành động, bạn chỉ giống người lính đánh thuê nghe lệnh; có cả hai mới làm chủ cuộc đời. Mọi thói quen lớn đều bắt đầu từ việc nhỏ: dọn ngăn nắp màn hình máy tính, bàn làm việc, giờ giấc ăn ngủ.
+          </p>
+          <p>
+            Trả lời câu hỏi <em>"Làm 2 năm chưa có kết quả thì bao lâu mới thành công?"</em>, anh khẳng định: <strong class="hl">"Cho đến khi thói quen của bạn thay đổi."</strong> Đừng loay hoay đổi phương pháp hay cãi lại người hướng dẫn khi giữ nguyên tính cách lười đọc sách, ngủ nướng. Anh Ninoy may mắn có <strong class="hl-green">3 người thầy rèn thói quen từ nhỏ: Âm nhạc (guitar), Thể thao (sức bền, tự chủ) và Ngoại ngữ (dũng cảm luyện nói mỗi ngày)</strong> — chứng minh rằng <strong class="hl">"Phẩm chất chính là Vua"</strong>.
+          </p>
+          <div class="insight-box">
+            <span class="insight-title">Bảo trợ người mới &amp; Đi xe đạp một bánh (Rộng vs Sâu)</span>
+            <span>
+              Hãy <strong class="hl-green">bảo trợ đủ nhiều người mới</strong> để bạn có quyền chọn đồng hành với người chịu bước tiếp, thay vì khổ sở chạy theo năn nỉ một người. Tâm thế đi gặp là tạo thiện cảm để được gặp lại lần sau, không ép nghe 3–4 tiếng. Về cơ cấu <strong class="hl">4 → 9 → 14 → 20 nhánh</strong>, phải làm cả chiều rộng lẫn chiều sâu như đạp <strong class="hl-clay">xe đạp một bánh</strong> bằng cả chân thuận (thói quen) lẫn chân nghịch (bản lĩnh).
+            </span>
+          </div>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Thực Hành Phần 6
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s6-1">
+              <input type="checkbox" class="step-checkbox" id="s6-1" onchange="toggleStep('s6-1')">
+              <label class="step-label" for="s6-1"><span class="step-num-badge">[B1]</span>Thực hành "Quyết định" ngay hôm nay: sắp xếp gọn gàng bàn làm việc, màn hình máy tính và lịch sinh hoạt cá nhân.</label>
+            </li>
+            <li class="step-item" id="li-s6-2">
+              <input type="checkbox" class="step-checkbox" id="s6-2" onchange="toggleStep('s6-2')">
+              <label class="step-label" for="s6-2"><span class="step-num-badge">[B2]</span>Nghe 30–40 câu chuyện thành công (CD/link) trong tháng đầu, sẵn sàng lắng nghe chỉ dẫn từ Upline thay vì cãi lý.</label>
+            </li>
+            <li class="step-item" id="li-s6-3">
+              <input type="checkbox" class="step-checkbox" id="s6-3" onchange="toggleStep('s6-3')">
+              <label class="step-label" for="s6-3"><span class="step-num-badge">[B3]</span>Mở rộng bảo trợ người mới song hành chăm sóc đội nhóm với tâm thế nhẹ nhàng: gieo thiện cảm để gặp lại nhiều lần.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">CÂU NÓI TRUYỀN CẢM HỨNG — FC NINOY</span>
+          <p class="quote-text">“Người vô địch hôm nay có thể chỉ là may mắn nhất thời, nhưng người giữ kỷ luật mỗi ngày mới là người lập nên kỷ lục thế giới. Phẩm chất chính là vua!”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Người vô địch hôm nay có thể chỉ là may mắn nhất thời, nhưng người giữ kỷ luật mỗi ngày mới là người lập nên kỷ lục thế giới. Cho nên phẩm chất chính là vua! Quyết định chính là sự kết hợp giữa kỷ luật và hành động.`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <div class="floral-divider" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 4C18 10 22 14 28 16C22 18 18 22 16 28C14 22 10 18 4 16C10 14 14 10 16 4Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- CHAPTER 7 -->
+    <section class="chapter-section reveal-section" id="sec-7">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">PHẦN 07 • GIA ĐÌNH, ĐỜI – ĐẠO &amp; KẾ HOẠCH 90 NGÀY</span>
+          <h2 class="chapter-title">Chinh Phục Gia Đình, Hai Bờ Sông Đời – Đạo &amp; Thức Dậy 4 Giờ Sáng</h2>
+        </div>
+        <button type="button" class="btn btn--soft btn--sm" onclick="speakSection('sec-7')">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe phần 7
+        </button>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="prose-col">
+          <p>
+            <strong>Khi gia đình không ủng hộ:</strong> Hãy chúc mừng vì bạn nhận được chiếc cúp thử thách đầu tiên! Bố của anh Ninoy từng phản đối gay gắt, nhưng anh <strong class="hl-clay">chưa bao giờ tranh cãi hay viết kế hoạch thuyết phục bố</strong>. Thay vào đó, anh lặng lẽ thay đổi bản thân: dậy sớm, điềm tĩnh, bỏ chơi game chuyển sang đọc sách, rồi chứng minh bằng thu nhập thực tế. Phần thưởng ngọt ngào nhất đời anh không phải 5 tấm bằng đại học, mà là khoảnh khắc <strong class="hl">45.000 người đứng dậy vỗ tay tán thưởng bố mẹ anh tại lễ vinh danh IDC</strong>, và bố mỉm cười: <em>“Giỏi lắm con trai, khi nào có buổi tiếp theo cho bố biết nha.”</em>
+          </p>
+          <p>
+            <strong>Cân bằng Đời và Đạo (Hai Bờ Sông):</strong> Biết Phật pháp từ năm 20 tuổi, anh Ninoy nhìn thấy sự tương đồng sâu sắc với <strong class="hl-green">38 pháp hạnh phúc (Mangala Sutta)</strong>: hiếu thảo cha mẹ (chuyển hóa "hoa hồng đỏ" ích kỷ lai "hoa hồng trắng" gia đình), nói lời tốt đẹp và giữ tâm bất động trước khen chê. Cuộc đời có hai bờ sông: bờ này là Đời (tài chính, trách nhiệm), bờ kia là Đạo (an lạc, giải thoát). Chưa trả xong nợ đời mà đi tu là trốn nợ; đợi già 40–60 tuổi mới tập bơi thì đuối sức. Kinh doanh giúp anh <strong class="hl">mua lại thời gian</strong> — khi đạt Double Diamond, anh từng dành 5 tháng/năm ngồi thiền, giữ trọn <strong class="hl-clay">5 giới</strong> làm gốc rễ bình an thật sự.
+          </p>
+          <div class="insight-box insight-box--accent">
+            <span class="insight-title">Chiếc Ví, Chiếc Gương &amp; Lịch Trình 04:00 Sáng</span>
+            <span>
+              Mở ví ra bạn biết mình còn bao nhiêu tiền, nhưng sáng soi gương bạn không biết mình còn sống được bao nhiêu ngày. <strong class="hl-clay">Tiền mất có thể kiếm lại, thời gian mất là vĩnh viễn.</strong> Anh Ninoy dậy từ <strong class="hl">4:00 sáng</strong> chạy 10km, tập gym, thiền định và đọc sách xong xuôi trước buổi trưa — đó là sự đánh đổi để anh có 6 tháng đi du lịch New Zealand, Châu Âu, leo Everest, chạy marathon Osaka.
+            </span>
+          </div>
+        </div>
+
+        <div class="steps-card">
+          <h3 class="steps-heading">
+            <i data-lucide="check-square" style="width:18px;height:18px;"></i>
+            Các Bước Bứt Phá 90 Ngày Tối Nay
+          </h3>
+          <ul class="step-list">
+            <li class="step-item" id="li-s7-1">
+              <input type="checkbox" class="step-checkbox" id="s7-1" onchange="toggleStep('s7-1')">
+              <label class="step-label" for="s7-1"><span class="step-num-badge">[B1]</span>Hẹn gặp Upline / người bảo trợ ngay tối nay để chốt kế hoạch 90 ngày điên cuồng (mục tiêu IOS / Diamond).</label>
+            </li>
+            <li class="step-item" id="li-s7-2">
+              <input type="checkbox" class="step-checkbox" id="s7-2" onchange="toggleStep('s7-2')">
+              <label class="step-label" for="s7-2"><span class="step-num-badge">[B2]</span>Nghe ghi âm mỗi ngày cho tới khi thấm vào máu và đọc ít nhất 1 cuốn sách mỗi tháng (không để cái đầu đói tri thức).</label>
+            </li>
+            <li class="step-item" id="li-s7-3">
+              <input type="checkbox" class="step-checkbox" id="s7-3" onchange="toggleStep('s7-3')">
+              <label class="step-label" for="s7-3"><span class="step-num-badge">[B3]</span>Tư duy song hành "Kinh doanh VÀ Gia đình", dậy sớm hơn, giữ đạo đức chuẩn mực và ám ảnh với quá trình hành động.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-banner">
+        <div class="quote-text-wrap">
+          <span class="quote-kicker">LỜI NHẮN NHỦ CUỐI CÙNG — FC NINOY</span>
+          <p class="quote-text">“Đừng chờ đến ngày mai, hãy ra quyết định ngay tối nay! Hãy đánh đổi sự thoải mái nhất thời để lấy sự tự do vĩnh cửu — hãy ám ảnh với quá trình và đừng sa lầy vào kết quả ngắn hạn.”</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--sm" onclick="speakText(`Đừng chờ đến ngày mai, hãy ra quyết định ngay tối ngày hôm nay! Hãy đánh đổi sự thoải mái nhất thời để lấy sự tự do vĩnh cửu. Hãy ám ảnh với quá trình bảo trợ, gọi điện, làm house meeting, đến trung tâm, và đừng sa lầy vào kết quả ngắn hạn.`)">
+          <i data-lucide="volume-2" style="width:15px;height:15px;"></i>
+          Nghe câu này
+        </button>
+      </div>
+    </section>
+
+    <!-- INSPIRATIONAL QUOTE VAULT -->
+    <section class="chapter-section reveal-section" id="sec-quotes">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">KHO TÀNG TƯ DUY • TRIPLE DIAMOND NINOY</span>
+          <h2 class="chapter-title">Tuyển Tập Câu Nói Truyền Cảm Hứng Bất Hủ</h2>
+        </div>
+        <div class="audio-group" id="quote-filters">
+          <button type="button" class="btn btn--active btn--sm" onclick="filterQuotes('all', this)">Tất cả</button>
+          <button type="button" class="btn btn--soft btn--sm" onclick="filterQuotes('mindset', this)">Tư duy &amp; Từ chối</button>
+          <button type="button" class="btn btn--soft btn--sm" onclick="filterQuotes('discipline', this)">Kỷ luật &amp; Thói quen</button>
+          <button type="button" class="btn btn--soft btn--sm" onclick="filterQuotes('life', this)">Gia đình &amp; Đời Đạo</button>
+        </div>
+      </div>
+
+      <div class="quote-vault-grid" id="quote-vault-grid"></div>
+    </section>
+
+    <!-- SELF-CHECK REFLECTION QUIZ -->
+    <section class="chapter-section reveal-section" id="sec-quiz">
+      <div class="chapter-header">
+        <div>
+          <span class="chapter-num">ÔN TẬP HIỂU SÂU • KIỂM TRA NHANH</span>
+          <h2 class="chapter-title">5 Câu Hỏi Khắc Sâu Triết Lý FC Ninoy</h2>
+        </div>
+        <span class="lab-badge" id="quiz-score-badge">Điểm: 0 / 5</span>
+      </div>
+
+      <div style="display:grid;gap:var(--space-md);" id="quiz-container"></div>
+    </section>
+
+    <!-- COMPLETION CELEBRATION BANNER -->
+    <section class="hero-band reveal-section" style="text-align:center;">
+      <div class="hero-inner" style="justify-items:center;">
+        <span class="kicker">TỔNG KẾT HÀNH TRÌNH THỰC HÀNH</span>
+        <h2 class="chapter-title" style="max-width:26ch;">Quyết Định Nằm Ở Bạn · Kỷ Luật Nằm Ở Bạn · Hành Động Nằm Ở Bạn</h2>
+        <p class="hero-lede" id="completion-summary" style="text-align:center;">
+          Bạn đã hoàn thành <strong class="hl">0 / 21 bước thực hành</strong>. Hãy tiếp tục rà soát từng bước hoặc nhấn nút bên dưới để bắn pháo hoa ăn mừng tinh thần quyết tâm không bao giờ bỏ cuộc!
+        </p>
+        <div class="audio-group" style="justify-content:center;">
+          <button type="button" class="btn btn--accent" onclick="launchFireworks(true)">
+            <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+            Bắn Pháo Hoa Vinh Danh Quyết Tâm
+          </button>
+          <button type="button" class="btn btn--soft" id="btn-reset-progress" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+            Đặt lại tiến độ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align:center;color:var(--on-surface-variant);font-size:0.875rem;padding-bottom:var(--space-xl);">
+      Nội dung được biên soạn và hệ thống hóa từ bản ghi bài chia sẻ “1. KHÔNG BAO GIỜ BỎ CUỘC - FC NINOY” (Studio ABO / kênh YouTube Thi ABO). Mọi dữ liệu thực hành cá nhân được lưu tự động trong phiên học tập của bạn.
+    </footer>
+  </main>
+
+  <!-- FLOATING QUICK AUDIO & FIREWORKS BAR -->
+  <div class="quick-float-bar" role="region" aria-label="Điều khiển âm thanh và pháo hoa nhanh">
+    <button type="button" class="btn btn--primary btn--sm" id="float-play-btn" onclick="togglePlayCurrentSection()" title="Phát hoặc tạm dừng giọng đọc">
+      <i data-lucide="play" style="width:15px;height:15px;"></i>
+      <span id="float-play-label">Đọc</span>
+    </button>
+    <button type="button" class="btn btn--soft btn--sm" onclick="changeVolume(-0.15)" aria-label="Giảm âm lượng" title="Giảm âm lượng">−</button>
+    <span class="volume-meter" id="float-volume-display" style="min-width:38px;font-size:0.78rem;">85%</span>
+    <button type="button" class="btn btn--soft btn--sm" onclick="changeVolume(0.15)" aria-label="Tăng âm lượng" title="Tăng âm lượng">+</button>
+    <button type="button" class="btn btn--soft btn--sm" id="float-gender-btn" onclick="toggleGenderQuick()" title="Chuyển giọng Nam / Nữ">
+      Nữ
+    </button>
+    <button type="button" class="btn btn--accent btn--sm" onclick="launchFireworks(true)" title="Bắn pháo hoa">
+      <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
+      Pháo hoa
+    </button>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings in backticks per defensive JS standards)
+    // =========================================================================
+    const SECTION_SCRIPTS = {
+      'sec-1': `Phần 1: Chiến lược 100 ngày nước rút và cam kết như lời thề. Anh Ninoy chia sẻ vào thời điểm còn đúng 100 ngày cuối năm tài chính. Để tự tạo động lực, bạn phải đối thoại dứt khoát với chính mình như lời thề kết hôn. Với người nhắm Paris IOS, đây là 500 mét cuối cùng. Với người chưa nhắm IOS, tuyệt đối không về số mo. Với người mới, hãy hỏi người bảo trợ lộ trình cụ thể và hành động ngay bằng phương pháp bạn làm được.`,
+      'sec-2': `Phần 2: Giữ vững tinh thần với ẩn dụ Bình Hoa, Hạt Cát và Quy luật 86.400 giây. Trung tâm và các buổi họp chính là nước nuôi bông hoa tươi thắm và giữ hạt cát không bị gió thổi bay. Một ngày có 86.400 giây; lời từ chối của khách hàng chỉ lấy đi 10 giây. Đừng dại dột tự cầm súng máy suy nghĩ dằn vặt để đánh mất toàn bộ 86.390 giây còn lại.`,
+      'sec-3': `Phần 3: Xây dựng 3 gốc rễ để cây lớn đứng vững trước bão táp. Gốc rễ thứ nhất là Kiến thức, trong đó kiến thức sản phẩm và số liệu thực tế 18 tỷ baht giúp bạn trở thành chuyên gia. Gốc rễ thứ hai là Tư duy chăm lo cho cha mẹ và tự lo bản thân. Gốc rễ thứ ba là Niềm tin qua triết lý trong cuốn sách Giấc mơ có thật.`,
+      'sec-4': `Phần 4: Xử lý lời từ chối qua thí nghiệm Hai Miếng Bánh và Chàng Học Giả cưỡi ngựa. Dù được giới thiệu là bánh 5 sao hay bánh đầu ngõ, cả hai đều cắt từ một ổ bánh kết quả. Đồng ý hay từ chối là kết quả khách quan. Hãy học cách xuống khỏi lưng con ngựa suy nghĩ để tập trung vào hành động và quá trình.`,
+      'sec-5': `Phần 5: Sức mạnh của Bảng Tầm Nhìn và thời gian tôi luyện bản lĩnh. Khi rời nhà tay trắng ngày 19 tháng 1 năm 2009, ước mơ là thứ duy nhất giúp anh Ninoy cầm quân. Hãy cắt dán rõ danh hiệu, chuyến du lịch Bora Bora, mục tiêu gia đình kèm thời gian cụ thể và trân trọng giai đoạn áp lực rèn giũa này.`,
+      'sec-6': `Phần 6: Kỷ luật lãnh đạo, công thức Quyết định và thay đổi thói quen. Quyết định bằng Kỷ luật cộng Hành động. Thành công không tính bằng năm tháng mà tính đến khi thói quen của bạn thay đổi. Hãy học hỏi từ ba người thầy là Âm nhạc, Thể thao và Ngoại ngữ; bảo trợ đủ nhiều và giữ thăng bằng cả chiều rộng lẫn chiều sâu.`,
+      'sec-7': `Phần 7: Chinh phục gia đình, cân bằng Đời Đạo và kế hoạch 90 ngày bứt phá. Đừng tranh cãi với gia đình mà hãy thay đổi thói quen sống và chứng minh bằng thu nhập. Hãy thắng trò chơi tài chính thật nhanh ở bờ bên này để có thời gian tu tập, giữ trọn năm giới ở bờ bên kia. Dậy từ 4 giờ sáng, hẹn gặp Upline ngay tối nay và hành động điên cuồng trong 90 ngày.`
+    };
+
+    const QUOTES_DATA = [
+      {
+        id: `q1`,
+        category: `mindset`,
+        label: `TƯ DUY CHIẾN ĐẤU`,
+        text: `Nếu bạn không thấy tôi trên đỉnh núi, thì bạn sẽ thấy tôi chết ở bên đường, chứ chắc chắn bạn sẽ không bao giờ thấy tôi đứng yên một chỗ.`
+      },
+      {
+        id: `q2`,
+        category: `mindset`,
+        label: `XỬ LÝ TỪ CHỐI`,
+        text: `Lời từ chối chỉ mất có vài giây thôi — đừng vì 10 giây của người khác mà tự cầm súng máy bắn vào mình suốt 86.400 giây của cả một ngày.`
+      },
+      {
+        id: `q3`,
+        category: `mindset`,
+        label: `HAI MIẾNG BÁNH`,
+        text: `Dù là Có hay Không thì chúng cũng cùng từ một ổ bánh Kết quả mà ra. Chính suy nghĩ chủ quan của chúng ta đã định giá sai cho chúng.`
+      },
+      {
+        id: `q4`,
+        category: `discipline`,
+        label: `CÔNG THỨC QUYẾT ĐỊNH`,
+        text: `Quyết định không phải chỉ là nói suông; Quyết định chính là Kỷ luật cộng với Hành động hàng ngày từ những việc nhỏ nhất.`
+      },
+      {
+        id: `q5`,
+        category: `discipline`,
+        label: `THÓI QUEN & PHƯƠNG PHÁP`,
+        text: `Bao nhiêu lâu để thành công? Cho đến khi thói quen của bạn thay đổi! Phương pháp có hay đến mấy mà con người không thay đổi thì cũng vô nghĩa.`
+      },
+      {
+        id: `q6`,
+        category: `discipline`,
+        label: `PHẨM CHẤT LÀ VUA`,
+        text: `Người vô địch hôm nay có thể chỉ là may mắn nhất thời, nhưng người giữ kỷ luật mỗi ngày mới là người lập nên kỷ lục thế giới. Phẩm chất chính là vua.`
+      },
+      {
+        id: `q7`,
+        category: `life`,
+        label: `ƯỚC MƠ & TẦM NHÌN`,
+        text: `Khi tướng lĩnh buông gươm, quân lính bỏ vũ khí, điều duy nhất giúp bạn tiếp tục cầm quân chính là Ước Mơ.`
+      },
+      {
+        id: `q8`,
+        category: `life`,
+        label: `ĐỜI VÀ ĐẠO`,
+        text: `Đừng bao giờ dùng hai chữ "biết đủ" để bao biện cho sự lười biếng. Kiếm tiền báo hiếu cha mẹ và tự do tài chính để mua lại thời gian tu tập là nỗ lực chân chính.`
+      },
+      {
+        id: `q9`,
+        category: `life`,
+        label: `GIÁ TRỊ THỜI GIAN`,
+        text: `Mở ví ra bạn biết mình còn bao nhiêu tiền, nhưng soi gương bạn không biết mình còn sống được bao nhiêu ngày. Tiền mất kiếm lại được, thời gian mất là vĩnh viễn.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `qz1`,
+        question: `Theo anh Ninoy, sai lầm lớn nhất khiến người làm kinh doanh gục ngã trước lời từ chối là gì?`,
+        options: [
+          `Do đối thủ cạnh tranh quá mạnh trên thị trường.`,
+          `Do tự cầm súng máy suy nghĩ dằn vặt suốt 86.390 giây còn lại sau khi chỉ bị từ chối 10 giây.`,
+          `Do chưa học thuộc lòng lịch sử công ty từ năm 1959.`
+        ],
+        correctIndex: 1,
+        explanation: `Chính xác! Lời từ chối chỉ kéo dài vài giây như một phát súng. Việc tự suy nghĩ lặp đi lặp lại cả ngày mới là thứ rút cạn năng lượng.`
+      },
+      {
+        id: `qz2`,
+        question: `Thí nghiệm "Hai miếng bánh trên sân khấu" chứng minh điều gì?`,
+        options: [
+          `Bánh khách sạn 5 sao luôn ngon và mịn hơn bánh bình dân.`,
+          `Khách hàng chỉ mua sản phẩm khi có bao bì sang trọng.`,
+          `"Đồng ý" và "Từ chối" đều từ một ổ bánh Kết quả; cảm xúc vui buồn là do suy nghĩ ta tự gán cho nó.`
+        ],
+        correctIndex: 2,
+        explanation: `Tuyệt vời! Cả hai miếng bánh đều lấy từ cùng một tủ cà phê. Hãy tập trung vào quá trình hành động và "xuống ngựa" khỏi suy nghĩ bám chấp.`
+      },
+      {
+        id: `qz3`,
+        question: `Công thức định nghĩa từ "Quyết định" của Triple Diamond Ninoy là gì?`,
+        options: [
+          `Quyết định = Kỷ luật + Hành động.`,
+          `Quyết định = Tham dự hội thảo + Mua nhiều sách.`,
+          `Quyết định = Chờ thời điểm thuận lợi + Tìm phương pháp dễ nhất.`
+        ],
+        correctIndex: 0,
+        explanation: `Chuẩn xác! Kỷ luật mà thiếu hành động chỉ là người lính đánh thuê; kết hợp cả kỷ luật và hành động mới giúp bạn làm chủ cuộc đời.`
+      },
+      {
+        id: `qz4`,
+        question: `Khi được hỏi "Làm 2 năm chưa có kết quả thì bao lâu mới thành công?", anh Ninoy trả lời thế nào?`,
+        options: [
+          `Đợi đủ 5 năm thì kinh nghiệm sẽ tự chín muồi.`,
+          `Phải đổi sang một phương pháp làm việc mới hoàn toàn.`,
+          `Cho đến khi thói quen và tính cách của bạn thực sự thay đổi.`
+        ],
+        correctIndex: 2,
+        explanation: `Rất sâu sắc! Thành công không tính theo số năm trôi qua mà tính bằng mức độ thay đổi thói quen (đọc sách, dậy sớm, kỷ luật, lắng nghe).`
+      },
+      {
+        id: `qz5`,
+        question: `Ý nghĩa cốt lõi của ẩn dụ "Hai bờ sông Đời và Đạo" là gì?`,
+        options: [
+          `Nên từ bỏ mọi công việc kiếm tiền để đi tu càng sớm càng tốt.`,
+          `Thắng trò chơi tài chính thật nhanh ở bờ Đời để mua lại thời gian cho sự an lạc, giữ 5 giới và tu tập.`,
+          `Chỉ cần đi du lịch vòng quanh thế giới là sẽ có sự bình yên tuyệt đối.`
+        ],
+        correctIndex: 1,
+        explanation: `Chính xác! Chưa lo xong trách nhiệm mà bỏ đi tu là trốn nợ đời, còn đợi già mới tập bơi sẽ đuối sức. Sự bình yên vĩnh cửu nằm ở việc giữ tròn 5 giới và mua lại thời gian tự do.`
+      }
+    ];
+
+    const ALL_STEP_IDS = [
+      `s1-1`, `s1-2`, `s1-3`,
+      `s2-1`, `s2-2`, `s2-3`,
+      `s3-1`, `s3-2`, `s3-3`,
+      `s4-1`, `s4-2`, `s4-3`,
+      `s5-1`, `s5-2`, `s5-3`,
+      `s6-1`, `s6-2`, `s6-3`,
+      `s7-1`, `s7-2`, `s7-3`
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      completedSteps: {},
+      visionBoard: {
+        pin: `Chạm mốc Silver 21% bền vững`,
+        family: `Chăm lo đủ đầy cho ba mẹ & bản thân`,
+        deadline: `Kết thúc 100 ngày nước rút (Tháng 8)`
+      },
+      quizAnswers: {},
+      voiceGender: `female`,
+      volume: 0.85,
+      speechRate: 1.0,
+      selectedCake: null
+    };
+
+    let activeSectionId = `sec-1`;
+    let isSpeaking = false;
+    let availableVoices = [];
+    let audioCtx = null;
+    let fwAnimId = null;
+    let fwParticles = [];
+    let fwRockets = [];
+    let fwActiveUntil = 0;
+
+    // =========================================================================
+    // PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient sandbox errors cleanly
+      }
+    }
+
+    async function loadAndRestoreState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.completedSteps) appState.completedSteps = saved.completedSteps;
+            if (saved.visionBoard) appState.visionBoard = Object.assign(appState.visionBoard, saved.visionBoard);
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (saved.voiceGender === `male` || saved.voiceGender === `female`) appState.voiceGender = saved.voiceGender;
+            if (typeof saved.volume === `number`) appState.volume = Math.max(0, Math.min(1, saved.volume));
+            if (typeof saved.speechRate === `number`) appState.speechRate = saved.speechRate;
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================================
+    // WEB AUDIO FEEDBACK (Chime & Firework Crackles)
+    // =========================================================================
+    function getAudioContext() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === `suspended`) {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playChimeSound(high) {
+      if (appState.volume <= 0.02) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = `sine`;
+      osc.frequency.setValueAtTime(high ? 660 : 520, now);
+      osc.frequency.exponentialRampToValueAtTime(high ? 880 : 620, now + 0.14);
+      gain.gain.setValueAtTime(0.12 * appState.volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    function playFireworkPopSound() {
+      if (appState.volume <= 0.02) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // Soft resonant burst using filtered noise
+      const bufferSize = Math.floor(ctx.sampleRate * 0.28);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.06));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = `bandpass`;
+      filter.frequency.setValueAtTime(420 + Math.random() * 380, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.26 * appState.volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+    }
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (Southern Vietnamese Male / Female Support)
+    // =========================================================================
+    function refreshVoices() {
+      if (!(`speechSynthesis` in window)) {
+        updateVoiceStatusBanner(`Trình duyệt hiện tại không hỗ trợ Web Speech API; các nút tăng/giảm âm lượng vẫn hoạt động với âm hiệu tương tác.`);
+        return;
+      }
+      availableVoices = window.speechSynthesis.getVoices() || [];
+      const viVoices = availableVoices.filter(v => (v.lang || ``).toLowerCase().startsWith(`vi`));
+      const selected = pickBestVietnameseVoice(appState.voiceGender);
+
+      if (viVoices.length > 0 && selected) {
+        const genderLabel = appState.voiceGender === `female` ? `Nữ` : `Nam`;
+        updateVoiceStatusBanner(`Sẵn sàng giọng ${genderLabel} tiếng Việt (${selected.name}) — ưu tiên chuẩn miền Nam nếu trình duyệt cài đặt.`);
+      } else if (availableVoices.length > 0) {
+        updateVoiceStatusBanner(`Trình duyệt chưa có gói giọng vi-VN cài sẵn; hệ thống sẽ tự chọn giọng đọc khả dụng nhất với cao độ ${appState.voiceGender === `female` ? `Nữ` : `Nam`}.`);
+      } else {
+        updateVoiceStatusBanner(`Nhấn "Nghe" để phát giọng đọc; hỗ trợ giọng Nam/Nữ tiếng Việt theo hệ điều hành của bạn.`);
+      }
+    }
+
+    function updateVoiceStatusBanner(msg) {
+      const el = document.getElementById(`voice-status-text`);
+      if (!el) return;
+      const span = el.querySelector(`span`);
+      if (span) span.textContent = msg;
+    }
+
+    function pickBestVietnameseVoice(gender) {
+      if (!availableVoices.length) return null;
+      const viVoices = availableVoices.filter(v => (v.lang || ``).toLowerCase().startsWith(`vi`));
+      const pool = viVoices.length ? viVoices : availableVoices;
+
+      const femaleHints = [`hoaimy`, `hoài my`, `linh`, `mai`, `lan`, `chi`, `female`, `nu`, `nữ`, `my`, `google tiếng việt`];
+      const maleHints = [`namminh`, `nam minh`, `an`, `minh`, `nam`, `male`, `tuan`, `tuấn`];
+      const southernHints = [`hoaimy`, `namminh`, `linh`, `saigon`, `sài gòn`, `south`, `vn`];
+
+      const targetHints = gender === `female` ? femaleHints : maleHints;
+
+      let bestVoice = null;
+      let bestScore = -1;
+      for (let i = 0; i < pool.length; i++) {
+        const v = pool[i];
+        const n = (v.name || ``).toLowerCase();
+        let score = 0;
+        if ((v.lang || ``).toLowerCase().includes(`vi-vn`)) score += 5;
+        for (let h = 0; h < targetHints.length; h++) {
+          if (n.includes(targetHints[h])) score += 10;
+        }
+        for (let s = 0; s < southernHints.length; s++) {
+          if (n.includes(southernHints[s])) score += 4;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestVoice = v;
+        }
+      }
+      return bestVoice;
+    }
+
+    function speakText(text) {
+      if (!(`speechSynthesis` in window)) {
+        updateVoiceStatusBanner(`Trình duyệt này không hỗ trợ phát giọng nói trực tiếp.`);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = `vi-VN`;
+      utter.volume = appState.volume;
+      utter.rate = appState.speechRate;
+
+      const chosen = pickBestVietnameseVoice(appState.voiceGender);
+      if (chosen) utter.voice = chosen;
+
+      // Natural pitch distinction if OS provides only one Vietnamese voice
+      const viVoices = availableVoices.filter(v => (v.lang || ``).toLowerCase().startsWith(`vi`));
+      if (viVoices.length <= 1) {
+        utter.pitch = appState.voiceGender === `female` ? 1.08 : 0.90;
+      } else {
+        utter.pitch = 1.0;
+      }
+
+      utter.onstart = function () {
+        isSpeaking = true;
+        updatePlayLabels(true);
+      };
+      utter.onend = function () {
+        isSpeaking = false;
+        updatePlayLabels(false);
+      };
+      utter.onerror = function () {
+        isSpeaking = false;
+        updatePlayLabels(false);
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSection(sectionId) {
+      activeSectionId = sectionId;
+      const script = SECTION_SCRIPTS[sectionId] || SECTION_SCRIPTS[`sec-1`];
+      speakText(script);
+    }
+
+    function togglePlayCurrentSection() {
+      if (!(`speechSynthesis` in window)) {
+        updateVoiceStatusBanner(`Trình duyệt chưa bật Speech Synthesis.`);
+        return;
+      }
+      if (isSpeaking) {
+        stopSpeech();
+      } else {
+        speakSection(activeSectionId);
+      }
+    }
+
+    function stopSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      updatePlayLabels(false);
+    }
+
+    function updatePlayLabels(playing) {
+      const mainLabel = document.getElementById(`play-btn-label`);
+      const floatLabel = document.getElementById(`float-play-label`);
+      if (mainLabel) mainLabel.textContent = playing ? `Đang phát — Nhấn dừng` : `Nghe tóm tắt bài học`;
+      if (floatLabel) floatLabel.textContent = playing ? `Dừng` : `Đọc`;
+    }
+
+    function setVoiceGender(gender) {
+      appState.voiceGender = gender;
+      syncVoiceControlsUI();
+      refreshVoices();
+      playChimeSound(gender === `female`);
+      saveAppState();
+      if (isSpeaking) {
+        speakSection(activeSectionId);
+      }
+    }
+
+    function toggleGenderQuick() {
+      setVoiceGender(appState.voiceGender === `female` ? `male` : `female`);
+    }
+
+    function changeVolume(delta) {
+      const next = Math.round(Math.max(0, Math.min(1, appState.volume + delta)) * 100) / 100;
+      appState.volume = next;
+      syncVoiceControlsUI();
+      playChimeSound(delta > 0);
+      saveAppState();
+      if (isSpeaking) {
+        speakSection(activeSectionId);
+      }
+    }
+
+    function cycleSpeechRate() {
+      const rates = [0.85, 1.0, 1.15];
+      const idx = rates.indexOf(appState.speechRate);
+      appState.speechRate = rates[(idx + 1) % rates.length];
+      syncVoiceControlsUI();
+      saveAppState();
+      if (isSpeaking) {
+        speakSection(activeSectionId);
+      }
+    }
+
+    function syncVoiceControlsUI() {
+      const pct = Math.round(appState.volume * 100) + `%`;
+      const v1 = document.getElementById(`volume-display`);
+      const v2 = document.getElementById(`float-volume-display`);
+      if (v1) v1.textContent = pct;
+      if (v2) v2.textContent = pct;
+
+      const btnF = document.getElementById(`btn-gender-female`);
+      const btnM = document.getElementById(`btn-gender-male`);
+      const floatG = document.getElementById(`float-gender-btn`);
+
+      if (btnF && btnM) {
+        btnF.className = appState.voiceGender === `female` ? `btn btn--active` : `btn btn--soft`;
+        btnM.className = appState.voiceGender === `male` ? `btn btn--active` : `btn btn--soft`;
+      }
+      if (floatG) {
+        floatG.textContent = appState.voiceGender === `female` ? `Nữ` : `Nam`;
+      }
+
+      const speedBtn = document.getElementById(`btn-speed`);
+      if (speedBtn) speedBtn.textContent = appState.speechRate.toFixed(2).replace(/\.00$/, `.0`) + `x`;
+    }
+
+    // =========================================================================
+    // NAVIGATION & CHECKLIST PROGRESS
+    // =========================================================================
+    function jumpToSection(id) {
+      activeSectionId = id;
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      updateChapterStripUI();
+    }
+
+    function toggleStep(stepId) {
+      const cb = document.getElementById(stepId);
+      if (!cb) return;
+      appState.completedSteps[stepId] = cb.checked;
+      if (cb.checked) playChimeSound(true);
+      updateAllProgressUI();
+      saveAppState();
+
+      // Celebrate when all 21 steps are completed!
+      const totalDone = countCompletedSteps();
+      if (totalDone === ALL_STEP_IDS.length) {
+        launchFireworks(true);
+      }
+    }
+
+    function countCompletedSteps() {
+      let count = 0;
+      for (let i = 0; i < ALL_STEP_IDS.length; i++) {
+        if (appState.completedSteps[ALL_STEP_IDS[i]]) count++;
+      }
+      return count;
+    }
+
+    function updateAllProgressUI() {
+      for (let i = 0; i < ALL_STEP_IDS.length; i++) {
+        const id = ALL_STEP_IDS[i];
+        const cb = document.getElementById(id);
+        const li = document.getElementById(`li-` + id);
+        const done = Boolean(appState.completedSteps[id]);
+        if (cb) cb.checked = done;
+        if (li) {
+          if (done) li.classList.add(`is-done`);
+          else li.classList.remove(`is-done`);
+        }
+      }
+
+      const total = ALL_STEP_IDS.length;
+      const count = countCompletedSteps();
+      const pct = Math.round((count / total) * 100);
+
+      const fill = document.getElementById(`overall-progress-fill`);
+      const text = document.getElementById(`overall-progress-text`);
+      const summary = document.getElementById(`completion-summary`);
+      if (fill) fill.style.width = pct + `%`;
+      if (text) text.textContent = count + ` / ` + total + ` bước`;
+      if (summary) {
+        summary.innerHTML = count === total
+          ? `Tuyệt vời! Bạn đã hoàn thành toàn bộ <strong class="hl-green">` + total + ` / ` + total + ` bước thực hành</strong>. Hãy giữ vững kỷ luật và bứt phá ngay hôm nay!`
+          : `Bạn đã hoàn thành <strong class="hl">` + count + ` / ` + total + ` bước thực hành</strong>. Hãy tiếp tục rà soát từng bước hoặc nhấn nút bên dưới để bắn pháo hoa ăn mừng tinh thần quyết tâm không bao giờ bỏ cuộc!`;
+      }
+
+      updateChapterStripUI();
+    }
+
+    function updateChapterStripUI() {
+      const strip = document.getElementById(`chapter-strip`);
+      if (!strip) return;
+      const buttons = strip.querySelectorAll(`.season-cell`);
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        const chIdx = i + 1;
+        const stepIds = [`s` + chIdx + `-1`, `s` + chIdx + `-2`, `s` + chIdx + `-3`];
+        let doneCount = 0;
+        for (let k = 0; k < stepIds.length; k++) {
+          if (appState.completedSteps[stepIds[k]]) doneCount++;
+        }
+        btn.classList.remove(`is-prep`, `is-peak`);
+        if (doneCount === 3) {
+          btn.classList.add(`is-peak`);
+        } else if (doneCount > 0 || btn.dataset.target === activeSectionId) {
+          btn.classList.add(`is-prep`);
+        }
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để xác nhận đặt lại`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Đặt lại tiến độ`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Đặt lại tiến độ`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      appState.completedSteps = {};
+      appState.quizAnswers = {};
+      updateAllProgressUI();
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE LABS (86.400 Seconds, Two Cakes, Vision Board)
+    // =========================================================================
+    function runSecondsLab(mode) {
+      const lostBar = document.getElementById(`sec-lost-bar`);
+      const savedBar = document.getElementById(`sec-saved-bar`);
+      const out = document.getElementById(`seconds-lab-output`);
+      const btnA = document.getElementById(`btn-sim-spiral`);
+      const btnB = document.getElementById(`btn-sim-reset`);
+      if (!lostBar || !savedBar || !out) return;
+
+      if (mode === `spiral`) {
+        lostBar.style.width = `82%`;
+        savedBar.style.width = `18%`;
+        out.innerHTML = `<strong class="hl-clay">Mất 70.848 giây (hơn 80% ngày):</strong> Đối tác chỉ từ chối mất 10 giây rồi đi làm việc của họ, nhưng bạn lại giữ cảm xúc bực bội, buồn bã đến tối. Đó là tự cầm súng máy bắn vào chính mình!`;
+        if (btnA) btnA.className = `btn btn--clay`;
+        if (btnB) btnB.className = `btn btn--soft`;
+        playChimeSound(false);
+      } else {
+        lostBar.style.width = `1%`;
+        savedBar.style.width = `99%`;
+        out.innerHTML = `<strong class="hl-green">Bảo toàn 86.390 giây (99,98% ngày):</strong> Bạn xem 10 giây từ chối như làm từ thiện, lập tức đứng dậy gọi điện tiếp, đến Center và giữ vững năng lượng tích cực trọn vẹn!`;
+        if (btnA) btnA.className = `btn btn--soft`;
+        if (btnB) btnB.className = `btn btn--primary`;
+        playChimeSound(true);
+      }
+    }
+
+    function selectCake(choice) {
+      appState.selectedCake = choice;
+      const c5 = document.getElementById(`cake-5star`);
+      const ca = document.getElementById(`cake-alley`);
+      if (c5) c5.classList.toggle(`is-selected`, choice === `5star`);
+      if (ca) ca.classList.toggle(`is-selected`, choice === `alley`);
+      playChimeSound(true);
+    }
+
+    function revealCakeTruth() {
+      const box = document.getElementById(`cake-truth-output`);
+      if (!box) return;
+      box.style.display = `block`;
+      const pickText = appState.selectedCake === `5star`
+        ? `Bạn vừa chọn Bánh Khách Sạn 5 Sao (cảm giác Đồng Ý êm ái hơn).`
+        : appState.selectedCake === `alley`
+          ? `Bạn vừa chọn Bánh Tiệm Đầu Ngõ (tinh thần sẵn sàng đón nhận thử thách).`
+          : `Hãy quan sát kết quả thí nghiệm ngay trên sân khấu Studio ABO:`;
+
+      box.innerHTML = `<strong>` + pickText + `</strong><br>Sự thật là <strong>cả hai miếng bánh đều được cắt ra từ CÙNG MỘT Ổ BÁNH trong tủ cà phê</strong> — cùng trứng, cùng bột, cùng sô-cô-la! Cũng như vậy, “Đồng ý” hay “Từ chối” đều có giá trị khách quan ngang nhau dưới tên gọi <strong>Kết quả</strong>. Đừng để suy nghĩ chủ quan đánh lừa làm bạn nản lòng.`;
+      playChimeSound(true);
+    }
+
+    function updateVisionBoard() {
+      const pinEl = document.getElementById(`vb-pin`);
+      const famEl = document.getElementById(`vb-family`);
+      const deadEl = document.getElementById(`vb-deadline`);
+
+      if (pinEl) appState.visionBoard.pin = pinEl.value.trim() || `Chạm mốc Silver 21% bền vững`;
+      if (famEl) appState.visionBoard.family = famEl.value.trim() || `Chăm lo đủ đầy cho ba mẹ & bản thân`;
+      if (deadEl) appState.visionBoard.deadline = deadEl.value;
+
+      syncVisionBoardUI();
+      saveAppState();
+    }
+
+    function syncVisionBoardUI() {
+      const pinEl = document.getElementById(`vb-pin`);
+      const famEl = document.getElementById(`vb-family`);
+      const deadEl = document.getElementById(`vb-deadline`);
+      const outPin = document.getElementById(`vb-out-pin`);
+      const outFam = document.getElementById(`vb-out-family`);
+      const outDead = document.getElementById(`vb-out-deadline`);
+
+      if (pinEl && pinEl.value !== appState.visionBoard.pin && appState.visionBoard.pin !== `Chạm mốc Silver 21% bền vững`) {
+        pinEl.value = appState.visionBoard.pin;
+      }
+      if (famEl && famEl.value !== appState.visionBoard.family && appState.visionBoard.family !== `Chăm lo đủ đầy cho ba mẹ & bản thân`) {
+        famEl.value = appState.visionBoard.family;
+      }
+      if (deadEl) deadEl.value = appState.visionBoard.deadline;
+
+      if (outPin) outPin.textContent = appState.visionBoard.pin;
+      if (outFam) outFam.textContent = appState.visionBoard.family;
+      if (outDead) outDead.textContent = appState.visionBoard.deadline;
+    }
+
+    // =========================================================================
+    // QUOTES VAULT & QUIZ RENDERING
+    // =========================================================================
+    function renderQuotes(filterCat) {
+      const grid = document.getElementById(`quote-vault-grid`);
+      if (!grid) return;
+      const items = filterCat === `all`
+        ? QUOTES_DATA
+        : QUOTES_DATA.filter(q => q.category === filterCat);
+
+      let html = ``;
+      for (let i = 0; i < items.length; i++) {
+        const q = items[i];
+        html += `<article class="quote-tile">
+          <div style="display:grid;gap:var(--space-xs);">
+            <span class="quote-kicker">` + q.label + `</span>
+            <p class="quote-text" style="font-size:1.05rem;">“` + q.text + `”</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn--soft btn--sm" onclick="speakQuoteById('` + q.id + `')">
+              <i data-lucide="volume-2" style="width:14px;height:14px;"></i>
+              Nghe câu nói
+            </button>
+          </div>
+        </article>`;
+      }
+      grid.innerHTML = html;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function speakQuoteById(id) {
+      for (let i = 0; i < QUOTES_DATA.length; i++) {
+        if (QUOTES_DATA[i].id === id) {
+          speakText(QUOTES_DATA[i].text);
+          return;
+        }
+      }
+    }
+
+    function filterQuotes(category, btn) {
+      const wrap = document.getElementById(`quote-filters`);
+      if (wrap) {
+        const btns = wrap.querySelectorAll(`button`);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].className = `btn btn--soft btn--sm`;
+        }
+      }
+      if (btn) btn.className = `btn btn--active btn--sm`;
+      renderQuotes(category);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      let score = 0;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        if (hasAnswered && chosen === q.correctIndex) score++;
+
+        html += `<div class="quiz-item">
+          <div style="font-weight:800;font-size:1.02rem;">Câu ` + (i + 1) + `: ` + q.question + `</div>
+          <div class="quiz-options">`;
+
+        for (let j = 0; j < q.options.length; j++) {
+          let cls = `btn quiz-opt`;
+          if (hasAnswered) {
+            if (j === q.correctIndex) cls += ` is-correct`;
+            else if (j === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="` + cls + `" onclick="answerQuiz('` + q.id + `', ` + j + `)">` + q.options[j] + `</button>`;
+        }
+
+        html += `</div>
+          <div class="quiz-feedback ` + (hasAnswered ? `is-visible` : ``) + `">` + q.explanation + `</div>
+        </div>`;
+      }
+
+      container.innerHTML = html;
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `Điểm: ` + score + ` / ` + QUIZ_DATA.length;
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      let isCorrect = false;
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        if (QUIZ_DATA[i].id === qId && QUIZ_DATA[i].correctIndex === optionIdx) {
+          isCorrect = true;
+        }
+      }
+      playChimeSound(isCorrect);
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // FIREWORKS ENGINE (Canvas + Web Audio)
+    // =========================================================================
+    function getThemePaletteColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return [
+        styles.getPropertyValue(`--primary`).trim() || `#366948`,
+        styles.getPropertyValue(`--tertiary`).trim() || `#8f5822`,
+        styles.getPropertyValue(`--accent-clay`).trim() || `#a85438`,
+        styles.getPropertyValue(`--tertiary-container`).trim() || `#f2d4a7`,
+        styles.getPropertyValue(`--data-4`).trim() || `#4b6b78`
+      ];
+    }
+
+    function spawnBurst(x, y, colors) {
+      const count = 48;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 2.2 + Math.random() * 5.2;
+        fwParticles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.012,
+          radius: 2.2 + Math.random() * 2.5,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      playFireworkPopSound();
+    }
+
+    function launchFireworks(withSound) {
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (!canvas) return;
+      const reduceMotion = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (reduceMotion) {
+        if (withSound) playFireworkPopSound();
+        return;
+      }
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = getThemePaletteColors();
+
+      // Queue 5 festive rockets
+      for (let i = 0; i < 5; i++) {
+        fwRockets.push({
+          x: canvas.width * (0.18 + Math.random() * 0.64),
+          y: canvas.height + 10,
+          targetY: canvas.height * (0.18 + Math.random() * 0.34),
+          vy: -(9 + Math.random() * 3.5),
+          color: colors[i % colors.length],
+          delayFrames: i * 11
+        });
+      }
+      fwActiveUntil = Date.now() + 4500;
+
+      if (!fwAnimId) {
+        runFireworksLoop(canvas, colors);
+      }
+    }
+
+    function runFireworksLoop(canvas, colors) {
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Update rockets
+        for (let i = fwRockets.length - 1; i >= 0; i--) {
+          const r = fwRockets[i];
+          if (r.delayFrames > 0) {
+            r.delayFrames--;
+            continue;
+          }
+          r.y += r.vy;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = r.color;
+          ctx.fill();
+
+          if (r.y <= r.targetY) {
+            spawnBurst(r.x, r.y, colors);
+            fwRockets.splice(i, 1);
+          }
+        }
+
+        // Update particles
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.09; // gentle gravity
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (fwRockets.length > 0 || fwParticles.length > 0 || Date.now() < fwActiveUntil) {
+          fwAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          fwAnimId = null;
+        }
+      }
+
+      fwAnimId = requestAnimationFrame(frame);
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < sections.length; i++) {
+          sections[i].classList.add(`is-visible`);
+        }
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let i = 0; i < sections.length; i++) {
+        obs.observe(sections[i]);
+      }
+    }
+
+    async function initApp() {
+      await loadAndRestoreState();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      syncVoiceControlsUI();
+      syncVisionBoardUI();
+      updateAllProgressUI();
+      renderQuotes(`all`);
+      renderQuiz();
+      setupScrollReveal();
+
+      refreshVoices();
+      if (`speechSynthesis` in window && typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      window.addEventListener(`resize`, function () {
+        const canvas = document.getElementById(`fireworks-canvas`);
+        if (canvas && fwAnimId) {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+<style>#voice-status-text{display:none!important}body{padding-bottom:118px}#nn-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(20,16,12,.96);color:#fff;padding:8px 10px;font-family:system-ui,sans-serif}#nn-bar .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}#nn-bar button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;font-size:15px}#nn-play{background:#c9a227;color:#111;font-weight:700}#nn-night-ov{position:fixed;inset:0;background:#000;z-index:10000;display:none;align-items:center;justify-content:center}#nn-night-ov button{min-height:52px;padding:12px 22px;border-radius:12px;font-size:17px}</style>
+<div id="nn-bar"><div class="row"><button id="nn-play">▶ Nghe toàn bài</button><span id="nn-time">0:00</span>
+<button data-t="0">Mở đầu</button><button data-t="31.4">Phần 1</button><button data-t="107.4">Phần 2</button><button data-t="179.17">Phần 3</button><button data-t="249.88">Phần 4</button><button data-t="318.54">Phần 5</button><button data-t="387.09">Phần 6</button><button data-t="455.46">Phần 7</button>
+<button id="nn-night">🌙 Nghe đêm</button><a href="audio.mp3" download style="color:#ffd76a">Tải MP3</a></div></div>
+<div id="nn-night-ov"><button id="nn-stop">Dừng nghe</button></div>
+<audio id="nn-audio" src="audio.mp3" preload="metadata"></audio>
+<script>
+(function(){var a=document.getElementById('nn-audio'),starts=[0, 31.4, 107.4, 179.17, 249.88, 318.54, 387.09, 455.46],wl=null;
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+async function lock(){try{if('wakeLock' in navigator)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function unlock(){try{wl&&wl.release()}catch(e){}wl=null}
+a.addEventListener('play',function(){lock();document.getElementById('nn-play').textContent='⏸ Tạm dừng';var l=document.getElementById('play-btn-label');if(l)l.textContent='Đang phát — Nhấn dừng'});
+a.addEventListener('pause',function(){unlock();document.getElementById('nn-play').textContent='▶ Nghe toàn bài';var l=document.getElementById('play-btn-label');if(l)l.textContent='Nghe tóm tắt bài học'});
+a.addEventListener('ended',unlock);
+a.addEventListener('timeupdate',function(){document.getElementById('nn-time').textContent=fmt(a.currentTime)+' / '+fmt(a.duration)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!a.paused)lock()});
+document.getElementById('nn-play').onclick=function(){a.paused?a.play():a.pause()};
+document.querySelectorAll('#nn-bar [data-t]').forEach(function(b){b.onclick=function(){a.currentTime=parseFloat(b.dataset.t);a.play()}});
+document.getElementById('nn-night').onclick=function(){document.getElementById('nn-night-ov').style.display='flex';if(a.paused)a.play()};
+document.getElementById('nn-stop').onclick=function(){a.pause();document.getElementById('nn-night-ov').style.display='none'};
+if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Không Bao Giờ Bỏ Cuộc — FC Ninoy',artist:'Ngân Đỗ'});navigator.mediaSession.setActionHandler('play',function(){a.play()});navigator.mediaSession.setActionHandler('pause',function(){a.pause()})}catch(e){}}
+// override original browser-speech controls, keep page otherwise untouched
+window.speakSection=function(id){var n=parseInt((id||'').replace('sec-',''))||1;a.currentTime=starts[n]||0;a.play()};
+window.speakText=function(){a.play()};
+window.togglePlayCurrentSection=function(){a.paused?a.play():a.pause()};
+window.stopSpeech=function(){a.pause();a.currentTime=0};
+window.setVoiceGender=function(){};
+window.cycleSpeechRate=function(){var r=[1,1.15,1.25,0.85],i=r.indexOf(a.playbackRate);a.playbackRate=r[(i+1)%r.length];var b=document.getElementById('btn-speed');if(b)b.textContent=a.playbackRate.toFixed(2).replace(/\.00$/,'.0')+'x'};
+window.changeVolume=function(d){a.volume=Math.min(1,Math.max(0,a.volume+d));var v=document.getElementById('volume-display');if(v)v.textContent=Math.round(a.volume*100)+'%'};
+if(window.speechSynthesis)speechSynthesis.cancel();
+})();
+</script>
+</body>
+</html>
